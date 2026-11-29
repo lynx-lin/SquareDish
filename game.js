@@ -2162,6 +2162,11 @@ const WEAPON_CODEX_TEXT = {
     corruptedCarapace: { name: '腐化甲壳', value: 3 },
     geneSoma: { name: '幻造胞体', value: 10 },
     ruinSilver: { name: '遗迹银币', value: 5 },
+    porcelainShard: { name: '破碎瓷片', value: 1 },
+    aftertaste: { name: '回味', value: 2 },
+    mellow: { name: '香醇', value: 2 },
+    souvenir: { name: '纪念', value: 5 },
+    mask: { name: '面具', value: 10 },
     omniscience: {
       name: '全知体验',
       value: 0,
@@ -2300,7 +2305,17 @@ const WEAPON_CODEX_TEXT = {
     perfectOrb: [{ id: 'gyroscope', chance: 0.5 }],
     lostTreasure: [{ id: 'silverCoin', chance: 0.5 }],
     gluttonWorm: [{ id: 'corruptedCarapace', chance: 0.5 }],
-    geneBoss: [{ id: 'geneSoma', chance: 1 }]
+    geneBoss: [{ id: 'geneSoma', chance: 1 }],
+    absurdPlate: [{ id: 'porcelainShard', chance: 0.25 }],
+    dramaPot: [{ id: 'aftertaste', chance: 0.2 }],
+    pineappleBread: [{ id: 'aftertaste', chance: 0.2 }],
+    flameBottle: [{ id: 'mellow', chance: 0.2 }],
+    jumpingFish: [{ id: 'aftertaste', chance: 0.2 }],
+    frozenPlatter: [{ id: 'aftertaste', chance: 0.2 }],
+    candleDinner: [{ id: 'souvenir', chance: 0.5 }],
+    tomatoSoup: [{ id: 'aftertaste', chance: 0.2 }],
+    layerCake: [{ id: 'souvenir', chance: 0.5 }],
+    dinnerHost: [{ id: 'mask', chance: 1 }]
   };
 // 敌方出场时间
   const LEVELS = {
