@@ -1057,7 +1057,7 @@ button {
 
 .level-picker {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -1074,6 +1074,11 @@ button {
 .level-option:nth-child(3).is-active {
   border-color: rgba(255, 191, 105, 0.75);
   background: linear-gradient(135deg, rgba(116, 72, 32, 0.55), rgba(66, 43, 24, 0.4));
+}
+
+.level-option:nth-child(4).is-active {
+  border-color: rgba(255, 123, 137, 0.78);
+  background: linear-gradient(135deg, rgba(118, 35, 48, 0.58), rgba(61, 25, 37, 0.42));
 }
 
 .level-desc {
@@ -2230,6 +2235,10 @@ kbd {
 
 @media (max-width: 1100px) {
   .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .level-picker {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

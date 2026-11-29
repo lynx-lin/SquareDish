@@ -1954,6 +1954,131 @@ const WEAPON_CODEX_TEXT = {
         hard: { hp: 2250, damage: 20, speed: 0.4, projectileDamage: 5, healAmount: 30, zoneDamage: 6 },
         extreme: { hp: 2700, damage: 20, speed: 0.4, projectileDamage: 6, healAmount: 40, zoneDamage: 7 }
       }
+    },
+    absurdPlate: {
+      name: '荒诞餐盘',
+      color: '#f4ead8',
+      radius: 0.4,
+      physicalVulnerable: 1.5,
+      immunePoison: true,
+      thrower: 'plate',
+      throwRange: 4.4,
+      stats: {
+        normal: { hp: 45, damage: 3, speed: 0.8 },
+        hard: { hp: 60, damage: 4, speed: 0.9 },
+        extreme: { hp: [80, 120], damage: 4, speed: 1 }
+      }
+    },
+    dramaPot: {
+      name: '戏剧汤锅',
+      color: '#b66b45',
+      radius: 0.4,
+      healer: { interval: 2.5, range: 3 },
+      stats: {
+        normal: { hp: 80, damage: 3, speed: 0.5, healAlly: 10 },
+        hard: { hp: 110, damage: 4, speed: 0.6, healAlly: 20 },
+        extreme: { hp: [140, 170], damage: 5, speed: 0.7, healAlly: 30 }
+      }
+    },
+    pineappleBread: {
+      name: '菠萝面包',
+      color: '#e4b34d',
+      radius: 0.4,
+      deathExplosion: { delay: 1, radius: 2.5 },
+      stats: {
+        normal: { hp: 100, damage: 2, speed: 1 },
+        hard: { hp: 135, damage: 3, speed: 1.1 },
+        extreme: { hp: [170, 200], damage: 3, speed: 1.3 }
+      }
+    },
+    flameBottle: {
+      name: '烈焰酒瓶',
+      color: '#8f2636',
+      radius: 0.4,
+      flameBurst: { threshold: 0.5, radius: 2.5, duration: 3 },
+      stats: {
+        normal: { hp: 120, damage: 2, speed: 0.9 },
+        hard: { hp: 155, damage: 2, speed: 1 },
+        extreme: { hp: [200, 240], damage: 2, speed: 1.2 }
+      }
+    },
+    jumpingFish: {
+      name: '蹦跳红烧鱼',
+      color: '#d76b43',
+      radius: 0.4,
+      jumpDash: { interval: 0.8, duration: 0.2, distance: 1.8 },
+      iceVulnerable: 1.5,
+      energyReduction: 0.75,
+      stats: {
+        normal: { hp: 160, damage: 3, speed: 0 },
+        hard: { hp: 215, damage: 4, speed: 0 },
+        extreme: { hp: [280, 320], damage: 4, speed: 0 }
+      }
+    },
+    frozenPlatter: {
+      name: '冻肉拼盘',
+      color: '#b8d9e8',
+      radius: 0.4,
+      energyVulnerable: 1.5,
+      iceReduction: 0.75,
+      stats: {
+        normal: { hp: 160, damage: 3, speed: 1.1 },
+        hard: { hp: 215, damage: 4, speed: 1.2 },
+        extreme: { hp: [280, 320], damage: 4, speed: 1.3 }
+      }
+    },
+    candleDinner: {
+      name: '烛光晚餐',
+      color: '#f1c96d',
+      radius: 0.6,
+      isElite: true,
+      summoner: {
+        interval: 6,
+        range: 2,
+        types: ['flameBottle', 'jumpingFish', 'frozenPlatter']
+      },
+      stats: {
+        normal: { hp: 550, damage: 5, speed: 1.2 },
+        hard: { hp: 680, damage: 5, speed: 1.3 },
+        extreme: { hp: [780, 880], damage: 6, speed: 1.4 }
+      }
+    },
+    tomatoSoup: {
+      name: '番茄辣汤',
+      color: '#d64a3a',
+      radius: 0.4,
+      splash: { radius: 3.5 },
+      stats: {
+        normal: { hp: 260, damage: 3, speed: 0.8, splashCount: 3 },
+        hard: { hp: 320, damage: 4, speed: 0.9, splashCount: 4 },
+        extreme: { hp: [400, 480], damage: 4, speed: 1, splashCount: 5 }
+      }
+    },
+    layerCake: {
+      name: '双层大蛋糕',
+      color: '#f2c4d8',
+      radius: 1,
+      isElite: true,
+      shrinking: true,
+      stats: {
+        normal: { hp: 1000, damage: 3, speed: 0.5 },
+        hard: { hp: 1200, damage: 4, speed: 0.6 },
+        extreme: { hp: [1500, 1800], damage: 4, speed: 0.6 }
+      }
+    },
+    dinnerHost: {
+      name: '怪诞主理人',
+      color: '#3b2230',
+      radius: 0.8,
+      isElite: true,
+      isBoss: true,
+      bossSkillInterval: 10,
+      teleport: { trigger: 8, distance: 5 },
+      stats: {
+        normal: { hp: 2200, damage: 20, speed: 0 },
+        hard: { hp: 2700, damage: 20, speed: 0 },
+        extreme: { hp: 3200, damage: 20, speed: 0 }
+      }
     }
   };
 
@@ -1963,7 +2088,9 @@ const WEAPON_CODEX_TEXT = {
     'witheredRose', 'witheredKnight', 'witheredVine', 'fawnBeast', 'fertileRock',
     'fertileTurtle', 'newbornWraith', 'fungus', 'gatekeeper', 'deathCoffin',
     'earthGuardian', 'earthCrossbow', 'elementShifter', 'undergroundGhost',
-    'ironWorm', 'waterElement', 'perfectOrb', 'lostTreasure', 'gluttonWorm', 'geneBoss'
+    'ironWorm', 'waterElement', 'perfectOrb', 'lostTreasure', 'gluttonWorm', 'geneBoss',
+    'absurdPlate', 'dramaPot', 'pineappleBread', 'flameBottle', 'jumpingFish',
+    'frozenPlatter', 'candleDinner', 'tomatoSoup', 'layerCake', 'dinnerHost'
   ];
 // 敌方描述
   const ENEMY_CODEX_NOTES = {
@@ -1997,7 +2124,17 @@ const WEAPON_CODEX_TEXT = {
     perfectOrb: '精英；免疫爆炸和减速，从静止开始加速并惯性追踪玩家，速度越高伤害越高。受到击退速度会下降',
     lostTreasure: '免疫能量且受到其他伤害大幅提高；每2秒朝玩家冲刺一次，死亡时治疗玩家并提供10点人物经验。',
     gluttonWorm: '精英；六节共用生命，接触玩家会施加黑暗和减速。',
-    geneBoss: 'BOSS；每6秒记录下一次受到的基础属性伤害（物理/毒/冰/能量）并免疫该属性；每6秒会交替使用领域、精神箭和精神混乱。'
+    geneBoss: 'BOSS；每6秒记录下一次受到的基础属性伤害（物理/毒/冰/能量）并免疫该属性；每6秒会交替使用领域、精神箭和精神混乱。',
+    absurdPlate: '随机以叉子或餐勺形态出现，接近后投掷一次；投出后变成空盘，仍会接触伤害。物理易伤，免疫毒系。',
+    dramaPot: '周期性治疗自身周围生命值未满的敌方，不治疗自己；会显示鸡腿回血粒子。',
+    pineappleBread: '死亡后留下1秒爆炸预警，对周围玩家及其造物造成范围伤害。',
+    flameBottle: '首次降至半血时破碎并加速，原地留下持续火圈，为范围内玩家及其造物施加着火。',
+    jumpingFish: '不移动，每0.8秒朝玩家冲刺一次；每次冲刺对同一目标只结算一次接触伤害。冰系易伤、能量减伤。',
+    frozenPlatter: '受到伤害时掉落冻肉，玩家踩到会被减速；能量易伤、冰系减伤。',
+    candleDinner: '精英；定期召唤烈焰酒瓶、蹦跳红烧鱼或冻肉拼盘；极难下受伤会缩短召唤冷却。',
+    tomatoSoup: '受到伤害时在周围撒下热汤汁，玩家及其造物接触会受到伤害并消耗汤汁。',
+    layerCake: '精英；血量越低体型越小、速度越快；极难下造成接触伤害会回复生命。',
+    dinnerHost: 'BOSS；远离玩家时传送，周期性使用大乱炖、热情点燃或酣醉时刻。'
   };
 // 战利品价格设置、背包道具
   const LOOT_ITEMS = {
@@ -2229,10 +2366,31 @@ const WEAPON_CODEX_TEXT = {
         { id: 'gluttonWorm', time: 450 }
       ],
       boss: { id: 'geneBoss', time: 600 }
+    },
+    4: {
+      id: 4,
+      name: '第四大关',
+      short: '怪诞晚宴',
+      desc: '7 种普通敌人、2 种精英，BOSS 为怪诞主理人。',
+      initialType: 'absurdPlate',
+      normals: [
+        { id: 'absurdPlate', time: 0 },
+        { id: 'dramaPot', time: 50 },
+        { id: 'pineappleBread', time: 100 },
+        { id: 'flameBottle', time: 180 },
+        { id: 'jumpingFish', time: 240 },
+        { id: 'frozenPlatter', time: 360 },
+        { id: 'tomatoSoup', time: 460 }
+      ],
+      elites: [
+        { id: 'candleDinner', time: 300 },
+        { id: 'layerCake', time: 450 }
+      ],
+      boss: { id: 'dinnerHost', time: 600 }
     }
   };
 
-  const LEVEL_ORDER = [1, 2, 3];
+  const LEVEL_ORDER = [1, 2, 3, 4];
 
   const SAVE_STORAGE_KEY = 'survivor-prototype-save-v1';
   const SAVE_SLOT_COUNT = 3;
@@ -2441,6 +2599,9 @@ const WEAPON_CODEX_TEXT = {
     enemies: [],
     projectiles: [],
     enemyProjectiles: [],
+    dinnerHazards: [],
+    burns: [],
+    frameId: 0,
     traps: [],
     mines: [],
     rods: [],
@@ -2632,6 +2793,7 @@ const WEAPON_CODEX_TEXT = {
       hp: Math.max(1, Math.round(baseHp)),
       damage: stats.damage,
       speed: stats.speed,
+      baseSpeed: stats.speed,
       splitCount: stats.splitCount || 0,
       damageCap: stats.damageCap === undefined ? Infinity : stats.damageCap,
       flatReduction: stats.flatReduction || 0,
@@ -2641,6 +2803,11 @@ const WEAPON_CODEX_TEXT = {
       iceVulnerable: type.iceVulnerable || 1,
       energyVulnerable: type.energyVulnerable || 1,
       damageVulnerable: type.damageVulnerable || 1,
+      physicalVulnerable: type.physicalVulnerable || 1,
+      iceReduction: type.iceReduction || 0,
+      healAlly: stats.healAlly || 0,
+      splashCount: stats.splashCount || 0,
+      bossSkillInterval: type.bossSkillInterval || 5,
       contactRadius: type.contactRadius || 0,
       knockbackResist: stats.knockbackResist === undefined ? 1 : stats.knockbackResist,
       regen: stats.regen || 0,
@@ -2939,8 +3106,12 @@ const WEAPON_CODEX_TEXT = {
       ...Object.fromEntries(state.loadout.map((id) => [id, getWeaponLevel(id)]))
     };
     state.relicIds = profile.relicIds.slice();
-    state.levelId = profile.levelId;
-    state.difficulty = profile.difficulty;
+    state.levelId = QUERY.has('level') && LEVEL_ORDER.includes(QUERY_LEVEL)
+      ? QUERY_LEVEL
+      : profile.levelId;
+    state.difficulty = QUERY.has('difficulty') && DIFFICULTY_ORDER.includes(QUERY_DIFFICULTY)
+      ? QUERY_DIFFICULTY
+      : profile.difficulty;
   }
 
   function saveActiveSlot() {
@@ -5406,6 +5577,9 @@ const WEAPON_CODEX_TEXT = {
     state.enemies = [];
     state.projectiles = [];
     state.enemyProjectiles = [];
+    state.dinnerHazards = [];
+    state.burns = [];
+    state.frameId = 0;
     state.traps = [];
     state.mines = [];
     state.rods = [];
@@ -5510,6 +5684,9 @@ const WEAPON_CODEX_TEXT = {
     state.enemies = [];
     state.projectiles = [];
     state.enemyProjectiles = [];
+    state.dinnerHazards = [];
+    state.burns = [];
+    state.frameId = 0;
     state.traps = [];
     state.mines = [];
     state.rods = [];
@@ -12090,10 +12267,185 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function updateClones(dt) {
+    const player = state.player;
     for (const clone of state.clones) {
       clone.hitFlash = Math.max(0, clone.hitFlash - dt);
+      if (clone.followOffsetX !== undefined && player) {
+        clone.x = clamp(player.x + clone.followOffsetX, 0.5, WORLD.w - 0.5);
+        clone.y = clamp(player.y + clone.followOffsetY, 0.5, WORLD.h - 0.5);
+      }
+      if (clone.expires !== undefined) {
+        clone.expires -= dt;
+        if (clone.expires <= 0) clone.dead = true;
+      }
     }
     state.clones = state.clones.filter((clone) => !clone.dead);
+  }
+
+  function randomRingPoint(x, y, minRadius, maxRadius) {
+    const angle = Math.random() * Math.PI * 2;
+    const radius = lerp(minRadius, maxRadius, Math.random());
+    return {
+      x: clamp(x + Math.cos(angle) * radius, 1, WORLD.w - 1),
+      y: clamp(y + Math.sin(angle) * radius, 1, WORLD.h - 1)
+    };
+  }
+
+  function pushDinnerHazard(hazard) {
+    state.dinnerHazards.push(hazard);
+    if (state.dinnerHazards.length > 200) {
+      state.dinnerHazards.splice(0, state.dinnerHazards.length - 200);
+    }
+  }
+
+  function forEachPlayerSideUnitInRadius(x, y, radius, callback) {
+    const player = state.player;
+    if (player && player.hp > 0 && dist2(x, y, player.x, player.y) <= (radius + player.r) ** 2) {
+      callback('player', player);
+    }
+    for (const clone of state.clones) {
+      if (clone.dead) continue;
+      if (dist2(x, y, clone.x, clone.y) <= (radius + clone.r) ** 2) callback('clone', clone);
+    }
+    for (const bomb of state.bombs) {
+      if (bomb.dead) continue;
+      if (dist2(x, y, bomb.x, bomb.y) <= (radius + bomb.r) ** 2) callback('bomb', bomb);
+    }
+    for (const launcher of state.launchers) {
+      if (launcher.dead) continue;
+      if (dist2(x, y, launcher.x, launcher.y) <= (radius + launcher.r) ** 2) callback('launcher', launcher);
+    }
+    for (const rod of state.rods) {
+      if (rod.dead) continue;
+      if (dist2(x, y, rod.x, rod.y) <= (radius + rod.r) ** 2) callback('rod', rod);
+    }
+    const guard = state.undeadGuard;
+    if (guard && !guard.dead && dist2(x, y, guard.x, guard.y) <= (radius + guard.r) ** 2) {
+      callback('undead', guard);
+    }
+    for (const chimera of state.chimeras) {
+      if (chimera.dead) continue;
+      if (dist2(x, y, chimera.x, chimera.y) <= (radius + chimera.r) ** 2) callback('chimera', chimera);
+    }
+  }
+
+  function damagePlayerSideUnit(kind, ref, amount, damageKind = 'explosion') {
+    if (!ref || ref.dead) return false;
+    if (kind === 'player') return damagePlayer(amount, damageKind);
+    if (kind === 'clone') {
+      damageClone(ref, amount);
+      return true;
+    }
+    if (kind === 'bomb') {
+      damageBomb(ref, amount);
+      return true;
+    }
+    if (kind === 'launcher') {
+      damageLauncher(ref, amount);
+      return true;
+    }
+    if (kind === 'rod') {
+      damageRod(ref, amount);
+      return true;
+    }
+    if (kind === 'undead') {
+      damageUndeadGuard(ref, amount, false);
+      return true;
+    }
+    if (kind === 'chimera') {
+      damageChimera(ref, amount);
+      return true;
+    }
+    return false;
+  }
+
+  function damagePlayerSideInRadius(x, y, radius, amount, damageKind = 'explosion') {
+    forEachPlayerSideUnitInRadius(x, y, radius, (kind, ref) => {
+      damagePlayerSideUnit(kind, ref, amount, damageKind);
+    });
+  }
+
+  function applyBurn(kind, ref) {
+    if (!ref || ref.dead) return;
+    if (kind === 'player' && !tryPlayerDebuff()) return;
+    const existing = state.burns.find((burn) => burn.kind === kind && burn.ref === ref);
+    if (existing) {
+      existing.timer = 2;
+      existing.dead = false;
+    } else {
+      state.burns.push({ kind, ref, timer: 2, tickTimer: 0.5, dead: false });
+    }
+    if (kind === 'player') onPlayerDebuff();
+  }
+
+  function updateBurns(dt) {
+    for (const burn of state.burns) {
+      if (burn.dead || !burn.ref || burn.ref.dead || (burn.kind === 'player' && burn.ref.hp <= 0)) {
+        burn.dead = true;
+        continue;
+      }
+      burn.timer -= dt;
+      burn.tickTimer -= dt;
+      while (burn.tickTimer <= 0 && burn.timer > -0.0001) {
+        burn.tickTimer += 0.5;
+        damagePlayerSideUnit(burn.kind, burn.ref, 1, 'burn');
+      }
+      if (burn.timer <= 0) burn.dead = true;
+    }
+    state.burns = state.burns.filter((burn) => !burn.dead);
+  }
+
+  function updateDinnerHazards(dt) {
+    const player = state.player;
+    if (!player) return;
+    for (const hazard of state.dinnerHazards) {
+      if (hazard.dead) continue;
+
+      if (hazard.kind === 'fireRing') {
+        hazard.life -= dt;
+        hazard.tickTimer -= dt;
+        if (hazard.tickTimer <= 0 && hazard.life > 0) {
+          hazard.tickTimer += 1;
+          forEachPlayerSideUnitInRadius(hazard.x, hazard.y, hazard.r, (kind, ref) => {
+            applyBurn(kind, ref);
+          });
+        }
+        if (hazard.life <= 0) hazard.dead = true;
+      } else if (hazard.kind === 'soupPuddle') {
+        hazard.life -= dt;
+        let hit = false;
+        forEachPlayerSideUnitInRadius(hazard.x, hazard.y, hazard.r, (kind, ref) => {
+          damagePlayerSideUnit(kind, ref, hazard.damage, 'hazard');
+          hit = true;
+        });
+        if (hit) hazard.dead = true;
+        if (hazard.life <= 0) hazard.dead = true;
+      } else if (hazard.kind === 'frozenMeat') {
+        hazard.life -= dt;
+        if (dist2(player.x, player.y, hazard.x, hazard.y) <= (hazard.r + player.r) ** 2) {
+          applyPlayerSlow(0.7, 2);
+          hazard.dead = true;
+        }
+        if (hazard.life <= 0) hazard.dead = true;
+      } else if (hazard.kind === 'pineappleBomb' || hazard.kind === 'bossBomb') {
+        hazard.timer -= dt;
+        if (hazard.timer <= 0) {
+          hazard.dead = true;
+          damagePlayerSideInRadius(hazard.x, hazard.y, hazard.r, hazard.damage, 'explosion');
+          addEffect({
+            kind: 'ring',
+            x: hazard.x,
+            y: hazard.y,
+            r: hazard.r,
+            life: 0.35,
+            maxLife: 0.35,
+            color: hazard.kind === 'bossBomb' ? '#ff9b5e' : '#ffd06a'
+          });
+          if (hazard.kind === 'bossBomb') state.shake = Math.max(state.shake, 0.35);
+        }
+      }
+    }
+    state.dinnerHazards = state.dinnerHazards.filter((hazard) => !hazard.dead);
   }
 
   function useBossSkill(boss) {
@@ -12150,6 +12502,77 @@ const WEAPON_CODEX_TEXT = {
   // 敌人
   // ============================================================
 
+  function useDinnerHostSkill(boss) {
+    const player = state.player;
+    if (!player) return;
+    const skill = Math.floor(Math.random() * 3);
+
+    if (skill === 0) {
+      for (const enemy of state.enemies) {
+        if (enemy.dead || enemy.isElite || enemy.isBoss) continue;
+        const point = randomRingPoint(player.x, player.y, 8, 10);
+        enemy.x = point.x;
+        enemy.y = point.y;
+      }
+      addEffect({
+        kind: 'ring',
+        x: player.x,
+        y: player.y,
+        r: 10,
+        life: 0.5,
+        maxLife: 0.5,
+        color: '#ffb36b'
+      });
+      addDamageNumber(boss.x, boss.y - 1, '大乱炖', '#ffb36b');
+    } else if (skill === 1) {
+      const points = [
+        { x: WORLD.w / 2, y: WORLD.h / 2 },
+        { x: 0, y: 0 },
+        { x: WORLD.w, y: 0 },
+        { x: 0, y: WORLD.h },
+        { x: WORLD.w, y: WORLD.h }
+      ];
+      for (const point of points) {
+        pushDinnerHazard({
+          kind: 'bossBomb',
+          x: point.x,
+          y: point.y,
+          r: 15,
+          timer: 6,
+          maxTimer: 6,
+          damage: 8,
+          dead: false
+        });
+      }
+      addDamageNumber(boss.x, boss.y - 1, '热情点燃', '#ff7b6b');
+    } else {
+      state.clones = state.clones.filter((clone) => clone.ownerBossId !== boss.id);
+      const offsets = [
+        { x: 0, y: -1 },
+        { x: 0, y: 1 },
+        { x: -1, y: 0 },
+        { x: 1, y: 0 }
+      ];
+      for (const offset of offsets) {
+        state.clones.push({
+          id: nextEntityId++,
+          x: clamp(player.x + offset.x, 0.5, WORLD.w - 0.5),
+          y: clamp(player.y + offset.y, 0.5, WORLD.h - 0.5),
+          r: 0.4,
+          hp: 30,
+          maxHp: 30,
+          hitFlash: 0,
+          dead: false,
+          followOffsetX: offset.x,
+          followOffsetY: offset.y,
+          expires: 5,
+          ownerBossId: boss.id
+        });
+      }
+      addDamageNumber(boss.x, boss.y - 1, '酣醉时刻', '#d8a8ff');
+    }
+  }
+
   function unlockedEnemyTypes() {
     const level = getLevelConfig();
     return level.normals
@@ -12198,6 +12621,7 @@ const WEAPON_CODEX_TEXT = {
       damage: stats.damage,
       baseDamage: stats.damage,
       speed: stats.speed,
+      baseSpeed: stats.baseSpeed,
       speedMultiplier: 1,
       splitCount: stats.splitCount,
       immunePoison: stats.immunePoison,
@@ -12212,6 +12636,10 @@ const WEAPON_CODEX_TEXT = {
       iceVulnerable: stats.iceVulnerable,
       energyVulnerable: stats.energyVulnerable,
       damageVulnerable: stats.damageVulnerable,
+      physicalVulnerable: stats.physicalVulnerable,
+      iceReduction: stats.iceReduction,
+      healAlly: stats.healAlly,
+      splashCount: stats.splashCount,
       contactRadius: stats.contactRadius,
       immunePhysical: stats.immunePhysical,
       immuneEnergy: stats.immuneEnergy,
@@ -12250,7 +12678,8 @@ const WEAPON_CODEX_TEXT = {
       keepDistance: type.keepDistance || 0,
       contactPoison: Boolean(type.contactPoison),
       shooter: type.shooter ? { ...type.shooter, timer: type.shooter.interval } : null,
-      bossSkillTimer: type.isBoss ? 5 : 0,
+      bossSkillTimer: type.isBoss ? (type.bossSkillInterval || 5) : 0,
+      bossSkillInterval: type.bossSkillInterval || 5,
       bossSkillIndex: 0,
       cloneId: null,
       stunTimer: 0,
@@ -12336,6 +12765,30 @@ const WEAPON_CODEX_TEXT = {
       geneSkillTimer: 6,
       geneSkillIndex: 0,
       geneZone: null,
+      plateForm: typeId === 'absurdPlate' ? (Math.random() < 0.5 ? 'fork' : 'spoon') : null,
+      plateThrown: false,
+      flameTriggered: false,
+      brokenBottle: false,
+      healAllyTimer: type.healer ? type.healer.interval : 0,
+      healAllyInterval: type.healer ? type.healer.interval : 0,
+      healAllyRange: type.healer ? type.healer.range : 0,
+      summonTimer: type.summoner ? type.summoner.interval : 0,
+      summonTypes: type.summoner ? type.summoner.types : [],
+      summonRange: type.summoner ? type.summoner.range : 0,
+      summonReductions: 0,
+      summonReduceFrame: -1,
+      soupSpawnFrame: -1,
+      frozenDropAt: -Infinity,
+      jumpTimer: type.jumpDash ? type.jumpDash.interval : 0,
+      jumpDashInterval: type.jumpDash ? type.jumpDash.interval : 0,
+      jumpDashDuration: type.jumpDash ? type.jumpDash.duration : 0,
+      jumpDashDistance: type.jumpDash ? type.jumpDash.distance : 0,
+      jumpDashTimer: 0,
+      jumpElapsed: 0,
+      jumpDirX: 0,
+      jumpDirY: 0,
+      jumpHit: new Set(),
+      bossTeleportTimer: 0,
       dead: false
     };
 
@@ -12674,6 +13127,65 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function updateEnemySpecialMovement(enemy, dt, player, target, distance) {
+    if (enemy.type === 'dinnerHost') {
+      if (distance >= 8) {
+        const point = randomRingPoint(player.x, player.y, 5, 5);
+        enemy.x = point.x;
+        enemy.y = point.y;
+        addEffect({
+          kind: 'ring',
+          x: enemy.x,
+          y: enemy.y,
+          r: 1.1,
+          life: 0.35,
+          maxLife: 0.35,
+          color: '#ffb36b'
+        });
+        addDamageNumber(enemy.x, enemy.y - 1, '瞬移', '#ffb36b');
+      }
+      return true;
+    }
+
+    if (enemy.type === 'jumpingFish') {
+      if (enemy.jumpDashTimer > 0) {
+        enemy.jumpDashTimer -= dt;
+        enemy.jumpElapsed += dt;
+        enemy.jumpTimer = Math.max(0, enemy.jumpTimer - dt);
+        const dashSpeed = enemy.jumpDashDistance / enemy.jumpDashDuration;
+        enemy.x = clamp(enemy.x + enemy.jumpDirX * dashSpeed * dt, enemy.r, WORLD.w - enemy.r);
+        enemy.y = clamp(enemy.y + enemy.jumpDirY * dashSpeed * dt, enemy.r, WORLD.h - enemy.r);
+
+        forEachPlayerSideUnitInRadius(enemy.x, enemy.y, enemy.r, (kind, ref) => {
+          const key = kind === 'player' ? 'player' : `${kind}:${ref.id}`;
+          if (enemy.jumpHit.has(key)) return;
+          enemy.jumpHit.add(key);
+          damagePlayerSideUnit(kind, ref, enemy.damage, 'contact');
+        });
+
+        if (enemy.jumpDashTimer <= 0) enemy.jumpDashTimer = 0;
+        return true;
+      }
+
+      enemy.jumpTimer -= dt;
+      if (enemy.jumpTimer <= 0) {
+        enemy.jumpTimer = enemy.jumpDashInterval;
+        enemy.jumpDashTimer = enemy.jumpDashDuration;
+        enemy.jumpElapsed = 0;
+        enemy.jumpHit.clear();
+        const angle = Math.atan2(player.y - enemy.y, player.x - enemy.x);
+        enemy.jumpDirX = Math.cos(angle);
+        enemy.jumpDirY = Math.sin(angle);
+      }
+      return true;
+    }
+
+    if (enemy.type === 'layerCake') {
+      const ratio = clamp(enemy.hp / enemy.maxHp, 0, 1);
+      enemy.r = enemy.baseR * (0.25 + 0.75 * ratio);
+      enemy.speedMultiplier = 1 + 3 * (1 - ratio);
+      return false;
+    }
+
     if (enemy.type === 'witheredRose') {
       if (!enemy.roseCharging && distance <= 4.5) {
         enemy.roseCharging = true;
@@ -13189,13 +13701,24 @@ const WEAPON_CODEX_TEXT = {
       const distance = Math.hypot(dx, dy);
 
       if (enemy.thrower && !enemy.thrown) {
-        const throwTarget = enemy.type === 'earthGuardian'
+        const throwTarget = enemy.type === 'earthGuardian' || enemy.type === 'absurdPlate'
           ? { type: 'player', x: player.x, y: player.y, r: player.r, ref: player }
           : target;
         const throwDistance = Math.hypot(throwTarget.x - enemy.x, throwTarget.y - enemy.y);
         if (throwDistance <= enemy.throwRange) {
+          if (enemy.type === 'absurdPlate') {
+            const form = enemy.plateForm === 'spoon' ? 'spoon' : 'fork';
+            enemy.thrower = form;
+            enemy.throwSpeed = form === 'fork' ? 2.2 : 1.4;
+            enemy.throwLife = form === 'fork' ? 3 : 6;
+          }
           spawnEnemyProjectile(enemy, throwTarget);
           enemy.thrown = true;
+          enemy.hasThrownProjectile = true;
+          if (enemy.type === 'absurdPlate') {
+            enemy.plateThrown = true;
+            enemy.plateForm = 'empty';
+          }
         }
       }
 
@@ -13207,11 +13730,61 @@ const WEAPON_CODEX_TEXT = {
         }
       }
 
-      if (enemy.isBoss && enemy.type === 'spellcaster') {
+      if (enemy.type === 'dramaPot') {
+        enemy.healAllyTimer -= dt;
+        if (enemy.healAllyTimer <= 0) {
+          enemy.healAllyTimer = enemy.healAllyInterval || 2.5;
+          const candidates = state.enemies.filter((ally) => (
+            !ally.dead &&
+            ally !== enemy &&
+            ally.hp < ally.maxHp - 0.001 &&
+            dist2(enemy.x, enemy.y, ally.x, ally.y) <= (enemy.healAllyRange || 3) ** 2
+          ));
+          if (candidates.length > 0) {
+            const ally = candidates[Math.floor(Math.random() * candidates.length)];
+            ally.hp = Math.min(ally.maxHp, ally.hp + enemy.healAlly);
+            addDamageNumber(ally.x, ally.y - 0.5, `+${formatNumber(enemy.healAlly)}`, '#8ff0a4');
+            addEffect({
+              kind: 'chicken',
+              x: ally.x,
+              y: ally.y - 0.2,
+              life: 0.7,
+              maxLife: 0.7
+            });
+          }
+        }
+      }
+
+      if (enemy.type === 'candleDinner') {
+        enemy.summonTimer -= dt;
+        if (enemy.summonTimer <= 0) {
+          const summonType = enemy.summonTypes[Math.floor(Math.random() * enemy.summonTypes.length)];
+          const point = randomRingPoint(enemy.x, enemy.y, 0.4, enemy.summonRange);
+          const minion = spawnEnemy(summonType, point.x, point.y);
+          if (minion) {
+            minion.noKillExp = true;
+            minion.noLoot = true;
+          }
+          addEffect({
+            kind: 'ring',
+            x: point.x,
+            y: point.y,
+            r: 0.8,
+            life: 0.35,
+            maxLife: 0.35,
+            color: '#f1c96d'
+          });
+          enemy.summonTimer = 6;
+          enemy.summonReductions = 0;
+        }
+      }
+
+      if (enemy.isBoss) {
         enemy.bossSkillTimer -= dt;
         if (enemy.bossSkillTimer <= 0) {
-          useBossSkill(enemy);
-          enemy.bossSkillTimer = 5;
+          if (enemy.type === 'dinnerHost') useDinnerHostSkill(enemy);
+          else if (enemy.type === 'spellcaster') useBossSkill(enemy);
+          enemy.bossSkillTimer = enemy.bossSkillInterval || 5;
         }
       }
 
@@ -13275,6 +13848,10 @@ const WEAPON_CODEX_TEXT = {
             onPlayerDebuff();
           }
         }
+        if (applied && enemy.type === 'layerCake' && state.difficulty === 'extreme') {
+          enemy.hp = Math.min(enemy.maxHp, enemy.hp + 50);
+          addDamageNumber(enemy.x, enemy.y - 0.8, '+50', '#9ff0b0');
+        }
         enemy.contactCd = applied ? 1 : 0.1;
       }
 
@@ -13293,6 +13870,10 @@ const WEAPON_CODEX_TEXT = {
           }
           enemy.chimeraContactTimes.set(chimera.id, state.time);
           damageChimera(chimera, enemy.damage);
+          if (enemy.type === 'layerCake' && state.difficulty === 'extreme') {
+            enemy.hp = Math.min(enemy.maxHp, enemy.hp + 50);
+            addDamageNumber(enemy.x, enemy.y - 0.8, '+50', '#9ff0b0');
+          }
         }
       }
     }
@@ -13663,10 +14244,12 @@ const WEAPON_CODEX_TEXT = {
     );
 
     if (damage > 0 && !isTrue) {
+      if (effectiveType === 'physical') damage *= enemy.physicalVulnerable || 1;
       if (effectiveType === 'ice') damage *= enemy.iceVulnerable || 1;
       if (effectiveType === 'energy') damage *= enemy.energyVulnerable || 1;
       if (!ignoreReduction) {
         if (effectiveType === 'physical') damage *= 1 - (enemy.physicalReduction || 0);
+        if (effectiveType === 'ice') damage *= 1 - (enemy.iceReduction || 0);
         if (effectiveType === 'energy') damage *= 1 - (enemy.energyReduction || 0);
         damage *= 1 - enemy.damageReduction;
         damage = Math.max(0, damage - enemy.flatReduction);
@@ -13770,8 +14353,82 @@ const WEAPON_CODEX_TEXT = {
 
     if (enemy.hp > 0) triggerFawnAuras(enemy);
 
+    handleDinnerEnemyDamage(enemy);
+
     if (enemy.hp <= 0) {
       killEnemy(enemy);
+    }
+  }
+
+  function handleDinnerEnemyDamage(enemy) {
+    if (!enemy || enemy.dead) return;
+
+    if (enemy.type === 'flameBottle' && !enemy.flameTriggered && enemy.hp > 0 && enemy.hp <= enemy.maxHp * 0.5) {
+      enemy.flameTriggered = true;
+      enemy.brokenBottle = true;
+      enemy.speedMultiplier = 1.5;
+      pushDinnerHazard({
+        kind: 'fireRing',
+        x: enemy.x,
+        y: enemy.y,
+        r: 2.5,
+        life: 3,
+        maxLife: 3,
+        tickTimer: 1,
+        dead: false
+      });
+      addDamageNumber(enemy.x, enemy.y - 0.8, '破碎', '#ff8c67');
+    }
+
+    if (enemy.type === 'frozenPlatter' && state.time - enemy.frozenDropAt >= 0.2) {
+      enemy.frozenDropAt = state.time;
+      pushDinnerHazard({
+        kind: 'frozenMeat',
+        x: enemy.x,
+        y: enemy.y,
+        r: 0.3,
+        life: 5,
+        maxLife: 5,
+        dead: false
+      });
+    }
+
+    if (enemy.type === 'tomatoSoup' && enemy.soupSpawnFrame !== state.frameId) {
+      enemy.soupSpawnFrame = state.frameId;
+      const count = enemy.splashCount || 0;
+      for (let index = 0; index < count; index += 1) {
+        const point = randomRingPoint(enemy.x, enemy.y, 0, 3.5);
+        pushDinnerHazard({
+          kind: 'soupPuddle',
+          x: point.x,
+          y: point.y,
+          r: 0.12,
+          life: 5,
+          maxLife: 5,
+          damage: 1,
+          dead: false
+        });
+      }
+      addEffect({
+        kind: 'ring',
+        x: enemy.x,
+        y: enemy.y,
+        r: 3.5,
+        life: 0.45,
+        maxLife: 0.45,
+        color: '#ff6b5e'
+      });
+    }
+
+    if (
+      enemy.type === 'candleDinner' &&
+      state.difficulty === 'extreme' &&
+      enemy.summonReductions < 4 &&
+      enemy.summonReduceFrame !== state.frameId
+    ) {
+      enemy.summonReduceFrame = state.frameId;
+      enemy.summonReductions += 1;
+      enemy.summonTimer = Math.max(0, enemy.summonTimer - 1);
     }
   }
 
@@ -13798,6 +14455,18 @@ const WEAPON_CODEX_TEXT = {
 
     enemy.dead = true;
     state.kills += 1;
+    if (enemy.type === 'pineappleBread') {
+      pushDinnerHazard({
+        kind: 'pineappleBomb',
+        x: enemy.x,
+        y: enemy.y,
+        r: 2.5,
+        timer: 1,
+        maxTimer: 1,
+        damage: enemy.damage,
+        dead: false
+      });
+    }
     if (window.GameAudio) GameAudio.sfx(enemy.isBoss ? 'bossDeath' : 'death');
     triggerKillDanmaku(enemy);
     handleFleshPillarDeath(enemy);
@@ -14820,6 +15489,7 @@ const WEAPON_CODEX_TEXT = {
     if (state.mode !== 'playing') return;
 
     state.time += dt;
+    state.frameId += 1;
 
     updatePlayer(dt);
     updateRuins(dt);
@@ -14851,6 +15521,8 @@ const WEAPON_CODEX_TEXT = {
     updateBalloonBursts(dt);
     updateEnemyProjectiles(dt);
     updatePlayerProjectiles(dt);
+    updateDinnerHazards(dt);
+    updateBurns(dt);
     updateBombs(dt);
     if (window.GameAudio) GameAudio.setBombMusic(state.bombs, state.player);
     updateBulletScreenEffects(dt);
@@ -15688,6 +16360,7 @@ const WEAPON_CODEX_TEXT = {
     drawSacs(ctx);
     drawLaunchers(ctx);
     drawEnemyZones(ctx);
+    drawDinnerHazards(ctx);
     drawSpiderWebs(ctx);
     drawSpiderTower(ctx);
     drawEnergyTowers(ctx);
@@ -15709,6 +16382,7 @@ const WEAPON_CODEX_TEXT = {
     drawRabbit(ctx);
     drawGiantWaterShuriken(ctx);
     drawPlayer(ctx);
+    drawBurns(ctx);
     drawIceStandoffOrbs(ctx);
     drawSymbioticVulture(ctx);
     drawExperienceOrbs(ctx);
@@ -16935,6 +17609,23 @@ const WEAPON_CODEX_TEXT = {
         ctx.strokeStyle = effect.color;
         ctx.lineWidth = 0.08;
         ctx.stroke();
+      } else if (effect.kind === 'chicken') {
+        ctx.translate(effect.x, effect.y);
+        ctx.rotate(-0.45);
+        ctx.fillStyle = '#b9783b';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 0.11, 0.07, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#f5e3c0';
+        ctx.lineWidth = 0.035;
+        ctx.beginPath();
+        ctx.moveTo(0.06, 0.02);
+        ctx.lineTo(0.2, 0.12);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0.21, 0.13, 0.04, 0, Math.PI * 2);
+        ctx.fillStyle = '#f5e3c0';
+        ctx.fill();
       } else if (effect.kind === 'followRing') {
         const progress = 1 - alpha;
         ctx.beginPath();
@@ -17143,6 +17834,141 @@ const WEAPON_CODEX_TEXT = {
       ctx.fillRect(bomb.x - 0.4, bomb.y - 0.58, 0.8, 0.08);
       ctx.fillStyle = accent;
       ctx.fillRect(bomb.x - 0.4, bomb.y - 0.58, 0.8 * ratio, 0.08);
+    }
+  }
+
+  function drawDinnerHazards(ctx) {
+    for (const hazard of state.dinnerHazards) {
+      if (hazard.dead) continue;
+      if (hazard.kind === 'fireRing') {
+        const alpha = clamp(hazard.life / 3, 0, 1);
+        ctx.save();
+        ctx.globalAlpha = 0.25 + alpha * 0.45;
+        ctx.beginPath();
+        ctx.arc(hazard.x, hazard.y, hazard.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(125, 20, 35, 0.35)';
+        ctx.fill();
+        ctx.strokeStyle = '#ff6f54';
+        ctx.lineWidth = 0.12;
+        ctx.setLineDash([0.35, 0.22]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        for (let index = 0; index < 8; index += 1) {
+          const angle = (index / 8) * Math.PI * 2 + performance.now() / 900;
+          const x = hazard.x + Math.cos(angle) * (hazard.r - 0.18);
+          const y = hazard.y + Math.sin(angle) * (hazard.r - 0.18);
+          ctx.beginPath();
+          ctx.arc(x, y, 0.08 + Math.sin(performance.now() / 160 + index) * 0.02, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffb36b';
+          ctx.fill();
+        }
+        ctx.restore();
+      } else if (hazard.kind === 'soupPuddle') {
+        ctx.save();
+        ctx.globalAlpha = 0.8;
+        ctx.beginPath();
+        ctx.ellipse(hazard.x, hazard.y, hazard.r, hazard.r * 0.7, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(205, 55, 42, 0.85)';
+        ctx.fill();
+        ctx.strokeStyle = '#ffb08a';
+        ctx.lineWidth = 0.025;
+        ctx.stroke();
+        ctx.restore();
+      } else if (hazard.kind === 'frozenMeat') {
+        ctx.save();
+        ctx.translate(hazard.x, hazard.y);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 0.3, 0.22, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#dceaf2';
+        ctx.fill();
+        ctx.strokeStyle = '#9cc7dc';
+        ctx.lineWidth = 0.04;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(0, -0.02, 0.2, 0.13, -0.25, 0, Math.PI * 2);
+        ctx.fillStyle = '#a9c2cf';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(235, 250, 255, 0.8)';
+        ctx.lineWidth = 0.03;
+        ctx.beginPath();
+        ctx.moveTo(-0.18, 0.08);
+        ctx.lineTo(0.18, -0.08);
+        ctx.stroke();
+        ctx.restore();
+      } else if (hazard.kind === 'pineappleBomb') {
+        const pulse = 0.5 + Math.abs(Math.sin(performance.now() / 120)) * 0.5;
+        ctx.save();
+        ctx.globalAlpha = 0.25 + pulse * 0.35;
+        ctx.beginPath();
+        ctx.arc(hazard.x, hazard.y, hazard.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 84, 64, 0.28)';
+        ctx.fill();
+        ctx.strokeStyle = '#ff7b5e';
+        ctx.lineWidth = 0.1;
+        ctx.setLineDash([0.3, 0.22]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(hazard.x, hazard.y, 0.28 + pulse * 0.05, 0, Math.PI * 2);
+        ctx.fillStyle = '#e4b34d';
+        ctx.fill();
+        ctx.strokeStyle = '#7a3a20';
+        ctx.lineWidth = 0.05;
+        ctx.stroke();
+        ctx.fillStyle = '#ff5c45';
+        ctx.beginPath();
+        ctx.arc(hazard.x, hazard.y - 0.28, 0.09, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (hazard.kind === 'bossBomb') {
+        const ratio = clamp(hazard.timer / 6, 0, 1);
+        const pulse = 0.5 + Math.abs(Math.sin(performance.now() / 150)) * 0.5;
+        ctx.save();
+        ctx.globalAlpha = 0.12 + (1 - ratio) * 0.12 + pulse * 0.05;
+        ctx.beginPath();
+        ctx.arc(hazard.x, hazard.y, hazard.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#ff6d4a';
+        ctx.fill();
+        ctx.globalAlpha = 0.7;
+        ctx.strokeStyle = '#ffb36b';
+        ctx.lineWidth = 0.14;
+        ctx.setLineDash([0.5, 0.35]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(hazard.x, hazard.y, 0.65, 0, Math.PI * 2);
+        ctx.fillStyle = '#2a141b';
+        ctx.fill();
+        ctx.strokeStyle = '#ffb36b';
+        ctx.lineWidth = 0.08;
+        ctx.stroke();
+        ctx.fillStyle = '#ffd08a';
+        ctx.font = '0.55px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(Math.max(0, hazard.timer).toFixed(1), hazard.x, hazard.y + 0.18);
+        ctx.restore();
+      }
+    }
+  }
+
+  function drawBurns(ctx) {
+    for (const burn of state.burns) {
+      if (burn.dead || !burn.ref || burn.ref.dead) continue;
+      const target = burn.ref;
+      ctx.save();
+      ctx.translate(target.x, target.y - (target.r || 0.4) - 0.2);
+      for (let index = 0; index < 3; index += 1) {
+        const offset = (index - 1) * 0.12;
+        const height = 0.2 + Math.sin(performance.now() / 110 + index) * 0.05;
+        ctx.beginPath();
+        ctx.moveTo(offset - 0.08, 0.12);
+        ctx.quadraticCurveTo(offset - 0.02, -height, offset + 0.07, 0.12);
+        ctx.fillStyle = index === 1 ? '#ffd36b' : '#ff7b45';
+        ctx.fill();
+      }
+      ctx.restore();
     }
   }
 
@@ -18023,6 +18849,255 @@ const WEAPON_CODEX_TEXT = {
         ctx.fill();
         ctx.lineWidth = 0.06;
         ctx.strokeStyle = 'rgba(6, 14, 26, 0.7)';
+        ctx.stroke();
+      }
+
+      if (enemy.type === 'absurdPlate') {
+        ctx.beginPath();
+        ctx.ellipse(0, 0, enemy.r * 1.12, enemy.r * 0.78, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#f4ead8';
+        ctx.fill();
+        ctx.strokeStyle = '#bca98c';
+        ctx.lineWidth = 0.04;
+        ctx.stroke();
+        if (enemy.plateForm === 'fork' || enemy.plateForm === 'spoon') {
+          ctx.strokeStyle = '#cfd4d8';
+          ctx.lineWidth = 0.045;
+          ctx.beginPath();
+          ctx.moveTo(-0.05, 0.16);
+          ctx.lineTo(-0.05, -0.12);
+          ctx.stroke();
+          if (enemy.plateForm === 'fork') {
+            for (let index = -1; index <= 1; index += 1) {
+              ctx.beginPath();
+              ctx.moveTo(-0.05, -0.09);
+              ctx.lineTo(-0.05 + index * 0.05, -0.22);
+              ctx.stroke();
+            }
+          } else {
+            ctx.beginPath();
+            ctx.ellipse(-0.05, -0.14, 0.07, 0.1, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#cfd4d8';
+            ctx.fill();
+          }
+        } else {
+          ctx.strokeStyle = 'rgba(188, 169, 140, 0.55)';
+          ctx.lineWidth = 0.03;
+          ctx.beginPath();
+          ctx.arc(0, 0, enemy.r * 0.55, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (enemy.type === 'dramaPot') {
+        ctx.fillStyle = '#8f4d32';
+        ctx.fillRect(-0.26, -0.1, 0.52, 0.32);
+        ctx.beginPath();
+        ctx.ellipse(0, -0.1, 0.27, 0.12, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#c8784a';
+        ctx.fill();
+        ctx.strokeStyle = '#f1c96d';
+        ctx.lineWidth = 0.035;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(-0.3, 0.04, 0.09, 0, Math.PI * 2);
+        ctx.arc(0.3, 0.04, 0.09, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255, 210, 150, 0.45)';
+        ctx.lineWidth = 0.03;
+        for (let index = 0; index < 3; index += 1) {
+          ctx.beginPath();
+          ctx.moveTo(-0.12 + index * 0.12, -0.28);
+          ctx.quadraticCurveTo(-0.18 + index * 0.12, -0.4, -0.08 + index * 0.12, -0.5);
+          ctx.stroke();
+        }
+      } else if (enemy.type === 'pineappleBread') {
+        ctx.strokeStyle = 'rgba(130, 74, 34, 0.55)';
+        ctx.lineWidth = 0.035;
+        for (let index = -2; index <= 2; index += 1) {
+          ctx.beginPath();
+          ctx.moveTo(-0.24, index * 0.1);
+          ctx.lineTo(0.24, index * 0.1 - 0.08);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(index * 0.1, -0.24);
+          ctx.lineTo(index * 0.1 + 0.08, 0.24);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#6f9b3d';
+        ctx.beginPath();
+        ctx.moveTo(-0.06, -0.27);
+        ctx.lineTo(0, -0.45);
+        ctx.lineTo(0.07, -0.27);
+        ctx.closePath();
+        ctx.fill();
+      } else if (enemy.type === 'flameBottle') {
+        ctx.fillStyle = enemy.brokenBottle ? '#5f2430' : '#7e2638';
+        ctx.beginPath();
+        ctx.moveTo(-0.16, 0.24);
+        ctx.lineTo(-0.13, -0.1);
+        ctx.lineTo(-0.07, -0.18);
+        ctx.lineTo(-0.07, -0.29);
+        ctx.lineTo(0.07, -0.29);
+        ctx.lineTo(0.07, -0.18);
+        ctx.lineTo(0.13, -0.1);
+        ctx.lineTo(0.16, 0.24);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#f1c96d';
+        ctx.lineWidth = 0.035;
+        ctx.stroke();
+        ctx.fillStyle = '#ff8c5e';
+        ctx.beginPath();
+        ctx.moveTo(0, -0.29);
+        ctx.quadraticCurveTo(0.08, -0.42, 0, -0.52);
+        ctx.quadraticCurveTo(-0.08, -0.4, 0, -0.29);
+        ctx.fill();
+        if (enemy.brokenBottle) {
+          ctx.strokeStyle = 'rgba(255, 230, 190, 0.8)';
+          ctx.lineWidth = 0.025;
+          ctx.beginPath();
+          ctx.moveTo(-0.15, 0.02);
+          ctx.lineTo(0.16, 0.2);
+          ctx.moveTo(0.1, -0.02);
+          ctx.lineTo(-0.12, 0.2);
+          ctx.stroke();
+        }
+      } else if (enemy.type === 'jumpingFish') {
+        const flip = enemy.jumpElapsed > 0.1 ? -1 : 1;
+        ctx.save();
+        ctx.scale(1, flip);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 0.3, 0.16, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#c85b38';
+        ctx.fill();
+        ctx.strokeStyle = '#ffd08a';
+        ctx.lineWidth = 0.03;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-0.28, 0);
+        ctx.lineTo(-0.43, -0.15);
+        ctx.lineTo(-0.43, 0.15);
+        ctx.closePath();
+        ctx.fillStyle = '#e88958';
+        ctx.fill();
+        ctx.fillStyle = '#1e1010';
+        ctx.beginPath();
+        ctx.arc(0.14, -0.04, 0.03, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (enemy.type === 'frozenPlatter') {
+        ctx.beginPath();
+        ctx.ellipse(0, 0.06, 0.3, 0.2, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#dceaf2';
+        ctx.fill();
+        ctx.strokeStyle = '#8fb9cf';
+        ctx.lineWidth = 0.03;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(0, -0.01, 0.2, 0.12, -0.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#a8bfcc';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(230, 250, 255, 0.8)';
+        ctx.lineWidth = 0.025;
+        ctx.beginPath();
+        ctx.moveTo(-0.16, 0.08);
+        ctx.lineTo(0.16, -0.06);
+        ctx.stroke();
+      } else if (enemy.type === 'candleDinner') {
+        ctx.fillStyle = '#f5e7c7';
+        ctx.fillRect(-0.3, -0.04, 0.6, 0.08);
+        ctx.fillStyle = '#e7c98c';
+        ctx.beginPath();
+        ctx.ellipse(0, 0.02, 0.34, 0.12, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#9c6b35';
+        ctx.lineWidth = 0.03;
+        ctx.stroke();
+        for (let index = -1; index <= 1; index += 1) {
+          const x = index * 0.16;
+          ctx.fillStyle = '#f4ead8';
+          ctx.fillRect(x - 0.025, -0.36, 0.05, 0.28);
+          ctx.fillStyle = '#ffb36b';
+          ctx.beginPath();
+          ctx.arc(x, -0.4, 0.045, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (enemy.type === 'tomatoSoup') {
+        ctx.beginPath();
+        ctx.ellipse(0, 0.06, 0.28, 0.18, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#8f2f28';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(0, 0.02, 0.22, 0.12, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#d64a3a';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 214, 170, 0.55)';
+        ctx.lineWidth = 0.025;
+        for (let index = 0; index < 3; index += 1) {
+          ctx.beginPath();
+          ctx.moveTo(-0.12 + index * 0.1, -0.18);
+          ctx.quadraticCurveTo(-0.18 + index * 0.1, -0.3, -0.08 + index * 0.1, -0.4);
+          ctx.stroke();
+        }
+      } else if (enemy.type === 'layerCake') {
+        ctx.beginPath();
+        ctx.ellipse(0, 0.08, enemy.r * 0.72, enemy.r * 0.34, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#f6d6e2';
+        ctx.fill();
+        ctx.strokeStyle = '#b56d87';
+        ctx.lineWidth = 0.04;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(0, -0.06, enemy.r * 0.58, enemy.r * 0.27, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#f9e8ee';
+        ctx.fill();
+        ctx.stroke();
+        for (let index = -1; index <= 1; index += 1) {
+          const x = index * enemy.r * 0.34;
+          ctx.fillStyle = '#f4ead8';
+          ctx.fillRect(x - 0.035, -enemy.r * 0.46, 0.07, enemy.r * 0.28);
+          ctx.fillStyle = '#ff9b6b';
+          ctx.beginPath();
+          ctx.arc(x, -enemy.r * 0.51, 0.04, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (enemy.type === 'dinnerHost') {
+        ctx.beginPath();
+        ctx.moveTo(0, -0.74);
+        ctx.lineTo(0.34, 0.18);
+        ctx.lineTo(0.2, 0.42);
+        ctx.lineTo(-0.2, 0.42);
+        ctx.lineTo(-0.34, 0.18);
+        ctx.closePath();
+        ctx.fillStyle = '#2b1824';
+        ctx.fill();
+        ctx.strokeStyle = '#d8a65a';
+        ctx.lineWidth = 0.05;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, -0.44, 0.18, 0, Math.PI * 2);
+        ctx.fillStyle = '#f0d9b5';
+        ctx.fill();
+        ctx.strokeStyle = '#9d5c63';
+        ctx.lineWidth = 0.035;
+        ctx.stroke();
+        ctx.fillStyle = '#5c1f2b';
+        ctx.beginPath();
+        ctx.arc(-0.06, -0.47, 0.025, 0, Math.PI * 2);
+        ctx.arc(0.06, -0.47, 0.025, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#5c1f2b';
+        ctx.lineWidth = 0.025;
+        ctx.beginPath();
+        ctx.moveTo(-0.08, -0.36);
+        ctx.quadraticCurveTo(0, -0.3, 0.08, -0.36);
+        ctx.stroke();
+        ctx.strokeStyle = '#d8a65a';
+        ctx.lineWidth = 0.04;
+        ctx.beginPath();
+        ctx.moveTo(-0.3, -0.1);
+        ctx.lineTo(-0.52, 0.12);
+        ctx.moveTo(0.3, -0.1);
+        ctx.lineTo(0.52, 0.12);
         ctx.stroke();
       }
 
@@ -18914,6 +19989,34 @@ const WEAPON_CODEX_TEXT = {
               ? '#d4c4ff'
               : '#d9b6ff';
       ctx.fill();
+
+      if (projectile.kind === 'fork' || projectile.kind === 'spoon') {
+        const angle = Math.atan2(projectile.vy, projectile.vx);
+        ctx.save();
+        ctx.translate(projectile.x, projectile.y);
+        ctx.rotate(angle);
+        ctx.strokeStyle = '#f5f0e4';
+        ctx.lineWidth = 0.045;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-0.18, 0);
+        ctx.lineTo(0.08, 0);
+        ctx.stroke();
+        if (projectile.kind === 'fork') {
+          for (let index = -1; index <= 1; index += 1) {
+            ctx.beginPath();
+            ctx.moveTo(0.05, index * 0.045);
+            ctx.lineTo(0.2, index * 0.07);
+            ctx.stroke();
+          }
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(0.14, 0, 0.09, 0.06, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#f5f0e4';
+          ctx.fill();
+        }
+        ctx.restore();
+      }
 
       if (isGene) {
         const angle = Math.atan2(projectile.vy, projectile.vx);
