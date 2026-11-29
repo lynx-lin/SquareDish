@@ -12785,6 +12785,7 @@ const WEAPON_CODEX_TEXT = {
       jumpDashDistance: type.jumpDash ? type.jumpDash.distance : 0,
       jumpDashTimer: 0,
       jumpElapsed: 0,
+      fishSide: 1,
       jumpDirX: 0,
       jumpDirY: 0,
       jumpHit: new Set(),
@@ -13171,6 +13172,7 @@ const WEAPON_CODEX_TEXT = {
         enemy.jumpTimer = enemy.jumpDashInterval;
         enemy.jumpDashTimer = enemy.jumpDashDuration;
         enemy.jumpElapsed = 0;
+        enemy.fishSide = -(enemy.fishSide || 1);
         enemy.jumpHit.clear();
         const angle = Math.atan2(player.y - enemy.y, player.x - enemy.x);
         enemy.jumpDirX = Math.cos(angle);
@@ -17837,6 +17839,199 @@ const WEAPON_CODEX_TEXT = {
     }
   }
 
+  function drawUtensilShape(ctx, form, x, y, rotation, scale = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.scale(scale, scale);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const strokeBody = (color, width) => {
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(-0.2, 0);
+      ctx.lineTo(0.045, 0);
+      ctx.stroke();
+      if (form === 'fork') {
+        for (let index = -1; index <= 1; index += 1) {
+          ctx.beginPath();
+          ctx.moveTo(0.035, index * 0.045);
+          ctx.lineTo(0.2, index * 0.072);
+          ctx.stroke();
+        }
+      } else {
+        ctx.beginPath();
+        ctx.ellipse(0.12, 0, 0.095, 0.062, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    strokeBody('rgba(36, 29, 24, 0.62)', 0.092);
+    strokeBody('#f8f4e8', 0.075);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+    ctx.lineWidth = 0.02;
+    ctx.beginPath();
+    ctx.moveTo(-0.16, -0.018);
+    ctx.lineTo(0.03, -0.018);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPineappleBomb(ctx, x, y, pulse, scale = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale * (1 + pulse * 0.035), scale * (1 + pulse * 0.035));
+
+    // 绿色叶冠
+    ctx.fillStyle = '#4d8a3a';
+    ctx.strokeStyle = '#285329';
+    ctx.lineWidth = 0.025;
+    const leaves = [
+      { x: -0.1, y: -0.28, tx: -0.18, ty: -0.62 },
+      { x: -0.04, y: -0.3, tx: -0.06, ty: -0.7 },
+      { x: 0.03, y: -0.3, tx: 0.05, ty: -0.7 },
+      { x: 0.1, y: -0.28, tx: 0.18, ty: -0.6 }
+    ];
+    for (const leaf of leaves) {
+      ctx.beginPath();
+      ctx.moveTo(leaf.x - 0.045, leaf.y);
+      ctx.quadraticCurveTo(leaf.x - 0.02, leaf.ty * 0.65, leaf.tx, leaf.ty);
+      ctx.quadraticCurveTo(leaf.x + 0.035, leaf.ty * 0.58, leaf.x + 0.045, leaf.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // 果实本体
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 0.27, 0.36, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#d9a23c';
+    ctx.fill();
+    ctx.strokeStyle = '#7a4a1d';
+    ctx.lineWidth = 0.045;
+    ctx.stroke();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 0.245, 0.335, 0, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(126, 76, 26, 0.58)';
+    ctx.lineWidth = 0.035;
+    for (let offset = -0.5; offset <= 0.5; offset += 0.16) {
+      ctx.beginPath();
+      ctx.moveTo(-0.35, offset - 0.3);
+      ctx.lineTo(0.35, offset + 0.3);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-0.35, offset + 0.3);
+      ctx.lineTo(0.35, offset - 0.3);
+      ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(92, 53, 22, 0.4)';
+    for (let index = 0; index < 8; index += 1) {
+      const angle = index * 2.3;
+      const radius = 0.05 + (index % 3) * 0.07;
+      ctx.beginPath();
+      ctx.arc(Math.cos(angle) * radius, Math.sin(angle) * 0.14, 0.018, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // 高光
+    ctx.strokeStyle = 'rgba(255, 232, 158, 0.6)';
+    ctx.lineWidth = 0.025;
+    ctx.beginPath();
+    ctx.arc(-0.07, -0.04, 0.15, 2.1, 3.15);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawClownMask(ctx, x, y, inverted, scale = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    if (inverted) ctx.rotate(Math.PI);
+    ctx.scale(scale, scale);
+
+    // 面具轮廓
+    ctx.beginPath();
+    ctx.moveTo(0, -0.32);
+    ctx.bezierCurveTo(0.18, -0.32, 0.25, -0.14, 0.2, 0.08);
+    ctx.bezierCurveTo(0.16, 0.26, 0.06, 0.34, 0, 0.36);
+    ctx.bezierCurveTo(-0.06, 0.34, -0.16, 0.26, -0.2, 0.08);
+    ctx.bezierCurveTo(-0.25, -0.14, -0.18, -0.32, 0, -0.32);
+    ctx.closePath();
+    ctx.fillStyle = '#f0e4cd';
+    ctx.fill();
+    ctx.strokeStyle = '#4c2029';
+    ctx.lineWidth = 0.035;
+    ctx.stroke();
+
+    // 下巴小铃铛，翻面后会出现在上方
+    ctx.beginPath();
+    ctx.moveTo(0, 0.34);
+    ctx.lineTo(0, 0.4);
+    ctx.strokeStyle = '#9a6b32';
+    ctx.lineWidth = 0.018;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0.415, 0.035, 0, Math.PI * 2);
+    ctx.fillStyle = '#d8a65a';
+    ctx.fill();
+    ctx.strokeStyle = '#6d451f';
+    ctx.lineWidth = 0.015;
+    ctx.stroke();
+
+    // 眼洞
+    ctx.fillStyle = '#26131b';
+    for (const side of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(side * 0.035, -0.14);
+      ctx.lineTo(side * 0.115, -0.1);
+      ctx.lineTo(side * 0.07, -0.035);
+      ctx.lineTo(side * 0.015, -0.075);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 红色鼻头与笑嘴
+    ctx.fillStyle = '#c63d46';
+    ctx.beginPath();
+    ctx.arc(0, 0.015, 0.045, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#8d2633';
+    ctx.lineWidth = 0.028;
+    ctx.beginPath();
+    ctx.moveTo(-0.12, 0.11);
+    ctx.quadraticCurveTo(0, 0.28, 0.12, 0.11);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255, 224, 199, 0.9)';
+    ctx.lineWidth = 0.018;
+    ctx.beginPath();
+    ctx.moveTo(-0.1, 0.13);
+    ctx.quadraticCurveTo(0, 0.24, 0.1, 0.13);
+    ctx.stroke();
+
+    // 面具裂纹和腮红
+    ctx.strokeStyle = 'rgba(94, 55, 58, 0.55)';
+    ctx.lineWidth = 0.015;
+    ctx.beginPath();
+    ctx.moveTo(-0.15, -0.2);
+    ctx.lineTo(-0.08, -0.24);
+    ctx.lineTo(-0.04, -0.18);
+    ctx.moveTo(0.14, 0.2);
+    ctx.lineTo(0.09, 0.25);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(205, 78, 88, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(-0.12, 0.06, 0.04, 0.025, -0.4, 0, Math.PI * 2);
+    ctx.ellipse(0.12, 0.06, 0.04, 0.025, 0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function drawDinnerHazards(ctx) {
     for (const hazard of state.dinnerHazards) {
       if (hazard.dead) continue;
@@ -17898,29 +18093,19 @@ const WEAPON_CODEX_TEXT = {
       } else if (hazard.kind === 'pineappleBomb') {
         const pulse = 0.5 + Math.abs(Math.sin(performance.now() / 120)) * 0.5;
         ctx.save();
-        ctx.globalAlpha = 0.25 + pulse * 0.35;
+        ctx.globalAlpha = 0.18 + pulse * 0.22;
         ctx.beginPath();
         ctx.arc(hazard.x, hazard.y, hazard.r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(255, 84, 64, 0.28)';
         ctx.fill();
+        ctx.globalAlpha = 0.65;
         ctx.strokeStyle = '#ff7b5e';
-        ctx.lineWidth = 0.1;
+        ctx.lineWidth = 0.08;
         ctx.setLineDash([0.3, 0.22]);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.globalAlpha = 1;
-        ctx.beginPath();
-        ctx.arc(hazard.x, hazard.y, 0.28 + pulse * 0.05, 0, Math.PI * 2);
-        ctx.fillStyle = '#e4b34d';
-        ctx.fill();
-        ctx.strokeStyle = '#7a3a20';
-        ctx.lineWidth = 0.05;
-        ctx.stroke();
-        ctx.fillStyle = '#ff5c45';
-        ctx.beginPath();
-        ctx.arc(hazard.x, hazard.y - 0.28, 0.09, 0, Math.PI * 2);
-        ctx.fill();
         ctx.restore();
+        drawPineappleBomb(ctx, hazard.x, hazard.y, pulse, 1.3);
       } else if (hazard.kind === 'bossBomb') {
         const ratio = clamp(hazard.timer / 6, 0, 1);
         const pulse = 0.5 + Math.abs(Math.sin(performance.now() / 150)) * 0.5;
@@ -18842,7 +19027,11 @@ const WEAPON_CODEX_TEXT = {
         ctx.lineWidth = 0.06;
         ctx.strokeStyle = 'rgba(6, 14, 26, 0.7)';
         ctx.strokeRect(-enemy.r, -enemy.r, enemy.r * 2, enemy.r * 2);
-      } else {
+      } else if (
+        enemy.type !== 'absurdPlate' &&
+        enemy.type !== 'jumpingFish' &&
+        enemy.type !== 'dinnerHost'
+      ) {
         ctx.beginPath();
         ctx.arc(0, 0, enemy.r * wobble, 0, Math.PI * 2);
         ctx.fillStyle = enemy.color;
@@ -18853,39 +19042,36 @@ const WEAPON_CODEX_TEXT = {
       }
 
       if (enemy.type === 'absurdPlate') {
+        const plateRadius = enemy.r * 1.18;
         ctx.beginPath();
-        ctx.ellipse(0, 0, enemy.r * 1.12, enemy.r * 0.78, 0, 0, Math.PI * 2);
-        ctx.fillStyle = '#f4ead8';
+        ctx.arc(0, 0, plateRadius, 0, Math.PI * 2);
+        ctx.fillStyle = '#f6efdf';
         ctx.fill();
-        ctx.strokeStyle = '#bca98c';
-        ctx.lineWidth = 0.04;
+        ctx.strokeStyle = '#a99678';
+        ctx.lineWidth = 0.045;
         ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, plateRadius * 0.82, 0, Math.PI * 2);
+        ctx.fillStyle = '#eee2cd';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(166, 144, 113, 0.55)';
+        ctx.lineWidth = 0.025;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, plateRadius * 0.62, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(216, 201, 175, 0.42)';
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.lineWidth = 0.026;
+        ctx.beginPath();
+        ctx.arc(0, 0, plateRadius * 0.9, -2.7, -1.35);
+        ctx.stroke();
+
         if (enemy.plateForm === 'fork' || enemy.plateForm === 'spoon') {
-          ctx.strokeStyle = '#cfd4d8';
-          ctx.lineWidth = 0.045;
-          ctx.beginPath();
-          ctx.moveTo(-0.05, 0.16);
-          ctx.lineTo(-0.05, -0.12);
-          ctx.stroke();
-          if (enemy.plateForm === 'fork') {
-            for (let index = -1; index <= 1; index += 1) {
-              ctx.beginPath();
-              ctx.moveTo(-0.05, -0.09);
-              ctx.lineTo(-0.05 + index * 0.05, -0.22);
-              ctx.stroke();
-            }
-          } else {
-            ctx.beginPath();
-            ctx.ellipse(-0.05, -0.14, 0.07, 0.1, 0, 0, Math.PI * 2);
-            ctx.fillStyle = '#cfd4d8';
-            ctx.fill();
-          }
-        } else {
-          ctx.strokeStyle = 'rgba(188, 169, 140, 0.55)';
-          ctx.lineWidth = 0.03;
-          ctx.beginPath();
-          ctx.arc(0, 0, enemy.r * 0.55, 0, Math.PI * 2);
-          ctx.stroke();
+          drawUtensilShape(ctx, enemy.plateForm, 0, 0, -Math.PI / 2, 1.75);
         }
       } else if (enemy.type === 'dramaPot') {
         ctx.fillStyle = '#8f4d32';
@@ -18962,16 +19148,18 @@ const WEAPON_CODEX_TEXT = {
           ctx.stroke();
         }
       } else if (enemy.type === 'jumpingFish') {
-        const flip = enemy.jumpElapsed > 0.1 ? -1 : 1;
+        const side = enemy.fishSide || 1;
         ctx.save();
-        ctx.scale(1, flip);
+        ctx.scale(1.12, 1.12 * side);
+
         ctx.beginPath();
         ctx.ellipse(0, 0, 0.3, 0.16, 0, 0, Math.PI * 2);
-        ctx.fillStyle = '#c85b38';
+        ctx.fillStyle = side > 0 ? '#c85b38' : '#b94e31';
         ctx.fill();
         ctx.strokeStyle = '#ffd08a';
         ctx.lineWidth = 0.03;
         ctx.stroke();
+
         ctx.beginPath();
         ctx.moveTo(-0.28, 0);
         ctx.lineTo(-0.43, -0.15);
@@ -18979,10 +19167,60 @@ const WEAPON_CODEX_TEXT = {
         ctx.closePath();
         ctx.fillStyle = '#e88958';
         ctx.fill();
-        ctx.fillStyle = '#1e1010';
+
+        // 背鳍和胸鳍
+        ctx.fillStyle = '#a8432f';
         ctx.beginPath();
-        ctx.arc(0.14, -0.04, 0.03, 0, Math.PI * 2);
+        ctx.moveTo(-0.08, -0.14);
+        ctx.lineTo(0.02, -0.27);
+        ctx.lineTo(0.08, -0.13);
+        ctx.closePath();
         ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-0.02, 0.1);
+        ctx.lineTo(0.06, 0.22);
+        ctx.lineTo(0.12, 0.08);
+        ctx.closePath();
+        ctx.fill();
+
+        if (side > 0) {
+          ctx.fillStyle = '#fff4e6';
+          ctx.beginPath();
+          ctx.arc(0.14, -0.04, 0.045, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#1e1010';
+          ctx.beginPath();
+          ctx.arc(0.155, -0.04, 0.023, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 208, 138, 0.65)';
+          ctx.lineWidth = 0.018;
+          ctx.beginPath();
+          ctx.arc(0.02, 0, 0.2, -0.7, 0.25);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = '#fff3dc';
+          ctx.lineWidth = 0.032;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-0.25, 0);
+          ctx.lineTo(0.25, 0);
+          ctx.stroke();
+          for (let index = 0; index < 5; index += 1) {
+            const x = -0.15 + index * 0.085;
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x - 0.045, -0.11);
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x - 0.045, 0.11);
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(0.21, 0, 0.055, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0.245, -0.018, 0.018, 0, Math.PI * 2);
+          ctx.stroke();
+        }
         ctx.restore();
       } else if (enemy.type === 'frozenPlatter') {
         ctx.beginPath();
@@ -19061,44 +19299,8 @@ const WEAPON_CODEX_TEXT = {
           ctx.fill();
         }
       } else if (enemy.type === 'dinnerHost') {
-        ctx.beginPath();
-        ctx.moveTo(0, -0.74);
-        ctx.lineTo(0.34, 0.18);
-        ctx.lineTo(0.2, 0.42);
-        ctx.lineTo(-0.2, 0.42);
-        ctx.lineTo(-0.34, 0.18);
-        ctx.closePath();
-        ctx.fillStyle = '#2b1824';
-        ctx.fill();
-        ctx.strokeStyle = '#d8a65a';
-        ctx.lineWidth = 0.05;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(0, -0.44, 0.18, 0, Math.PI * 2);
-        ctx.fillStyle = '#f0d9b5';
-        ctx.fill();
-        ctx.strokeStyle = '#9d5c63';
-        ctx.lineWidth = 0.035;
-        ctx.stroke();
-        ctx.fillStyle = '#5c1f2b';
-        ctx.beginPath();
-        ctx.arc(-0.06, -0.47, 0.025, 0, Math.PI * 2);
-        ctx.arc(0.06, -0.47, 0.025, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#5c1f2b';
-        ctx.lineWidth = 0.025;
-        ctx.beginPath();
-        ctx.moveTo(-0.08, -0.36);
-        ctx.quadraticCurveTo(0, -0.3, 0.08, -0.36);
-        ctx.stroke();
-        ctx.strokeStyle = '#d8a65a';
-        ctx.lineWidth = 0.04;
-        ctx.beginPath();
-        ctx.moveTo(-0.3, -0.1);
-        ctx.lineTo(-0.52, 0.12);
-        ctx.moveTo(0.3, -0.1);
-        ctx.lineTo(0.52, 0.12);
-        ctx.stroke();
+        drawClownMask(ctx, -0.34, 0, false, 1.35);
+        drawClownMask(ctx, 0.34, 0, true, 1.35);
       }
 
       if (enemy.type === 'frozen') {
@@ -19119,7 +19321,11 @@ const WEAPON_CODEX_TEXT = {
           ctx.arc(Math.cos(angle) * 0.16, Math.sin(angle) * 0.16, 0.04, 0, Math.PI * 2);
           ctx.fill();
         }
-      } else {
+      } else if (
+        enemy.type !== 'absurdPlate' &&
+        enemy.type !== 'jumpingFish' &&
+        enemy.type !== 'dinnerHost'
+      ) {
         ctx.fillStyle = 'rgba(235, 255, 242, 0.4)';
         ctx.beginPath();
         ctx.arc(-0.1, -0.12, 0.1, 0, Math.PI * 2);
@@ -19962,60 +20168,42 @@ const WEAPON_CODEX_TEXT = {
     for (const projectile of state.enemyProjectiles) {
       if (projectile.dead) continue;
 
-      ctx.beginPath();
-      ctx.arc(projectile.x, projectile.y, projectile.r * 1.8, 0, Math.PI * 2);
       const isCrossbow = projectile.kind === 'crossbowArrow' || projectile.kind === 'spear';
       const isGene = projectile.kind === 'geneArrow';
-      ctx.fillStyle = projectile.kind === 'ice'
-        ? 'rgba(150, 213, 255, 0.25)'
-        : projectile.kind === 'fawnBolt'
-          ? 'rgba(241, 200, 120, 0.3)'
-          : isCrossbow
-            ? 'rgba(220, 196, 145, 0.28)'
-            : isGene
-              ? 'rgba(185, 166, 255, 0.3)'
-              : 'rgba(191, 131, 255, 0.25)';
-      ctx.fill();
+      const isUtensil = projectile.kind === 'fork' || projectile.kind === 'spoon';
 
-      ctx.beginPath();
-      ctx.arc(projectile.x, projectile.y, projectile.r, 0, Math.PI * 2);
-      ctx.fillStyle = projectile.kind === 'ice'
-        ? '#bce9ff'
-        : projectile.kind === 'fawnBolt'
-          ? '#ffe09a'
-          : isCrossbow
-            ? '#f0dfb0'
-            : isGene
-              ? '#d4c4ff'
-              : '#d9b6ff';
-      ctx.fill();
-
-      if (projectile.kind === 'fork' || projectile.kind === 'spoon') {
-        const angle = Math.atan2(projectile.vy, projectile.vx);
-        ctx.save();
-        ctx.translate(projectile.x, projectile.y);
-        ctx.rotate(angle);
-        ctx.strokeStyle = '#f5f0e4';
-        ctx.lineWidth = 0.045;
-        ctx.lineCap = 'round';
+      if (!isUtensil) {
         ctx.beginPath();
-        ctx.moveTo(-0.18, 0);
-        ctx.lineTo(0.08, 0);
-        ctx.stroke();
-        if (projectile.kind === 'fork') {
-          for (let index = -1; index <= 1; index += 1) {
-            ctx.beginPath();
-            ctx.moveTo(0.05, index * 0.045);
-            ctx.lineTo(0.2, index * 0.07);
-            ctx.stroke();
-          }
-        } else {
-          ctx.beginPath();
-          ctx.ellipse(0.14, 0, 0.09, 0.06, 0, 0, Math.PI * 2);
-          ctx.fillStyle = '#f5f0e4';
-          ctx.fill();
-        }
-        ctx.restore();
+        ctx.arc(projectile.x, projectile.y, projectile.r * 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = projectile.kind === 'ice'
+          ? 'rgba(150, 213, 255, 0.25)'
+          : projectile.kind === 'fawnBolt'
+            ? 'rgba(241, 200, 120, 0.3)'
+            : isCrossbow
+              ? 'rgba(220, 196, 145, 0.28)'
+              : isGene
+                ? 'rgba(185, 166, 255, 0.3)'
+                : 'rgba(191, 131, 255, 0.25)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(projectile.x, projectile.y, projectile.r, 0, Math.PI * 2);
+        ctx.fillStyle = projectile.kind === 'ice'
+          ? '#bce9ff'
+          : projectile.kind === 'fawnBolt'
+            ? '#ffe09a'
+            : isCrossbow
+              ? '#f0dfb0'
+              : isGene
+                ? '#d4c4ff'
+                : '#d9b6ff';
+        ctx.fill();
+      }
+
+      if (isUtensil) {
+        const angle = Math.atan2(projectile.vy, projectile.vx);
+        drawUtensilShape(ctx, projectile.kind, projectile.x, projectile.y, angle, 2);
+        continue;
       }
 
       if (isGene) {
