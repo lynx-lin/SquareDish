@@ -4,7 +4,7 @@
   // ============================================================
   // 数据
   // ============================================================
-  
+
   const FIXED_DT = 1 / 60;
   const WORLD = { w: 50, h: 50, margin: 0.4 };
   const SCALE = 30;
@@ -177,7 +177,7 @@
     {
       id: 'shadowSpear',
       name: '暗影长矛',
-      cooldown: 0.8,
+      cooldown: 0.7,
       activeUnlockLevel: 0,
       desc: '发射穿透很高的高速幻影矛，造成能量伤害；主动短距离无敌冲刺。'
     },
@@ -212,7 +212,7 @@
     {
       id: 'evilEntangle',
       name: '邪恶缠绕',
-      cooldown: 2,
+      cooldown: 1.2,
       activeUnlockLevel: 0,
       desc: '诅咒敌人，使其永久受到基于移速的持续的能量真实伤害。'
     },
@@ -756,18 +756,18 @@ const WEAPON_CODEX_TEXT = {
   },
   "flameCart": {
     "passive": "进入战斗后召唤火焰车",
-    "auto": "火焰车的目的地锁定在玩家操作方向前3米的位置，火焰车撞到敌方后造成30点能量伤害，并附加每秒3点能量持续伤害，持续3秒，最多叠加一层。",
+    "auto": "火焰车的目的地锁定在玩家操作方向前3.5米的位置，火焰车撞到敌方后造成34点能量伤害，并附加每秒6点能量持续伤害，持续3秒，最多叠加一层。",
     "active": "熟练1解锁",
     "levels": [
       "可切换模式：绕圈模式，目的地在离玩家4米外的圆周上逆时针以15m/s移动。切换间隔2秒。",
-      "碰撞伤害提高至36点。",
-      "火焰车伤害到的敌人有15%眩晕1秒，精英减半。"
+      "碰撞伤害提高至40点。",
+      "火焰车伤害到的敌人有20%眩晕1秒，精英减半。"
     ]
   },
   "shadowSpear": {
     "passive": "无。",
-    "auto": "每0.8秒朝距离玩家最近的敌人发射幻影矛，穿透4，对敌人造成27点能量尖刺伤害。",
-    "active": "朝操控方向在0.2秒内移动4米，期间不受任何伤害，对沿途的敌人造成33点物理尖刺伤害。冷却20秒。",
+    "auto": "每0.7秒朝距离玩家最近的敌人发射幻影矛，穿透6，对敌人造成27点能量尖刺伤害。",
+    "active": "朝操控方向在0.2秒内移动4米，期间不受任何伤害，对沿途的敌人造成99点物理尖刺伤害。冷却20秒。",
     "levels": [
       "幻影矛的射弹速度提高25%。",
       "技能冷却缩短至16秒。",
@@ -816,12 +816,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "evilEntangle": {
     "passive": "无。",
-    "auto": "每2秒立即诅咒5米内的随机未被诅咒的目标。带有诅咒的敌方目标每秒受到（当前实际移速×10）的能量真实持续伤害，持续时间无限。",
+    "auto": "每1.2秒立即诅咒5米内的随机未被诅咒的目标。带有诅咒的敌方目标每秒受到（当前实际移速×10）的能量真实持续伤害，持续时间无限。",
     "active": "立刻对6米内的所有敌方目标施加诅咒，冷却时间30秒。",
     "levels": [
       "主动技能的冷却降低至25秒。",
       "被诅咒的目标改为每秒受到（6+移速×10）的能量真实持续伤害。",
-      "自动攻击的冷却降低为1.5秒。被诅咒的敌方对玩家造成的伤害-1。"
+      "自动攻击的冷却降低为1秒。被诅咒的敌方对玩家造成的伤害-1。"
     ]
   },
   "iceStandoff": {
@@ -850,7 +850,7 @@ const WEAPON_CODEX_TEXT = {
     "active": "当殒命值≥80时可释放，消耗所有殒命值，对6米内最近的敌方立刻造成等同于殒命值的能量伤害。若该伤害击杀敌方，立即获得60殒命值，并恢复1HP。没有目标则技能不会触发任何事件。",
     "levels": [
       "每0.5秒获得的殒命值提高到16。玩家入场和复活立刻获得60殒命值。",
-      "殒命值达到200时，移速提高20%，且下一次殒命刀的攻击造成1.3倍伤害。",
+      "殒命值达到200时，移速提高20%，且下一次殒命刀的攻击造成2倍伤害。",
       "斩杀精英敌人额外恢复40殒命值和2HP。"
     ]
   },
@@ -8386,8 +8386,8 @@ const WEAPON_CODEX_TEXT = {
       const facing = Math.hypot(player.facing.x, player.facing.y) > 0.01
         ? player.facing
         : { x: 0, y: 1 };
-      targetX = player.x + facing.x * 3;
-      targetY = player.y + facing.y * 3;
+      targetX = player.x + facing.x * 3.5;
+      targetY = player.y + facing.y * 3.5;
     }
 
     const dx = targetX - cart.x;
@@ -8404,16 +8404,16 @@ const WEAPON_CODEX_TEXT = {
       if (enemy.dead || cart.hitIds.has(enemy.id)) continue;
       if (dist2(cart.x, cart.y, enemy.x, enemy.y) > (enemy.r + 0.5) ** 2) continue;
       cart.hitIds.add(enemy.id);
-      damageEnemy(enemy, weapon.level >= 2 ? 36 : 30, 'energy', false, 'flameCart');
+      damageEnemy(enemy, weapon.level >= 2 ? 40 : 34, 'energy', false, 'flameCart');
       if (!enemy.dead && !enemy.immuneDot) {
         enemy.burn = {
           ticks: 3,
           timer: 1,
-          tickDamage: 3,
+          tickDamage: 6,
           sourceId: 'flameCart'
         };
       }
-      if (weapon.level >= 3 && Math.random() < 0.15) {
+      if (weapon.level >= 3 && Math.random() < 0.2) {
         applyEnemyStun(enemy, 1);
       }
     }
@@ -8440,12 +8440,12 @@ const WEAPON_CODEX_TEXT = {
       life: 0.8,
       r: 0.1,
       damage: 27,
-      pierce: 4,
+      pierce: 6,
       hitIds: new Set(),
       level: weapon.level,
       dead: false
     });
-    weapon.timer = 0.8;
+    weapon.timer = 0.7;
   }
 
   function activateShadowDash(weapon) {
@@ -8468,7 +8468,7 @@ const WEAPON_CODEX_TEXT = {
     for (const enemy of state.enemies) {
       if (enemy.dead) continue;
       if (distanceToSegment(enemy.x, enemy.y, sx, sy, tx, ty) > enemy.r + 0.4) continue;
-      damageEnemy(enemy, 33, 'physical', false, 'shadowSpear', { spike: true });
+      damageEnemy(enemy, 99, 'physical', false, 'shadowSpear', { spike: true });
       if (weapon.level >= 3 && !enemy.dead) enemy.vulnerable = true;
     }
     addEffect({
@@ -8501,7 +8501,7 @@ const WEAPON_CODEX_TEXT = {
       y: player.y,
       vx: Math.cos(angle) * 4,
       vy: Math.sin(angle) * 4,
-      life: 8,
+      life: 16,
       r: 0.12,
       damage: weapon.level >= 3 ? 41 : 33,
       targetId: target.id,
@@ -8690,7 +8690,7 @@ const WEAPON_CODEX_TEXT = {
       return;
     }
     curseEnemy(candidates[Math.floor(Math.random() * candidates.length)], weapon);
-    weapon.timer = weapon.level >= 3 ? 1.5 : 2;
+    weapon.timer = weapon.level >= 3 ? 1 : 1.2;
   }
 
   function updateIceStandoffWeapon(weapon, dt) {
@@ -8905,7 +8905,7 @@ const WEAPON_CODEX_TEXT = {
     if (!target) return;
 
     let damage = weapon.deathValue;
-    if (weapon.deathAmp) damage *= 1.3;
+    if (weapon.deathAmp) damage *= 2;
     weapon.deathValue = 0;
     weapon.deathAmp = false;
     player.deathSpeedBonus = 0;
@@ -11816,8 +11816,8 @@ const WEAPON_CODEX_TEXT = {
       kind: 'swordWave',
       x: player.x,
       y: player.y,
-      vx: Math.cos(angle) * 8,
-      vy: Math.sin(angle) * 8,
+      vx: Math.cos(angle) * 14,
+      vy: Math.sin(angle) * 14,
       life: 2,
       r: 0.2,
       damage:67,
@@ -16158,21 +16158,96 @@ const WEAPON_CODEX_TEXT = {
       }
 
       if (weapon.id === 'immortalSword') {
+        const chargeTime = weapon.level >= 2 ? 3 : 4;
+        const chargeProgress = Math.min(weapon.chargeTimer / chargeTime, 1);
+
+        const baseR = player.r + 0.28;
+
         if (weapon.charged) {
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+
+          const pulse = Math.sin(Date.now() / 100) * 0.05;
           ctx.beginPath();
-          ctx.arc(0, 0, player.r + 0.28, 0, Math.PI * 2);
-          ctx.lineWidth = 0.07;
-          ctx.strokeStyle = 'rgba(229, 249, 255, 0.9)';
+          ctx.arc(0, 0, baseR + 0.1 + pulse, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(200, 240, 255, 0.15)';
+          ctx.fill();
+
+
+          ctx.beginPath();
+          ctx.moveTo(0, -baseR - 0.4);
+          ctx.bezierCurveTo(0.1, -baseR * 0.5, 0.15, baseR * 0.5, 0.08, baseR);
+          ctx.lineTo(-0.08, baseR);
+          ctx.bezierCurveTo(-0.15, baseR * 0.5, -0.1, -baseR * 0.5, 0, -baseR - 0.4);
+          ctx.closePath();
+
+          const swordGrad = ctx.createLinearGradient(0, -baseR - 0.4, 0, baseR);
+          swordGrad.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+          swordGrad.addColorStop(0.5, 'rgba(160, 230, 255, 0.6)');
+          swordGrad.addColorStop(1, 'rgba(100, 200, 255, 0.2)');
+          ctx.fillStyle = swordGrad;
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+          ctx.lineWidth = 0.02;
           ctx.stroke();
+
+          for (let i = 0; i < 6; i++) {
+            const angle = (Date.now() / 500) + (i * Math.PI / 3);
+            const dist = baseR + 0.15;
+            const px = Math.cos(angle) * dist;
+            const py = Math.sin(angle) * dist;
+            ctx.beginPath();
+            ctx.arc(px, py, 0.03, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(229, 249, 255, 0.8)';
+            ctx.fill();
+          }
+
+          ctx.restore();
+
         } else if (weapon.chargeTimer > 0) {
-          const chargeTime = weapon.level >= 2 ? 3 : 4;
+          // --- 状态：正在蓄力 (能量汇聚过程) ---
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+
+          const coreSize = 0.05 + chargeProgress * 0.1;
           ctx.beginPath();
-          ctx.arc(0, 0, player.r + 0.28, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (weapon.chargeTimer / chargeTime));
-          ctx.lineWidth = 0.06;
-          ctx.strokeStyle = 'rgba(160, 220, 255, 0.55)';
+          ctx.arc(0, 0, coreSize, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.5 + chargeProgress * 0.5})`;
+          ctx.fill();
+
+          const rotation = Date.now() / 300;
+          const arcLength = Math.PI * 2 * chargeProgress;
+
+          ctx.beginPath();
+
+          for (let i = 1; i <= 3; i++) {
+            const r = baseR + (i * 0.05);
+            const alpha = 0.3 - (i * 0.05);
+            ctx.beginPath();
+            ctx.arc(0, 0, r, rotation, rotation + arcLength);
+            ctx.strokeStyle = `rgba(160, 220, 255, ${alpha + chargeProgress * 0.2})`;
+            ctx.lineWidth = 0.04 - (i * 0.01);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const angle = (Math.PI * 2 / 8) * i + rotation;
+            const startR = baseR + 0.2;
+            const endR = baseR * (1 - chargeProgress * 0.5);
+            ctx.moveTo(Math.cos(angle) * startR, Math.sin(angle) * startR);
+            ctx.lineTo(Math.cos(angle) * endR, Math.sin(angle) * endR);
+          }
+          ctx.strokeStyle = 'rgba(200, 240, 255, 0.4)';
+          ctx.lineWidth = 0.02;
           ctx.stroke();
+
+          ctx.restore();
         }
       }
+
 
       if (weapon.id === 'scavengerCrown') {
         ctx.save();
@@ -17708,52 +17783,104 @@ const WEAPON_CODEX_TEXT = {
   function drawDeathKnifeExecution(ctx, enemy) {
     const execution = enemy.deathKnifeExecution;
     if (!execution) return;
+
     const progress = clamp(1 - execution.timer / execution.duration, 0, 1);
-    const tipY = -0.82 + progress * 0.82;
-    const hiltY = tipY - 0.38;
+
+    const swordLength = 1.2;
+    const bladeWidth = 0.12;
+    const guardWidth = 0.35;
+    const handleLength = 0.25;
+    const pommelSize = 0.08;
+
+    const pommelY = -2 + progress * 1.0;
+    const gripBottomY = pommelY + pommelSize;
+    const guardY = gripBottomY + handleLength;
+    const tipY = guardY + swordLength * 0.8;
 
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
+
+    const centerY = (guardY + tipY) / 2;
+    const height = (tipY - guardY) / 2 + 0.1;
+
     ctx.beginPath();
-    ctx.arc(0, 0, enemy.r + 0.16, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(142, 92, 255, ${0.12 + progress * 0.16})`;
+    ctx.ellipse(0, centerY, bladeWidth * 4, height, 0, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(142, 92, 255, ${0.1 + progress * 0.2})`;
     ctx.fill();
     ctx.restore();
 
     ctx.save();
+
     ctx.beginPath();
     ctx.moveTo(0, tipY);
-    ctx.lineTo(-0.055, hiltY);
-    ctx.lineTo(0.055, hiltY);
+    ctx.lineTo(-bladeWidth, tipY - (tipY - guardY) * 0.1);
+    ctx.lineTo(-bladeWidth * 0.8, guardY);
+    ctx.lineTo(bladeWidth * 0.8, guardY);
+    ctx.lineTo(bladeWidth, tipY - (tipY - guardY) * 0.1);
     ctx.closePath();
-    ctx.fillStyle = '#eff6ff';
+
+    const gradient = ctx.createLinearGradient(-bladeWidth, 0, bladeWidth, 0);
+    gradient.addColorStop(0, '#a9c8ff');
+    gradient.addColorStop(0.5, '#ffffff');
+    gradient.addColorStop(1, '#a9c8ff');
+    ctx.fillStyle = gradient;
     ctx.fill();
-    ctx.strokeStyle = '#a9c8ff';
+
+    ctx.strokeStyle = '#eff6ff';
     ctx.lineWidth = 0.02;
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(0, tipY);
-    ctx.lineTo(0, hiltY);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
-    ctx.lineWidth = 0.015;
+    ctx.moveTo(0, tipY + 0.05);
+    ctx.lineTo(0, guardY - 0.02);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+    ctx.lineWidth = 0.03;
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(-0.14, hiltY);
-    ctx.lineTo(0.14, hiltY);
+    ctx.moveTo(-guardWidth, guardY);
+    ctx.lineTo(guardWidth, guardY);
     ctx.strokeStyle = '#b79bff';
-    ctx.lineWidth = 0.045;
+    ctx.lineWidth = 0.06;
+    ctx.lineCap = 'round';
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.moveTo(0, hiltY);
-    ctx.lineTo(0, hiltY - 0.16);
+    ctx.arc(-guardWidth, guardY, 0.03, 0, Math.PI * 2);
+    ctx.arc(guardWidth, guardY, 0.03, 0, Math.PI * 2);
+    ctx.fillStyle = '#d1c4ff';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, guardY);
+    ctx.lineTo(0, gripBottomY);
     ctx.strokeStyle = '#7c5cba';
-    ctx.lineWidth = 0.05;
+    ctx.lineWidth = 0.07;
+    ctx.lineCap = 'butt';
     ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(100, 80, 150, 0.5)';
+    ctx.lineWidth = 0.01;
+    for (let i = 0; i < 4; i++) {
+        const y = guardY + (handleLength / 5) * (i + 1);
+        ctx.beginPath();
+        ctx.moveTo(-0.035, y);
+        ctx.lineTo(0.035, y);
+        ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.arc(0, pommelY, pommelSize, 0, Math.PI * 2);
+    ctx.fillStyle = '#5e428a';
+    ctx.fill();
+    ctx.strokeStyle = '#b79bff';
+    ctx.lineWidth = 0.02;
+    ctx.stroke();
+
     ctx.restore();
   }
+
+
 
   function drawEnemies(ctx) {
     drawPerfectOrbTrails(ctx);
@@ -18267,21 +18394,88 @@ const WEAPON_CODEX_TEXT = {
         ctx.stroke();
       } else if (projectile.kind === 'swordWave') {
         const angle = Math.atan2(projectile.vy, projectile.vx);
-        const length = 1.4;
-        ctx.strokeStyle = 'rgba(190, 236, 255, 0.28)';
-        ctx.lineWidth = 0.3;
+        const length = 1.8;
+        const width = 0.12;
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+
+        for (let i = 3; i >= 1; i--) {
+            const offset = i * 0.15;
+            const alpha = 0.1 / i;
+
+            ctx.beginPath();
+            const tailX = projectile.x - Math.cos(angle) * (length + offset);
+            const tailY = projectile.y - Math.sin(angle) * (length + offset);
+            const headX = projectile.x + Math.cos(angle) * 0.1;
+            const headY = projectile.y + Math.sin(angle) * 0.1;
+
+            const perpX = -Math.sin(angle) * width * (1 - i*0.1);
+            const perpY = Math.cos(angle) * width * (1 - i*0.1);
+
+            ctx.moveTo(tailX, tailY);
+            ctx.lineTo(headX - perpX, headY - perpY);
+            ctx.lineTo(headX + perpX * 0.2, headY + perpY * 0.2);
+            ctx.lineTo(headX + perpX, headY + perpY);
+            ctx.closePath();
+
+            ctx.fillStyle = `rgba(100, 180, 255, ${alpha})`;
+            ctx.fill();
+        }
+
         ctx.beginPath();
-        ctx.moveTo(projectile.x - Math.cos(angle) * length, projectile.y - Math.sin(angle) * length);
-        ctx.lineTo(projectile.x + Math.cos(angle) * 0.4, projectile.y + Math.sin(angle) * 0.4);
+
+        const tailX = projectile.x - Math.cos(angle) * length;
+        const tailY = projectile.y - Math.sin(angle) * length;
+        const headX = projectile.x + Math.cos(angle) * 0.2;
+        const headY = projectile.y + Math.sin(angle) * 0.2;
+        const perpX = -Math.sin(angle) * width;
+        const perpY = Math.cos(angle) * width;
+
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(headX - perpX, headY - perpY);
+        ctx.lineTo(headX, headY);
+        ctx.lineTo(headX + perpX, headY + perpY);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(tailX, tailY, headX, headY);
+        grad.addColorStop(0, 'rgba(150, 220, 255, 0.6)');
+        grad.addColorStop(0.8, 'rgba(255, 255, 255, 0.9)');
+        grad.addColorStop(1, '#ffffff');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(200, 240, 255, 0.8)';
+        ctx.lineWidth = 0.02;
         ctx.stroke();
 
-        ctx.strokeStyle = '#e5f9ff';
-        ctx.lineWidth = 0.08;
         ctx.beginPath();
-        ctx.moveTo(projectile.x - Math.cos(angle) * length, projectile.y - Math.sin(angle) * length);
-        ctx.lineTo(projectile.x + Math.cos(angle) * 0.4, projectile.y + Math.sin(angle) * 0.4);
+        ctx.moveTo(tailX, tailY);
+        ctx.lineTo(headX, headY);
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 0.03;
+        ctx.shadowBlur = 0.05;
+        ctx.shadowColor = '#ffffff';
         ctx.stroke();
-      } else if (projectile.kind === 'iceBurst') {
+        ctx.shadowBlur = 0;
+
+        ctx.beginPath();
+        const spikeLen = 0.15;
+        ctx.moveTo(headX, headY);
+        ctx.lineTo(headX + Math.cos(angle) * spikeLen, headY + Math.sin(angle) * spikeLen);
+
+        ctx.moveTo(headX, headY);
+        ctx.lineTo(headX + Math.cos(angle + 0.2) * spikeLen * 0.6, headY + Math.sin(angle + 0.2) * spikeLen * 0.6);
+        ctx.moveTo(headX, headY);
+        ctx.lineTo(headX + Math.cos(angle - 0.2) * spikeLen * 0.6, headY + Math.sin(angle - 0.2) * spikeLen * 0.6);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.lineWidth = 0.02;
+        ctx.stroke();
+
+        ctx.restore();
+    }
+ else if (projectile.kind === 'iceBurst') {
         ctx.beginPath();
         ctx.arc(projectile.x, projectile.y, projectile.r, 0, Math.PI * 2);
         ctx.fillStyle = 'rgba(155, 231, 255, 0.85)';
