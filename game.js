@@ -2316,6 +2316,8 @@ const WEAPON_CODEX_TEXT = {
     result: $('result'),
     records: $('records'),
     recordsList: $('records-list'),
+    recordsHistory: $('records-history'),
+    recordsHistoryBtn: $('records-history-btn'),
     recordsSubtitle: $('records-subtitle'),
     guide: $('guide'),
     inventory: $('inventory'),
@@ -2537,6 +2539,16 @@ const WEAPON_CODEX_TEXT = {
   let relicDraft = [];
   let codexTab = 'weapons';
   let codexReturnToPause = false;
+  let recordsView = 'records';
+  const CHANGE_HISTORY = [
+    {
+      date: '2026-11-29',
+      title: '极难敌人血量成长修正',
+      status: '已修复',
+      problem: '极难敌人在配置区间内随机取生命值后，又按整段时间倍率放大，导致 10 分钟时实际可达到区间上限的 2 倍。',
+      fix: '改为以极难区间下限为起点、上限为终点，从 1:00 起每分钟增加区间差值的 10%，10:00 到达上限；只影响新生成敌人，单值血量不再成长。'
+    }
+  ];
   const expandedCodexWeapons = new Set();
   let shopTab = 'weapons';
   let menuDemo = null;
@@ -2600,19 +2612,24 @@ const WEAPON_CODEX_TEXT = {
     return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
-  function extremeHpMultiplier(time) {
-    return 1 + Math.min(1, Math.floor(time / 60) * 0.1);
+  function extremeHpAtTime(hpRange, time) {
+    // 极难区间是成长上下限：0:00 为下限，1:00 起每分钟增加区间差的 10%，10:00 到达上限。
+    const lower = hpRange[0];
+    const upper = hpRange[1];
+    const progress = Math.min(1, Math.floor(time / 60) * 0.1);
+    return Math.round(lower + (upper - lower) * progress);
   }
 
   function resolveEnemyStats(type, difficulty, time) {
     const stats = type.stats[difficulty] || type.stats.normal;
     const baseHp = Array.isArray(stats.hp)
-      ? randomInt(stats.hp[0], stats.hp[1])
+      ? (difficulty === 'extreme'
+        ? extremeHpAtTime(stats.hp, time)
+        : randomInt(stats.hp[0], stats.hp[1]))
       : stats.hp;
-    const multiplier = difficulty === 'extreme' ? extremeHpMultiplier(time) : 1;
 
     return {
-      hp: Math.max(1, Math.round(baseHp * multiplier)),
+      hp: Math.max(1, Math.round(baseHp)),
       damage: stats.damage,
       speed: stats.speed,
       splitCount: stats.splitCount || 0,
@@ -3245,11 +3262,42 @@ const WEAPON_CODEX_TEXT = {
     }
   }
 
+  function renderChangeHistory() {
+    ui.recordsHistory.innerHTML = CHANGE_HISTORY.map((entry) => `
+      <div class="record-card change-card">
+        <strong>${entry.title}</strong>
+        <span class="record-win">${entry.status}</span>
+        <div class="record-detail">${entry.date}</div>
+        <div class="record-detail"><b>问题：</b>${entry.problem}</div>
+        <div class="record-detail"><b>修正：</b>${entry.fix}</div>
+      </div>
+    `).join('') || '<div class="record-empty">暂无修改历史。</div>';
+  }
+
+  function setRecordsView(view) {
+    recordsView = view === 'history' ? 'history' : 'records';
+    const history = recordsView === 'history';
+    setHidden(ui.recordsList, history);
+    setHidden(ui.recordsHistory, !history);
+    ui.recordsHistoryBtn.textContent = history ? '返回游戏记录' : '修改历史';
+    ui.recordsHistoryBtn.setAttribute('aria-expanded', history ? 'true' : 'false');
+    if (history) {
+      ui.recordsSubtitle.textContent = `修改历史 · ${CHANGE_HISTORY.length} 条`;
+      renderChangeHistory();
+    } else {
+      const profile = getActiveProfile();
+      ui.recordsSubtitle.textContent = `${state.activeSlot} 号存档槽 · 共 ${profile ? profile.records.length : 0} 局`;
+    }
+  }
+
+  function toggleRecordsHistory() {
+    setRecordsView(recordsView === 'history' ? 'records' : 'history');
+  }
+
   function showRecords() {
     const profile = getActiveProfile();
     if (!profile) return;
     const records = profile.records;
-    ui.recordsSubtitle.textContent = `${state.activeSlot} 号存档槽 · 共 ${records.length} 局`;
     if (records.length === 0) {
       ui.recordsList.innerHTML = '<div class="record-empty">还没有游戏记录。完成一局后会出现在这里。</div>';
     } else {
@@ -3270,6 +3318,7 @@ const WEAPON_CODEX_TEXT = {
         `;
       }).join('');
     }
+    setRecordsView('records');
     setHidden(ui.records, false);
   }
 
@@ -4913,6 +4962,7 @@ const WEAPON_CODEX_TEXT = {
     $('help-close').addEventListener('click', hideHelp);
     $('records-btn').addEventListener('click', showRecords);
     $('settings-records').addEventListener('click', showRecords);
+    $('records-history-btn').addEventListener('click', toggleRecordsHistory);
     $('records-close').addEventListener('click', hideRecords);
     $('guide-btn').addEventListener('click', showGuide);
     $('guide-close').addEventListener('click', hideGuide);
