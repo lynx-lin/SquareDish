@@ -1620,7 +1620,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 55, damage: 2, speed: 0.8, immuneIce: true },
         hard: { hp: 75, damage: 3, speed: 0.9, immuneIce: true },
-        extreme: { hp: [95, 110], damage: 3, speed: 1.0, immuneIce: true, immuneSlow: true }
+        extreme: { hp: [100, 130], damage: 3, speed: 1.0, immuneIce: true, immuneSlow: true }
       }
     },
     poison: {
@@ -1632,7 +1632,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 55, damage: 2, speed: 0.8, immunePoison: true },
         hard: { hp: 75, damage: 3, speed: 0.9, immunePoison: true },
-        extreme: { hp: [95, 110], damage: 3, speed: 1.0, immunePoison: true, immuneDot: true }
+        extreme: { hp: [100, 130], damage: 3, speed: 1.0, immunePoison: true, immuneDot: true }
       }
     },
     ghost: {
@@ -1644,7 +1644,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 40, damage: 3, speed: 1.4 },
         hard: { hp: 60, damage: 4, speed: 1.6 },
-        extreme: { hp: [70, 80], damage: 4, speed: 1.8 }
+        extreme: { hp: [80, 100], damage: 4, speed: 1.8 }
       }
     },
     shieldDog: {
@@ -1652,9 +1652,9 @@ const WEAPON_CODEX_TEXT = {
       color: '#eabe50',
       radius: 0.4,
       stats: {
-        normal: { hp: 40, damage: 3, speed: 1.3, damageCap: 20 },
-        hard: { hp: 55, damage: 4, speed: 1.4, damageCap: 15 },
-        extreme: { hp: [70, 95], damage: 4, speed: 1.5, damageCap: 15, knockbackResist: 0.5 }
+        normal: { hp: 50, damage: 3, speed: 1.3, damageCap: 20 },
+        hard: { hp: 65, damage: 4, speed: 1.4, damageCap: 15 },
+        extreme: { hp: [85, 110], damage: 4, speed: 1.5, damageCap: 15, knockbackResist: 0.5 }
       }
     },
     shieldSheep: {
@@ -1662,9 +1662,9 @@ const WEAPON_CODEX_TEXT = {
       color: '#f7f4ec',
       radius: 0.4,
       stats: {
-        normal: { hp: 40, damage: 3, speed: 1.0, flatReduction: 1 },
-        hard: { hp: 55, damage: 4, speed: 1.1, flatReduction: 2 },
-        extreme: { hp: [70, 95], damage: 4, speed: 1.2, flatReduction: 2, knockbackResist: 0.5 }
+        normal: { hp: 45, damage: 3, speed: 1.0, flatReduction: 1 },
+        hard: { hp: 65, damage: 4, speed: 1.1, flatReduction: 2 },
+        extreme: { hp: [85, 110], damage: 4, speed: 1.2, flatReduction: 2, knockbackResist: 0.5 }
       }
     },
     vine: {
@@ -1688,7 +1688,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 40, damage: 4, speed: 2.1 },
         hard: { hp: 60, damage: 5, speed: 2.3 },
-        extreme: { hp: [60, 80], damage: 5, speed: 2.5 }
+        extreme: { hp: [80, 110], damage: 5, speed: 2.5 }
       }
     },
     dreamRock: {
@@ -1700,7 +1700,7 @@ const WEAPON_CODEX_TEXT = {
       shooter: { interval: 2, count: 5, speed: 1.2, life: 10, radius: 0.1 },
       stats: {
         normal: { hp: 400, damage: 0, speed: 1.2, shooterDamage: 4 },
-        hard: { hp: 500, damage: 0, speed: 1.4, shooterDamage: 5 },
+        hard: { hp: 500, damage: 0, speed: 1.3, shooterDamage: 5 },
         extreme: { hp: [640, 800], damage: 0, speed: 1.4, shooterDamage: 5, extremeHealAllies: true }
       }
     },
@@ -1712,9 +1712,9 @@ const WEAPON_CODEX_TEXT = {
       isBoss: true,
       keepDistance: 4,
       stats: {
-        normal: { hp: 1500, damage: 0, speed: 0.8, projectileDamage: 4 },
-        hard: { hp: 1800, damage: 0, speed: 1.0, projectileDamage: 5 },
-        extreme: { hp: 2000, damage: 0, speed: 1.2, projectileDamage: 5 }
+        normal: { hp: 1500, damage: 20, speed: 0.8, projectileDamage: 4 },
+        hard: { hp: 1800, damage: 20, speed: 1.0, projectileDamage: 5 },
+        extreme: { hp: 2000, damage: 20, speed: 1.2, projectileDamage: 5 }
       }
     },
     witheredRose: {
@@ -1722,9 +1722,9 @@ const WEAPON_CODEX_TEXT = {
       color: '#d97891',
       radius: 0.4,
       stats: {
-        normal: { hp: 35, damage: 3, speed: 0.5 },
-        hard: { hp: 40, damage: 4, speed: 0.6 },
-        extreme: { hp: [45, 60], damage: 4, speed: 0.7 }
+        normal: { hp: 40, damage: 3, speed: 0.6 },
+        hard: { hp: 50, damage: 4, speed: 0.6 },
+        extreme: { hp: [55, 65], damage: 4, speed: 0.7 }
       }
     },
     witheredKnight: {
@@ -1743,9 +1743,9 @@ const WEAPON_CODEX_TEXT = {
       color: '#8a7651',
       radius: 0.4,
       stats: {
-        normal: { hp: 40, damage: 2, speed: 0.5 },
-        hard: { hp: 50, damage: 2, speed: 0.5 },
-        extreme: { hp: [60, 75], damage: 3, speed: 0.5 }
+        normal: { hp: 50, damage: 2, speed: 0.6 },
+        hard: { hp: 60, damage: 2, speed: 0.6 },
+        extreme: { hp: [75, 85], damage: 3, speed: 0.6 }
       }
     },
     fawnBeast: {
@@ -1766,9 +1766,9 @@ const WEAPON_CODEX_TEXT = {
       radius: 0.4,
       iceVulnerable: 1.5,
       stats: {
-        normal: { hp: 100, damage: 3, speed: 0.8, regen: 5, deathHeal: 10 },
-        hard: { hp: 125, damage: 4, speed: 0.8, regen: 6, deathHeal: 15 },
-        extreme: { hp: [150, 180], damage: 4, speed: 1, regen: 6, deathHeal: 20 }
+        normal: { hp: 100, damage: 3, speed: 0.8, regen: 5, deathHeal: 20 },
+        hard: { hp: 125, damage: 4, speed: 0.8, regen: 6, deathHeal: 25 },
+        extreme: { hp: [150, 180], damage: 4, speed: 1, regen: 6, deathHeal: 30 }
       }
     },
     fertileTurtle: {
@@ -1790,9 +1790,9 @@ const WEAPON_CODEX_TEXT = {
       physicalReduction: 0.5,
       contactRadius: 1.2,
       stats: {
-        normal: { hp: 300, damage: 4, speed: 0.8 },
-        hard: { hp: 360, damage: 4, speed: 0.9 },
-        extreme: { hp: [420, 480], damage: 5, speed: 0.9 }
+        normal: { hp: 320, damage: 4, speed: 0.8 },
+        hard: { hp: 380, damage: 5, speed: 0.9 },
+        extreme: { hp: [450, 500], damage: 6, speed: 0.9 }
       }
     },
     fungus: {
@@ -1812,7 +1812,7 @@ const WEAPON_CODEX_TEXT = {
       radius: 0.68,
       isElite: true,
       stats: {
-        normal: { hp: 400, damage: 5, speed: 1.2 },
+        normal: { hp: 400, damage: 5, speed: 1.3 },
         hard: { hp: 480, damage: 5, speed: 1.4 },
         extreme: { hp: [540, 585], damage: 6, speed: 1.6 }
       }
@@ -1841,7 +1841,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 60, damage: 3, speed: 0.8 },
         hard: { hp: 75, damage: 4, speed: 0.8 },
-        extreme: { hp: [90, 105], damage: 4, speed: 0.8 }
+        extreme: { hp: [90, 120], damage: 4, speed: 0.8 }
       }
     },
     earthCrossbow: {
@@ -1852,7 +1852,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 65, damage: 0, speed: 0.5, projectileDamage: 3 },
         hard: { hp: 75, damage: 0, speed: 0.6, projectileDamage: 4 },
-        extreme: { hp: [90, 100], damage: 0, speed: 0.7, projectileDamage: 4 }
+        extreme: { hp: [90, 115], damage: 0, speed: 0.7, projectileDamage: 4 }
       }
     },
     elementShifter: {
@@ -1862,7 +1862,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 60, damage: 3, speed: 1 },
         hard: { hp: 80, damage: 4, speed: 1 },
-        extreme: { hp: [100, 130], damage: 4, speed: 1.2 }
+        extreme: { hp: [120, 150], damage: 4, speed: 1.2 }
       }
     },
     undergroundGhost: {
@@ -1874,7 +1874,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 80, damage: 4, speed: 0.6 },
         hard: { hp: 95, damage: 4, speed: 0.7 },
-        extreme: { hp: [110, 130], damage: 4, speed: 0.8 }
+        extreme: { hp: [110, 130], damage: 5, speed: 0.8 }
       }
     },
     ironWorm: {
@@ -1887,7 +1887,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 300, damage: 4, speed: 1.8, flatReduction: 1 },
         hard: { hp: 400, damage: 4, speed: 1.9, flatReduction: 2 },
-        extreme: { hp: [480, 520], damage: 5, speed: 2.1, flatReduction: 3 }
+        extreme: { hp: [480, 550], damage: 5, speed: 2.1, flatReduction: 3 }
       }
     },
     waterElement: {
@@ -1912,7 +1912,7 @@ const WEAPON_CODEX_TEXT = {
       immuneSlow: true,
       stats: {
         normal: { hp: 500, damage: 2, speed: 3.5 },
-        hard: { hp: 700, damage: 2, speed: 3.7 },
+        hard: { hp: 720, damage: 2, speed: 3.7 },
         extreme: { hp: [815, 880], damage: 3, speed: 4 }
       }
     },
@@ -1924,8 +1924,8 @@ const WEAPON_CODEX_TEXT = {
       damageVulnerable: 3,
       stats: {
         normal: { hp: 500, damage: 1, speed: 0, playerHeal: 5 },
-        hard: { hp: 500, damage: 2, speed: 0, playerHeal: 6 },
-        extreme: { hp: 500, damage: 3, speed: 0, playerHeal: 6 }
+        hard: { hp: 500, damage: 2, speed: 0, playerHeal: 5 },
+        extreme: { hp: 500, damage: 3, speed: 0, playerHeal: 5 }
       }
     },
     gluttonWorm: {
@@ -1962,17 +1962,17 @@ const WEAPON_CODEX_TEXT = {
       physicalVulnerable: 1.5,
       immunePoison: true,
       thrower: 'plate',
-      throwRange: 4.4,
+      throwRange: 5,
       stats: {
-        normal: { hp: 45, damage: 3, speed: 0.8 },
-        hard: { hp: 60, damage: 4, speed: 0.9 },
-        extreme: { hp: [80, 120], damage: 4, speed: 1 }
+        normal: { hp: 55, damage: 3, speed: 0.8 },
+        hard: { hp: 70, damage: 4, speed: 0.9 },
+        extreme: { hp: [90, 120], damage: 4, speed: 1 }
       }
     },
     dramaPot: {
       name: '戏剧汤锅',
       color: '#b66b45',
-      radius: 0.4,
+      radius: 0.56,
       healer: { interval: 2.5, range: 3 },
       stats: {
         normal: { hp: 80, damage: 3, speed: 0.5, healAlly: 10 },
@@ -1983,7 +1983,7 @@ const WEAPON_CODEX_TEXT = {
     pineappleBread: {
       name: '菠萝面包',
       color: '#e4b34d',
-      radius: 0.4,
+      radius: 0.48,
       deathExplosion: { delay: 1, radius: 2.5 },
       stats: {
         normal: { hp: 100, damage: 2, speed: 1 },
@@ -2005,7 +2005,7 @@ const WEAPON_CODEX_TEXT = {
     jumpingFish: {
       name: '蹦跳红烧鱼',
       color: '#d76b43',
-      radius: 0.4,
+      radius: 0.52,
       jumpDash: { interval: 0.8, duration: 0.2, distance: 1.8 },
       iceVulnerable: 1.5,
       energyReduction: 0.75,
@@ -2046,7 +2046,7 @@ const WEAPON_CODEX_TEXT = {
     tomatoSoup: {
       name: '番茄辣汤',
       color: '#d64a3a',
-      radius: 0.4,
+      radius: 0.54,
       splash: { radius: 3.5 },
       stats: {
         normal: { hp: 260, damage: 3, speed: 0.8, splashCount: 3 },
@@ -2392,10 +2392,10 @@ const WEAPON_CODEX_TEXT = {
         { id: 'absurdPlate', time: 0 },
         { id: 'dramaPot', time: 50 },
         { id: 'pineappleBread', time: 100 },
-        { id: 'flameBottle', time: 180 },
-        { id: 'jumpingFish', time: 240 },
-        { id: 'frozenPlatter', time: 360 },
-        { id: 'tomatoSoup', time: 460 }
+        { id: 'flameBottle', time: 160 },
+        { id: 'jumpingFish', time: 220 },
+        { id: 'frozenPlatter', time: 320 },
+        { id: 'tomatoSoup', time: 400 }
       ],
       elites: [
         { id: 'candleDinner', time: 300 },
@@ -13726,8 +13726,8 @@ const WEAPON_CODEX_TEXT = {
           if (enemy.type === 'absurdPlate') {
             const form = enemy.plateForm === 'spoon' ? 'spoon' : 'fork';
             enemy.thrower = form;
-            enemy.throwSpeed = form === 'fork' ? 2.2 : 1.4;
-            enemy.throwLife = form === 'fork' ? 3 : 6;
+            enemy.throwSpeed = form === 'fork' ? 3.2 : 2;
+            enemy.throwLife = form === 'fork' ? 2 : 6;
           }
           spawnEnemyProjectile(enemy, throwTarget);
           enemy.thrown = true;
@@ -17874,7 +17874,7 @@ const WEAPON_CODEX_TEXT = {
         for (let index = -1; index <= 1; index += 1) {
           ctx.beginPath();
           ctx.moveTo(0.035, index * 0.045);
-          ctx.lineTo(0.2, index * 0.072);
+          ctx.lineTo(0.18, index * 0.072);
           ctx.stroke();
         }
       } else {
@@ -18120,7 +18120,7 @@ const WEAPON_CODEX_TEXT = {
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.restore();
-        drawPineappleBomb(ctx, hazard.x, hazard.y, pulse, 1.3);
+        drawPineappleBomb(ctx, hazard.x, hazard.y, pulse, 0.91);
       } else if (hazard.kind === 'bossBomb') {
         const ratio = clamp(hazard.timer / 6, 0, 1);
         const pulse = 0.5 + Math.abs(Math.sin(performance.now() / 150)) * 0.5;
@@ -19089,6 +19089,9 @@ const WEAPON_CODEX_TEXT = {
           drawUtensilShape(ctx, enemy.plateForm, 0, 0, -Math.PI / 2, 1.75);
         }
       } else if (enemy.type === 'dramaPot') {
+        const potScale = enemy.r / 0.4;
+        ctx.save();
+        ctx.scale(potScale, potScale);
         ctx.fillStyle = '#8f4d32';
         ctx.fillRect(-0.26, -0.1, 0.52, 0.32);
         ctx.beginPath();
@@ -19110,7 +19113,11 @@ const WEAPON_CODEX_TEXT = {
           ctx.quadraticCurveTo(-0.18 + index * 0.12, -0.4, -0.08 + index * 0.12, -0.5);
           ctx.stroke();
         }
+        ctx.restore();
       } else if (enemy.type === 'pineappleBread') {
+        const breadScale = enemy.r / 0.4;
+        ctx.save();
+        ctx.scale(breadScale, breadScale);
         ctx.strokeStyle = 'rgba(130, 74, 34, 0.55)';
         ctx.lineWidth = 0.035;
         for (let index = -2; index <= 2; index += 1) {
@@ -19130,7 +19137,10 @@ const WEAPON_CODEX_TEXT = {
         ctx.lineTo(0.07, -0.27);
         ctx.closePath();
         ctx.fill();
+        ctx.restore();
       } else if (enemy.type === 'flameBottle') {
+        ctx.save();
+        ctx.rotate(performance.now() / 1200);
         ctx.fillStyle = enemy.brokenBottle ? '#5f2430' : '#7e2638';
         ctx.beginPath();
         ctx.moveTo(-0.16, 0.24);
@@ -19162,6 +19172,7 @@ const WEAPON_CODEX_TEXT = {
           ctx.lineTo(-0.12, 0.2);
           ctx.stroke();
         }
+        ctx.restore();
       } else if (enemy.type === 'jumpingFish') {
         const side = enemy.fishSide || 1;
         ctx.save();
@@ -19245,15 +19256,36 @@ const WEAPON_CODEX_TEXT = {
         ctx.strokeStyle = '#8fb9cf';
         ctx.lineWidth = 0.03;
         ctx.stroke();
+
         ctx.beginPath();
         ctx.ellipse(0, -0.01, 0.2, 0.12, -0.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#a8bfcc';
+        ctx.fillStyle = '#9a4b4d';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(230, 250, 255, 0.8)';
+        ctx.strokeStyle = '#6f333b';
+        ctx.lineWidth = 0.025;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(-0.035, -0.025, 0.12, 0.07, -0.3, 0, Math.PI * 2);
+        ctx.fillStyle = '#7a343b';
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(190, 68, 74, 0.55)';
+        ctx.lineWidth = 0.018;
+        ctx.beginPath();
+        ctx.moveTo(-0.17, 0.1);
+        ctx.quadraticCurveTo(-0.1, 0.04, -0.04, 0.08);
+        ctx.moveTo(0.06, 0.09);
+        ctx.quadraticCurveTo(0.12, 0.04, 0.18, 0.07);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(240, 252, 255, 0.88)';
         ctx.lineWidth = 0.025;
         ctx.beginPath();
         ctx.moveTo(-0.16, 0.08);
         ctx.lineTo(0.16, -0.06);
+        ctx.moveTo(-0.14, -0.08);
+        ctx.lineTo(0.12, 0.04);
         ctx.stroke();
       } else if (enemy.type === 'candleDinner') {
         ctx.fillStyle = '#f5e7c7';
@@ -19274,7 +19306,45 @@ const WEAPON_CODEX_TEXT = {
           ctx.arc(x, -0.4, 0.045, 0, Math.PI * 2);
           ctx.fill();
         }
+
+        // 两只高脚杯
+        for (const side of [-1, 1]) {
+          const x = side * 0.27;
+          ctx.beginPath();
+          ctx.moveTo(x - 0.07, -0.26);
+          ctx.quadraticCurveTo(x - 0.07, -0.1, x, -0.09);
+          ctx.quadraticCurveTo(x + 0.07, -0.1, x + 0.07, -0.26);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(246, 238, 218, 0.16)';
+          ctx.fill();
+          ctx.strokeStyle = '#f1d9a6';
+          ctx.lineWidth = 0.022;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(x - 0.055, -0.18);
+          ctx.quadraticCurveTo(x, -0.15, x + 0.055, -0.18);
+          ctx.strokeStyle = 'rgba(132, 24, 47, 0.92)';
+          ctx.lineWidth = 0.028;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(x, -0.09);
+          ctx.lineTo(x, 0.08);
+          ctx.strokeStyle = '#f1d9a6';
+          ctx.lineWidth = 0.022;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(x, 0.09, 0.065, 0.022, 0, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(241, 217, 166, 0.55)';
+          ctx.fill();
+          ctx.strokeStyle = '#f1d9a6';
+          ctx.stroke();
+        }
       } else if (enemy.type === 'tomatoSoup') {
+        const soupScale = enemy.r / 0.4;
+        ctx.save();
+        ctx.scale(soupScale, soupScale);
         ctx.beginPath();
         ctx.ellipse(0, 0.06, 0.28, 0.18, 0, 0, Math.PI * 2);
         ctx.fillStyle = '#8f2f28';
@@ -19291,6 +19361,7 @@ const WEAPON_CODEX_TEXT = {
           ctx.quadraticCurveTo(-0.18 + index * 0.1, -0.3, -0.08 + index * 0.1, -0.4);
           ctx.stroke();
         }
+        ctx.restore();
       } else if (enemy.type === 'layerCake') {
         ctx.beginPath();
         ctx.ellipse(0, 0.08, enemy.r * 0.72, enemy.r * 0.34, 0, 0, Math.PI * 2);
