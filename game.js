@@ -235,7 +235,7 @@
       name: '殒命刀',
       cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '积攒殒命值，主动消耗全部殒命值对最近敌人造成能量伤害。'
+      desc: '积攒殒命值，主动消耗全部殒命值对最近敌人造成能量伤害，击杀恢复殒命值和生命值。'
     },
     {
       id: 'forestBoots',
@@ -584,7 +584,7 @@
     evilEntangle: { category: '老手', tags: ['诅咒', '真伤'], damage: ['能量','真实','持续'], detail: '诅咒目标，使其按当前移速持续受到真实伤害。' },
     iceStandoff: { category: '老手', tags: ['吟唱', '锁定', '加速'], damage: ['冰'], detail: '吟唱后持续攻击范围内最高血量敌人，同时提高自身移速。' },
     colorCandy: { category: '老手', tags: ['撒糖', '随机', '延迟落地'], damage: ['物理', '冰', '毒', '能量'], detail: '向周围抛撒糖果；飞行碰撞或落地后踩中都会造成随机属性伤害；熟练2选择更优属性，熟练3增加数量与伤害。' },
-    deathKnife: { category: '老手', tags: ['积攒', '爆发'], damage: ['能量'], detail: '积攒殒命值，主动消耗全部殒命值对最近敌人造成能量爆发。' },
+    deathKnife: { category: '老手', tags: ['积攒', '爆发'], damage: ['能量'], detail: '积攒殒命值，主动消耗全部殒命值对最近敌人造成能量爆发，击杀恢复殒命值和生命值。' },
     forestBoots: { category: '老手', tags: ['陷阱', '轨迹', '区域'], damage: ['毒', '尖刺'], detail: '被动移速+10%；移动时留下尖刺丛，对经过的敌人造成伤害和减速；主动瞬间捆住周围非精英敌人3秒，碰触被捆者的敌人受伤。' },
     bloodKnife: { category: '老手', tags: ['自伤', '环形', '回血'], damage: ['物理'], detail: '消耗生命发射环形飞刀，击杀回血；熟练2消耗血量强化伤害。' },
     cheatCode: { category: '老手', tags: ['锁定', '秒杀', '无敌'], damage: ['能量','真实'], detail: '锁定数秒后秒杀非精英，或重创精英；受到伤害后短暂无敌。' },
@@ -736,10 +736,10 @@ const WEAPON_CODEX_TEXT = {
   },
   "iceBurst": {
     "passive": "无。",
-    "auto": "每1.5秒向6个固定方向各发射一个寒冰爆裂球，遇到敌人造成半径2.4米的爆炸，造成24-12点冰系爆炸伤害，该伤害随距离线性递减，并对范围内造成伤害的目标减速25%，持续2秒。",
+    "auto": "每1.5秒向6个固定方向各发射一个寒冰爆裂球，遇到敌人造成半径2.4米的爆炸，造成24-12点冰系爆炸伤害，该伤害随距离线性递减，并对范围内造成伤害的目标减速15%，持续2秒。",
     "active": "熟练2解锁",
     "levels": [
-      "攻击间隔降低至1.2秒。",
+      "攻击间隔降低至1.3秒。",
       "获得主动技能：立刻朝最近的敌方的方向在1s内连续投掷5发寒冰爆裂球（每0.2秒1发），投掷过程中方向不变。冷却30秒。",
       "伤害增加至28-14，爆炸半径增加至2.7米。即使没有碰到敌人，射出1.5s后自动爆炸（包括主动技能）。"
     ]
@@ -946,12 +946,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "stickyGrenade": {
     "passive": "无。",
-    "auto": "每1.6秒朝5米内的随机敌人投掷一颗手雷，手雷会吸附在敌人身上，并且在1秒后爆炸，爆炸半径3米，造成56-28的物理爆炸伤害，伤害随距离线性递减。如果粘上的敌人消失，手雷会留在原地，并继续计时，1秒后原地爆炸；多颗手雷独立结算。",
+    "auto": "每1.6秒朝5米内的随机敌人投掷一颗手雷，手雷会吸附在敌人身上，并且在1秒后爆炸，爆炸半径3米，造成50-25的物理爆炸伤害，伤害随距离线性递减。如果粘上的敌人消失，手雷会留在原地，并继续计时，1秒后原地爆炸；多颗手雷独立结算。",
     "active": "熟练2解锁",
     "levels": [
       "自动攻击扔出的手雷粘上敌人的瞬间，吸引3米内所有的敌方离中心距离/3，对精英吸引距离减半。",
       "自动攻击冷却缩短至1.4秒。获得主动技能，半径5米内的敌人全部附加上粘性手雷，冷却40秒。",
-      "手雷伤害增加至66-33。"
+      "手雷伤害增加至60-30。"
     ]
   },
   "colorBalloon": {
@@ -1077,9 +1077,9 @@ const WEAPON_CODEX_TEXT = {
   "chimera": {
     "passive": "每存在1只幻造兽，玩家的生命上限降低5点。",
     "auto": "无。",
-    "active": "立刻召唤1只幻造兽，冷却8秒。幻造兽拥有25HP、4米/秒移速；与玩家距离超过3.5米时开始跟随，距离1.5米时停下。每1.2秒朝距离自身最近的敌方发射幻造尖刺，尖刺生命周期0.5秒、速度12米/秒、穿透8，造成18点能量尖刺伤害；每次发射后朝随机方向在0.2秒内跳0.3米。幻造兽不会被敌方主动索敌，但敌方射弹命中幻造兽后会消失并对其造成伤害，接触伤害也会伤害它；它不会主动替玩家挡伤。玩家生命上限低于6点时无法释放。",
+    "active": "立刻召唤1只幻造兽，冷却8秒。幻造兽拥有20HP、4米/秒移速；与玩家距离超过3.5米时开始跟随，距离1.5米时停下。每1.2秒朝距离自身最近的敌方发射高速的幻造尖刺，穿透8，造成18点能量尖刺伤害；每次发射后朝随机方向跳跃。幻造兽不会被敌方主动索敌，但敌方能伤害到它；它不会主动替玩家挡伤。玩家生命上限低于6点时无法释放。",
     "levels": [
-      "幻造兽的生命值增加至32。",
+      "幻造兽的生命值增加至25。",
       "幻造兽造成的伤害增加至22点。",
       "幻造兽的攻击间隔降低至1秒。"
     ]
@@ -1371,7 +1371,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'calmNightLight',
       name: '宁静夜灯',
       hp: 4,
-      desc: '+4HP；敌方刷新间隔 +6%。'
+      desc: '+4HP；敌方刷新间隔 +8%。'
     },
     {
       id: 'ritualCandle',
@@ -1438,6 +1438,73 @@ const WEAPON_CODEX_TEXT = {
       name: '弹幕开启',
       hp: 4,
       desc: '+4HP；会感受到弹幕的冲击：标记最高血量敌人、受伤/满耐力/击杀时飘出阴阳弹幕，BOSS 前 10 秒刷屏“前方高能”。'
+    },
+    {
+      id: 'porcelainDisc',
+      name: '回旋瓷盘',
+      hp: 4,
+      desc: '+4HP；在自身 2.5m 外召唤半径 0.4m 的瓷盘，顺时针绕自身旋转，阻挡碰到的敌方射弹。瓷盘视为生命无限的我方造物。'
+    },
+    {
+      id: 'oddSoup',
+      name: '怪味汤',
+      hp: 6,
+      desc: '+6HP；每2秒治疗自身 5m 内随机一个未满血造物 1HP。'
+    },
+    {
+      id: 'pineappleSlice',
+      name: '菠萝片',
+      hp: 5,
+      desc: '+5HP；你的造物死亡后留下持续 5 秒的菠萝片；玩家碰到恢复 2HP 并消耗，满血时也会消耗。'
+    },
+    {
+      id: 'heartburnLiquor',
+      name: '烧心烈酒',
+      hp: 5,
+      desc: '+5HP；移速 +25%。5 分钟后每秒有 5% 概率着火 2 秒，每 0.5 秒受到 1 点伤害。'
+    },
+    {
+      id: 'fishboneKnife',
+      name: '鱼骨刀',
+      hp: 6,
+      desc: '+6HP；每 2 秒对 2.5m 内最近的敌人造成 20 点物理尖刺伤害并眩晕 0.6 秒，精英减半。'
+    },
+    {
+      id: 'coldBaby',
+      name: '冷宝宝',
+      hp: 6,
+      regen: 0.1,
+      desc: '+6HP；免疫着火状态；自然恢复 +0.1/s。'
+    },
+    {
+      id: 'brokenEncounter',
+      name: '破碎的邂逅',
+      hp: 8,
+      desc: '+8HP；每次实际失去生命值时有 20% 概率获得 1 个回味，并额外失去 1HP。'
+    },
+    {
+      id: 'sweetChiliSauce',
+      name: '甜辣酱',
+      hp: 6,
+      desc: '+6HP；同屏敌人上限 -5。'
+    },
+    {
+      id: 'magicCake',
+      name: '魔法蛋糕',
+      hp: 8,
+      desc: '+8HP；生命值低于一半时，体型和受伤判定缩小一半，移速 +12%。'
+    },
+    {
+      id: 'grotesqueCell',
+      name: '怪诞细胞',
+      hp: 10,
+      desc: '+10HP；生命值低于一半时传送到地图随机位置并获得 0.5 秒无敌，每次回满生命后重置。'
+    },
+    {
+      id: 'guestInvite',
+      name: '嘉宾邀请卡',
+      hp: 8,
+      desc: '+8HP；非精英常规刷新改为从四关全部普通敌人中随机选择，可重复且不受时间限制。'
     }
   ];
 // 未解锁时介绍圣物来源
@@ -1492,7 +1559,18 @@ const WEAPON_CODEX_TEXT = {
     frostSuppression: '社区商店购买（160 社区货币）',
     acceptanceTest: '社区商店购买（160 社区货币）',
     falseAdvertising: '社区商店购买（160 社区货币）',
-    bulletScreen: '社区商店购买（160 社区货币）'
+    bulletScreen: '社区商店购买（160 社区货币）',
+    porcelainDisc: '5%：空盘形态的荒诞餐盘',
+    oddSoup: '5%：受到过其他戏剧汤锅治疗的戏剧汤锅',
+    pineappleSlice: '5%：死于物理伤害的菠萝面包',
+    heartburnLiquor: '5%：半血以上被直接击杀的烈焰酒瓶',
+    fishboneKnife: '5%：死亡时处于鱼骨面的蹦跳红烧鱼',
+    coldBaby: '5%：死于冰系伤害的冻肉拼盘',
+    brokenEncounter: '15%：烛光晚餐',
+    sweetChiliSauce: '3%：番茄辣汤',
+    magicCake: '15%：双层大蛋糕',
+    grotesqueCell: '15%：怪诞主理人',
+    guestInvite: '首次完成第四大关（任意难度）'
   };
   const DANMAKU_LINES = {
     damage: [
@@ -1584,7 +1662,25 @@ const WEAPON_CODEX_TEXT = {
     perfectOrb: [{ id: 'phantomOrb', chance: 0.15 }],
     lostTreasure: [{ id: 'relicJewelry', chance: 0.03 }],
     gluttonWorm: [{ id: 'corruptedShell', chance: 0.15 }],
-    geneBoss: [{ id: 'mysticCell', chance: 0.15 }]
+    geneBoss: [{ id: 'mysticCell', chance: 0.15 }],
+    absurdPlate: [{
+      id: 'porcelainDisc',
+      chance: 0.05,
+      condition: (enemy) => enemy.plateThrown && enemy.plateForm === 'empty'
+    }],
+    dramaPot: [{ id: 'oddSoup', chance: 0.05, condition: (enemy) => enemy.healedByOtherDramaPot }],
+    pineappleBread: [{ id: 'pineappleSlice', chance: 0.05, condition: (enemy) => enemy.lastDamageType === 'physical' }],
+    flameBottle: [{
+      id: 'heartburnLiquor',
+      chance: 0.05,
+      condition: (enemy) => enemy.lastHitWasAboveHalfHpLethal && !enemy.lastDamageWasDot
+    }],
+    jumpingFish: [{ id: 'fishboneKnife', chance: 0.05, condition: (enemy) => enemy.fishSide < 0 }],
+    frozenPlatter: [{ id: 'coldBaby', chance: 0.05, condition: (enemy) => enemy.lastDamageType === 'ice' }],
+    candleDinner: [{ id: 'brokenEncounter', chance: 0.15 }],
+    tomatoSoup: [{ id: 'sweetChiliSauce', chance: 0.03 }],
+    layerCake: [{ id: 'magicCake', chance: 0.15 }],
+    dinnerHost: [{ id: 'grotesqueCell', chance: 0.15 }]
   };
 
   const DEFAULT_RELIC_IDS = ['fruitBag'];
@@ -2010,9 +2106,9 @@ const WEAPON_CODEX_TEXT = {
       iceVulnerable: 1.5,
       energyReduction: 0.75,
       stats: {
-        normal: { hp: 160, damage: 3, speed: 0 },
-        hard: { hp: 215, damage: 4, speed: 0 },
-        extreme: { hp: [280, 320], damage: 4, speed: 0 }
+        normal: { hp: 100, damage: 3, speed: 0 },
+        hard: { hp: 130, damage: 4, speed: 0 },
+        extreme: { hp: [160, 180], damage: 4, speed: 0 }
       }
     },
     frozenPlatter: {
@@ -2049,7 +2145,7 @@ const WEAPON_CODEX_TEXT = {
       radius: 0.54,
       splash: { radius: 3.5 },
       stats: {
-        normal: { hp: 260, damage: 3, speed: 0.8, splashCount: 3 },
+        normal: { hp: 220, damage: 3, speed: 0.8, splashCount: 3 },
         hard: { hp: 320, damage: 4, speed: 0.9, splashCount: 4 },
         extreme: { hp: [400, 480], damage: 4, speed: 1, splashCount: 5 }
       }
@@ -2393,7 +2489,7 @@ const WEAPON_CODEX_TEXT = {
         { id: 'dramaPot', time: 50 },
         { id: 'pineappleBread', time: 100 },
         { id: 'flameBottle', time: 160 },
-        { id: 'jumpingFish', time: 220 },
+        { id: 'jumpingFish', time: 240 },
         { id: 'frozenPlatter', time: 320 },
         { id: 'tomatoSoup', time: 400 }
       ],
@@ -2406,6 +2502,9 @@ const WEAPON_CODEX_TEXT = {
   };
 
   const LEVEL_ORDER = [1, 2, 3, 4];
+  const ALL_NORMAL_ENEMY_IDS = LEVEL_ORDER.flatMap(
+    (levelId) => LEVELS[levelId].normals.map((entry) => entry.id)
+  );
 
   const SAVE_STORAGE_KEY = 'survivor-prototype-save-v1';
   const SAVE_SLOT_COUNT = 3;
@@ -2429,9 +2528,21 @@ const WEAPON_CODEX_TEXT = {
   };
   const BACKGROUND_OPTIONS = [
     { id: 'none', name: '虚空', desc: '深色棋盘' },
-    { id: 'desert', name: '赤沙峡谷', desc: '暗红沙岩' },
+    { id: 'desert', name: '赤沙峡谷', desc: '黄沙每3秒跃变' },
     { id: 'industrial', name: '工厂', desc: '灰色网格' },
-    { id: 'grass', name: '幽光林地', desc: '深色林地' }
+    { id: 'abyss', name: '深渊巨口', desc: '猩红齿环' }
+  ];
+  const DESERT_FLOW = {
+    stepInterval: 3,
+    amplitude: 1.35,
+    strataSpacing: 4.2,
+    strataSample: 2.2,
+    dotSpacing: 2.4
+  };
+  const ABYSS_RINGS = [
+    { radius: 10, band: 0.8, teeth: 96, toothMin: 0.55, toothMax: 1.15, direction: -1, speed: 0.06, phase: 0 },
+    { radius: 20, band: 0.9, teeth: 168, toothMin: 0.65, toothMax: 1.35, direction: 1, speed: 0.06, phase: 0.8 },
+    { radius: 30, band: 1, teeth: 240, toothMin: 0.75, toothMax: 1.5, direction: -1, speed: 0.06, phase: 1.6 }
   ];
   const TOUCH_SIDE_OPTIONS = [
     { id: 'left', name: '摇杆在左', desc: '武器 HUD 在右' },
@@ -2616,6 +2727,8 @@ const WEAPON_CODEX_TEXT = {
     enemyProjectiles: [],
     dinnerHazards: [],
     burns: [],
+    porcelainDisc: null,
+    pineappleSlices: [],
     frameId: 0,
     traps: [],
     mines: [],
@@ -2717,6 +2830,27 @@ const WEAPON_CODEX_TEXT = {
   let codexReturnToPause = false;
   let recordsView = 'records';
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-01',
+      title: '背景更新：深渊巨口与赤沙峡谷黄沙跃变',
+      status: '已更新',
+      problem: '幽光林地仍是旧草地主题；赤沙峡谷的沙纹由相机边缘起算，玩家移动时会出现锚点跳变，缺少层次。',
+      fix: '将幽光林地替换为深渊巨口，加入 10/20/30 米三层反向旋转齿环；赤沙峡谷改用固定世界格点沙纹，并让黄沙每 3 秒跃变一次垂直位置，其余时间保持静止。'
+    },
+    {
+      date: '2026-12-01',
+      title: '第四大关「怪诞晚宴」加入',
+      status: '已加入',
+      problem: '此前只有三个大关，缺少第四关的敌人、精英、BOSS、时间轴和战利品。',
+      fix: '新增荒诞餐盘、戏剧汤锅、菠萝面包、烈焰酒瓶、蹦跳红烧鱼、冻肉拼盘、番茄辣汤、烛光晚餐、双层大蛋糕、怪诞主理人，以及第四关时间轴和破碎瓷片、回味、香醇、纪念、面具战利品。'
+    },
+    {
+      date: '2026-12-01',
+      title: '第四关 11 件圣物加入',
+      status: '已加入',
+      problem: '第四关没有专属圣物，无法围绕新敌人的形态、治疗、着火、冰系和召唤机制构筑。',
+      fix: '加入回旋瓷盘、怪味汤、菠萝片、烧心烈酒、鱼骨刀、冷宝宝、破碎的邂逅、甜辣酱、魔法蛋糕、怪诞细胞和嘉宾邀请卡；前 10 件接入掉落条件，嘉宾邀请卡为第四关首次通关奖励。'
+    },
     {
       date: '2026-11-29',
       title: '极难敌人血量成长修正',
@@ -2896,7 +3030,9 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function getSpawnCap() {
-    return DIFFICULTY_SPAWN_CAPS[state.difficulty] || DIFFICULTY_SPAWN_CAPS.normal;
+    const base = DIFFICULTY_SPAWN_CAPS[state.difficulty] || DIFFICULTY_SPAWN_CAPS.normal;
+    const reduction = state.player && state.player.hasSweetChiliSauce ? 5 : 0;
+    return Math.max(1, base - reduction);
   }
 
   function refreshStartButton() {
@@ -3023,6 +3159,7 @@ const WEAPON_CODEX_TEXT = {
       ...(raw.settings || {}),
       keys: { ...base.settings.keys, ...((raw.settings && raw.settings.keys) || {}) }
     };
+    if (profile.settings.background === 'grass') profile.settings.background = 'abyss';
     if (!BACKGROUND_OPTIONS.some((option) => option.id === profile.settings.background)) {
       profile.settings.background = 'none';
     }
@@ -5594,6 +5731,8 @@ const WEAPON_CODEX_TEXT = {
     state.enemyProjectiles = [];
     state.dinnerHazards = [];
     state.burns = [];
+    state.porcelainDisc = null;
+    state.pineappleSlices = [];
     state.frameId = 0;
     state.traps = [];
     state.mines = [];
@@ -5701,6 +5840,8 @@ const WEAPON_CODEX_TEXT = {
     state.enemyProjectiles = [];
     state.dinnerHazards = [];
     state.burns = [];
+    state.porcelainDisc = null;
+    state.pineappleSlices = [];
     state.frameId = 0;
     state.traps = [];
     state.mines = [];
@@ -6216,6 +6357,21 @@ const WEAPON_CODEX_TEXT = {
       staminaFullAnnounced: false,
       staminaEmptyAnnounced: false,
       lowHpDanmakuAnnounced: false,
+      hasPorcelainDisc: hasRelic('porcelainDisc'),
+      hasOddSoup: hasRelic('oddSoup'),
+      oddSoupTimer: 2,
+      hasPineappleSlice: hasRelic('pineappleSlice'),
+      hasHeartburnLiquor: hasRelic('heartburnLiquor'),
+      heartburnLiquorTimer: 1,
+      hasFishboneKnife: hasRelic('fishboneKnife'),
+      fishboneKnifeTimer: 2,
+      burnImmune: hasRelic('coldBaby'),
+      hasBrokenEncounter: hasRelic('brokenEncounter'),
+      hasSweetChiliSauce: hasRelic('sweetChiliSauce'),
+      hasMagicCake: hasRelic('magicCake'),
+      hasGrotesqueCell: hasRelic('grotesqueCell'),
+      grotesqueCellReady: true,
+      hasGuestInvite: hasRelic('guestInvite'),
       isMoving: false,
       contactFlat,
       damageCap,
@@ -6422,10 +6578,17 @@ const WEAPON_CODEX_TEXT = {
     };
   }
 
+  function syncMagicCakeRadius() {
+    const player = state.player;
+    if (!player || !player.hasMagicCake) return;
+    player.r = player.hp > 0 && player.hp < player.maxHp * 0.5
+      ? PLAYER.radius * 0.5
+      : PLAYER.radius;
+  }
+
   function updatePlayer(dt) {
     const player = state.player;
     if (!player) return;
-
     let moveX = state.input.movementLock
       ? 0
       : (state.input.right ? 1 : 0) - (state.input.left ? 1 : 0);
@@ -6507,6 +6670,8 @@ const WEAPON_CODEX_TEXT = {
       * (1 + player.necroSpeedBonus)
       * (player.waterShurikenSpeedTimer > 0 ? 2 : 1)
       * (player.vineRockTimer > 0 && !running ? 1.5 : 1)
+      * (player.hasHeartburnLiquor ? 1.25 : 1)
+      * (player.hasMagicCake && player.hp < player.maxHp * 0.5 ? 1.12 : 1)
       * (frostChargeSpeed ? 1.2 : 1);
 
     player.currentMoveSpeed = moving ? speed * moveIntensity : 0;
@@ -6598,6 +6763,11 @@ const WEAPON_CODEX_TEXT = {
         damagePlayer(1, 'poison');
       }
     }
+
+    syncMagicCakeRadius();
+    if (player.hasGrotesqueCell && player.hp >= player.maxHp - 0.001) {
+      player.grotesqueCellReady = true;
+    }
   }
 
   function updateRelicEffects(dt) {
@@ -6608,6 +6778,60 @@ const WEAPON_CODEX_TEXT = {
     player.soulWoodArmorTimer = Math.max(0, player.soulWoodArmorTimer - dt);
     player.darkSpearBuffTimer = Math.max(0, player.darkSpearBuffTimer - dt);
     player.mutationCellBuffTimer = Math.max(0, player.mutationCellBuffTimer - dt);
+
+    if (player.hasOddSoup) {
+      player.oddSoupTimer -= dt;
+      if (player.oddSoupTimer <= 0) {
+        player.oddSoupTimer += 1;
+        const candidates = [];
+        forEachPlayerCreation((kind, ref) => {
+          if (ref === player || !Number.isFinite(ref.maxHp) || ref.hp >= ref.maxHp - 0.001) return;
+          if (dist2(player.x, player.y, ref.x, ref.y) > 25) return;
+          candidates.push(ref);
+        });
+        if (candidates.length > 0) {
+          const ally = candidates[Math.floor(Math.random() * candidates.length)];
+          ally.hp = Math.min(ally.maxHp, ally.hp + 1);
+          addDamageNumber(ally.x, ally.y - 0.5, '+1', '#9ff0b0');
+          addEffect({
+            kind: 'chicken',
+            x: ally.x,
+            y: ally.y - 0.2,
+            life: 0.5,
+            maxLife: 0.5
+          });
+        }
+      }
+    }
+
+    if (player.hasFishboneKnife) {
+      player.fishboneKnifeTimer -= dt;
+      if (player.fishboneKnifeTimer <= 0) {
+        player.fishboneKnifeTimer += 2;
+        const target = nearestEnemy(player.x, player.y, 2.5);
+        if (target) {
+          damageEnemy(target, 20, 'physical', false, 'fishboneKnife', { spike: true });
+          if (!target.dead) applyEnemyStun(target, 0.6);
+          addEffect({
+            kind: 'ring',
+            x: target.x,
+            y: target.y,
+            r: 0.65,
+            life: 0.22,
+            maxLife: 0.22,
+            color: '#f4ead8'
+          });
+        }
+      }
+    }
+
+    if (player.hasHeartburnLiquor && state.time >= 300) {
+      player.heartburnLiquorTimer -= dt;
+      if (player.heartburnLiquorTimer <= 0) {
+        player.heartburnLiquorTimer += 1;
+        if (Math.random() < 0.05) applyBurn('player', player);
+      }
+    }
 
     if (player.hasAcceptanceTest) {
       player.acceptanceTimer -= dt;
@@ -7021,6 +7245,54 @@ const WEAPON_CODEX_TEXT = {
     return true;
   }
 
+  function handlePlayerHpLoss() {
+    const player = state.player;
+    if (!player || player.hp <= 0) return;
+
+    if (player.hasBrokenEncounter && Math.random() < 0.2) {
+      state.progress.inventory.push('aftertaste');
+      state.damageTaken += 1;
+      player.hp = Math.max(0, player.hp - 1);
+      addLootText(player.x, player.y, '回味 +1');
+      addDamageNumber(player.x, player.y - 0.9, '-1', '#ff8398');
+    }
+
+    if (
+      player.hasGrotesqueCell &&
+      player.grotesqueCellReady &&
+      player.hp > 0 &&
+      player.hp < player.maxHp * 0.5
+    ) {
+      player.grotesqueCellReady = false;
+      const oldX = player.x;
+      const oldY = player.y;
+      player.x = 1 + Math.random() * (WORLD.w - 2);
+      player.y = 1 + Math.random() * (WORLD.h - 2);
+      player.invuln = Math.max(player.invuln, 0.5);
+      addEffect({
+        kind: 'ring',
+        x: oldX,
+        y: oldY,
+        r: 0.8,
+        life: 0.3,
+        maxLife: 0.3,
+        color: '#c9a7ff'
+      });
+      addEffect({
+        kind: 'ring',
+        x: player.x,
+        y: player.y,
+        r: 0.9,
+        life: 0.35,
+        maxLife: 0.35,
+        color: '#d9c8ff'
+      });
+      addDamageNumber(player.x, player.y - 0.8, '怪诞细胞', '#d9c8ff');
+    }
+
+    syncMagicCakeRadius();
+  }
+
   function damagePlayer(amount, kind, isTrue = false, ignoreIframe = false) {
     const player = state.player;
     if (!player || state.mode !== 'playing' || player.hp <= 0) return false;
@@ -7173,6 +7445,8 @@ const WEAPON_CODEX_TEXT = {
       player.invuln = Math.max(player.invuln, 3);
       if (cheat.level >= 3) player.cheatSpeedTimer = 3;
     }
+
+    handlePlayerHpLoss();
 
     if (player.hp <= 0) {
       player.hp = 0;
@@ -8133,6 +8407,7 @@ const WEAPON_CODEX_TEXT = {
         weapon.heatFullTimer = 0.5;
         player.hp -= 1;
         addDamageNumber(player.x, player.y - 0.65, '1', '#ffb06b');
+        handlePlayerHpLoss();
         if (player.hp <= 0) {
           player.hp = 0;
           endRun(false);
@@ -8487,6 +8762,7 @@ const WEAPON_CODEX_TEXT = {
     if (rod.hp <= 0) {
       rod.hp = 0;
       rod.dead = true;
+      notifyPlayerCreationDeath(rod.x, rod.y);
     }
   }
 
@@ -8507,7 +8783,7 @@ const WEAPON_CODEX_TEXT = {
     for (let i = 0; i < 6; i += 1) {
       fireIceBurst(weapon, (i / 6) * Math.PI * 2);
     }
-    weapon.timer = weapon.level >= 1 ? 1.2 : 1.5;
+    weapon.timer = weapon.level >= 1 ? 1.3 : 1.5;
   }
 
   function startIceBurstVolley(weapon) {
@@ -8550,7 +8826,7 @@ const WEAPON_CODEX_TEXT = {
       if (distance > radius) continue;
       const damage = maxDamage - (maxDamage - minDamage) * (distance / radius);
       damageEnemy(enemy, damage, 'ice', false, 'iceBurst', { explosion: true });
-      applyEnemySlow(enemy, 0.75, 2);
+      applyEnemySlow(enemy, 0.85, 2);
     }
     addEffect({
       kind: 'ring',
@@ -9322,6 +9598,7 @@ const WEAPON_CODEX_TEXT = {
     if (weapon.level < 2 || weapon.activeCooldown > 0 || weapon.bloodBuffTimer > 0) return;
     const player = state.player;
     player.hp -= 10;
+    handlePlayerHpLoss();
     if (player.hp <= 0) {
       player.hp = 0;
       endRun(false);
@@ -9650,6 +9927,7 @@ const WEAPON_CODEX_TEXT = {
       addDamageNumber(player.x, player.y - 0.75, '骰子 3', '#ffe66d');
       player.hp -= 2;
       state.damageTaken += 1;
+      handlePlayerHpLoss();
       if (player.hp <= 0) {
         player.hp = 0;
         endRun(false);
@@ -9809,6 +10087,7 @@ const WEAPON_CODEX_TEXT = {
     if (launcher.hp <= 0) {
       launcher.hp = 0;
       launcher.dead = true;
+      notifyPlayerCreationDeath(launcher.x, launcher.y);
       addDamageNumber(launcher.x, launcher.y - 0.5, '损坏', '#ff8398');
     }
   }
@@ -9969,6 +10248,7 @@ const WEAPON_CODEX_TEXT = {
     if (guard.hp <= 0) {
       guard.hp = 0;
       guard.dead = true;
+      notifyPlayerCreationDeath(guard.x, guard.y);
       state.undeadGuard = null;
       notifyUnitDeath(guard.x, guard.y);
     }
@@ -10135,8 +10415,8 @@ const WEAPON_CODEX_TEXT = {
       y: target.y,
       targetId: target.id,
       r: 3,
-      damageMax: weapon.level >= 3 ? 66 : 56,
-      damageMin: weapon.level >= 3 ? 33 : 28,
+      damageMax: weapon.level >= 3 ? 60 : 50,
+      damageMin: weapon.level >= 3 ? 30 : 25,
       timer: 1,
       pull,
       dead: false
@@ -10329,6 +10609,7 @@ const WEAPON_CODEX_TEXT = {
     player.hp -= 5;
     state.damageTaken += 5;
     addDamageNumber(player.x, player.y - 0.7, '自伤 5', '#ff8398');
+    handlePlayerHpLoss();
     if (player.hp <= 0) {
       player.hp = 0;
       endRun(false);
@@ -10784,6 +11065,7 @@ const WEAPON_CODEX_TEXT = {
       player.hp -= 1;
       state.damageTaken += 1;
       addDamageNumber(player.x, player.y - 0.65, '-1', '#ffb45e');
+      handlePlayerHpLoss();
       if (player.hp <= 0) {
         player.hp = 0;
         endRun(false);
@@ -11408,6 +11690,7 @@ const WEAPON_CODEX_TEXT = {
     player.hp -= amount;
     state.damageTaken += amount;
     addDamageNumber(player.x, player.y - 0.65, `-${formatNumber(amount)} ${label}`, '#ff9aa8');
+    handlePlayerHpLoss();
     if (player.hp <= 0) {
       if (tryUndertakerTombstoneRevive()) return;
       player.hp = 0;
@@ -11508,7 +11791,7 @@ const WEAPON_CODEX_TEXT = {
           y: chimera.y,
           vx: Math.cos(angle) * 12,
           vy: Math.sin(angle) * 12,
-          life: 0.5,
+          life: 0.6,
           r: 0.1,
           damage,
           pierce: 8,
@@ -11566,8 +11849,8 @@ const WEAPON_CODEX_TEXT = {
       x: player.x + Math.cos(angle) * 0.5,
       y: player.y + Math.sin(angle) * 0.5,
       r: 0.3,
-      hp: weapon.level >= 1 ? 32 : 25,
-      maxHp: weapon.level >= 1 ? 32 : 25,
+      hp: weapon.level >= 1 ? 25 : 20,
+      maxHp: weapon.level >= 1 ? 25 : 20,
       level: weapon.level,
       attackTimer: 0.4,
       following: false,
@@ -11585,6 +11868,7 @@ const WEAPON_CODEX_TEXT = {
     chimera.hitFlash = 0.08;
     if (chimera.hp > 0) return;
     chimera.dead = true;
+    notifyPlayerCreationDeath(chimera.x, chimera.y);
     const player = state.player;
     if (player) {
       player.maxHp += 5;
@@ -12155,6 +12439,7 @@ const WEAPON_CODEX_TEXT = {
   function explodeBomb(bomb) {
     if (!bomb || bomb.dead) return;
     bomb.dead = true;
+    notifyPlayerCreationDeath(bomb.x, bomb.y);
     if (window.GameAudio) GameAudio.explosion('musicBomb');
     for (const enemy of state.enemies) {
       if (enemy.dead) continue;
@@ -12277,6 +12562,7 @@ const WEAPON_CODEX_TEXT = {
     damagePlayer(amount * 0.5, 'clone');
     if (clone.hp <= 0) {
       clone.dead = true;
+      notifyPlayerCreationDeath(clone.x, clone.y);
       notifyUnitDeath(clone.x, clone.y);
     }
   }
@@ -12291,7 +12577,10 @@ const WEAPON_CODEX_TEXT = {
       }
       if (clone.expires !== undefined) {
         clone.expires -= dt;
-        if (clone.expires <= 0) clone.dead = true;
+        if (clone.expires <= 0) {
+          clone.dead = true;
+          notifyPlayerCreationDeath(clone.x, clone.y);
+        }
       }
     }
     state.clones = state.clones.filter((clone) => !clone.dead);
@@ -12313,40 +12602,43 @@ const WEAPON_CODEX_TEXT = {
     }
   }
 
+  function forEachPlayerCreation(callback) {
+    for (const clone of state.clones) {
+      if (!clone.dead) callback('clone', clone);
+    }
+    for (const bomb of state.bombs) {
+      if (!bomb.dead) callback('bomb', bomb);
+    }
+    for (const launcher of state.launchers) {
+      if (!launcher.dead) callback('launcher', launcher);
+    }
+    for (const rod of state.rods) {
+      if (!rod.dead) callback('rod', rod);
+    }
+    const guard = state.undeadGuard;
+    if (guard && !guard.dead) callback('undead', guard);
+    for (const chimera of state.chimeras) {
+      if (!chimera.dead) callback('chimera', chimera);
+    }
+    if (state.porcelainDisc && !state.porcelainDisc.dead) {
+      callback('porcelainDisc', state.porcelainDisc);
+    }
+  }
+
   function forEachPlayerSideUnitInRadius(x, y, radius, callback) {
     const player = state.player;
     if (player && player.hp > 0 && dist2(x, y, player.x, player.y) <= (radius + player.r) ** 2) {
       callback('player', player);
     }
-    for (const clone of state.clones) {
-      if (clone.dead) continue;
-      if (dist2(x, y, clone.x, clone.y) <= (radius + clone.r) ** 2) callback('clone', clone);
-    }
-    for (const bomb of state.bombs) {
-      if (bomb.dead) continue;
-      if (dist2(x, y, bomb.x, bomb.y) <= (radius + bomb.r) ** 2) callback('bomb', bomb);
-    }
-    for (const launcher of state.launchers) {
-      if (launcher.dead) continue;
-      if (dist2(x, y, launcher.x, launcher.y) <= (radius + launcher.r) ** 2) callback('launcher', launcher);
-    }
-    for (const rod of state.rods) {
-      if (rod.dead) continue;
-      if (dist2(x, y, rod.x, rod.y) <= (radius + rod.r) ** 2) callback('rod', rod);
-    }
-    const guard = state.undeadGuard;
-    if (guard && !guard.dead && dist2(x, y, guard.x, guard.y) <= (radius + guard.r) ** 2) {
-      callback('undead', guard);
-    }
-    for (const chimera of state.chimeras) {
-      if (chimera.dead) continue;
-      if (dist2(x, y, chimera.x, chimera.y) <= (radius + chimera.r) ** 2) callback('chimera', chimera);
-    }
+    forEachPlayerCreation((kind, ref) => {
+      if (dist2(x, y, ref.x, ref.y) <= (radius + ref.r) ** 2) callback(kind, ref);
+    });
   }
 
   function damagePlayerSideUnit(kind, ref, amount, damageKind = 'explosion') {
     if (!ref || ref.dead) return false;
     if (kind === 'player') return damagePlayer(amount, damageKind);
+    if (kind === 'porcelainDisc') return true;
     if (kind === 'clone') {
       damageClone(ref, amount);
       return true;
@@ -12380,8 +12672,85 @@ const WEAPON_CODEX_TEXT = {
     });
   }
 
+  function notifyPlayerCreationDeath(x, y) {
+    const player = state.player;
+    if (!player || !player.hasPineappleSlice) return;
+    state.pineappleSlices.push({
+      id: nextEntityId++,
+      x,
+      y,
+      r: 0.3,
+      life: 5,
+      maxLife: 5,
+      phase: Math.random() * Math.PI * 2,
+      dead: false
+    });
+    if (state.pineappleSlices.length > 100) {
+      state.pineappleSlices.splice(0, state.pineappleSlices.length - 100);
+    }
+  }
+
+  function updatePorcelainDisc(dt) {
+    const player = state.player;
+    if (!player || !player.hasPorcelainDisc) {
+      state.porcelainDisc = null;
+      return;
+    }
+    if (!state.porcelainDisc) {
+      state.porcelainDisc = {
+        id: nextEntityId++,
+        x: player.x + 2.5,
+        y: player.y,
+        r: 0.4,
+        hp: Infinity,
+        maxHp: Infinity,
+        angle: 0,
+        dead: false
+      };
+    }
+    const disc = state.porcelainDisc;
+    if (disc.dead) return;
+    disc.angle = (disc.angle + dt * 0.7) % (Math.PI * 2);
+    disc.x = clamp(player.x + Math.cos(disc.angle) * 2.5, disc.r, WORLD.w - disc.r);
+    disc.y = clamp(player.y + Math.sin(disc.angle) * 2.5, disc.r, WORLD.h - disc.r);
+  }
+
+  function updatePineappleSlices(dt) {
+    const player = state.player;
+    for (const slice of state.pineappleSlices) {
+      if (slice.dead) continue;
+      slice.life -= dt;
+      if (slice.life <= 0) {
+        slice.dead = true;
+        continue;
+      }
+      if (!player || player.hp <= 0) continue;
+      if (dist2(player.x, player.y, slice.x, slice.y) > (slice.r + player.r) ** 2) continue;
+      const healed = Math.min(2, player.maxHp - player.hp);
+      player.hp = Math.min(player.maxHp, player.hp + 2);
+      slice.dead = true;
+      addDamageNumber(
+        player.x,
+        player.y - 0.75,
+        healed > 0 ? `菠萝片 +${formatNumber(healed)}` : '菠萝片 · 满血',
+        '#ffe08a'
+      );
+      addEffect({
+        kind: 'ring',
+        x: slice.x,
+        y: slice.y,
+        r: 0.5,
+        life: 0.25,
+        maxLife: 0.25,
+        color: '#ffe08a'
+      });
+    }
+    state.pineappleSlices = state.pineappleSlices.filter((slice) => !slice.dead);
+  }
+
   function applyBurn(kind, ref) {
     if (!ref || ref.dead) return;
+    if (kind === 'player' && ref.burnImmune) return;
     if (kind === 'player' && !tryPlayerDebuff()) return;
     const existing = state.burns.find((burn) => burn.kind === kind && burn.ref === ref);
     if (existing) {
@@ -12589,10 +12958,15 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function unlockedEnemyTypes() {
+    if (state.player && state.player.hasGuestInvite) return ALL_NORMAL_ENEMY_IDS;
     const level = getLevelConfig();
     return level.normals
       .filter((entry) => state.time >= entry.time)
       .map((entry) => entry.id);
+  }
+
+  function randomGuestInviteEnemyType() {
+    return ALL_NORMAL_ENEMY_IDS[Math.floor(Math.random() * ALL_NORMAL_ENEMY_IDS.length)];
   }
 
   function randomSpawnPoint() {
@@ -12682,6 +13056,7 @@ const WEAPON_CODEX_TEXT = {
       lastDamageIsTrue: false,
       lastDamageWasDot: false,
       lastHitWasFullHpLethal: false,
+      lastHitWasAboveHalfHpLethal: false,
       totalDamageTaken: 0,
       everDamaged: false,
       hasThrownProjectile: false,
@@ -12784,6 +13159,7 @@ const WEAPON_CODEX_TEXT = {
       plateThrown: false,
       flameTriggered: false,
       brokenBottle: false,
+      healedByOtherDramaPot: false,
       healAllyTimer: type.healer ? type.healer.interval : 0,
       healAllyInterval: type.healer ? type.healer.interval : 0,
       healAllyRange: type.healer ? type.healer.range : 0,
@@ -13010,8 +13386,9 @@ const WEAPON_CODEX_TEXT = {
     if (state.spawnTimer > 0) return;
 
     if (state.initialBurst) {
-      spawnEnemy(level.initialType);
-      spawnEnemy(level.initialType);
+      const guest = state.player && state.player.hasGuestInvite;
+      spawnEnemy(guest ? randomGuestInviteEnemyType() : level.initialType);
+      spawnEnemy(guest ? randomGuestInviteEnemyType() : level.initialType);
       state.initialBurst = false;
     } else {
       const types = unlockedEnemyTypes();
@@ -13023,7 +13400,7 @@ const WEAPON_CODEX_TEXT = {
     }
 
     const progress = clamp(state.time / LEVEL.bossTime, 0, 1);
-    const intervalMultiplier = state.player && state.player.hasCalmNightLight ? 1.06 : 1;
+    const intervalMultiplier = state.player && state.player.hasCalmNightLight ? 1.08 : 1;
     state.spawnTimer = lerp(
       LEVEL.spawnIntervalStart,
       LEVEL.spawnIntervalEnd,
@@ -13760,6 +14137,7 @@ const WEAPON_CODEX_TEXT = {
           if (candidates.length > 0) {
             const ally = candidates[Math.floor(Math.random() * candidates.length)];
             ally.hp = Math.min(ally.maxHp, ally.hp + enemy.healAlly);
+            if (ally.type === 'dramaPot') ally.healedByOtherDramaPot = true;
             addDamageNumber(ally.x, ally.y - 0.5, `+${formatNumber(enemy.healAlly)}`, '#8ff0a4');
             addEffect({
               kind: 'chicken',
@@ -13949,6 +14327,24 @@ const WEAPON_CODEX_TEXT = {
       ) {
         projectile.dead = true;
         continue;
+      }
+
+      const disc = state.porcelainDisc;
+      if (disc && !disc.dead) {
+        const discDistance = disc.r + projectile.r;
+        if (dist2(projectile.x, projectile.y, disc.x, disc.y) <= discDistance * discDistance) {
+          projectile.dead = true;
+          addEffect({
+            kind: 'ring',
+            x: disc.x,
+            y: disc.y,
+            r: 0.6,
+            life: 0.18,
+            maxLife: 0.18,
+            color: '#d9f3ff'
+          });
+          continue;
+        }
       }
 
       if (projectile.damage > 0) {
@@ -14298,6 +14694,9 @@ const WEAPON_CODEX_TEXT = {
     enemy.lastDamageIsTrue = Boolean(isTrue);
     enemy.lastDamageWasDot = Boolean(options.dot);
     enemy.lastHitWasFullHpLethal = hpBefore >= enemy.maxHp - 0.001 && damage >= hpBefore;
+    enemy.lastHitWasAboveHalfHpLethal = hpBefore > enemy.maxHp * 0.5
+      && damage >= hpBefore
+      && !options.dot;
     enemy.totalDamageTaken = (enemy.totalDamageTaken || 0) + damage;
     enemy.everDamaged = true;
     state.damageDealt += recordedDamage;
@@ -14692,7 +15091,9 @@ const WEAPON_CODEX_TEXT = {
         ? 'karmaFruit'
         : state.levelId === 3
           ? 'regenDish'
-          : null;
+          : state.levelId === 4
+            ? 'guestInvite'
+            : null;
     if (reward) unlockRelic(reward);
   }
 
@@ -15509,6 +15910,8 @@ const WEAPON_CODEX_TEXT = {
     state.frameId += 1;
 
     updatePlayer(dt);
+    updatePorcelainDisc(dt);
+    updatePineappleSlices(dt);
     updateRuins(dt);
     updateProficiencyTimer(dt);
     updateRelicEffects(dt);
@@ -16345,9 +16748,9 @@ const WEAPON_CODEX_TEXT = {
 
     const backgroundFills = {
       none: '#070b14',
-      desert: '#2a1c18',
+      desert: '#2a2118',
       industrial: '#8f969d',
-      grass: '#10291f'
+      abyss: '#2a0409'
     };
     ctx.fillStyle = backgroundFills[state.settings.background] || backgroundFills.none;
     ctx.fillRect(0, 0, width, height);
@@ -16384,7 +16787,9 @@ const WEAPON_CODEX_TEXT = {
     drawBalloons(ctx);
     drawBombs(ctx);
     drawCart(ctx);
+    drawPineappleSlices(ctx);
     drawEnemies(ctx);
+    drawPorcelainDisc(ctx);
     drawBulletScreenTargetMarker(ctx);
     drawForestRoots(ctx);
     drawScavengerMonkeys(ctx);
@@ -16451,6 +16856,262 @@ const WEAPON_CODEX_TEXT = {
     return value - Math.floor(value);
   }
 
+  let abyssRenderCache = null;
+
+  function polarPoint(angle, radius) {
+    return {
+      x: Math.cos(angle) * radius,
+      y: Math.sin(angle) * radius
+    };
+  }
+
+  function buildAbyssRenderCache() {
+    const cache = {
+      rings: [],
+      veins: new Path2D(),
+      pores: new Path2D(),
+      folds: new Path2D()
+    };
+
+    for (let ringIndex = 0; ringIndex < ABYSS_RINGS.length; ringIndex += 1) {
+      const ring = ABYSS_RINGS[ringIndex];
+      const inner = ring.radius - ring.band / 2;
+      const outer = ring.radius + ring.band / 2;
+      const gum = new Path2D();
+      gum.arc(0, 0, outer, 0, Math.PI * 2);
+      gum.arc(0, 0, inner, 0, Math.PI * 2, true);
+
+      const grooves = new Path2D();
+      const grooveCount = 40 + ringIndex * 8;
+      for (let index = 0; index < grooveCount; index += 1) {
+        const hash = backgroundHash(index * 2.17 + ringIndex * 19, ringIndex * 13 + 4.2);
+        const angle = (index / grooveCount) * Math.PI * 2 + (hash - 0.5) * 0.04;
+        const start = polarPoint(angle, inner + ring.band * 0.12);
+        const middle = polarPoint(angle + 0.016, ring.radius + ring.band * 0.08);
+        const end = polarPoint(angle + 0.01, outer - ring.band * 0.12);
+        grooves.moveTo(start.x, start.y);
+        grooves.quadraticCurveTo(middle.x, middle.y, end.x, end.y);
+      }
+
+      const teeth = new Path2D();
+      const fangs = new Path2D();
+      for (let index = 0; index < ring.teeth; index += 1) {
+        const lengthHash = backgroundHash(index * 1.71 + ringIndex * 31, ringIndex * 17 + 2.4);
+        const widthHash = backgroundHash(index * 0.83 + 7, ringIndex * 23 + 5.1);
+        const leanHash = backgroundHash(index * 2.41 + 3, ringIndex * 29 + 8.7);
+        const angleHash = backgroundHash(index * 1.27 + 11, ringIndex * 37 + 6.3);
+        const isFang = index % 7 === 3;
+        const angle = (index / ring.teeth) * Math.PI * 2
+          + (angleHash - 0.5) * (Math.PI * 2 / ring.teeth) * 0.34;
+        const width = ring.band * (0.29 + widthHash * 0.15);
+        const length = (ring.toothMin + lengthHash * (ring.toothMax - ring.toothMin))
+          * (isFang ? 1.35 : 1);
+        const halfAngle = (width * 0.5) / inner;
+        const lean = (leanHash - 0.5) * 0.028;
+        const baseLeft = polarPoint(angle - halfAngle, inner + 0.02);
+        const baseRight = polarPoint(angle + halfAngle, inner + 0.02);
+        const tip = polarPoint(angle + lean, inner - length);
+        const controlLeft = polarPoint(
+          angle - halfAngle * 0.15 + lean * 0.45,
+          inner - length * 0.56
+        );
+        const controlRight = polarPoint(
+          angle + halfAngle * 0.15 + lean * 0.45,
+          inner - length * 0.56
+        );
+        const path = isFang ? fangs : teeth;
+        path.moveTo(baseLeft.x, baseLeft.y);
+        path.quadraticCurveTo(controlLeft.x, controlLeft.y, tip.x, tip.y);
+        path.quadraticCurveTo(controlRight.x, controlRight.y, baseRight.x, baseRight.y);
+        path.closePath();
+      }
+
+      cache.rings.push({ gum, grooves, teeth, fangs });
+    }
+
+    for (let index = 0; index < 24; index += 1) {
+      const angleHash = backgroundHash(index * 3.7 + 2, 12.4);
+      const bendHash = backgroundHash(index * 1.9 + 8, 21.7);
+      const endHash = backgroundHash(index * 2.8 + 5, 31.2);
+      const angle = (index / 24) * Math.PI * 2 + (angleHash - 0.5) * 0.34;
+      const startRadius = 1.6 + angleHash * 2.2;
+      const endRadius = 24 + endHash * 9;
+      const start = polarPoint(angle, startRadius);
+      const control = polarPoint(
+        angle + (bendHash - 0.5) * 0.24,
+        (startRadius + endRadius) * 0.5
+      );
+      const end = polarPoint(angle + (bendHash - 0.5) * 0.09, endRadius);
+      cache.veins.moveTo(start.x, start.y);
+      cache.veins.quadraticCurveTo(control.x, control.y, end.x, end.y);
+    }
+
+    for (let index = 0; index < 150; index += 1) {
+      const x = backgroundHash(index * 1.31 + 2, 41.8) * WORLD.w;
+      const y = backgroundHash(index * 2.07 + 7, 52.3) * WORLD.h;
+      const radius = 0.06 + backgroundHash(index * 0.77 + 3, 61.5) * 0.24;
+      const rotation = backgroundHash(index * 1.53 + 6, 71.1) * Math.PI;
+      cache.pores.ellipse(
+        x,
+        y,
+        radius,
+        radius * (0.45 + backgroundHash(index * 2.3 + 9, 83.7) * 0.5),
+        rotation,
+        0,
+        Math.PI * 2
+      );
+    }
+
+    for (let index = 0; index < 14; index += 1) {
+      const angle = (index / 14) * Math.PI * 2;
+      const start = polarPoint(angle, 1.1);
+      const middle = polarPoint(angle + 0.08, 4.4);
+      const end = polarPoint(angle + 0.16, 8.3);
+      cache.folds.moveTo(start.x, start.y);
+      cache.folds.quadraticCurveTo(middle.x, middle.y, end.x, end.y);
+    }
+
+    return cache;
+  }
+
+  function ensureAbyssRenderCache() {
+    if (!abyssRenderCache) abyssRenderCache = buildAbyssRenderCache();
+    return abyssRenderCache;
+  }
+
+  function drawAbyssThroat(ctx, cache) {
+    const throat = ctx.createRadialGradient(0, 0, 0, 0, 0, 9.8);
+    throat.addColorStop(0, '#030001');
+    throat.addColorStop(0.55, '#0d0103');
+    throat.addColorStop(0.82, '#24040a');
+    throat.addColorStop(1, '#3a060e');
+    ctx.fillStyle = throat;
+    ctx.beginPath();
+    ctx.arc(0, 0, 9.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(108, 22, 35, 0.28)';
+    ctx.lineWidth = 0.1;
+    ctx.stroke(cache.folds);
+
+    for (const radius of [2.2, 4.1, 5.9, 7.8]) {
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(88, 13, 25, 0.38)';
+      ctx.lineWidth = 0.085;
+      ctx.stroke();
+    }
+  }
+
+  function drawAbyssRing(ctx, ring, cache, time) {
+    const inner = ring.radius - ring.band / 2;
+    const outer = ring.radius + ring.band / 2;
+    const rotation = ring.direction * time * ring.speed + ring.phase;
+
+    ctx.save();
+    ctx.rotate(rotation);
+
+    ctx.strokeStyle = 'rgba(12, 0, 2, 0.6)';
+    ctx.lineWidth = 0.16;
+    ctx.stroke(cache.gum);
+
+    const gumGradient = ctx.createRadialGradient(0, 0, inner, 0, 0, outer);
+    gumGradient.addColorStop(0, '#2c040a');
+    gumGradient.addColorStop(0.35, '#5d0b15');
+    gumGradient.addColorStop(0.7, '#8a1422');
+    gumGradient.addColorStop(1, '#39050c');
+    ctx.fillStyle = gumGradient;
+    ctx.fill(cache.gum, 'evenodd');
+    ctx.strokeStyle = 'rgba(42, 2, 8, 0.8)';
+    ctx.lineWidth = 0.055;
+    ctx.stroke(cache.gum);
+
+    ctx.strokeStyle = 'rgba(35, 0, 6, 0.5)';
+    ctx.lineWidth = 0.045;
+    ctx.stroke(cache.grooves);
+
+    ctx.beginPath();
+    ctx.arc(0, 0, inner, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(206, 72, 82, 0.28)';
+    ctx.lineWidth = 0.06;
+    ctx.stroke();
+
+    const toothReach = ring.toothMax * 1.35 + 0.3;
+    const toothGradient = ctx.createRadialGradient(
+      0,
+      0,
+      Math.max(0, inner - toothReach),
+      0,
+      0,
+      inner
+    );
+    toothGradient.addColorStop(0, '#fff7e9');
+    toothGradient.addColorStop(0.62, '#e6cfad');
+    toothGradient.addColorStop(1, '#b58a6d');
+    ctx.fillStyle = toothGradient;
+    ctx.fill(cache.teeth);
+
+    const fangGradient = ctx.createRadialGradient(
+      0,
+      0,
+      Math.max(0, inner - toothReach),
+      0,
+      0,
+      inner
+    );
+    fangGradient.addColorStop(0, '#fffdf4');
+    fangGradient.addColorStop(0.7, '#f0dfc4');
+    fangGradient.addColorStop(1, '#c39c7c');
+    ctx.fillStyle = fangGradient;
+    ctx.fill(cache.fangs);
+    ctx.strokeStyle = 'rgba(45, 3, 9, 0.7)';
+    ctx.lineWidth = 0.04;
+    ctx.stroke(cache.fangs);
+
+    ctx.restore();
+  }
+
+  function drawAbyssBackground(ctx) {
+    const cache = ensureAbyssRenderCache();
+    const centerX = WORLD.w / 2;
+    const centerY = WORLD.h / 2;
+    const time = performance.now() / 1000;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, WORLD.w, WORLD.h);
+    ctx.clip();
+
+    const flesh = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, 36);
+    flesh.addColorStop(0, '#080002');
+    flesh.addColorStop(0.24, '#2b040a');
+    flesh.addColorStop(0.56, '#5c0b16');
+    flesh.addColorStop(0.8, '#74101d');
+    flesh.addColorStop(1, '#2a0409');
+    ctx.fillStyle = flesh;
+    ctx.fillRect(0, 0, WORLD.w, WORLD.h);
+
+    ctx.strokeStyle = 'rgba(25, 0, 5, 0.4)';
+    ctx.lineWidth = 0.18;
+    ctx.stroke(cache.veins);
+    ctx.strokeStyle = 'rgba(255, 115, 125, 0.045)';
+    ctx.lineWidth = 0.055;
+    ctx.stroke(cache.veins);
+
+    ctx.fillStyle = 'rgba(107, 14, 28, 0.18)';
+    ctx.fill(cache.pores);
+
+    ctx.save();
+    ctx.translate(centerX, centerY);
+    drawAbyssThroat(ctx, cache);
+    for (let index = ABYSS_RINGS.length - 1; index >= 0; index -= 1) {
+      drawAbyssRing(ctx, ABYSS_RINGS[index], cache.rings[index], time);
+    }
+    ctx.restore();
+
+    ctx.restore();
+  }
+
   function drawGrid(ctx) {
     const viewScale = getViewScale();
     const viewWidth = ui.width / viewScale;
@@ -16462,74 +17123,62 @@ const WEAPON_CODEX_TEXT = {
     const background = state.settings.background;
 
     if (background === 'desert') {
-      ctx.strokeStyle = 'rgba(164, 96, 64, 0.12)';
+      const flowStep = Math.floor(
+        (performance.now() / 1000) / DESERT_FLOW.stepInterval
+      );
+      const flowY = (flowStep % 2) * DESERT_FLOW.amplitude;
+
+      const strataLeft = Math.max(
+        0,
+        Math.floor(left / DESERT_FLOW.strataSample) * DESERT_FLOW.strataSample
+      );
+      const strataTop = Math.max(
+        0,
+        Math.floor((top - flowY) / DESERT_FLOW.strataSpacing) * DESERT_FLOW.strataSpacing + flowY
+      );
+      ctx.strokeStyle = 'rgba(201, 151, 84, 0.2)';
       ctx.lineWidth = 0.14;
-      for (let y = top; y <= bottom; y += 4.2) {
+      for (let y = strataTop; y <= bottom; y += DESERT_FLOW.strataSpacing) {
         ctx.beginPath();
-        ctx.moveTo(left, y);
-        for (let x = left; x <= right; x += 2.2) {
-          ctx.lineTo(x, y + Math.sin(x * 0.35 + y * 0.6) * 0.32);
+        ctx.moveTo(strataLeft, y);
+        for (let x = strataLeft; x <= right; x += DESERT_FLOW.strataSample) {
+          ctx.lineTo(x, y + Math.sin(x * 0.35 + (y - flowY) * 0.6) * 0.32);
         }
         ctx.stroke();
       }
-      for (let x = left; x <= right; x += 2.4) {
-        for (let y = top; y <= bottom; y += 2.4) {
-          const hash = backgroundHash(x, y);
+
+      const dotLeft = Math.max(
+        0,
+        Math.floor(left / DESERT_FLOW.dotSpacing) * DESERT_FLOW.dotSpacing
+      );
+      const dotTop = Math.max(
+        0,
+        Math.floor((top - flowY) / DESERT_FLOW.dotSpacing) * DESERT_FLOW.dotSpacing
+      );
+      const dotBottom = bottom - flowY;
+      for (let x = dotLeft; x <= right; x += DESERT_FLOW.dotSpacing) {
+        for (let baseY = dotTop; baseY <= dotBottom; baseY += DESERT_FLOW.dotSpacing) {
+          const hash = backgroundHash(x, baseY);
           if (hash < 0.62) continue;
-          const offsetX = (backgroundHash(x + 3, y) - 0.5) * 1.2;
-          const offsetY = (backgroundHash(x, y + 7) - 0.5) * 1.2;
+          const offsetX = (backgroundHash(x + 3, baseY) - 0.5) * 1.2;
+          const offsetY = (backgroundHash(x, baseY + 7) - 0.5) * 1.2;
           ctx.beginPath();
-          ctx.arc(x + offsetX, y + offsetY, 0.03 + hash * 0.045, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(122, 74, 52, 0.2)';
+          ctx.arc(
+            x + offsetX,
+            baseY + flowY + offsetY,
+            0.03 + hash * 0.045,
+            0,
+            Math.PI * 2
+          );
+          ctx.fillStyle = 'rgba(157, 109, 56, 0.26)';
           ctx.fill();
         }
       }
       return;
     }
 
-    if (background === 'grass') {
-      ctx.fillStyle = 'rgba(36, 78, 58, 0.26)';
-      for (let x = left; x <= right; x += 3.6) {
-        for (let y = top; y <= bottom; y += 3.6) {
-          const hash = backgroundHash(x + 2, y + 4);
-          if (hash < 0.55) continue;
-          ctx.beginPath();
-          ctx.ellipse(
-            x + (backgroundHash(x + 8, y) - 0.5) * 1.4,
-            y + (backgroundHash(x, y + 6) - 0.5) * 1.4,
-            0.35 + hash * 0.45,
-            0.2 + hash * 0.25,
-            hash * Math.PI,
-            0,
-            Math.PI * 2
-          );
-          ctx.fill();
-        }
-      }
-
-      ctx.strokeStyle = 'rgba(101, 176, 125, 0.25)';
-      ctx.lineWidth = 0.028;
-      for (let x = left; x <= right; x += 2.6) {
-        for (let y = top; y <= bottom; y += 2.6) {
-          const hash = backgroundHash(x, y);
-          if (hash < 0.52) continue;
-          const baseX = x + (backgroundHash(x + 5, y) - 0.5) * 1.2;
-          const baseY = y + (backgroundHash(x, y + 9) - 0.5) * 1.2;
-          for (let blade = 0; blade < 2; blade += 1) {
-            const sway = (backgroundHash(x + blade, y + 2) - 0.5) * 0.16;
-            ctx.beginPath();
-            ctx.moveTo(baseX + blade * 0.06, baseY);
-            ctx.quadraticCurveTo(baseX + sway, baseY - 0.16, baseX + sway * 1.5, baseY - 0.3);
-            ctx.stroke();
-          }
-          if (hash > 0.88) {
-            ctx.fillStyle = 'rgba(139, 255, 210, 0.3)';
-            ctx.beginPath();
-            ctx.arc(baseX + 0.2, baseY - 0.45, 0.035, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      }
+    if (background === 'abyss') {
+      drawAbyssBackground(ctx);
       return;
     }
 
@@ -16584,7 +17233,9 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function drawBoundary(ctx) {
-    ctx.strokeStyle = 'rgba(72, 113, 180, 0.7)';
+    ctx.strokeStyle = state.settings.background === 'abyss'
+      ? 'rgba(219, 158, 137, 0.58)'
+      : 'rgba(72, 113, 180, 0.7)';
     ctx.lineWidth = 0.16;
     ctx.strokeRect(0, 0, WORLD.w, WORLD.h);
   }
@@ -16768,6 +17419,107 @@ const WEAPON_CODEX_TEXT = {
     ctx.strokeStyle = 'rgba(255, 224, 138, 0.7)';
     ctx.stroke();
     ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  function drawPineappleSlices(ctx) {
+    for (const slice of state.pineappleSlices) {
+      if (slice.dead) continue;
+      const alpha = Math.min(1, slice.life / 0.5);
+      const pulse = 1 + Math.sin(performance.now() / 260 + slice.phase) * 0.08;
+      ctx.save();
+      ctx.translate(slice.x, slice.y);
+      ctx.globalAlpha = alpha;
+
+      ctx.beginPath();
+      ctx.arc(0, 0, slice.r + 0.12, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 224, 138, 0.35)';
+      ctx.lineWidth = 0.035;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.scale(pulse, pulse);
+      ctx.beginPath();
+      ctx.arc(0, 0, slice.r, 0, Math.PI * 2);
+      ctx.fillStyle = '#e0a52d';
+      ctx.fill();
+      ctx.strokeStyle = '#ffe08a';
+      ctx.lineWidth = 0.045;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, slice.r * 0.72, 0, Math.PI * 2);
+      ctx.fillStyle = '#f8d75a';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(142, 78, 24, 0.55)';
+      ctx.lineWidth = 0.025;
+      ctx.stroke();
+      for (let index = 0; index < 6; index += 1) {
+        const angle = (index / 6) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(angle) * 0.07, Math.sin(angle) * 0.07);
+        ctx.lineTo(Math.cos(angle) * slice.r * 0.66, Math.sin(angle) * slice.r * 0.66);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#67b84f';
+      for (let index = -1; index <= 1; index += 1) {
+        ctx.beginPath();
+        ctx.moveTo(index * 0.09, -slice.r * 0.78);
+        ctx.lineTo(index * 0.13, -slice.r - 0.17);
+        ctx.lineTo(index * 0.04, -slice.r * 0.9);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+      ctx.restore();
+    }
+  }
+
+  function drawPorcelainDisc(ctx) {
+    const player = state.player;
+    const disc = state.porcelainDisc;
+    if (!player || !disc || disc.dead) return;
+
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.beginPath();
+    ctx.arc(0, 0, 2.5, 0, Math.PI * 2);
+    ctx.setLineDash([0.16, 0.18]);
+    ctx.lineDashOffset = -performance.now() / 900;
+    ctx.strokeStyle = 'rgba(255, 230, 180, 0.16)';
+    ctx.lineWidth = 0.035;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(disc.x, disc.y);
+    ctx.rotate(performance.now() / 900);
+    ctx.beginPath();
+    ctx.arc(0, 0, disc.r, 0, Math.PI * 2);
+    ctx.fillStyle = '#f6f1e4';
+    ctx.fill();
+    ctx.strokeStyle = '#ca5a68';
+    ctx.lineWidth = 0.055;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0, 0, disc.r * 0.78, 0, Math.PI * 2);
+    ctx.fillStyle = '#dceaf0';
+    ctx.fill();
+    ctx.strokeStyle = '#8fb9cf';
+    ctx.lineWidth = 0.03;
+    ctx.stroke();
+    ctx.strokeStyle = '#3f8fb5';
+    ctx.lineWidth = 0.045;
+    ctx.beginPath();
+    ctx.arc(-0.08, -0.03, 0.15, 0.3, Math.PI * 1.1);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(0.12, 0.1, 0.1, Math.PI * 0.85, Math.PI * 1.65);
+    ctx.stroke();
+    ctx.fillStyle = '#ca5a68';
+    ctx.beginPath();
+    ctx.arc(0.17, -0.17, 0.035, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
   }
 
