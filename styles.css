@@ -316,12 +316,63 @@ button {
 }
 
 .weapon-card {
+  position: relative;
   width: 205px;
   padding: 10px 12px 11px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: linear-gradient(180deg, rgba(20, 31, 54, 0.94), rgba(9, 15, 28, 0.94));
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  background: linear-gradient(180deg, rgba(20, 31, 54, 0.75), rgba(9, 15, 28, 0.75));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.weapon-icon {
+  display: block;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.relic-icon {
+  display: block;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.relic-icon-menu {
+  width: 28px;
+  height: 28px;
+}
+
+.relic-icon-option {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 5px rgba(183, 155, 255, 0.16));
+}
+
+.relic-icon-codex {
+  width: 23px;
+  height: 23px;
+}
+
+.relic-icon-shop {
+  width: 24px;
+  height: 24px;
+}
+
+.weapon-icon-hud {
+  position: absolute;
+  right: 9px;
+  bottom: 7px;
+  width: 34px;
+  height: 34px;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 6px rgba(123, 213, 255, 0.22));
+}
+
+.weapon-card .weapon-damage,
+.weapon-card .weapon-proficiency {
+  padding-right: 40px;
 }
 
 .weapon-card.locked {
@@ -396,12 +447,16 @@ button {
   bottom: 26px;
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-end;
-  max-width: 360px;
+  max-width: calc(100vw - 48px);
 }
 
 .relic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
   padding: 7px 10px;
   border: 1px solid rgba(183, 155, 255, 0.22);
   border-radius: 999px;
@@ -409,6 +464,18 @@ button {
   color: #d8c9ff;
   font-size: 11px;
   white-space: nowrap;
+}
+
+.relic-chip::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background-image: var(--relic-icon);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 
 .hud-hint {
@@ -902,8 +969,24 @@ button {
 }
 
 .weapon-choice-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
   font-size: 14px;
   font-weight: 700;
+}
+
+.weapon-choice-name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weapon-icon-option {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 5px rgba(123, 213, 255, 0.16));
 }
 
 .weapon-choice-desc {
@@ -1034,6 +1117,25 @@ button {
 
 .loadout-list strong {
   font-size: 14px;
+}
+
+.loadout-weapon-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.loadout-weapon-head strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weapon-icon-menu {
+  width: 28px;
+  height: 28px;
 }
 
 .loadout-list em {
@@ -1831,6 +1933,24 @@ kbd {
   font-size: 12px;
 }
 
+.shop-item-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.shop-item-title > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weapon-icon-shop {
+  width: 24px;
+  height: 24px;
+}
+
 .shop-item small {
   color: var(--muted);
   font-size: 10px;
@@ -1992,6 +2112,24 @@ kbd {
 .codex-card-head strong {
   color: var(--text);
   font-size: 14px;
+}
+
+.codex-weapon-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.codex-weapon-title strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weapon-icon-codex {
+  width: 23px;
+  height: 23px;
 }
 
 .codex-id {
@@ -2372,6 +2510,18 @@ body {
   opacity: 0.48;
 }
 
+#hud.touch-mode .weapon-icon-hud {
+  right: 6px;
+  bottom: 5px;
+  width: 25px;
+  height: 25px;
+}
+
+#hud.touch-mode .weapon-card .weapon-damage,
+#hud.touch-mode .weapon-card .weapon-proficiency {
+  padding-right: 29px;
+}
+
 #hud.touch-mode .weapon-head {
   align-items: flex-start;
   gap: 4px;
@@ -2607,7 +2757,7 @@ body {
   width: auto;
   max-width: calc(100vw - 24px);
   transform: none;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: flex-end;
   justify-content: flex-end;
   overflow: visible;
@@ -2631,6 +2781,11 @@ body {
   flex: 0 0 auto;
   white-space: normal;
   text-align: center;
+}
+
+#hud.touch-mode .relic-chip::before {
+  width: 13px;
+  height: 13px;
 }
 
 .touch-side-picker {

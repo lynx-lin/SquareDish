@@ -37,7 +37,7 @@
     duration: 600,
     bossTime: 600,
     spawnFirstDelay: 1,
-    spawnIntervalStart: 1.28,
+    spawnIntervalStart: 1.2,
     spawnIntervalEnd: 1.12,
     minSpawnDistance: 13.5,
     maxSpawnDistance: 17
@@ -102,14 +102,14 @@
       name: '食人鱼',
       cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '锁定一定范围内血量最高敌人，持续撕咬并叠加咬痕，造成物理伤害。'
+      desc: '锁定一定范围内血量最高敌人，造成物理伤害，同一目标持续撕咬逐渐提高伤害。'
     },
     {
       id: 'immortalSword',
       name: '永生剑',
       cooldown: 0.4,
       activeUnlockLevel: 1,
-      desc: '近身自动斩击，造成物理伤害；脱战后蓄力，敌人靠近时释放穿透剑气，造成物理真实伤害。'
+      desc: '近身自动斩击，造成物理伤害；脱战后蓄力，敌人靠近时释放无限穿透剑气，造成物理真实伤害。'
     },
     {
       id: 'musicBomb',
@@ -165,7 +165,7 @@
       name: '空手接白刃',
       cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '白刃格挡一次接触攻击并反伤；主动消耗白刃发射飞刀，造成物理伤害。'
+      desc: '随时间获得白刃，白刃格挡一次接触攻击并反伤；主动消耗白刃发射飞刀，造成物理伤害。'
     },
     {
       id: 'flameCart',
@@ -179,14 +179,14 @@
       name: '暗影长矛',
       cooldown: 0.7,
       activeUnlockLevel: 0,
-      desc: '发射穿透很高的高速幻影矛，造成能量伤害；主动短距离无敌冲刺。'
+      desc: '发射穿透很高的高速幻影矛，造成能量伤害；主动技能短距离无敌冲刺。'
     },
     {
       id: 'banana',
       name: '香蕉回旋镖',
       cooldown: 0.7,
       activeUnlockLevel: 0,
-      desc: '投掷追踪回旋镖，造成物理伤害，击中恢复体力；主动恢复50体力。'
+      desc: '投掷追踪回旋镖，造成物理伤害，击中恢复体力；主动技能恢复50体力。'
     },
     {
       id: 'fruitStaff',
@@ -200,14 +200,14 @@
       name: '专心拳套',
       cooldown: 0.2,
       activeUnlockLevel: 1,
-      desc: '近身单体持续造成物理伤害，目标越单一伤害越高；熟练1可切远距。'
+      desc: '近身单体持续造成物理伤害，范围内敌方越少伤害越高。'
     },
     {
       id: 'iceWhisper',
       name: '冰语',
       cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '静止吟唱后释放大范围环形冰波，伤害时附加减速和易伤。'
+      desc: '静止吟唱后释放大范围环形冰波，造成伤害时附加减速和易伤。'
     },
     {
       id: 'evilEntangle',
@@ -293,14 +293,14 @@
       name: '亡灵之书',
       cooldown: 1,
       activeUnlockLevel: 0,
-      desc: '击杀积攒魂魄并加速；吟唱消耗魂魄召唤跟随玩家、替玩家承受远程伤害的亡灵护卫。'
+      desc: '击杀积攒魂魄并加速；吟唱后消耗魂魄并召唤跟随玩家、替玩家承受远程伤害的亡灵护卫。'
     },
     {
       id: 'durianBox',
       name: '榴莲盒',
       cooldown: 0.8,
       activeUnlockLevel: 2,
-      desc: '投掷榴莲酥叠加气味并放大敌人；多层气味的敌人产生持续伤害场。'
+      desc: '投掷榴莲酥叠加气味并放大敌人体型；拥有多层气味的敌人产生持续伤害场。'
     },
     {
       id: 'stickyGrenade',
@@ -321,21 +321,21 @@
       name: '气球吹气装置',
       cooldown: 0.3,
       activeUnlockLevel: 0,
-      desc: '单独携带时持续喷气；与彩色气球同带时自动吹气球，可主动升空 3 秒后爆炸。'
+      desc: '单独携带时持续喷气；与彩色气球同带时自动吹气球，主动技能升空 3 秒后爆炸。'
     },
     {
       id: 'starStaff',
       name: '星星法杖',
       cooldown: 1.2,
       activeUnlockLevel: 0,
-      desc: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动向五个方向各发射三枚星星弹。'
+      desc: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动技能向五个方向各发射三枚星星弹。'
     },
     {
       id: 'energyTowerBox',
       name: '能量塔工具箱',
       cooldown: 3,
       activeUnlockLevel: 0,
-      desc: '静止 3 秒建造能量塔，与玩家之间形成持续伤害的能量线；熟练 2 后塔会发射穿透光束。'
+      desc: '静止 3 秒建造能量塔，与玩家之间形成持续伤害敌方的能量线；熟练 2 后塔会发射穿透光束。'
     },
     {
       id: 'symbioticVulture',
@@ -350,21 +350,21 @@
       name: '血耀',
       cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '损失生命值时向 12 个方向发射光芒；主动持续烧血 5 秒。'
+      desc: '损失生命值时向 12 个方向发射光芒；主动技能持续烧血 5 秒。'
     },
     {
       id: 'scavengerCrown',
       name: '拾荒者王冠',
       cooldown: 0.5,
       activeUnlockLevel: 3,
-      desc: '入场召唤拾荒猴，朝近处敌人投掷竹矛或竹制雷管；靠近后可跟随玩家，熟练 3 可短时间强化跟随猴子的攻击。'
+      desc: '入场或每过一段时间召唤拾荒猴，朝近处敌人投掷竹矛或竹制雷管；靠近后跟随玩家，熟练 3 可短时间强化跟随猴子的攻击。'
     },
     {
       id: 'spiderTowerBox',
       name: '蜘蛛塔工具箱',
       cooldown: 0.3,
       activeUnlockLevel: 0,
-      desc: '在地图中心建造蜘蛛塔；建成后发送信号切换喷丝、狙杀或蜕壳模式，蜕壳可积累新生强化后续攻击。'
+      desc: '停在地图中心建造蜘蛛塔；建成后发送信号切换喷丝、狙杀或蜕壳模式，蜕壳可积累新生强化后续攻击。'
     },
     {
       id: 'frostCannon',
@@ -378,21 +378,21 @@
       name: '亡命霰弹枪',
       cooldown: 1.2,
       activeUnlockLevel: 3,
-      desc: '每 1.2 秒向最近敌人发射扇形散弹；本局每 50 击杀获得决斗勋章并增加弹丸，熟练 3 可强化下一轮穿透。'
+      desc: '每 1.2 秒向最近敌人发射扇形散弹；本局每 50 击杀增加1个弹丸，熟练 3 可强化下一轮穿透。'
     },
     {
       id: 'fleshPillar',
       name: '血肉柱',
       cooldown: 1.2,
       activeUnlockLevel: 0,
-      desc: '附近敌人死亡时积攒血肉原料；挥棒造成物理/冰/毒三段伤害，主动消耗原料发射血肉弹。'
+      desc: '附近敌人死亡时积攒血肉原料；挥棒造成物理/冰/毒三段伤害，主动技能消耗血肉原料发射会爆炸的血肉弹。'
     },
     {
       id: 'undertaker',
       name: '送葬人',
       cooldown: 1,
       activeUnlockLevel: 0,
-      desc: '持续损失生命并发射缓慢的灵魂球；主动建造墓碑，致命伤时传送复活。'
+      desc: '持续损失少量生命并发射缓慢高穿透的灵魂球；主动技能建造墓碑，受致命伤时传送到墓碑复活。'
     },
     {
       id: 'chimera',
@@ -406,21 +406,35 @@
       name: '腐化蘑菇',
       cooldown: 6,
       activeUnlockLevel: 0,
-      desc: '收集地图上的菌群积攒菌丝之力；主动放置持续减速并造成毒伤的腐化蘑菇林。'
+      desc: '收集地图上的菌群积攒菌丝之力，以提高伤害；主动技能放置持续减速并造成毒伤的腐化蘑菇林。'
     },
     {
       id: 'oscillationSafe',
       name: '振荡保险箱',
       cooldown: 1,
       activeUnlockLevel: 0,
-      desc: '密码槽每秒随机变化，匹配内置密码时开启并获得遗迹银币；自动投掷弹射铜币。'
+      desc: '密码槽每秒随机变化，匹配内置密码时开启并获得遗迹银币；自动投掷弹射铜币；主动技能投掷大量铜币。'
     },
     {
       id: 'waterShuriken',
       name: '飞水手里剑',
       cooldown: 1,
       activeUnlockLevel: 0,
-      desc: '随时间积攒水流精华，扇形发射追踪飞水手里剑；主动召唤巨大手里剑并短暂加速。'
+      desc: '扇形发射追踪飞水手里剑，随着时间手里剑数量变多；主动技能短暂加速。'
+    },
+    {
+      id: 'shardPlate',
+      name: '破片瓷盘',
+      cooldown: 1,
+      activeUnlockLevel: 0,
+      desc: '每秒向 5.5m 内随机3个敌人投掷瓷盘，命中或消失后裂成瓷片；主动消耗回味战利品回血并短暂加速。'
+    },
+    {
+      id: 'aromaTornado',
+      name: '香味龙卷',
+      cooldown: 1,
+      activeUnlockLevel: 0,
+      desc: '每秒发射会在地图边界反弹的香味龙卷；每 40 秒获得一个回味；主动技能在 6m 内最高血量敌人处生成吸引漩涡。'
     }
   ];
 
@@ -432,7 +446,8 @@
   ];
   const SMELTING_WEAPON_IDS = [
     'fleshPillar', 'undertaker', 'chimera',
-    'corruptedMushroom', 'oscillationSafe', 'waterShuriken'
+    'corruptedMushroom', 'oscillationSafe', 'waterShuriken',
+    'shardPlate', 'aromaTornado'
   ];
   const COMMUNITY_WEAPON_PRICE = 160;
   const COMMUNITY_RELIC_IDS = [
@@ -447,7 +462,9 @@
     'blueprintFleshPillar', 'blueprintUndertaker', 'blueprintChimera',
     'blueprintGauzeShield', 'blueprintWondrousVineRock',
     'blueprintWitheredNucleus', 'blueprintFertileNucleus',
-    'blueprintCorruptedMushroom', 'blueprintOscillationSafe', 'blueprintWaterShuriken'
+    'blueprintCorruptedMushroom', 'blueprintOscillationSafe', 'blueprintWaterShuriken',
+    'blueprintShardPlate', 'blueprintAromaTornado',
+    'blueprintLv999Cassette', 'blueprintBanquetMask', 'blueprintMemorialCoat'
   ];
   const BLUEPRINT_PRICE = 50;
   // 制造材料
@@ -521,6 +538,34 @@
       ]
     },
     {
+      type: 'relic',
+      targetId: 'lv999Cassette',
+      blueprintId: 'blueprintLv999Cassette',
+      materials: [
+        { id: 'geneCell', count: 80 },
+        { id: 'aftertaste', count: 120 }
+      ]
+    },
+    {
+      type: 'relic',
+      targetId: 'banquetMask',
+      blueprintId: 'blueprintBanquetMask',
+      materials: [
+        { id: 'aftertaste', count: 50 },
+        { id: 'mask', count: 1 }
+      ]
+    },
+    {
+      type: 'relic',
+      targetId: 'memorialCoat',
+      blueprintId: 'blueprintMemorialCoat',
+      materials: [
+        { id: 'lifeWater', count: 30 },
+        { id: 'aftertaste', count: 50 },
+        { id: 'souvenir', count: 2 }
+      ]
+    },
+    {
       type: 'weapon',
       targetId: 'corruptedMushroom',
       blueprintId: 'blueprintCorruptedMushroom',
@@ -550,6 +595,25 @@
         { id: 'lifeWater', count: 50 },
         { id: 'gyroscope', count: 2 }
       ]
+    },
+    {
+      type: 'weapon',
+      targetId: 'shardPlate',
+      blueprintId: 'blueprintShardPlate',
+      materials: [
+        { id: 'porcelainShard', count: 100 },
+        { id: 'aftertaste', count: 50 }
+      ]
+    },
+    {
+      type: 'weapon',
+      targetId: 'aromaTornado',
+      blueprintId: 'blueprintAromaTornado',
+      materials: [
+        { id: 'mellow', count: 60 },
+        { id: 'lifeWater', count: 20 },
+        { id: 'gyroscope', count: 1 }
+      ]
     }
   ];
   const DURIAN_TARGET_MODES = ['nearest', 'random', 'farthest', 'highest'];
@@ -561,56 +625,58 @@
   };
 
   const WEAPON_CODEX = {
-    arcane: { category: '新手', tags: ['追踪', '真伤'], damage: ['能量', '真实'], detail: '向随机方向发射法球，随后自动追踪目标；0级10点能量真伤，1级13点，2级可切专注模式获得穿透和弹速，3级命中可短暂眩晕。' },
-    poisonBow: { category: '新手', tags: ['自动', '远程', '毒'], damage: ['物理', '尖刺', '毒','持续'], detail: '自动射击最近敌人；造成物理尖刺伤害并附加毒系持续伤害。1级强化毒并解锁强毒模式，2级加快射速并周期强化，3级对已中毒目标追加毒真伤。' },
-    rabbit: { category: '新手', tags: ['召唤', '冲刺'], damage: ['物理'], detail: '召唤兔子冲刺攻击，主动技能小型爆发；1级两只，2级冲刺更远，3级获得主动持续召唤。两只兔子会分别追击最近和最高血目标。' },
-    springTrap: { category: '新手', tags: ['陷阱', '控制', '减速'], damage: ['物理'], detail: '被动移速+20%；静止1秒布置弹簧陷阱，踩中的敌人被弹飞并在落地时受伤；熟练提升触发次数、数量、伤害、击退和减速。' },
-    piranha: { category: '新手', tags: ['锁定', '持续', '减速'], damage: ['物理'], detail: '锁定近处最高血量敌人并持续减速；周期性撕咬，咬痕会提高后续伤害；高熟练缩短撕咬间隔并强化主动咬痕/减速。' },
-    immortalSword: { category: '新手', tags: ['近战', '蓄力', '剑气'], damage: ['物理'], detail: '近身周期斩击；脱战后蓄力，敌人靠近时释放无限穿透剑气；1级静养回血，2/3级缩短蓄力时间，3级增强击退。' },
-    musicBomb: { category: '新手', tags: ['召唤', '嘲讽', '爆炸'], damage: ['物理', '爆炸'], detail: '定时获得音乐炸弹，最多存储2颗，场上最多同时存在4颗；放置后吸引敌人并播放音乐，被摧毁时爆炸；熟练2解锁第二种音乐并提高场上上限至5颗。' },
-    thermalGun: { category: '进阶', tags: ['充能', '射线', '自伤'], damage: ['能量'], detail: '持续积攒热量，主动消耗热量发射射线；满热会自伤，1级后改为加速，射线伤害随热量提高。' },
-    spikeMine: { category: '进阶', tags: ['陷阱', '尖刺', '爆炸'], damage: ['物理', '尖刺', '真实', '爆炸'], detail: '静止布置地雷；踩中后根据剩余尖刺值造成真伤并爆炸；2级获得备用雷与主动放置能力。' },
-    gravityBook: { category: '进阶', tags: ['区域', '减速', '聚怪'], damage: ['能量', '真实'], detail: '自动生成重力场，造成能量真伤并减速；熟练2会吸引非精英敌人，精英免疫吸引；熟练1解锁高速模式，随机锁定7.2米内敌人并快速生成重力场；熟练3扩大范围。' },
-    experienceScroll: { category: '进阶', tags: ['增益', '蓄能', '爆发'], damage: ['能量'], detail: '经验球近身攻击；主动进入成长模式，其他武器熟练度获取 ×2，自身移速 -20%；熟练3把溢出的熟练度转化为护盾。' },
-    lightningRod: { category: '进阶', tags: ['建造', '落雷'], damage: ['能量'], detail: '静止建造避雷针，自动落雷；熟练提高数量、范围，并在高熟练时给玩家加速。' },
-    iceBurst: { category: '进阶', tags: ['爆炸', '减速'], damage: ['冰', '爆炸'], detail: '向六个方向投掷冰球，爆炸造成冰伤并减速；熟练2解锁五连投掷，熟练3自动爆炸并扩大范围。' },
-    bareHand: { category: '进阶', tags: ['格挡', '反伤', '乱射'], damage: ['物理', '真实'], detail: '白刃格挡一次攻击并反伤；主动消耗白刃发射飞刀；熟练3可以储存两把白刃。' },
-    flameCart: { category: '进阶', tags: ['召唤', '冲撞', '环绕'], damage: ['能量', '持续'], detail: '召唤火焰车向玩家方向冲锋，造成碰撞与持续燃烧；熟练1可切换绕圈模式。' },
-    shadowSpear: { category: '进阶', tags: ['穿透', '冲刺'], damage: ['物理','能量', '尖刺'], detail: '发射穿透幻影矛；主动短距离无敌冲刺；高熟练会给目标附加易伤。' },
-    banana: { category: '进阶', tags: ['追踪', '体力'], damage: ['物理'], detail: '投掷追踪回旋镖，击中恢复体力；主动立即回复体力；回旋镖转向速度有限。' },
-    fruitStaff: { category: '老手', tags: ['成长', '爆发'], damage: ['物理', '爆炸'], detail: '生长模式积攒营养和加速，结果模式散落果实并爆炸；主动切换模式，营养越高爆发越强。' },
-    focusGauntlet: { category: '老手', tags: ['单体', '专注'], damage: ['物理'], detail: '近身单体持续攻击，目标越单一伤害越高；范围内敌人越多，单次伤害上限越低；切换目标或模式不重置当前伤害；熟练1可切换远距模式。' },
-    iceWhisper: { category: '老手', tags: ['吟唱', '减速', '易伤'], damage: ['冰'], detail: '静止吟唱后释放环形冰波，造成冰冻、减速和易伤。' },
-    evilEntangle: { category: '老手', tags: ['诅咒', '真伤'], damage: ['能量','真实','持续'], detail: '诅咒目标，使其按当前移速持续受到真实伤害。' },
-    iceStandoff: { category: '老手', tags: ['吟唱', '锁定', '加速'], damage: ['冰'], detail: '吟唱后持续攻击范围内最高血量敌人，同时提高自身移速。' },
-    colorCandy: { category: '老手', tags: ['撒糖', '随机', '延迟落地'], damage: ['物理', '冰', '毒', '能量'], detail: '向周围抛撒糖果；飞行碰撞或落地后踩中都会造成随机属性伤害；熟练2选择更优属性，熟练3增加数量与伤害。' },
-    deathKnife: { category: '老手', tags: ['积攒', '爆发'], damage: ['能量'], detail: '积攒殒命值，主动消耗全部殒命值对最近敌人造成能量爆发，击杀恢复殒命值和生命值。' },
-    forestBoots: { category: '老手', tags: ['陷阱', '轨迹', '区域'], damage: ['毒', '尖刺'], detail: '被动移速+10%；移动时留下尖刺丛，对经过的敌人造成伤害和减速；主动瞬间捆住周围非精英敌人3秒，碰触被捆者的敌人受伤。' },
-    bloodKnife: { category: '老手', tags: ['自伤', '环形', '回血'], damage: ['物理'], detail: '消耗生命发射环形飞刀，击杀回血；熟练2消耗血量强化伤害。' },
-    cheatCode: { category: '老手', tags: ['锁定', '秒杀', '无敌'], damage: ['能量','真实'], detail: '锁定数秒后秒杀非精英，或重创精英；受到伤害后短暂无敌。' },
-    poisonSacBook: { category: '社区', tags: ['召唤', '自爆', '传播'], damage: ['毒', '爆炸', '持续'], detail: '静止吟唱召唤毒胞，毒胞追敌自爆并传播胞毒；被感染的敌人死亡后会变成新的毒胞。' },
-    iceSpikeGun: { category: '社区', tags: ['地面','高频','距离伤害'], damage: ['冰', '物理', '尖刺'], detail: '冰球减速并留下冰刺地，敌人在其中移动会随距离高频受伤；熟练2可切换随机/最远/最近/最高血索敌。' },
-    deathDice: { category: '社区', tags: ['随机', '骰子', '防御'], damage: ['物理', '能量', '真实'], detail: '每隔一段时间投骰子，触发回血、重击、骰盾、弹幕、全屏真伤或连锁重投；熟练2起不会掷出当前无效的点数。' },
-    launcherBox: { category: '社区', tags: ['建造', '穿透', '阵地'], damage: ['物理', '尖刺'], detail: '静止建造发射器，自动向近处敌人发射穿透箭；发射器有生命值并可被敌人攻击。' },
-    necroBook: { category: '社区', tags: ['召唤', '护卫', '格挡'], damage: ['能量'], detail: '击杀积攒魂魄并加速；吟唱召唤跟随玩家的亡灵护卫，护卫近战并转移远程伤害；熟练3可射箭。' },
-    durianBox: { category: '社区', tags: ['叠层', '光环', '易伤'], damage: ['物理', '毒', '持续'], detail: '投掷榴莲酥叠加气味并放大敌人；2层起释放毒气场，熟练 2 后附加易伤，并可主动切换随机/最远/最近/最高血索敌。' },
-    stickyGrenade: { category: '社区', tags: ['投掷', '范围', '延迟'], damage: ['物理', '爆炸'], detail: '向近处随机敌人投掷粘性手雷，延迟后范围爆炸；熟练2可让范围内敌人全部粘雷。' },
-    colorBalloon: { category: '社区', tags: ['蓄力', '追踪', '爆炸'], damage: ['爆炸', '物理'], detail: '按住主动蓄气后松开，放出追踪气球；蓄满会原地爆炸并自伤。' },
-    balloonPump: { category: '社区', tags: ['组合', '升空', '自动化'], damage: ['爆炸', '物理'], detail: '单独携带时持续喷气；与彩色气球同带时自动吹气球，主动升空后大爆炸，并共享气球熟练等级加成。' },
-    starStaff: { category: '社区', tags: ['分裂', '追踪', '弹幕'], damage: ['物理'], detail: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动向五个方向各发射三枚星星弹；熟练 2 后星星弹会在第 4 秒自动分裂，熟练 3 让碎片开始追踪。' },
-    energyTowerBox: { category: '社区', tags: ['建造', '线阱', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；熟练 2 后塔会发射穿透光束，熟练 3 让线上敌人减速 25%。' },
-    symbioticVulture: { category: '社区', tags: ['召唤', '斩杀', '恢复'], damage: ['物理'], detail: '召唤共生秃鹫，锁定玩家 5 米内血量最低的敌人高速追击并持续撕咬；目标已损失生命越多伤害越高，击杀有概率为玩家回血。' },
-    bloodGlory: { category: '社区', tags: ['反击', '全方位', '尖刺'], damage: ['能量', '尖刺'], detail: '每当你损失生命值，向周围 12 个方向发射细长光芒，对敌人造成能量尖刺伤害，每束独立结算；主动持续烧血 5 秒，熟练 2 结束后回血，熟练 3 低血量时提高自然恢复。' },
-    scavengerCrown: { category: '社区', tags: ['召唤', '成长', '投掷'], damage: ['毒', '物理', '尖刺', '爆炸'], detail: '入场召唤2只拾荒猴，会自动投掷竹矛或竹制雷管；玩家靠近后开始跟随，熟练3可强化跟随猴子的攻击。' },
-    spiderTowerBox: { category: '社区', tags: ['建造', '支援', '成长'], damage: ['毒'], detail: '在地图正中心建造蜘蛛塔，建成后发送信号切换喷丝、狙杀或蜕壳模式；蜕壳积累新生强化后续攻击。' },
-    frostCannon: { category: '社区', tags: ['蓄力', '贯穿', '冰冻'], damage: ['冰', '能量'], detail: '按住蓄力积攒凝结核，松开后向移动方向释放贯穿寒霜光线；凝结核越多，光线越宽、越远、伤害越高；熟练3额外附加能量伤害。' },
-    outlawShotgun: { category: '社区', tags: ['成长', '散弹', '穿透'], damage: ['物理'], detail: '每1.2秒朝6米内最近的敌人发射扇形散弹；本局每50击杀获得1层决斗勋章并增加1颗弹丸；熟练3可让下一轮散弹穿透提升至5。' },
-    fleshPillar: { category: '熔炼', tags: ['近战', '三重伤害', '爆发', '群爆'], damage: ['物理', '冰', '毒', '爆炸'], detail: '6 米内敌人死亡时积攒血肉原料；每 1.2 秒挥舞血肉柱，对 2.5 米半圆内敌人分别造成物理、冰、毒伤害；主动消耗原料向 8 米内最近敌人发射血肉弹，爆炸伤害随距离递减。' },
-    undertaker: { category: '熔炼', tags: ['复活', '穿透', '自伤'], damage: ['能量', '真实'], detail: '每 4.8 秒失去 1HP；每秒发射缓慢、高穿透的灵魂球造成能量真实伤害；主动静止吟唱建造墓碑，致命伤时优先传送到墓碑复活。' },
-    chimera: { category: '熔炼', tags: ['召唤', '协同'], damage: ['能量', '尖刺'], detail: '每存在一只幻造兽，玩家生命上限 -5；主动召唤幻造兽，幻造兽跟随玩家并自动发射高穿透幻造尖刺，每次射击后向随机方向跳跃。' },
-    corruptedMushroom: { category: '熔炼', tags: ['成长', '陷阱', '减速', '毒'], damage: ['毒'], detail: '地图上生成菌群，停留收集获得菌丝之力；主动放置腐化蘑菇林，持续减速并每秒造成随菌丝之力提高的毒系伤害。' },
-    oscillationSafe: { category: '熔炼', tags: ['随机', '弹射', '大奖'], damage: ['物理', '爆炸'], detail: '四位密码槽每秒随机变化，匹配内置密码时开启并获得32个遗迹银币；自动投掷会弹射的铜币，主动一次投出大量铜币。' },
-    waterShuriken: { category: '熔炼', tags: ['追踪', '易伤', '成长'], damage: ['冰', '尖刺'], detail: '每存活60秒获得水流精华，自动按移动方向扇形发射追踪飞水手里剑；主动召唤巨大手里剑，停止手里剑自动攻击并让移速×2。' }
+    arcane: { category: '新手', tags: ['追踪', '真伤'], damage: ['能量', '真实'], detail: '向随机方向发射法球，随后自动追踪目标；1级增加伤害和射弹速度；2级可切专注模式获得穿透和弹速；3级命中可短暂眩晕。' },
+    poisonBow: { category: '新手', tags: ['自动', '远程', '毒'], damage: ['物理', '尖刺', '毒','持续'], detail: '自动射击最近敌人；造成物理尖刺伤害并附加毒系持续伤害。1级强化持续伤害并解锁对单的强毒模式；2级加快射速并每4发射出一次强化箭；3级对已中毒目标追加毒真伤。' },
+    rabbit: { category: '新手', tags: ['召唤', '冲刺'], damage: ['物理'], detail: '召唤兔子朝最近的敌人冲刺攻击，主动技能小型爆发；1级增加一只锁最高血量敌方的兔子但降低伤害；2级冲刺更远、伤害增加；3级主动技能持续更久。' },
+    springTrap: { category: '新手', tags: ['陷阱', '控制', '减速'], damage: ['物理'], detail: '被动移速+20%；静止1秒布置弹簧陷阱，踩中的敌人被弹飞并在落地时受伤；1级提升触发次数、放置上限；2级提升击退距离和伤害；3级附加永久减速。' },
+    piranha: { category: '新手', tags: ['锁定', '持续', '减速'], damage: ['物理'], detail: '锁定近处最高血量敌人并持续减速；周期性撕咬，咬痕会提高后续伤害；1级提高基础伤害；2级缩短攻击间隔；3级主动技能额外的咬痕，并加强减速效果。' },
+    immortalSword: { category: '新手', tags: ['近战', '蓄力', '剑气'], damage: ['物理'], detail: '近身周期斩击；脱战后蓄力，敌人靠近时释放无限穿透剑气；1级切换静养模式回血；2级缩短蓄力时间，增加伤害；3级增强击退，进一步提升伤害。' },
+    musicBomb: { category: '新手', tags: ['召唤', '嘲讽', '爆炸'], damage: ['物理', '爆炸'], detail: '定时获得音乐炸弹，最多存储2颗，场上最多同时存在4颗；放置后吸引敌人并播放音乐，被摧毁时爆炸；1级加快炸弹获取速度；2解锁第二种音乐并提高场上上限至5颗；3级能存储3颗，在入场时获得2颗。' },
+    thermalGun: { category: '进阶', tags: ['充能', '射线', '自伤'], damage: ['能量'], detail: '持续积攒热量，敌人越多积攒越快，主动消耗热量朝最高血量敌人发射射线，满热会自伤；1级后取消满热量自伤并改为加速；2级消耗热量后按比例返还；3级能造成范围伤害。' },
+    spikeMine: { category: '进阶', tags: ['陷阱', '尖刺', '爆炸'], damage: ['物理', '尖刺', '真实', '爆炸'], detail: '静止布置地雷；踩中后根据剩余尖刺值造成真伤并在消失时爆炸；1级缩短放置时间并提高尖刺值；2级获得备用雷与主动放置能力；3级提高尖刺值并在爆炸时造成眩晕。' },
+    gravityBook: { category: '进阶', tags: ['区域', '减速', '聚怪'], damage: ['能量', '真实'], detail: '自动在最高血量敌方的位置布置重力场，造成能量真伤并减速；1级可切换高速模式，加快攻击速度，在随机敌人处布置重力场；2级能吸引非精英敌方；3级扩大范围、提高伤害。' },
+    experienceScroll: { category: '进阶', tags: ['增益', '蓄能', '爆发'], damage: ['能量'], detail: '自动生成可存储的经验球，经验球攻击近身的敌人；可切换为成长模式，其他武器熟练度获取 ×2，自身移速 -20%；1级增加经验球的生产速度和伤害；2级存储上限提高，经验球击杀敌方立刻返还1个经验球；3级把溢出的熟练度转化为护盾。' },
+    lightningRod: { category: '进阶', tags: ['建造', '落雷'], damage: ['能量'], detail: '静止建造避雷针，自动落雷伤害周围敌人；1级提高放置上限；2级加快落雷速度并提高伤害；3级增加攻击半径，并在落雷时提高范围内玩家的移速。' },
+    iceBurst: { category: '进阶', tags: ['爆炸', '减速'], damage: ['冰', '爆炸'], detail: '向六个固定方向投掷冰球，爆炸造成冰伤并减速；1级降低攻击间隔；2解锁五连投掷；3级增加范围、伤害，1.5秒后自动爆炸。' },
+    bareHand: { category: '进阶', tags: ['格挡', '反伤', '乱射'], damage: ['物理', '真实'], detail: '每隔一段时间获得白刃，白刃格挡一次接触攻击并反伤；可主动消耗白刃发射大量飞刀；1级加快白刃获取速度；2级增加小刀伤害和数量；3级可以储存两把白刃。' },
+    flameCart: { category: '进阶', tags: ['召唤', '冲撞', '环绕'], damage: ['能量', '持续'], detail: '召唤火焰车向玩家移动方向前方冲锋，造成碰撞与持续燃烧；1级可切换绕圈模式；2级提高碰撞伤害；3级在伤害到敌人时概率眩晕。' },
+    shadowSpear: { category: '进阶', tags: ['穿透', '冲刺'], damage: ['物理','能量', '尖刺'], detail: '自动发射高穿透的幻影矛；主动技能短距离无敌冲刺；1级增加射弹速度和射程；2级加快技能冷却时间；3级使攻击到的敌人下一次受到伤害提高。' },
+    banana: { category: '进阶', tags: ['追踪', '体力'], damage: ['物理'], detail: '投掷追踪回旋镖，击中敌人恢复体力；主动技能立即回复体力；1级缩短攻击间隔；2级提高获取战利品概率；3级提高伤害。' },
+    fruitStaff: { category: '老手', tags: ['成长', '爆发'], damage: ['物理', '爆炸'], detail: '生长模式积攒营养和加速，结果模式散落果实并爆炸；主动键切换模式，营养越高爆发越强；1级初始获取大量营养，并减少结果模式的营养消耗；2级提高营养储存上限；3级在营养较低时立刻获取营养。' },
+    focusGauntlet: { category: '老手', tags: ['单体', '专注'], damage: ['物理'], detail: '近身单体持续攻击，逐渐提高伤害；范围内敌人越多，单次伤害上限越低；1级可切换远距模式，获得更大的射程；2级攻击敌人附加高额减速；3级提高最高单次伤害上限，缩短增伤间隔。' },
+    iceWhisper: { category: '老手', tags: ['吟唱', '减速', '易伤'], damage: ['冰'], detail: '静止吟唱后释放环形冰波，造成易伤、减速；1级加快吟唱；2级施加短暂冻结；3级增加范围和伤害。' },
+    evilEntangle: { category: '老手', tags: ['诅咒', '真伤'], damage: ['能量','真实','持续'], detail: '每隔一段时间诅咒目标，使其按当前移速持续受到真实伤害；主动技能对一定范围内所有目标施加诅咒；1级加快技能冷却；2级增加诅咒的基础伤害；3级减少自动攻击的冷却，降低被诅咒目标的接触伤害。' },
+    iceStandoff: { category: '老手', tags: ['吟唱', '锁定', '加速', '冰冻'], damage: ['冰'], detail: '短暂吟唱后持续攻击范围内最高血量敌人，同时提高自身移速，范围内敌方越多伤害越低；每次造成伤害会冰冻目标0.2秒，精英减半。1级使得造成的最低伤害有下限；2级对高生命值敌人伤害提高；3级降低吟唱时间，提高持续时间。' },
+    colorCandy: { category: '老手', tags: ['撒糖', '随机', '延迟落地'], damage: ['物理', '冰', '毒', '能量'], detail: '向周围抛撒糖果；飞行碰撞或落地后踩中都会造成随机属性伤害；1级获得主动技能，短时间大量铺设糖果；2级自动选择更优属性；3级增加数量与伤害。' },
+    deathKnife: { category: '老手', tags: ['积攒', '爆发'], damage: ['能量'], detail: '积攒殒命值，主动消耗全部殒命值对最近敌人造成能量爆发，击杀恢复殒命值和生命值；1级提高殒命值获取效率，入场获得一定殒命值；2级在满殒命值时提高移速并造成双倍伤害；3级斩杀精英目标获得额外收益。' },
+    forestBoots: { category: '老手', tags: ['陷阱', '轨迹', '区域'], damage: ['毒', '尖刺'], detail: '移速+10%；移动时留下尖刺丛，对经过的敌人造成伤害和减速；主动技能瞬间捆住周围非精英敌人3秒，碰触被捆者的敌人受伤；1级增加尖刺丛半径和使用次数；2级提高尖刺丛伤害；3级提高尖刺从存在时间。' },
+    bloodKnife: { category: '老手', tags: ['自伤', '环形', '回血'], damage: ['物理'], detail: '自动消耗生命发射环形飞刀，击杀时回血；1级低于一定生命值时恢复；2级获得主动技能，消耗HP使得短时间内伤害翻倍；3级提高伤害。' },
+    cheatCode: { category: '老手', tags: ['锁定', '秒杀', '无敌'], damage: ['能量','真实'], detail: '锁定数秒后秒杀非精英，或重创精英；受到伤害后短暂无敌；1级降低锁定所需时间；2级获得主动技能，立刻释放3次秒杀/重创；3级无敌时刻的 冷却缩短，在无敌时提高移速。' },
+    poisonSacBook: { category: '社区', tags: ['召唤', '自爆', '传播'], damage: ['毒', '爆炸', '持续'], detail: '静止吟唱召唤毒胞，毒胞追敌自爆并传播胞毒；被感染的敌人死亡后会变成新的毒胞；1级使感染的敌人受到持续伤害；2级加快吟唱、加快毒胞移速；3级一次召唤2个毒胞。' },
+    iceSpikeGun: { category: '社区', tags: ['地面','高频','距离伤害'], damage: ['冰', '物理', '尖刺'], detail: '冰球减速并留下冰刺地，敌人在其中移动会随距离高频受伤；1级使冰球有伤害；2级可切换随机/最远/最近/最高血索敌；3级提高冰刺地的半径和持续时间。' },
+    deathDice: { category: '社区', tags: ['随机', '骰子', '防御'], damage: ['物理', '能量', '真实'], detail: '每隔一段时间投骰子，触发重击、骰盾、弹幕、全屏真伤或连锁重投；1级把无效果的骰面换成回血；2级不会掷出当前无效的点数；3级加快攻速。' },
+    launcherBox: { category: '社区', tags: ['建造', '穿透', '阵地'], damage: ['物理', '尖刺'], detail: '静止建造发射器，自动向近处敌人发射穿透箭；发射器有生命值并可被敌人攻击；1级增加发射器的熟练上限；2级提高发射器的生命值和穿透；3级对精英额外造成伤害。' },
+    necroBook: { category: '社区', tags: ['召唤', '护卫', '格挡'], damage: ['能量'], detail: '击杀积攒魂魄并加速；吟唱召唤跟随玩家的亡灵护卫，护卫近战并替玩家承担远程伤害；1级在入场时召唤护卫，并使得溢出魂魄恢复护卫HP；2级提高魂魄上限和伤害；3级可以远程攻击。' },
+    durianBox: { category: '社区', tags: ['叠层', '光环', '易伤'], damage: ['物理', '毒', '持续'], detail: '投掷榴莲酥叠加气味并放大敌人；2层起释放毒气场；1级提高伤害和放大倍数；2级附加易伤，并可主动切换随机/最远/最近/最高血索敌；3级增加毒系持续伤害和毒气场半径。' },
+    stickyGrenade: { category: '社区', tags: ['投掷', '范围', '延迟'], damage: ['物理', '爆炸'], detail: '向近处随机敌人投掷粘性手雷，一段时间后范围爆炸；1级使得手雷吸引范围内敌方；2级获得主动技能，可让范围内敌人全部粘雷；3级增加伤害和爆炸半径。' },
+    colorBalloon: { category: '社区', tags: ['蓄力', '追踪', '爆炸'], damage: ['爆炸', '物理'], detail: '按住主动蓄气后松开，放出追踪气球，遇到敌人造成爆炸伤害并击退；蓄满会原地爆炸并自伤；1级提高气球的移速和击退距离；2级爆炸后带有眩晕效果；3级增加伤害和爆炸半径。' },
+    balloonPump: { category: '社区', tags: ['组合', '升空', '自动化'], damage: ['爆炸', '物理'], detail: '单独携带时持续扇形喷气击退敌人；与彩色气球同带时自动吹气球，主动技能升空后大爆炸，并共享气球熟练等级加成；1级加快气球吹气速度，增加喷气的距离和伤害；2级爆炸附带多属性真伤，增加喷气的距离和角度；3级气球会二次爆炸，技能的伤害和击退距离增加，喷气的伤害增加。' },
+    starStaff: { category: '社区', tags: ['分裂', '追踪', '弹幕'], damage: ['物理'], detail: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动向五个方向各发射三枚星星弹；1级缩短技能冷却，增加星星弹伤害；2级星星弹会在第 4 秒自动分裂，提高攻速；3级让碎片开始追踪。' },
+    energyTowerBox: { category: '社区', tags: ['建造', '线阱', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；1级提高伤害；2级塔会发射穿透光束；3级让线上敌人减速 25%。' },
+    symbioticVulture: { category: '社区', tags: ['召唤', '斩杀', '恢复'], damage: ['物理'], detail: '召唤共生秃鹫，锁定玩家 5 米内血量最低的敌人高速追击并持续撕咬；目标已损失生命越多伤害越高，击杀有概率为玩家回血；1级提高移速；2级提高伤害；3级增强回血效果。' },
+    bloodGlory: { category: '社区', tags: ['反击', '全方位', '尖刺'], damage: ['能量', '尖刺'], detail: '每当你损失生命值，向周围 12 个方向发射细长光芒，对敌人造成能量尖刺伤害，每束独立结算；主动技能持续烧血 5 秒。1级增加光束的范围和伤害；2级使技能结束后回血，3级低血量时提高自然恢复。' },
+    scavengerCrown: { category: '社区', tags: ['召唤', '成长', '投掷'], damage: ['毒', '物理', '尖刺', '爆炸'], detail: '入场或每过一段时间召唤拾荒猴，会自动投掷竹矛或竹制雷管；玩家靠近后开始跟随；1级降低拾荒猴刷新时间；2级降低拾荒猴攻击间隔；3级获得主动技能，短时间提高跟随使拾荒猴的攻速。' },
+    spiderTowerBox: { category: '社区', tags: ['建造', '支援', '成长'], damage: ['毒'], detail: '在地图正中心建造蜘蛛塔，建成后主动发送信号切换喷丝、狙杀或蜕壳模式；蜕壳积累新生强化后续攻击；1级减少建造时间；2级再次减少建造时间；3级初始获得1点新生。' },
+    frostCannon: { category: '社区', tags: ['蓄力', '贯穿', '冰冻'], damage: ['冰', '能量'], detail: '按住蓄力积攒凝结核，松开后向移动方向释放贯穿寒霜光线；凝结核越多，光线越宽、越远、伤害越高；1级光线造成冰冻；2级提高凝结核上限，蓄力时提高移速；3级额外附加能量伤害。' },
+    outlawShotgun: { category: '社区', tags: ['成长', '散弹', '穿透'], damage: ['物理'], detail: '朝最近的敌人发射扇形散弹；本局每50击杀获得增加1颗弹丸；1级增加子弹伤害；2级概率暴击；3级增加炸弹伤害，获得主动技能，让下一轮散弹穿透提升至5。' },
+    fleshPillar: { category: '熔炼', tags: ['近战', '三重伤害', '爆发', '群爆'], damage: ['物理', '冰', '毒', '爆炸'], detail: '6米内敌人死亡时积攒血肉原料；挥棒造成物理/冰/毒三段伤害，主动技能消耗血肉原料发射会爆炸的血肉弹；1级在入场时获得少量血肉原料；2级增加血肉弹的爆炸半径；3级降低自动攻击的冷却，提高血肉弹的伤害。' },
+    undertaker: { category: '熔炼', tags: ['复活', '穿透', '自伤'], damage: ['能量', '真实'], detail: '每 4.8 秒失去 1HP；每秒发射缓慢、高穿透的灵魂球造成能量真实伤害；主动静止吟唱建造墓碑，受致命伤时传送到墓碑复活；1级增加灵魂球的伤害；2级增加复活时的HP；3级增加生命恢复和灵魂球伤害。' },
+    chimera: { category: '熔炼', tags: ['召唤', '协同'], damage: ['能量', '尖刺'], detail: '每存在一只幻造兽，玩家生命上限 -5；主动召唤幻造兽，幻造兽跟随玩家并自动发射高穿透幻造尖刺，每次射击后向随机方向跳跃；1级增加幻造兽生命值；2级增加幻造兽造成的伤害；3级加快幻造兽的攻速。' },
+    corruptedMushroom: { category: '熔炼', tags: ['成长', '陷阱', '减速', '毒'], damage: ['毒'], detail: '地图上生成菌群，停留收集获得菌丝之力；主动放置腐化蘑菇林，持续减速并每秒造成随菌丝之力提高的毒系伤害；1级提高地图上菌群数量，并增加腐化蘑菇林的持续时间；2级缩短收集时长；3级增加腐化蘑菇林范围，初始获得菌丝之力。' },
+    oscillationSafe: { category: '熔炼', tags: ['随机', '弹射', '大奖'], damage: ['物理', '爆炸'], detail: '四位密码槽每秒随机变化，匹配内置密码时开启并获得32个遗迹银币；自动投掷会弹射的铜币，主动技能投出大量铜币；1级提高铜币速度；2级提高铜币伤害和弹射次数；3级使铜币弹射多次后爆炸。' },
+    waterShuriken: { category: '熔炼', tags: ['追踪', '易伤', '成长'], damage: ['冰', '尖刺'], detail: '自动向移动方向发射追踪飞水手里剑，数量随时间增长；主动技能召唤巨大手里剑，停止手里剑自动攻击并让移速×2；1级提高手里剑伤害；2级提高初始数量；3级手里剑附加易伤。' },
+    shardPlate: { category: '熔炼', tags: ['弹幕', '恢复'], damage: ['物理', '尖刺'], detail: '每秒向5.5米内随机敌人投掷瓷盘，命中或到期后裂成瓷片；主动技能消耗背包中的回味回血并短暂加速；1级增加分裂瓷片的数量；2级增强技能恢复量和减少冷却；3级瓷盘附带眩晕。' },
+    aromaTornado: { category: '熔炼', tags: ['弹幕', '弹射', '漩涡'], damage: ['能量'], detail: '每秒发射撞墙反弹的香味龙卷；每40秒获得1个回味；主动技能在6米内最高血量敌人处生成吸引敌人的香味漩涡；1级降低技能冷却；2级提高龙卷的速度和穿透；3级增加技能的持续时间、半径、伤害。' }
   };
 // 所有武器图鉴描述文本
 const WEAPON_CODEX_TEXT = {
@@ -636,11 +702,11 @@ const WEAPON_CODEX_TEXT = {
   },
   "rabbit": {
     "passive": "入场时召唤一只永久存在的兔子。",
-    "auto": "每0.5秒兔子会朝距离玩家最近的敌人极高速冲刺4米，并伤害一切沿途的敌人，造成17点物理伤害。如果没有攻击目标则静止。",
+    "auto": "每0.5秒兔子会朝距离玩家最近的敌人极高速冲刺4米，并伤害一切沿途的敌人，造成18点物理伤害。如果没有攻击目标则静止。",
     "active": "所有兔子的攻击冷却减半，并且伤害×1.5，持续3秒。技能冷却16秒。",
     "levels": [
-      "兔子数量+1，第二只会朝全场血量最高的敌人冲刺。兔子的伤害变为12点。",
-      "兔子冲刺距离增加至5米，造成的伤害增加至17点。",
+      "兔子数量+1，第二只会朝全场血量最高的敌人冲刺。兔子的伤害变为14点。",
+      "兔子冲刺距离增加至5米，造成的伤害增加至18点。",
       "主动技能持续时间延长至5秒。"
     ]
   },
@@ -780,7 +846,7 @@ const WEAPON_CODEX_TEXT = {
     "active": "立即恢复50点体力。冷却15秒。",
     "levels": [
       "攻击冷却缩短为0.6秒。",
-      "香蕉回旋镖击杀的敌人掉落战利品的概率×1.2",
+      "敌人掉落战利品的概率×1.2",
       "香蕉回旋镖的伤害提高至41点。"
     ]
   },
@@ -796,7 +862,7 @@ const WEAPON_CODEX_TEXT = {
   },
   "focusGauntlet": {
     "passive": "无。",
-    "auto": "对半径1.8米内最近的单体敌人每0.2秒造成当前物理伤害。当前伤害从12开始，每秒+3，最多18；熟练3每0.5秒+3，最多27。范围内超过1个敌人时，每多1个敌人，单次伤害上限-3（最低1）；当前伤害超过上限时降为上限。切换目标或远近模式不重置当前伤害。",
+    "auto": "对半径1.8米内最近的单体敌人每0.2秒造成一定物理伤害。单次伤害从12开始，每秒+3，最多18。范围内超过1个敌人时，每多1个敌人，单次伤害上限-3。",
     "active": "熟练1解锁",
     "levels": [
       "主动释放：切换为远距模式，半径变为2.7米，切换冷却1秒，切换不重置当前伤害。",
@@ -807,9 +873,9 @@ const WEAPON_CODEX_TEXT = {
   "iceWhisper": {
     "passive": "无。",
     "auto": "无。",
-    "active": "停止仅玩家自身的攻击并静止吟唱1.2秒，然后发出一个扩散的环形波，最远6米，对所有敌方造成24-12点冰系伤害，该伤害随距离线性衰减，造成伤害之后减速25%易伤25%持续5秒，重复叠加只刷新持续时间，不能叠加效果。吟唱过程会被主动位移和敌方攻击打断。吟唱结束后才可以再次吟唱。冷却0.5秒。",
+    "active": "静止吟唱1.2秒，然后发出一个扩散的环形波，最远6米，对所有敌方造成24-12点冰系伤害，该伤害随距离线性衰减，造成伤害之后减速25%易伤25%持续5秒，重复叠加只刷新持续时间，不能叠加效果。吟唱过程会被主动位移和敌方攻击打断。吟唱结束后才可以再次吟唱。冷却0.5秒。",
     "levels": [
-      "释放时只会静止，不会停下其他武器的攻击。吟唱只需1秒。",
+      "吟唱只需1秒。",
       "敌方受到环形波的伤害则冻结0.8秒，精英减半。",
       "范围扩大至7米，伤害增至32-16。"
     ]
@@ -821,17 +887,17 @@ const WEAPON_CODEX_TEXT = {
     "levels": [
       "主动技能的冷却降低至25秒。",
       "被诅咒的目标改为每秒受到（6+移速×10）的能量真实持续伤害。",
-      "自动攻击的冷却降低为1秒。被诅咒的敌方对玩家造成的伤害-1。"
+      "自动攻击的冷却降低为1秒。被诅咒的敌方对玩家造成的接触伤害-1。"
     ]
   },
   "iceStandoff": {
     "passive": "无。",
     "auto": "无。",
-    "active": "静止1秒吟唱，之后每0.2秒对3.6米内此时生命值最高的敌人造成23点冰系真实伤害，移速提高20%，持续5秒。3.6米范围内每有一个敌方单位，该伤害-1，伤害最低为1。",
+    "active": "静止1秒吟唱，之后每0.2秒对4米内此时生命值最高的敌人造成24点冰系真实伤害，并冰冻目标0.2秒（精英减半），自身移速提高20%，持续5秒。4米范围内每有一个敌方单位，该伤害-1，伤害最低为1。",
     "levels": [
-      "每次造成的伤害最低为15点。",
+      "每次造成的伤害最低为16点。",
       "对生命值大于100的单位造成伤害×1.2。",
-      "吟唱时间缩短至0.7秒，持续时间+1秒。"
+      "吟唱时间缩短至0.8秒，持续时间+1秒。"
     ]
   },
   "colorCandy": {
@@ -876,10 +942,10 @@ const WEAPON_CODEX_TEXT = {
   },
   "cheatCode": {
     "passive": "受到伤害后无敌并免疫所有debuff，持续3秒，该被动冷却30秒。",
-    "auto": "锁定8米内一个随机敌人，持续2.8秒后，若为非精英，将其秒杀；若为精英敌人，对其造成240点能量真实伤害，造成伤害后重新随机锁定。",
+    "auto": "锁定8米内一个随机敌人，持续2.4秒后，若为非精英，将其秒杀；若为精英敌人，对其造成240点能量真实伤害，造成伤害后重新随机锁定。",
     "active": "熟练2解锁",
     "levels": [
-      "锁定时间缩短至2.4秒",
+      "锁定时间缩短至2秒",
       "获得主动技能：立即造成3次自动攻击的效果。冷却20秒。",
       "被动效果的冷却缩短至25秒，并且持续期间移速提高20%。"
     ]
@@ -1015,7 +1081,7 @@ const WEAPON_CODEX_TEXT = {
     ]
   },
   "scavengerCrown": {
-    "passive": "入场时在地图随机位置召唤2只拾荒猴；拾荒猴没有生命值，不会被敌方攻击或锁定。拾荒猴每1.2秒朝自身6米内最近的敌人随机投掷竹矛（75%）或竹制雷管（25%）。竹矛造成16点毒系尖刺伤害；竹制雷管碰到敌人或到期时爆炸，半径2.5米，造成22-11点物理爆炸伤害。玩家进入猴子1.5米内后猴子开始跟随，并在猴子位置显示黄色扩散圆环；跟随时距离超过1.5米会追赶玩家，进入1.5米内后会在玩家周围随机走动，避免重叠。地图上每60秒随机刷新1只拾荒猴。",
+    "passive": "入场召唤2只拾荒猴；拾荒猴没有生命值，不会被敌方攻击或锁定。拾荒猴每1.2秒朝自身6米内最近的敌人随机投掷竹矛（75%）或竹制雷管（25%）。竹矛造成16点毒系尖刺伤害；竹制雷管碰到敌人或到期时爆炸，半径2.5米，造成22-11点物理爆炸伤害。玩家进入猴子1.5米内后猴子开始跟随，并在猴子位置显示黄色扩散圆环；跟随时距离超过1.5米会追赶玩家。地图上每60秒随机刷新1只拾荒猴。",
     "auto": "无。",
     "active": "熟练3级解锁：所有正在跟随玩家的拾荒猴攻击间隔变为1/3，持续6秒，冷却30秒。未跟随的猴子不受影响。",
     "levels": [
@@ -1112,6 +1178,26 @@ const WEAPON_CODEX_TEXT = {
       "飞水手里剑伤害提高至9。",
       "入场时获得1层水流精华。",
       "飞水手里剑命中的目标易伤12%，持续5秒。"
+    ]
+  },
+  "shardPlate": {
+    "passive": "无。",
+    "auto": "每秒向自身5.5米内最多3个随机敌人投掷瓷盘，造成17点物理伤害，命中敌人或到期时分裂为6-8枚随机方向瓷片，瓷片命中敌人造成5点物理尖刺伤害。瓷片在0.5秒时速度反向并翻倍。",
+    "active": "若背包中有回味，消耗1个，恢复4HP并使移速提高20%，持续3秒，冷却15秒；没有回味时无法使用。",
+    "levels": [
+      "瓷片数量提高至9-12枚。",
+      "主动冷却降低至12秒，恢复量提高至5HP。",
+      "瓷盘命中非精英敌人时眩晕0.7秒；瓷片穿透提高至3。"
+    ]
+  },
+  "aromaTornado": {
+    "passive": "每存活40秒获得1个回味。",
+    "auto": "每秒朝最近的敌人发射香味龙卷：射弹速度24m/s、生命周期10秒、半径0.5米、穿透8，对沿途敌人造成21点能量伤害。每个龙卷记录伤害过的敌人，不会再次伤害记录过的敌人；碰到地图边界反弹并清空记录。",
+    "active": "在6米内生命值最高的敌人位置生成持续6秒、半径2.4米的香味漩涡，每0.2秒平滑吸引范围内敌人并造成6点能量伤害；对BOSS无效。冷却30秒。",
+    "levels": [
+      "主动冷却降低至25秒。",
+      "香味龙卷射弹速度提高25%，穿透提高25%。",
+      "香味漩涡持续时间增加1秒，半径提高至2.7米，伤害提高至7点。"
     ]
   }
 };
@@ -1338,108 +1424,6 @@ const WEAPON_CODEX_TEXT = {
       desc: '+8HP；生命值低于 30 时，自然恢复 +0.4/s。'
     },
     {
-      id: 'gauzeShield',
-      name: '纱盾',
-      hp: 8,
-      desc: '+8HP；每 5 秒获得 1 层灵纱，最多 3 层。每层灵纱使受到的伤害降低 25%，受到伤害后消耗 1 层；被次数盾抵消时不消耗。'
-    },
-    {
-      id: 'wondrousVineRock',
-      name: '神奇蔓岩',
-      hp: 8,
-      desc: '+8HP；受到伤害后的 2.5 秒内，行走速度 ×1.5，冷却 10 秒。'
-    },
-    {
-      id: 'witheredNucleus',
-      name: '枯萎原核',
-      hp: 8,
-      desc: '+8HP；接触到你的敌人每秒会受到 10 点能量真实伤害。'
-    },
-    {
-      id: 'fertileNucleus',
-      name: '丰饶原核',
-      hp: 8,
-      desc: '+8HP；每损失 1 生命值积攒 0.2 点丰饶祝福，上限 20 点；生命值低于 15 时，立刻消耗所有丰饶祝福恢复等量 HP。'
-    },
-    {
-      id: 'falseSerpent',
-      name: '虚与委蛇',
-      hp: 4,
-      desc: '+4HP；耐力值上限、恢复速率、消耗速率翻倍。'
-    },
-    {
-      id: 'calmNightLight',
-      name: '宁静夜灯',
-      hp: 4,
-      desc: '+4HP；敌方刷新间隔 +8%。'
-    },
-    {
-      id: 'ritualCandle',
-      name: '仪式蜡烛',
-      hp: 4,
-      desc: '+4HP；BOSS 诞生时损失 12% 最大生命值。'
-    },
-    {
-      id: 'wishingStar',
-      name: '祈愿星星',
-      hp: 4,
-      desc: '+4HP；每隔 120 秒，生命值恢复到最大值。'
-    },
-    {
-      id: 'spinachCan',
-      name: '菠菜罐头',
-      hp: 4,
-      desc: '+4HP；每隔 120 秒，耐力值恢复到最大值。'
-    },
-    {
-      id: 'focusCrown',
-      name: '专一王冠',
-      hp: 4,
-      desc: '+4HP；每个少携带的圣物使伤害 ×1.1，最多 ×1.21。'
-    },
-    {
-      id: 'slimeCandy',
-      name: '史莱姆糖',
-      hp: 4,
-      desc: '+4HP；入场时把当前难度的史莱姆填充至当前难度的刷怪上限。'
-    },
-    {
-      id: 'acidArmor',
-      name: '酸胶盔甲',
-      hp: 4,
-      desc: '+4HP；移动速度 -20%；碰到你的敌人移动速度 -20%，并且易伤 20%，持续 5 秒。'
-    },
-    {
-      id: 'zenShield',
-      name: '禅心护盾',
-      hp: 4,
-      desc: '+4HP；当你不动时，你受到的伤害降低 50%。'
-    },
-    {
-      id: 'frostSuppression',
-      name: '冰寒压制',
-      hp: 4,
-      desc: '+4HP；所有受到伤害的敌方都会附加/刷新冻伤：每 2 秒受到 2 点冰系持续伤害，持续 3 秒。'
-    },
-    {
-      id: 'acceptanceTest',
-      name: '验收标准',
-      hp: 4,
-      desc: '+4HP；每 30 秒验收一次，5 米内没有敌方时获得 1 层“清场完成”；游戏结束时按层数获得等量社区货币。'
-    },
-    {
-      id: 'falseAdvertising',
-      name: '虚假宣传',
-      hp: 4,
-      desc: '+4HP；仅第一把武器的伤害数值 ×2，包括游戏内、存档记录与结算的数值；实际战斗伤害不变。'
-    },
-    {
-      id: 'bulletScreen',
-      name: '弹幕开启',
-      hp: 4,
-      desc: '+4HP；会感受到弹幕的冲击：标记最高血量敌人、受伤/满耐力/击杀时飘出阴阳弹幕，BOSS 前 10 秒刷屏“前方高能”。'
-    },
-    {
       id: 'porcelainDisc',
       name: '回旋瓷盘',
       hp: 4,
@@ -1505,6 +1489,126 @@ const WEAPON_CODEX_TEXT = {
       name: '嘉宾邀请卡',
       hp: 8,
       desc: '+8HP；非精英常规刷新改为从四关全部普通敌人中随机选择，可重复且不受时间限制。'
+    },
+    {
+      id: 'falseSerpent',
+      name: '虚与委蛇',
+      hp: 4,
+      desc: '+4HP；耐力值上限、恢复速率、消耗速率翻倍。'
+    },
+    {
+      id: 'calmNightLight',
+      name: '宁静夜灯',
+      hp: 4,
+      desc: '+4HP；敌方刷新间隔 +10%。'
+    },
+    {
+      id: 'ritualCandle',
+      name: '仪式蜡烛',
+      hp: 4,
+      desc: '+4HP；BOSS 诞生时损失 12% 最大生命值。'
+    },
+    {
+      id: 'wishingStar',
+      name: '祈愿星星',
+      hp: 4,
+      desc: '+4HP；每隔 120 秒，生命值恢复到最大值。'
+    },
+    {
+      id: 'spinachCan',
+      name: '菠菜罐头',
+      hp: 4,
+      desc: '+4HP；每隔 120 秒，耐力值恢复到最大值。'
+    },
+    {
+      id: 'focusCrown',
+      name: '专一王冠',
+      hp: 4,
+      desc: '+4HP；每个少携带的圣物使伤害 ×1.1，最多 ×1.21。'
+    },
+    {
+      id: 'slimeCandy',
+      name: '史莱姆糖',
+      hp: 4,
+      desc: '+4HP；入场时把当前难度的史莱姆填充至当前难度的刷怪上限。'
+    },
+    {
+      id: 'acidArmor',
+      name: '酸胶盔甲',
+      hp: 4,
+      desc: '+4HP；移动速度 -20%；碰到你的敌人移动速度 -20%，并且易伤 20%，持续 5 秒。'
+    },
+    {
+      id: 'zenShield',
+      name: '禅心护盾',
+      hp: 4,
+      desc: '+4HP；当你不动时，你受到的伤害降低 50%。'
+    },
+    {
+      id: 'frostSuppression',
+      name: '冰寒压制',
+      hp: 4,
+      desc: '+4HP；所有受到伤害的敌方都会附加/刷新冻伤：每 2 秒受到 2 点冰系持续伤害，持续 3 秒。'
+    },
+    {
+      id: 'acceptanceTest',
+      name: '验收标准',
+      hp: 4,
+      desc: '+4HP；每 30 秒验收一次，5 米内没有敌方时获得 1 层“清场完成”；游戏结束时每层获得 10 社区货币。'
+    },
+    {
+      id: 'falseAdvertising',
+      name: '虚假宣传',
+      hp: 4,
+      desc: '+4HP；仅第一把武器的伤害数值 ×2，包括游戏内、存档记录与结算的数值；实际战斗伤害不变。'
+    },
+    {
+      id: 'bulletScreen',
+      name: '弹幕开启',
+      hp: 4,
+      desc: '+4HP；会感受到弹幕的冲击：标记最高血量敌人、受伤/满耐力/击杀时飘出阴阳弹幕，BOSS 前 10 秒刷屏“前方高能”。'
+    },
+    {
+      id: 'gauzeShield',
+      name: '纱盾',
+      hp: 8,
+      desc: '+8HP；每 5 秒获得 1 层灵纱，最多 3 层。每层灵纱使受到的伤害降低 25%，受到伤害后消耗 1 层；被次数盾抵消时不消耗。'
+    },
+    {
+      id: 'wondrousVineRock',
+      name: '神奇蔓岩',
+      hp: 8,
+      desc: '+8HP；受到伤害后的 2.5 秒内，行走速度 ×1.5，冷却 10 秒。'
+    },
+    {
+      id: 'witheredNucleus',
+      name: '枯萎原核',
+      hp: 8,
+      desc: '+8HP；接触到你的敌人每秒会受到 10 点能量真实伤害。'
+    },
+    {
+      id: 'fertileNucleus',
+      name: '丰饶原核',
+      hp: 8,
+      desc: '+8HP；每损失 1 生命值积攒 0.2 点丰饶祝福，上限 20 点；生命值低于 15 时，立刻消耗所有丰饶祝福恢复等量 HP。'
+    },
+    {
+      id: 'lv999Cassette',
+      name: 'Lv999卡带',
+      hp: 8,
+      desc: '+8HP；与武器“作弊代码”同时携带时，作弊代码的自动锁定间隔减半。'
+    },
+    {
+      id: 'banquetMask',
+      name: '晚宴面具',
+      hp: 8,
+      desc: '+8HP；场上敌人少于 40 个时，刷怪间隔变为 1/4；场上每 10 个敌人为玩家提供 0.03 移速。'
+    },
+    {
+      id: 'memorialCoat',
+      name: '纪念风衣',
+      hp: 8,
+      desc: '+8HP；最大耐力 +20；耐力恢复不再有 1 秒冷却。'
     }
   ];
 // 未解锁时介绍圣物来源
@@ -1547,6 +1651,9 @@ const WEAPON_CODEX_TEXT = {
     wondrousVineRock: '制造台合成（需邪恶蔓岩蓝图与材料）',
     witheredNucleus: '制造台合成（需枯萎原核蓝图与材料）',
     fertileNucleus: '制造台合成（需丰饶原核蓝图与材料）',
+    lv999Cassette: '制造台合成（需Lv999卡带蓝图与材料）',
+    banquetMask: '制造台合成（需晚宴面具蓝图与材料）',
+    memorialCoat: '制造台合成（需纪念战袍蓝图与材料）',
     falseSerpent: '社区商店购买（160 社区货币）',
     calmNightLight: '社区商店购买（160 社区货币）',
     ritualCandle: '社区商店购买（160 社区货币）',
@@ -2368,6 +2475,51 @@ const WEAPON_CODEX_TEXT = {
       craftType: 'weapon',
       targetId: 'waterShuriken',
       desc: '制造台材料：与硬铁×20、生命水×60、陀螺仪×2 一起制造飞水手里剑。购买上限 1 张，无法出售。'
+    },
+    blueprintShardPlate: {
+      name: '破片瓷盘蓝图',
+      value: 0,
+      price: BLUEPRINT_PRICE,
+      blueprint: true,
+      craftType: 'weapon',
+      targetId: 'shardPlate',
+      desc: '制造台材料：与破碎瓷片×100、回味×50 一起制造破片瓷盘。购买上限 1 张，无法出售。'
+    },
+    blueprintAromaTornado: {
+      name: '香味龙卷蓝图',
+      value: 0,
+      price: BLUEPRINT_PRICE,
+      blueprint: true,
+      craftType: 'weapon',
+      targetId: 'aromaTornado',
+      desc: '制造台材料：与香醇×60、生命水×20、陀螺仪×1 一起制造香味龙卷。购买上限 1 张，无法出售。'
+    },
+    blueprintLv999Cassette: {
+      name: 'Lv999卡带蓝图',
+      value: 0,
+      price: BLUEPRINT_PRICE,
+      blueprint: true,
+      craftType: 'relic',
+      targetId: 'lv999Cassette',
+      desc: '制造台材料：与幻造细胞×80、回味×120 一起制造Lv999卡带。购买上限 1 张，无法出售。'
+    },
+    blueprintBanquetMask: {
+      name: '晚宴面具蓝图',
+      value: 0,
+      price: BLUEPRINT_PRICE,
+      blueprint: true,
+      craftType: 'relic',
+      targetId: 'banquetMask',
+      desc: '制造台材料：与回味×50、面具×1 一起制造晚宴面具。购买上限 1 张，无法出售。'
+    },
+    blueprintMemorialCoat: {
+      name: '纪念战袍蓝图',
+      value: 0,
+      price: BLUEPRINT_PRICE,
+      blueprint: true,
+      craftType: 'relic',
+      targetId: 'memorialCoat',
+      desc: '制造台材料：与生命水×30、回味×50、纪念×2 一起制造纪念风衣。购买上限 1 张，无法出售。'
     }
   };
 // 战利品掉率
@@ -2729,6 +2881,7 @@ const WEAPON_CODEX_TEXT = {
     burns: [],
     porcelainDisc: null,
     pineappleSlices: [],
+    aromaVortex: null,
     frameId: 0,
     traps: [],
     mines: [],
@@ -2768,6 +2921,7 @@ const WEAPON_CODEX_TEXT = {
     noticeQueue: [],
     runRelicUnlocks: [],
     runAcceptanceReward: 0,
+    runAcceptanceStacks: 0,
     danmaku: [],
     camera: { x: WORLD.w / 2, y: WORLD.h / 2 },
     shake: 0,
@@ -2832,23 +2986,30 @@ const WEAPON_CODEX_TEXT = {
   const CHANGE_HISTORY = [
     {
       date: '2026-12-01',
+      title: '第四关熔炼内容、武器调整与图标加入',
+      status: '已加入',
+      problem: '第四关缺少专属熔炼武器和熔炼圣物；部分武器效果与界面辨识度需要优化。',
+      fix: '加入第四关熔炼武器破片瓷盘、香味龙卷，以及熔炼圣物 Lv999 卡带、晚宴面具、纪念风衣；对香味龙卷索敌、验收标准结算、冰寒对峙冰冻等部分武器和圣物效果进行了调整；为全部武器和圣物加入简易图标，并显示在局内 HUD、选择界面、图鉴、主菜单和社区商店。'
+    },
+    {
+      date: '2026-12-01',
       title: '背景更新：深渊巨口与赤沙峡谷黄沙跃变',
       status: '已更新',
-      problem: '幽光林地仍是旧草地主题；赤沙峡谷的沙纹由相机边缘起算，玩家移动时会出现锚点跳变，缺少层次。',
+      problem: '幽光林地太格格不入；赤沙峡谷的沙纹由相机边缘起算，玩家移动时会出现锚点跳变。',
       fix: '将幽光林地替换为深渊巨口，加入 10/20/30 米三层反向旋转齿环；赤沙峡谷改用固定世界格点沙纹，并让黄沙每 3 秒跃变一次垂直位置，其余时间保持静止。'
     },
     {
       date: '2026-12-01',
       title: '第四大关「怪诞晚宴」加入',
       status: '已加入',
-      problem: '此前只有三个大关，缺少第四关的敌人、精英、BOSS、时间轴和战利品。',
+      problem: '关卡较少。',
       fix: '新增荒诞餐盘、戏剧汤锅、菠萝面包、烈焰酒瓶、蹦跳红烧鱼、冻肉拼盘、番茄辣汤、烛光晚餐、双层大蛋糕、怪诞主理人，以及第四关时间轴和破碎瓷片、回味、香醇、纪念、面具战利品。'
     },
     {
       date: '2026-12-01',
       title: '第四关 11 件圣物加入',
       status: '已加入',
-      problem: '第四关没有专属圣物，无法围绕新敌人的形态、治疗、着火、冰系和召唤机制构筑。',
+      problem: '第四关没有专属圣物。',
       fix: '加入回旋瓷盘、怪味汤、菠萝片、烧心烈酒、鱼骨刀、冷宝宝、破碎的邂逅、甜辣酱、魔法蛋糕、怪诞细胞和嘉宾邀请卡；前 10 件接入掉落条件，嘉宾邀请卡为第四关首次通关奖励。'
     },
     {
@@ -3033,6 +3194,14 @@ const WEAPON_CODEX_TEXT = {
     const base = DIFFICULTY_SPAWN_CAPS[state.difficulty] || DIFFICULTY_SPAWN_CAPS.normal;
     const reduction = state.player && state.player.hasSweetChiliSauce ? 5 : 0;
     return Math.max(1, base - reduction);
+  }
+
+  function getAliveEnemyCount() {
+    let count = 0;
+    for (const enemy of state.enemies) {
+      if (!enemy.dead) count += 1;
+    }
+    return count;
   }
 
   function refreshStartButton() {
@@ -3325,9 +3494,11 @@ const WEAPON_CODEX_TEXT = {
   function recordRun(victory) {
     const profile = getActiveProfile();
     if (!profile) return;
-    const acceptanceReward = state.player
+    const acceptanceStacks = state.player
       ? Math.max(0, Math.floor(state.player.acceptanceStacks || 0))
       : 0;
+    const acceptanceReward = acceptanceStacks * 10;
+    state.runAcceptanceStacks = acceptanceStacks;
     state.runAcceptanceReward = acceptanceReward;
     if (acceptanceReward > 0) {
       state.progress.currency += acceptanceReward;
@@ -3683,7 +3854,7 @@ const WEAPON_CODEX_TEXT = {
         ? 2
         : 1;
     const banana = getPlayerWeapon('banana');
-    const bananaBonus = enemy.lastDamageSource === 'banana' && banana && banana.level >= 2 ? 1.1 : 1;
+    const bananaBonus = banana && banana.level >= 2 ? 1.2 : 1;
     for (const entry of entries) {
       const chance = Math.min(1, entry.chance * difficultyMultiplier * bananaBonus);
       if (Math.random() >= chance) continue;
@@ -3931,7 +4102,7 @@ const WEAPON_CODEX_TEXT = {
         const owned = isRelicUnlocked(id);
         return `
           <div class="shop-item">
-            <strong>${relic.name}</strong>
+            <strong class="shop-item-title">${relicIconMarkup(id, 'shop')}<span>${relic.name}</span></strong>
             ${owned
               ? '<span class="owned">已拥有</span>'
               : `<button type="button" data-buy-relic="${id}" ${state.progress.currency < COMMUNITY_RELIC_PRICE ? 'disabled' : ''}>${COMMUNITY_RELIC_PRICE} 币</button>`}
@@ -3949,7 +4120,7 @@ const WEAPON_CODEX_TEXT = {
         const owned = isWeaponUnlocked(id);
         return `
           <div class="shop-item">
-            <strong>${weapon.name}</strong>
+            <strong class="shop-item-title">${weaponIconMarkup(id, 'shop')}<span>${weapon.name}</span></strong>
             ${owned
               ? '<span class="owned">已拥有</span>'
               : `<button type="button" data-buy-weapon="${id}" ${state.progress.currency < COMMUNITY_WEAPON_PRICE ? 'disabled' : ''}>${COMMUNITY_WEAPON_PRICE} 币</button>`}
@@ -3961,6 +4132,8 @@ const WEAPON_CODEX_TEXT = {
         button.addEventListener('click', () => purchaseCommunityWeapon(button.dataset.buyWeapon));
       });
     }
+    hydrateWeaponIcons(ui.shopList);
+    hydrateRelicIcons(ui.shopList);
 
     const ownedLoot = Object.keys(LOOT_ITEMS)
       .filter((id) => counts[id] > 0)
@@ -4199,6 +4372,7 @@ const WEAPON_CODEX_TEXT = {
     const meta = WEAPON_CODEX[weapon.id];
     if (!meta) return '';
     const text = WEAPON_CODEX_TEXT[weapon.id] || { passive: '', auto: '', active: '', levels: ['', '', ''] };
+    const brief = codexText(meta.detail || weapon.desc);
     const tags = [meta.category, ...meta.tags].map((tag) => `<span class="codex-tag">${tag}</span>`).join('');
     const active = weapon.noActive || weapon.activeUnlockLevel >= 99
       ? '无主动'
@@ -4217,13 +4391,13 @@ const WEAPON_CODEX_TEXT = {
     return `
       <article class="codex-card codex-weapon-card${expanded ? ' is-expanded' : ''}" data-codex-weapon="${weapon.id}">
         <button class="codex-toggle" type="button" aria-expanded="${expanded}">
-          <span class="codex-card-head"><strong>${weapon.name}</strong><span class="codex-id">${weapon.id}</span></span>
+          <span class="codex-card-head"><span class="codex-weapon-title">${weaponIconMarkup(weapon.id, 'codex')}<strong>${weapon.name}</strong></span><span class="codex-id">${weapon.id}</span></span>
           <span class="codex-toggle-icon" aria-hidden="true">${expanded ? '▾' : '▸'}</span>
         </button>
         <div class="codex-tags">${tags}</div>
         <div class="codex-weapon-details">
           <div class="codex-meta"><b>可造成伤害类型：</b>${meta.damage.join(' / ')}</div>
-          <p class="codex-brief"><b>粗略描述：</b>${codexText(weapon.desc)}</p>
+          <p class="codex-brief"><b>粗略描述：</b>${brief}</p>
           <div class="codex-detail"><b>被动效果：</b>${codexText(text.passive) || '无。'}</div>
           <div class="codex-detail"><b>自动攻击：</b>${codexText(text.auto) || '无。'}</div>
           ${showActive ? `<div class="codex-detail"><b>主动释放：</b>${activeText}</div>` : ''}
@@ -4238,7 +4412,7 @@ const WEAPON_CODEX_TEXT = {
     const status = isRelicUnlocked(relic.id) ? '已解锁' : '未解锁';
     return `
       <article class="codex-card">
-        <div class="codex-card-head"><strong>${relic.name}</strong><span class="codex-id">${relic.id} · ${status}</span></div>
+        <div class="codex-card-head"><span class="codex-weapon-title">${relicIconMarkup(relic.id, 'codex')}<strong>${relic.name}</strong></span><span class="codex-id">${relic.id} · ${status}</span></div>
         <div class="codex-meta"><b>获取方式：</b>${getRelicCodexSource(relic)}</div>
         <div class="codex-meta"><b>额外生命值：</b>+${relic.hp || 0} HP${regen}</div>
         <p class="codex-detail"><b>特殊机制：</b>${relic.desc}</p>
@@ -4334,6 +4508,7 @@ const WEAPON_CODEX_TEXT = {
     });
     if (codexTab === 'weapons') {
       ui.codexContent.innerHTML = `<div class="codex-grid">${WEAPONS.map(codexWeaponCard).join('')}</div>`;
+      hydrateWeaponIcons(ui.codexContent);
       ui.codexContent.querySelectorAll('.codex-weapon-card').forEach((card) => {
         const toggle = card.querySelector('.codex-toggle');
         if (!toggle) return;
@@ -4351,6 +4526,7 @@ const WEAPON_CODEX_TEXT = {
       });
     } else if (codexTab === 'relics') {
       ui.codexContent.innerHTML = `<p class="codex-meta">圣物掉率在困难/极难难度分别 ×1.5/×2；已解锁圣物不会再次掉落，获得时只解锁、不装备。</p><div class="codex-grid">${RELICS.map(codexRelicCard).join('')}</div>`;
+      hydrateRelicIcons(ui.codexContent);
     } else {
       ui.codexContent.innerHTML = `<div class="codex-grid">${ENEMY_CODEX_ORDER.map(codexEnemyCard).join('')}</div>`;
       ui.codexContent.querySelectorAll('[data-enemy-preview]').forEach((canvas) => {
@@ -4596,18 +4772,21 @@ const WEAPON_CODEX_TEXT = {
     const selected = getSelectedRelics();
     ui.menuRelics.innerHTML = selected.length > 0
       ? selected.map((relic) => (
-          `<li><strong>${relic.name}</strong><span>${relic.desc}</span></li>`
+          `<li><div class="loadout-weapon-head">${relicIconMarkup(relic.id, 'menu')}<strong>${relic.name}</strong></div><span>${relic.desc}</span></li>`
         )).join('')
       : '<li class="loadout-empty">未携带圣物</li>';
+    hydrateRelicIcons(ui.menuRelics);
     ui.relicSelectBtn.textContent = `选择圣物（${selected.length}/${getRequiredRelicCount()}）`;
     renderRelicBar();
   }
 
   function renderRelicBar() {
     const selected = getSelectedRelics();
-    ui.relicBar.innerHTML = selected.map((relic) => (
-      `<span class="relic-chip" data-relic-id="${relic.id}">${relic.name}</span>`
-    )).join('');
+    ui.relicBar.innerHTML = selected.map((relic) => {
+      const icon = window.RelicIcons ? window.RelicIcons.dataUrl(relic.id) : '';
+      const style = icon ? ` style="--relic-icon:url('${icon}')"` : '';
+      return `<span class="relic-chip" data-relic-id="${relic.id}"${style}>${relic.name}</span>`;
+    }).join('');
     layoutTouchRelicBar();
   }
 
@@ -4650,11 +4829,12 @@ const WEAPON_CODEX_TEXT = {
       return `
         <div class="weapon-choice relic-choice${selected ? ' is-selected' : ''}${unlocked ? '' : ' is-locked'}" data-relic-id="${relic.id}" role="button" tabindex="0">
           <span class="weapon-choice-tag">${unlocked ? (selected ? '已选' : '未选') : '未解锁'}</span>
-          <span class="weapon-choice-name">${relic.name}</span>
+          <span class="weapon-choice-name">${relicIconMarkup(relic.id, 'option')}<span>${relic.name}</span></span>
           <span class="weapon-choice-desc">${unlocked ? relic.desc : `获取方式：${source}`}</span>
         </div>
       `;
     }).join('');
+    hydrateRelicIcons(ui.relicSelectGrid);
 
     ui.relicSelectGrid.querySelectorAll('.relic-choice').forEach((card) => {
       if (!unlockedIds.has(card.dataset.relicId)) return;
@@ -4726,9 +4906,10 @@ const WEAPON_CODEX_TEXT = {
     const selected = getSelectedWeapons();
     ui.menuWeapons.innerHTML = selected.length > 0
       ? selected.map((weapon) => (
-          `<li><strong>${weapon.name}<em>Lv${getWeaponLevel(weapon.id)} · 熟练 ${formatNumber(getWeaponProficiency(weapon.id))}</em></strong><span>${weapon.desc}</span></li>`
+          `<li><div class="loadout-weapon-head">${weaponIconMarkup(weapon.id, 'menu')}<strong>${weapon.name}<em>Lv${getWeaponLevel(weapon.id)} · 熟练 ${formatNumber(getWeaponProficiency(weapon.id))}</em></strong></div><span>${weapon.desc}</span></li>`
         )).join('')
       : '<li class="loadout-empty">尚未选择开局武器</li>';
+    hydrateWeaponIcons(ui.menuWeapons);
     ui.weaponSelectBtn.textContent = state.progress.starterSelected
       ? `选择 3 件（${state.loadout.length}/3）`
       : '先选择开局武器';
@@ -5021,6 +5202,7 @@ const WEAPON_CODEX_TEXT = {
         <div class="cd-track"><div class="cd-fill"></div></div>
         <div class="weapon-damage">伤害 0</div>
         <div class="weapon-proficiency">熟练 0/1200</div>
+        ${weaponIconMarkup(weapon.id, 'hud')}
       `;
       ui.weaponBar.appendChild(card);
       bindTouchWeaponCard(card, index);
@@ -5033,6 +5215,23 @@ const WEAPON_CODEX_TEXT = {
         index
       };
     });
+    hydrateWeaponIcons(ui.weaponBar);
+  }
+
+  function weaponIconMarkup(id, variant) {
+    return window.WeaponIcons ? window.WeaponIcons.markup(id, variant) : '';
+  }
+
+  function hydrateWeaponIcons(root) {
+    if (window.WeaponIcons) window.WeaponIcons.hydrate(root);
+  }
+
+  function relicIconMarkup(id, variant) {
+    return window.RelicIcons ? window.RelicIcons.markup(id, variant) : '';
+  }
+
+  function hydrateRelicIcons(root) {
+    if (window.RelicIcons) window.RelicIcons.hydrate(root);
   }
 
   function shuffleArray(items) {
@@ -5133,7 +5332,7 @@ const WEAPON_CODEX_TEXT = {
       return `
         <div class="weapon-choice${selected ? ' is-selected' : ''}${unlocked ? '' : ' is-locked'}" data-weapon-id="${weapon.id}" role="button" tabindex="0">
           <span class="weapon-choice-tag">${unlocked ? (selected ? '已选' : '未选') : '未解锁'}</span>
-          <span class="weapon-choice-name">${weapon.name}</span>
+          <span class="weapon-choice-name">${weaponIconMarkup(weapon.id, 'option')}<span>${weapon.name}</span></span>
           <span class="weapon-choice-desc">${unlocked ? weapon.desc : lockedText}</span>
           <span class="weapon-level-row">
             <span>熟练度 ${formatNumber(proficiency)}/1200</span>
@@ -5142,6 +5341,7 @@ const WEAPON_CODEX_TEXT = {
         </div>
       `;
     }).join('');
+    hydrateWeaponIcons(ui.weaponSelectGrid);
 
     ui.weaponSelectGrid.querySelectorAll('.weapon-choice').forEach((button) => {
       if (button.classList.contains('is-locked')) return;
@@ -5725,6 +5925,7 @@ const WEAPON_CODEX_TEXT = {
     state.noticeQueue = [];
     state.runRelicUnlocks = [];
     state.runAcceptanceReward = 0;
+    state.runAcceptanceStacks = 0;
     state.ruins = [];
     state.enemies = [];
     state.projectiles = [];
@@ -5733,6 +5934,7 @@ const WEAPON_CODEX_TEXT = {
     state.burns = [];
     state.porcelainDisc = null;
     state.pineappleSlices = [];
+    state.aromaVortex = null;
     state.frameId = 0;
     state.traps = [];
     state.mines = [];
@@ -5842,6 +6044,7 @@ const WEAPON_CODEX_TEXT = {
     state.burns = [];
     state.porcelainDisc = null;
     state.pineappleSlices = [];
+    state.aromaVortex = null;
     state.frameId = 0;
     state.traps = [];
     state.mines = [];
@@ -5884,6 +6087,7 @@ const WEAPON_CODEX_TEXT = {
     state.noticeQueue = [];
     state.runRelicUnlocks = [];
     state.runAcceptanceReward = 0;
+    state.runAcceptanceStacks = 0;
     resetInput();
     renderMenuLoadout();
     renderMenuRelics();
@@ -6262,7 +6466,7 @@ const WEAPON_CODEX_TEXT = {
         : '';
     }).join('');
     const acceptanceRow = state.runAcceptanceReward > 0
-      ? `<div class="result-damage-row acceptance-reward-row"><span>验收标准 · 清场完成×${state.runAcceptanceReward}</span><strong>+${state.runAcceptanceReward} 社区货币</strong></div>`
+      ? `<div class="result-damage-row acceptance-reward-row"><span>验收标准 · 清场完成×${state.runAcceptanceStacks}</span><strong>+${state.runAcceptanceReward} 社区货币</strong></div>`
       : '';
     ui.resultDamage.innerHTML = weapons.map((weapon) => (
       `<div class="result-damage-row"><span>${weapon.name} Lv${weapon.level}</span><strong>${Math.round(state.damageByWeapon[weapon.id] || 0)}</strong></div>`
@@ -6290,6 +6494,7 @@ const WEAPON_CODEX_TEXT = {
     const scarf = hasRelic('scarf');
     const hasFalseSerpent = hasRelic('falseSerpent');
     const staminaScale = hasFalseSerpent ? 2 : 1;
+    const staminaBonus = hasRelic('memorialCoat') ? 20 : 0;
     const conversionRelic = hasRelic('iceCrystal')
       ? 'ice'
       : hasRelic('inkBall')
@@ -6317,8 +6522,8 @@ const WEAPON_CODEX_TEXT = {
       maxHp,
       lastHp: maxHp,
       bloodGloryCooldown: 0,
-      stamina: PLAYER.staminaMax * staminaScale,
-      staminaMax: PLAYER.staminaMax * staminaScale,
+      stamina: (PLAYER.staminaMax + staminaBonus) * staminaScale,
+      staminaMax: (PLAYER.staminaMax + staminaBonus) * staminaScale,
       staminaDelay: 0,
       invuln: 0,
       slowTimer: 0,
@@ -6372,6 +6577,9 @@ const WEAPON_CODEX_TEXT = {
       hasGrotesqueCell: hasRelic('grotesqueCell'),
       grotesqueCellReady: true,
       hasGuestInvite: hasRelic('guestInvite'),
+      hasLv999Cassette: hasRelic('lv999Cassette'),
+      hasBanquetMask: hasRelic('banquetMask'),
+      hasMemorialCoat: hasRelic('memorialCoat'),
       isMoving: false,
       contactFlat,
       damageCap,
@@ -6446,6 +6654,7 @@ const WEAPON_CODEX_TEXT = {
       fruitSpeedBonus: 0,
       standoffSpeedTimer: 0,
       waterShurikenSpeedTimer: 0,
+      shardPlateSpeedTimer: 0,
       cheatCooldown: 0,
       cheatSpeedTimer: 0,
       deathSpeedBonus: 0,
@@ -6563,7 +6772,8 @@ const WEAPON_CODEX_TEXT = {
           waterEssence: weapon.id === 'waterShuriken' && level >= 2 ? 1 : 0,
           waterEssenceTimer: 60,
           giantTimer: 0,
-          giantAngle: 0
+          giantAngle: 0,
+          aromaPassiveTimer: weapon.id === 'aromaTornado' ? 40 : 0
         };
       }),
       rabbits: hasRabbit
@@ -6651,9 +6861,11 @@ const WEAPON_CODEX_TEXT = {
     const frostChargeSpeed = player.weapons.some((weapon) => (
       weapon.id === 'frostCannon' && weapon.level >= 2 && weapon.frostCharging
     ));
-    const baseSpeed = running
-      ? player.runSpeed
-      : PLAYER.walkSpeed + player.goldenShellStacks * 0.01;
+    const baseSpeed = (
+      running
+        ? player.runSpeed
+        : PLAYER.walkSpeed + player.goldenShellStacks * 0.01
+    ) + (player.hasBanquetMask ? Math.floor(getAliveEnemyCount() / 10) * 0.03 : 0);
     const speed = baseSpeed
       * player.slowFactor
       * player.moveSpeedMultiplier
@@ -6669,6 +6881,7 @@ const WEAPON_CODEX_TEXT = {
       * (1 + player.deathSpeedBonus)
       * (1 + player.necroSpeedBonus)
       * (player.waterShurikenSpeedTimer > 0 ? 2 : 1)
+      * (player.shardPlateSpeedTimer > 0 ? 1.2 : 1)
       * (player.vineRockTimer > 0 && !running ? 1.5 : 1)
       * (player.hasHeartburnLiquor ? 1.25 : 1)
       * (player.hasMagicCake && player.hp < player.maxHp * 0.5 ? 1.12 : 1)
@@ -6689,7 +6902,7 @@ const WEAPON_CODEX_TEXT = {
 
     if (running) {
       player.stamina = Math.max(0, player.stamina - player.staminaDrain * dt);
-      player.staminaDelay = PLAYER.staminaDelay;
+      player.staminaDelay = player.hasMemorialCoat ? 0 : PLAYER.staminaDelay;
     } else {
       player.staminaDelay = Math.max(0, player.staminaDelay - dt);
       if (player.staminaDelay === 0) {
@@ -6710,6 +6923,7 @@ const WEAPON_CODEX_TEXT = {
     player.phantomContactTimer = Math.max(0, player.phantomContactTimer - dt);
     player.bloodGloryCooldown = Math.max(0, player.bloodGloryCooldown - dt);
     player.waterShurikenSpeedTimer = Math.max(0, player.waterShurikenSpeedTimer - dt);
+    player.shardPlateSpeedTimer = Math.max(0, player.shardPlateSpeedTimer - dt);
     player.vineRockTimer = Math.max(0, player.vineRockTimer - dt);
     player.vineRockCooldown = Math.max(0, player.vineRockCooldown - dt);
 
@@ -7622,6 +7836,12 @@ const WEAPON_CODEX_TEXT = {
         case 'waterShuriken':
           updateWaterShurikenWeapon(weapon, dt);
           break;
+        case 'shardPlate':
+          updateShardPlateWeapon(weapon, dt);
+          break;
+        case 'aromaTornado':
+          updateAromaTornadoWeapon(weapon, dt);
+          break;
         default:
           break;
       }
@@ -7759,7 +7979,7 @@ const WEAPON_CODEX_TEXT = {
       case 'iceStandoff':
         if (weapon.channelTimer <= 0 && weapon.standoffTimer <= 0) {
           beginStationaryAction();
-          weapon.channelTimer = weapon.level >= 3 ? 0.7 : 1;
+          weapon.channelTimer = weapon.level >= 3 ? 0.8 : 1;
           weapon.channelHp = state.player.hp;
         }
         break;
@@ -7865,6 +8085,12 @@ const WEAPON_CODEX_TEXT = {
         break;
       case 'waterShuriken':
         activateWaterShuriken(weapon);
+        break;
+      case 'shardPlate':
+        activateShardPlate(weapon);
+        break;
+      case 'aromaTornado':
+        activateAromaTornado(weapon);
         break;
       case 'scavengerCrown':
         activateScavengerCrown(weapon);
@@ -8202,7 +8428,7 @@ const WEAPON_CODEX_TEXT = {
           const hitDistance = rabbit.r + enemy.r;
           if (dist2(rabbit.x, rabbit.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             dash.hit.add(enemy.id);
-            const baseDamage = weapon.level >= 2 ? 17 : weapon.level >= 1 ? 12 : 17;
+            const baseDamage = weapon.level >= 2 ? 18 : weapon.level >= 1 ? 14 : 18;
             const damage = baseDamage * (weapon.activeTimer > 0 ? 1.5 : 1);
             damageEnemy(enemy, damage, 'physical', false, 'rabbit');
           }
@@ -9017,9 +9243,9 @@ const WEAPON_CODEX_TEXT = {
       kind: 'banana',
       x: player.x,
       y: player.y,
-      vx: Math.cos(angle) * 4,
-      vy: Math.sin(angle) * 4,
-      life: 16,
+      vx: Math.cos(angle) * 6,
+      vy: Math.sin(angle) * 6,
+      life: 10,
       r: 0.12,
       damage: weapon.level >= 3 ? 41 : 33,
       targetId: target.id,
@@ -9236,14 +9462,15 @@ const WEAPON_CODEX_TEXT = {
     weapon.standoffTick += 0.2;
 
     const player = state.player;
-    const target = highestHpEnemyWithin(player.x, player.y, 3.6);
+    const target = highestHpEnemyWithin(player.x, player.y, 4);
     if (!target) return;
     const count = state.enemies.filter((enemy) => (
-      isEnemyTargetable(enemy) && dist2(player.x, player.y, enemy.x, enemy.y) <= 3.6 * 3.6
+      isEnemyTargetable(enemy) && dist2(player.x, player.y, enemy.x, enemy.y) <= 16
     )).length;
-    let damage = Math.max(weapon.level >= 1 ? 15 : 1, 23 - count);
+    let damage = Math.max(weapon.level >= 1 ? 16 : 1, 24 - count);
     if (weapon.level >= 2 && target.hp > 100) damage *= 1.2;
     damageEnemy(target, damage, 'ice', true, 'iceStandoff');
+    if (!target.dead && !target.immuneIce) applyEnemyStun(target, 0.2);
     addEffect({
       kind: 'beam',
       x1: player.x,
@@ -9622,7 +9849,7 @@ const WEAPON_CODEX_TEXT = {
       }
       target = candidates[Math.floor(Math.random() * candidates.length)];
       weapon.cheatTargetId = target.id;
-      weapon.cheatTimer = weapon.level >= 1 ? 2.4 : 2.8;
+      weapon.cheatTimer = (weapon.level >= 1 ? 2 : 2.4) * (player.hasLv999Cassette ? 0.5 : 1);
       return;
     }
 
@@ -12142,6 +12369,218 @@ const WEAPON_CODEX_TEXT = {
     addDamageNumber(player.x, player.y - 0.85, '巨大手里剑', '#8fe8ff');
   }
 
+  function spawnShardPlate(weapon, target) {
+    const player = state.player;
+    const angle = Math.atan2(target.y - player.y, target.x - player.x);
+    state.projectiles.push({
+      kind: 'shardPlate',
+      x: player.x,
+      y: player.y,
+      vx: Math.cos(angle) * 4,
+      vy: Math.sin(angle) * 4,
+      life: 1.5,
+      r: 0.32,
+      damage: 17,
+      level: weapon.level,
+      split: false,
+      dead: false
+    });
+  }
+
+  function updateShardPlateWeapon(weapon, dt) {
+    const player = state.player;
+    weapon.activeCooldown = Math.max(0, weapon.activeCooldown - dt);
+    weapon.timer -= dt;
+    if (weapon.timer > 0) return;
+    weapon.timer = 1;
+
+    const candidates = [];
+    for (const enemy of state.enemies) {
+      if (!isEnemyTargetable(enemy)) continue;
+      if (dist2(player.x, player.y, enemy.x, enemy.y) > 5.5 * 5.5) continue;
+      candidates.push(enemy);
+    }
+    if (candidates.length === 0) return;
+    for (const target of shuffleArray(candidates).slice(0, 3)) {
+      spawnShardPlate(weapon, target);
+    }
+  }
+
+  function splitShardPlate(projectile) {
+    if (!projectile || projectile.split) return;
+    projectile.split = true;
+    projectile.dead = true;
+    const count = projectile.level >= 1 ? randomInt(9, 12) : randomInt(6, 8);
+    const pierce = projectile.level >= 3 ? 3 : 2;
+    for (let i = 0; i < count; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      state.projectiles.push({
+        kind: 'shardPlateShard',
+        x: projectile.x,
+        y: projectile.y,
+        vx: Math.cos(angle) * 6,
+        vy: Math.sin(angle) * 6,
+        life: 1.3,
+        r: 0.1,
+        damage: 5,
+        pierce,
+        level: projectile.level,
+        age: 0,
+        reversed: false,
+        hitIds: new Set(),
+        dead: false
+      });
+    }
+    addEffect({
+      kind: 'ring',
+      x: projectile.x,
+      y: projectile.y,
+      r: 0.55,
+      life: 0.18,
+      maxLife: 0.18,
+      color: '#f4ead8'
+    });
+  }
+
+  function activateShardPlate(weapon) {
+    if (menuDemo) return;
+    if (weapon.activeCooldown > 0) return;
+    if (getInventoryItemCount('aftertaste') <= 0) {
+      addDamageNumber(state.player.x, state.player.y - 0.8, '缺少回味', '#ffb36b');
+      return;
+    }
+    const player = state.player;
+    removeInventoryItems('aftertaste', 1);
+    const heal = weapon.level >= 2 ? 5 : 4;
+    const healed = Math.min(heal, player.maxHp - player.hp);
+    player.hp = Math.min(player.maxHp, player.hp + heal);
+    player.shardPlateSpeedTimer = 3;
+    weapon.activeCooldown = weapon.level >= 2 ? 12 : 15;
+    addDamageNumber(
+      player.x,
+      player.y - 0.8,
+      healed > 0 ? `回味 -1 · +${formatNumber(healed)}HP` : '回味 -1 · 满血',
+      '#ffe08a'
+    );
+    addEffect({
+      kind: 'ring',
+      x: player.x,
+      y: player.y,
+      r: 1.15,
+      life: 0.4,
+      maxLife: 0.4,
+      color: '#ffe08a'
+    });
+  }
+
+  function spawnAromaTornado(weapon, target) {
+    const player = state.player;
+    const angle = Math.atan2(target.y - player.y, target.x - player.x);
+    const speed = 24 * (weapon.level >= 2 ? 1.25 : 1);
+    const pierce = weapon.level >= 2 ? 10 : 8;
+    state.projectiles.push({
+      kind: 'aromaTornado',
+      x: player.x,
+      y: player.y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 10,
+      r: 0.5,
+      damage: 21,
+      pierce,
+      level: weapon.level,
+      hitIds: new Set(),
+      spin: Math.random() * Math.PI * 2,
+      dead: false
+    });
+  }
+
+  function updateAromaTornadoWeapon(weapon, dt) {
+    const player = state.player;
+    weapon.activeCooldown = Math.max(0, weapon.activeCooldown - dt);
+    weapon.aromaPassiveTimer -= dt;
+    if (weapon.aromaPassiveTimer <= 0) {
+      weapon.aromaPassiveTimer += 40;
+      if (!menuDemo) {
+        state.progress.inventory.push('aftertaste');
+        addLootText(player.x, player.y, '回味 +1');
+      }
+    }
+
+    weapon.timer -= dt;
+    if (weapon.timer > 0) return;
+    weapon.timer = 1;
+    const target = nearestEnemy(player.x, player.y, Infinity);
+    if (target) spawnAromaTornado(weapon, target);
+  }
+
+  function activateAromaTornado(weapon) {
+    if (weapon.activeCooldown > 0) return;
+    const player = state.player;
+    const target = highestHpEnemyWithin(player.x, player.y, 6);
+    if (!target) {
+      addDamageNumber(player.x, player.y - 0.8, '没有目标', '#9ff0b0');
+      return;
+    }
+    const radius = weapon.level >= 3 ? 2.7 : 2.4;
+    const duration = weapon.level >= 3 ? 7 : 6;
+    const damage = weapon.level >= 3 ? 7 : 6;
+    state.aromaVortex = {
+      x: target.x,
+      y: target.y,
+      r: radius,
+      life: duration,
+      maxLife: duration,
+      damage,
+      tickTimer: 0.2,
+      spin: 0,
+      dead: false
+    };
+    weapon.activeCooldown = weapon.level >= 1 ? 25 : 30;
+    addEffect({
+      kind: 'ring',
+      x: target.x,
+      y: target.y,
+      r: radius,
+      life: 0.4,
+      maxLife: 0.4,
+      color: '#d8e88a'
+    });
+    addDamageNumber(target.x, target.y - 1, '香味漩涡', '#d8e88a');
+  }
+
+  function updateAromaVortex(dt) {
+    const vortex = state.aromaVortex;
+    if (!vortex) return;
+    vortex.life -= dt;
+    vortex.spin += dt * 3.5;
+    if (vortex.life <= 0) {
+      state.aromaVortex = null;
+      return;
+    }
+
+    const pullFactor = 0.25 * clamp(dt / 0.2, 0, 1);
+    for (const enemy of state.enemies) {
+      if (!isEnemyTargetable(enemy) || enemy.isBoss) continue;
+      if (dist2(vortex.x, vortex.y, enemy.x, enemy.y) > vortex.r * vortex.r) continue;
+      const dx = vortex.x - enemy.x;
+      const dy = vortex.y - enemy.y;
+      if (Math.abs(dx) + Math.abs(dy) <= 0.001) continue;
+      enemy.x = clamp(enemy.x + dx * pullFactor, enemy.r, WORLD.w - enemy.r);
+      enemy.y = clamp(enemy.y + dy * pullFactor, enemy.r, WORLD.h - enemy.r);
+    }
+
+    vortex.tickTimer -= dt;
+    if (vortex.tickTimer <= 0) {
+      vortex.tickTimer += 0.2;
+      for (const enemy of state.enemies) {
+        if (!isEnemyTargetable(enemy) || enemy.isBoss) continue;
+        if (dist2(vortex.x, vortex.y, enemy.x, enemy.y) > vortex.r * vortex.r) continue;
+        damageEnemy(enemy, vortex.damage, 'energy', false, 'aromaTornado');
+      }
+    }
+  }
+
   function frostNucleiCap(level) {
     return level >= 2 ? 100 : 80;
   }
@@ -13400,7 +13839,10 @@ const WEAPON_CODEX_TEXT = {
     }
 
     const progress = clamp(state.time / LEVEL.bossTime, 0, 1);
-    const intervalMultiplier = state.player && state.player.hasCalmNightLight ? 1.08 : 1;
+    let intervalMultiplier = state.player && state.player.hasCalmNightLight ? 1.1 : 1;
+    if (state.player && state.player.hasBanquetMask && getAliveEnemyCount() < 40) {
+      intervalMultiplier *= 0.25;
+    }
     state.spawnTimer = lerp(
       LEVEL.spawnIntervalStart,
       LEVEL.spawnIntervalEnd,
@@ -15354,11 +15796,48 @@ const WEAPON_CODEX_TEXT = {
             projectile.vy = Math.sin(nextAngle) * projectile.speed;
           }
         }
+      } else if (projectile.kind === 'shardPlateShard') {
+        projectile.age += dt;
+        if (!projectile.reversed && projectile.age >= 0.5) {
+          projectile.vx *= -2;
+          projectile.vy *= -2;
+          projectile.reversed = true;
+        }
+      } else if (projectile.kind === 'aromaTornado') {
+        projectile.spin += dt * 5;
       }
 
       projectile.x += projectile.vx * dt;
       projectile.y += projectile.vy * dt;
       projectile.life -= dt;
+
+      if (projectile.kind === 'aromaTornado') {
+        let bounced = false;
+        if (projectile.x < projectile.r) {
+          projectile.x = projectile.r;
+          projectile.vx = Math.abs(projectile.vx);
+          bounced = true;
+        } else if (projectile.x > WORLD.w - projectile.r) {
+          projectile.x = WORLD.w - projectile.r;
+          projectile.vx = -Math.abs(projectile.vx);
+          bounced = true;
+        }
+        if (projectile.y < projectile.r) {
+          projectile.y = projectile.r;
+          projectile.vy = Math.abs(projectile.vy);
+          bounced = true;
+        } else if (projectile.y > WORLD.h - projectile.r) {
+          projectile.y = WORLD.h - projectile.r;
+          projectile.vy = -Math.abs(projectile.vy);
+          bounced = true;
+        }
+        if (bounced) projectile.hitIds.clear();
+      }
+
+      if (projectile.kind === 'shardPlate' && projectile.life <= 0) {
+        splitShardPlate(projectile);
+        continue;
+      }
 
       if (projectile.kind === 'iceBurst') {
         projectile.age += dt;
@@ -15730,6 +16209,50 @@ const WEAPON_CODEX_TEXT = {
           }
           projectile.targetId = null;
         }
+      } else if (projectile.kind === 'shardPlate') {
+        for (const enemy of state.enemies) {
+          if (!isEnemyTargetable(enemy)) continue;
+          const hitDistance = projectile.r + enemy.r;
+          if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) > hitDistance * hitDistance) continue;
+          damageEnemy(enemy, projectile.damage, 'physical', false, 'shardPlate');
+          if (projectile.level >= 3 && !enemy.isElite && !enemy.dead) {
+            applyEnemyStun(enemy, 0.7);
+          }
+          splitShardPlate(projectile);
+          break;
+        }
+      } else if (projectile.kind === 'shardPlateShard') {
+        if (!projectile.hitIds) projectile.hitIds = new Set();
+        for (const enemy of state.enemies) {
+          if (!isEnemyTargetable(enemy)) continue;
+          const hitId = enemy.wormHeadId || enemy.id;
+          if (projectile.hitIds.has(hitId)) continue;
+          const hitDistance = projectile.r + enemy.r;
+          if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) > hitDistance * hitDistance) continue;
+          projectile.hitIds.add(hitId);
+          damageEnemy(enemy, projectile.damage, 'physical', false, 'shardPlate', { spike: true });
+          projectile.pierce -= 1;
+          if (projectile.pierce <= 0) {
+            projectile.dead = true;
+            break;
+          }
+        }
+      } else if (projectile.kind === 'aromaTornado') {
+        if (!projectile.hitIds) projectile.hitIds = new Set();
+        for (const enemy of state.enemies) {
+          if (!isEnemyTargetable(enemy)) continue;
+          const hitId = enemy.wormHeadId || enemy.id;
+          if (projectile.hitIds.has(hitId)) continue;
+          const hitDistance = projectile.r + enemy.r;
+          if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) > hitDistance * hitDistance) continue;
+          projectile.hitIds.add(hitId);
+          damageEnemy(enemy, projectile.damage, 'energy', false, 'aromaTornado');
+          projectile.pierce -= 1;
+          if (projectile.pierce <= 0) {
+            projectile.dead = true;
+            break;
+          }
+        }
       } else if (projectile.kind === 'outlawPellet') {
         for (const enemy of state.enemies) {
           if (!isEnemyTargetable(enemy) || projectile.hitIds.has(enemy.id)) continue;
@@ -15916,6 +16439,7 @@ const WEAPON_CODEX_TEXT = {
     updateProficiencyTimer(dt);
     updateRelicEffects(dt);
     updateWeapons(dt);
+    updateAromaVortex(dt);
     updateMushroomClusters(dt);
     updateMushroomForests(dt);
     updateEnergyTowers(dt);
@@ -16168,6 +16692,14 @@ const WEAPON_CODEX_TEXT = {
         ratio = weapon.giantTimer > 0
           ? 1 - clamp(weapon.giantTimer / 3, 0, 1)
           : 1 - clamp(weapon.activeCooldown / 20, 0, 1);
+      } else if (weapon.id === 'shardPlate') {
+        ratio = weapon.activeCooldown > 0
+          ? 1 - clamp(weapon.activeCooldown / (weapon.level >= 2 ? 12 : 15), 0, 1)
+          : 1;
+      } else if (weapon.id === 'aromaTornado') {
+        ratio = weapon.activeCooldown > 0
+          ? 1 - clamp(weapon.activeCooldown / (weapon.level >= 1 ? 25 : 30), 0, 1)
+          : 1;
       } else if (weapon.id === 'symbioticVulture') {
         ratio = 1;
       }
@@ -16479,7 +17011,7 @@ const WEAPON_CODEX_TEXT = {
         card.state.className = weapon.activeCooldown > 0 ? 'weapon-state cooling' : 'weapon-state ready';
       } else if (weapon.id === 'bloodGlory') {
         if (weapon.activeTimer > 0) {
-          card.state.textContent = `烧血 ${Math.ceil(weapon.activeTimer)}s`;
+          card.state.textContent = `烈阳 ${Math.ceil(weapon.activeTimer)}s`;
           card.state.className = 'weapon-state cooling';
         } else if (weapon.activeCooldown > 0) {
           card.state.textContent = `冷却 ${Math.ceil(weapon.activeCooldown)}s`;
@@ -16558,6 +17090,27 @@ const WEAPON_CODEX_TEXT = {
           card.state.textContent = `水流精华 ${weapon.waterEssence}/15`;
           card.state.className = 'weapon-state ready';
         }
+      } else if (weapon.id === 'shardPlate') {
+        const aftertaste = getInventoryItemCount('aftertaste');
+        if (weapon.activeCooldown > 0) {
+          card.state.textContent = `冷却 ${Math.ceil(weapon.activeCooldown)}s · 回味${aftertaste}`;
+          card.state.className = 'weapon-state cooling';
+        } else if (aftertaste > 0) {
+          card.state.textContent = `回味 ${aftertaste} · 就绪`;
+          card.state.className = 'weapon-state ready';
+        } else {
+          card.state.textContent = '缺少回味';
+          card.state.className = 'weapon-state cooling';
+        }
+      } else if (weapon.id === 'aromaTornado') {
+        const aftertaste = getInventoryItemCount('aftertaste');
+        if (weapon.activeCooldown > 0) {
+          card.state.textContent = `冷却 ${Math.ceil(weapon.activeCooldown)}s`;
+          card.state.className = 'weapon-state cooling';
+        } else {
+          card.state.textContent = `漩涡就绪`;
+          card.state.className = 'weapon-state ready';
+        }
       } else {
         card.state.textContent = '自动';
         card.state.className = 'weapon-state';
@@ -16614,7 +17167,7 @@ const WEAPON_CODEX_TEXT = {
         chip.textContent = `金色空壳 ${player.goldenShellStacks}/25`;
         chip.className = player.goldenShellStacks > 0 ? 'relic-chip ready' : 'relic-chip';
       } else if (id === 'otherShoreReef') {
-        chip.textContent = `彼岸礁石 金${player.goldenHp}/10`;
+        chip.textContent = `彼岸礁石 金血${player.goldenHp}/10`;
         chip.className = player.goldenHp > 0 ? 'relic-chip ready' : 'relic-chip';
       } else if (id === 'entangleOrb') {
         chip.textContent = player.entangleOrbUsed ? '缠绕球 已触发' : '缠绕球 待复活';
@@ -16624,7 +17177,7 @@ const WEAPON_CODEX_TEXT = {
           chip.textContent = `灵魂木甲 无敌${Math.ceil(player.soulWoodArmorTimer)}s`;
           chip.className = 'relic-chip ready';
         } else if (player.soulWoodArmorUsed) {
-          chip.textContent = '灵魂木甲 已用';
+          chip.textContent = '灵魂木甲 损坏';
           chip.className = 'relic-chip cooling';
         } else {
           chip.textContent = '灵魂木甲 就绪';
@@ -16674,10 +17227,10 @@ const WEAPON_CODEX_TEXT = {
         chip.textContent = '枯萎原核 接触反伤';
         chip.className = 'relic-chip ready';
       } else if (id === 'falseSerpent') {
-        chip.textContent = `虚与委蛇 体力${Math.round(player.stamina)}/${player.staminaMax}`;
+        chip.textContent = `虚与委蛇 `;
         chip.className = 'relic-chip ready';
       } else if (id === 'calmNightLight') {
-        chip.textContent = '宁静夜灯 间隔+6%';
+        chip.textContent = '宁静夜灯 刷怪减缓';
         chip.className = 'relic-chip ready';
       } else if (id === 'ritualCandle') {
         chip.textContent = '仪式蜡烛 BOSS-12%';
@@ -16692,13 +17245,13 @@ const WEAPON_CODEX_TEXT = {
         chip.textContent = `专一王冠 ×${player.focusCrownMultiplier.toFixed(2)}`;
         chip.className = player.focusCrownMultiplier > 1 ? 'relic-chip ready' : 'relic-chip';
       } else if (id === 'slimeCandy') {
-        chip.textContent = '史莱姆糖 入场铺满';
+        chip.textContent = '史莱姆糖 生效';
         chip.className = 'relic-chip ready';
       } else if (id === 'acidArmor') {
         chip.textContent = '酸胶盔甲 接触易伤';
         chip.className = 'relic-chip ready';
       } else if (id === 'zenShield') {
-        chip.textContent = player.isMoving ? '禅心护盾 移动中' : '禅心护盾 静止减伤';
+        chip.textContent = player.isMoving ? '禅心护盾 移动中' : '禅心护盾 减伤';
         chip.className = player.isMoving ? 'relic-chip cooling' : 'relic-chip ready';
       } else if (id === 'frostSuppression') {
         chip.textContent = '冰寒压制 冻伤';
@@ -16707,10 +17260,23 @@ const WEAPON_CODEX_TEXT = {
         chip.textContent = `验收 ${player.acceptanceStacks}层 · ${Math.ceil(player.acceptanceTimer)}s`;
         chip.className = 'relic-chip cooling';
       } else if (id === 'falseAdvertising') {
-        chip.textContent = '虚假宣传 一号武器×2';
+        chip.textContent = '虚假宣传 宣传中';
         chip.className = 'relic-chip ready';
       } else if (id === 'bulletScreen') {
         chip.textContent = '弹幕开启';
+        chip.className = 'relic-chip ready';
+      } else if (id === 'lv999Cassette') {
+        chip.textContent = hasPlayerWeapon('cheatCode')
+          ? 'Lv999卡带 已连接'
+          : 'Lv999卡带 未组合';
+        chip.className = hasPlayerWeapon('cheatCode') ? 'relic-chip ready' : 'relic-chip';
+      } else if (id === 'banquetMask') {
+        const alive = getAliveEnemyCount();
+        const maskBonus = Math.floor(alive / 10) * 0.03;
+        chip.textContent = `晚宴面具 移速+${maskBonus.toFixed(2)}`;
+        chip.className = alive < 40 ? 'relic-chip ready' : 'relic-chip';
+      } else if (id === 'memorialCoat') {
+        chip.textContent = `纪念风衣 耐力增强`;
         chip.className = 'relic-chip ready';
       }
     });
@@ -16781,6 +17347,7 @@ const WEAPON_CODEX_TEXT = {
     drawLaunchers(ctx);
     drawEnemyZones(ctx);
     drawDinnerHazards(ctx);
+    drawAromaVortex(ctx);
     drawSpiderWebs(ctx);
     drawSpiderTower(ctx);
     drawEnergyTowers(ctx);
@@ -18905,6 +19472,53 @@ const WEAPON_CODEX_TEXT = {
     }
   }
 
+  function drawAromaVortex(ctx) {
+    const vortex = state.aromaVortex;
+    if (!vortex) return;
+    const time = performance.now() / 1000;
+    ctx.save();
+    ctx.translate(vortex.x, vortex.y);
+
+    const haze = ctx.createRadialGradient(0, 0, 0, 0, 0, vortex.r);
+    haze.addColorStop(0, 'rgba(225, 235, 145, 0.2)');
+    haze.addColorStop(0.6, 'rgba(184, 208, 105, 0.1)');
+    haze.addColorStop(1, 'rgba(184, 208, 105, 0)');
+    ctx.fillStyle = haze;
+    ctx.beginPath();
+    ctx.arc(0, 0, vortex.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.globalCompositeOperation = 'lighter';
+    for (let index = 0; index < 5; index += 1) {
+      const offset = (index / 5) * Math.PI * 2;
+      const start = (time * 1.4 + offset) % (Math.PI * 2);
+      ctx.beginPath();
+      for (let step = 0; step <= 26; step += 1) {
+        const ratio = step / 26;
+        const angle = start + ratio * Math.PI * 2.1;
+        const radius = 0.18 + ratio * (vortex.r - 0.18);
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        if (step === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = `rgba(219, 235, 139, ${0.16 + index * 0.025})`;
+      ctx.lineWidth = 0.055;
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    ctx.beginPath();
+    ctx.arc(0, 0, vortex.r, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(226, 238, 158, 0.42)';
+    ctx.lineWidth = 0.055;
+    ctx.setLineDash([0.24, 0.18]);
+    ctx.lineDashOffset = -time * 0.8;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
   function drawBurns(ctx) {
     for (const burn of state.burns) {
       if (burn.dead || !burn.ref || burn.ref.dead) continue;
@@ -20953,6 +21567,66 @@ const WEAPON_CODEX_TEXT = {
         ctx.strokeStyle = '#d8f8ff';
         ctx.lineWidth = 0.03;
         ctx.stroke();
+        ctx.restore();
+      } else if (projectile.kind === 'shardPlate') {
+        const angle = Math.atan2(projectile.vy, projectile.vx);
+        ctx.save();
+        ctx.translate(projectile.x, projectile.y);
+        ctx.rotate(angle + projectile.life * 8);
+        ctx.beginPath();
+        ctx.arc(0, 0, projectile.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#f3eadc';
+        ctx.fill();
+        ctx.strokeStyle = '#c25a5c';
+        ctx.lineWidth = 0.045;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, projectile.r * 0.72, 0, Math.PI * 2);
+        ctx.strokeStyle = '#91b9ca';
+        ctx.lineWidth = 0.03;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-0.16, -0.1);
+        ctx.lineTo(0.04, 0);
+        ctx.lineTo(-0.1, 0.16);
+        ctx.strokeStyle = 'rgba(120, 75, 68, 0.7)';
+        ctx.lineWidth = 0.022;
+        ctx.stroke();
+        ctx.restore();
+      } else if (projectile.kind === 'shardPlateShard') {
+        const angle = Math.atan2(projectile.vy, projectile.vx);
+        ctx.save();
+        ctx.translate(projectile.x, projectile.y);
+        ctx.rotate(angle);
+        ctx.beginPath();
+        ctx.moveTo(-0.1, -0.055);
+        ctx.lineTo(0.13, 0);
+        ctx.lineTo(-0.1, 0.055);
+        ctx.closePath();
+        ctx.fillStyle = '#f6eddc';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(110, 62, 58, 0.75)';
+        ctx.lineWidth = 0.018;
+        ctx.stroke();
+        ctx.restore();
+      } else if (projectile.kind === 'aromaTornado') {
+        ctx.save();
+        ctx.translate(projectile.x, projectile.y);
+        ctx.rotate(projectile.spin || 0);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, projectile.r, projectile.r * 0.55, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(205, 221, 126, 0.16)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(231, 241, 155, 0.72)';
+        ctx.lineWidth = 0.045;
+        ctx.stroke();
+        for (let i = 0; i < 3; i += 1) {
+          ctx.beginPath();
+          ctx.arc(0, 0, projectile.r * (0.4 + i * 0.23), i * 1.4, i * 1.4 + Math.PI * 1.35);
+          ctx.strokeStyle = `rgba(244, 240, 168, ${0.65 - i * 0.1})`;
+          ctx.lineWidth = 0.048;
+          ctx.stroke();
+        }
         ctx.restore();
       } else if (projectile.kind === 'durian') {
         ctx.beginPath();
