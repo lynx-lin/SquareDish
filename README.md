@@ -22,7 +22,7 @@ python -m http.server 8000
 - 仓库：<https://github.com/lynx-lin/SquareDish>
 - 完整步骤、更新和回滚方式见 [DEPLOY.md](DEPLOY.md)。
 
-部署只发布 `index.html`、`styles.css`、`game.js`（以及未来的 `asset/`）；仓库不包含 `history/` 和 `plan/` 目录，设计文档仅保留在本地。
+部署只发布 `index.html`、`styles.css`、`audio.js`、`game.js`、`weapon-icons.js`、`relic-icons.js`（以及未来的 `asset/`）；仓库不包含 `history/` 和 `plan/` 目录，设计文档仅保留在本地。
 
 ## 操作
 
@@ -463,6 +463,9 @@ index.html?debug=1
 
 - `index.html`：画布、菜单、HUD、设置/记录/暂停/结算层。
 - `styles.css`：全屏布局、HUD、面板与按钮。
+- `audio.js`：音效生成与播放。
+- `weapon-icons.js`：52 个武器图标绘制与缓存。
+- `relic-icons.js`：65 个圣物图标绘制与缓存。
 - `game.js`：游戏数据、循环、玩家/武器/敌人/圣物、渲染和 UI 逻辑。
 
 ## 已知简化

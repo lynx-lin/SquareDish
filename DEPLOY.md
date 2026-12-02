@@ -1,6 +1,6 @@
 # 部署到 GitHub Pages
 
-本项目是纯静态站点，运行只需要 `index.html`、`styles.css`、`game.js` 三个文件，不需要构建、服务器或数据库。
+本项目是纯静态站点，运行需要 `index.html`、`styles.css`、`audio.js`、`game.js`、`weapon-icons.js`、`relic-icons.js`，不需要构建、服务器或数据库。
 
 - 仓库：<https://github.com/lynx-lin/SquareDish>
 - 默认公开链接：<https://lynx-lin.github.io/SquareDish/>
@@ -63,7 +63,7 @@ git push
 
 1. 在 GitHub 新建/打开仓库。
 2. 点击 **Add file → Upload files**。
-3. 只上传 `index.html`、`styles.css`、`game.js`。
+3. 上传 `index.html`、`styles.css`、`audio.js`、`game.js`、`weapon-icons.js`、`relic-icons.js`。
 4. 在仓库根目录新建一个空文件 `.nojekyll`。
 5. 到 **Settings → Pages**，Source 选择 **Deploy from a branch**，分支选 `main`，目录选 `/ (root)`。
 6. 等待部署完成后访问 `https://lynx-lin.github.io/SquareDish/`。
@@ -74,7 +74,7 @@ git push
 
 如果暂时不想使用 GitHub Pages：
 
-1. 准备一个只包含 `index.html`、`styles.css`、`game.js` 的文件夹。
+1. 准备一个包含 `index.html`、`styles.css`、`audio.js`、`game.js`、`weapon-icons.js`、`relic-icons.js` 的文件夹。
 2. 打开 <https://app.netlify.com/drop>，把文件夹拖进去。
 3. 登录并认领站点，得到形如 `https://随机名称.netlify.app` 的链接。
 4. 以后可以重新拖拽更新，或连接 GitHub 仓库做自动部署。
@@ -98,7 +98,7 @@ git push
 
 **页面空白或资源 404**
 
-- 确认 `index.html`、`styles.css`、`game.js` 都在部署产物根目录。
+- 确认 `index.html`、`styles.css`、`audio.js`、`game.js`、`weapon-icons.js`、`relic-icons.js` 都在部署产物根目录。
 - 文件名大小写必须完全一致；GitHub Pages 在 Linux 上区分大小写。
 - 打开浏览器控制台查看具体缺失的资源。
 
