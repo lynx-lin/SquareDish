@@ -2558,6 +2558,8 @@ body {
 
 #hud.touch-mode .cd-track {
   height: 3px;
+  /* Leave room for the 25px HUD icon at the card's bottom-right. */
+  width: calc(100% - 26px);
 }
 
 #hud.touch-mode .joystick {
