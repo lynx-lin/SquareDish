@@ -4999,11 +4999,12 @@ const WEAPON_CODEX_TEXT = {
       return `
         <div class="weapon-choice${selected ? ' is-selected' : ''}" data-starter-weapon="${weapon.id}" role="button" tabindex="0">
           <span class="weapon-choice-tag">${selected ? '已选' : '新手'}</span>
-          <span class="weapon-choice-name">${weapon.name}</span>
+          <span class="weapon-choice-name">${weaponIconMarkup(weapon.id, 'option')}<span>${weapon.name}</span></span>
           <span class="weapon-choice-desc">${weapon.desc}</span>
         </div>
       `;
     }).join('');
+    hydrateWeaponIcons(ui.starterSelectGrid);
     ui.starterSelectGrid.querySelectorAll('.weapon-choice[data-starter-weapon]').forEach((card) => {
       const toggle = () => toggleStarterDraft(card.dataset.starterWeapon);
       card.addEventListener('click', toggle);
