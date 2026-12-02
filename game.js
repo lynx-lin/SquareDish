@@ -243,7 +243,7 @@
       cooldown: 25,
       activeUnlockLevel: 0,
       passiveMoveSpeed: 0.1,
-      desc: '移速+10%，移动时留下伤害并减速敌人的尖刺丛；主动用树藤捆住周围非精英敌人。'
+      desc: '移速+10%，移动时留下伤害并减速敌人的尖刺丛；主动眩晕周围非精英敌人。'
     },
     {
       id: 'bloodKnife',
@@ -649,7 +649,7 @@
     iceStandoff: { category: '老手', tags: ['吟唱', '锁定', '加速', '冰冻'], damage: ['冰'], detail: '短暂吟唱后持续攻击范围内最高血量敌人，同时提高自身移速，范围内敌方越多伤害越低；每次造成伤害会冰冻目标0.2秒，精英减半。1级使得造成的最低伤害有下限；2级对高生命值敌人伤害提高；3级降低吟唱时间，提高持续时间。' },
     colorCandy: { category: '老手', tags: ['撒糖', '随机', '延迟落地'], damage: ['物理', '冰', '毒', '能量'], detail: '向周围抛撒糖果；飞行碰撞或落地后踩中都会造成随机属性伤害；1级获得主动技能，短时间大量铺设糖果；2级自动选择更优属性；3级增加数量与伤害。' },
     deathKnife: { category: '老手', tags: ['积攒', '爆发'], damage: ['能量'], detail: '积攒殒命值，主动消耗全部殒命值对最近敌人造成能量爆发，击杀恢复殒命值和生命值；1级提高殒命值获取效率，入场获得一定殒命值；2级在满殒命值时提高移速并造成双倍伤害；3级斩杀精英目标获得额外收益。' },
-    forestBoots: { category: '老手', tags: ['陷阱', '轨迹', '区域'], damage: ['毒', '尖刺'], detail: '移速+10%；移动时留下尖刺丛，对经过的敌人造成伤害和减速；主动技能瞬间捆住周围非精英敌人3秒，碰触被捆者的敌人受伤；1级增加尖刺丛半径和使用次数；2级提高尖刺丛伤害；3级提高尖刺从存在时间。' },
+    forestBoots: { category: '老手', tags: ['陷阱', '轨迹', '区域'], damage: ['毒', '尖刺'], detail: '移速+10%；移动时留下尖刺丛，对经过的敌人造成伤害和减速；主动技能瞬间眩晕周围非精英敌人3秒，碰触被眩晕者的敌人受伤；1级增加尖刺丛半径和使用次数；2级提高尖刺丛伤害；3级提高尖刺从存在时间。' },
     bloodKnife: { category: '老手', tags: ['自伤', '环形', '回血'], damage: ['物理'], detail: '自动消耗生命发射环形飞刀，击杀时回血；1级低于一定生命值时恢复；2级获得主动技能，消耗HP使得短时间内伤害翻倍；3级提高伤害。' },
     cheatCode: { category: '老手', tags: ['锁定', '秒杀', '无敌'], damage: ['能量','真实'], detail: '锁定数秒后秒杀非精英，或重创精英；受到伤害后短暂无敌；1级降低锁定所需时间；2级获得主动技能，立刻释放3次秒杀/重创；3级无敌时刻的 冷却缩短，在无敌时提高移速。' },
     poisonSacBook: { category: '社区', tags: ['召唤', '自爆', '传播'], damage: ['毒', '爆炸', '持续'], detail: '静止吟唱召唤毒胞，毒胞追敌自爆并传播胞毒；被感染的敌人死亡后会变成新的毒胞；1级使感染的敌人受到持续伤害；2级加快吟唱、加快毒胞移速；3级一次召唤2个毒胞。' },
@@ -923,7 +923,7 @@ const WEAPON_CODEX_TEXT = {
   "forestBoots": {
     "passive": "移动速度提高10%。",
     "auto": "每0.5秒留下一个半径0.3米的尖刺丛，走到尖刺丛上的敌人立刻受到16毒系尖刺伤害，并减速该敌人20%，每个尖刺丛最多能使用6次，用完消失，且最多存在3秒。",
-    "active": "瞬间用树藤捆住半径4米内的所有非精英敌人3秒；被捆敌人接触到的其他敌人受到16点毒系尖刺伤害。对精英敌人完全无效。冷却25秒。",
+    "active": "瞬间眩晕半径4米内的所有非精英敌人3秒；被眩晕敌人接触到的其他敌人受到16点毒系尖刺伤害。对精英敌人和BOSS完全无效。冷却25秒。",
     "levels": [
       "尖刺丛的半径增大至0.4米，使用次数变为8次。",
       "尖刺丛的伤害提高至19。",
@@ -2209,13 +2209,13 @@ const WEAPON_CODEX_TEXT = {
       name: '蹦跳红烧鱼',
       color: '#d76b43',
       radius: 0.52,
-      jumpDash: { interval: 0.8, duration: 0.2, distance: 1.8 },
+      jumpDash: { interval: 0.8, duration: 0.2 },
       iceVulnerable: 1.5,
       energyReduction: 0.75,
       stats: {
-        normal: { hp: 100, damage: 3, speed: 0 },
-        hard: { hp: 130, damage: 4, speed: 0 },
-        extreme: { hp: [160, 180], damage: 4, speed: 0 }
+        normal: { hp: 100, damage: 3, speed: 0, jumpDashDistance: 1.3 },
+        hard: { hp: 130, damage: 4, speed: 0, jumpDashDistance: 1.4 },
+        extreme: { hp: [160, 180], damage: 4, speed: 0, jumpDashDistance: 1.6 }
       }
     },
     frozenPlatter: {
@@ -2332,7 +2332,7 @@ const WEAPON_CODEX_TEXT = {
     dramaPot: '周期性治疗自身周围生命值未满的敌方，不治疗自己；会显示鸡腿回血粒子。',
     pineappleBread: '死亡后留下1秒爆炸预警，对周围玩家及其造物造成范围伤害。',
     flameBottle: '首次降至半血时破碎并加速，原地留下持续火圈，为范围内玩家及其造物施加着火。',
-    jumpingFish: '不移动，每0.8秒朝玩家冲刺一次；每次冲刺对同一目标只结算一次接触伤害。冰系易伤、能量减伤。',
+    jumpingFish: '不移动，每0.8秒朝玩家冲刺一次，冲刺距离为普通1.3米、困难1.4米、极难1.6米；每次冲刺对同一目标只结算一次接触伤害。冰系易伤、能量减伤。',
     frozenPlatter: '受到伤害时掉落冻肉，玩家踩到会被减速；能量易伤、冰系减伤。',
     candleDinner: '精英；定期召唤烈焰酒瓶、蹦跳红烧鱼或冻肉拼盘；极难下受伤会缩短召唤冷却。',
     tomatoSoup: '受到伤害时在周围撒下热汤汁，玩家及其造物接触会受到伤害并消耗汤汁。',
@@ -2985,6 +2985,13 @@ const WEAPON_CODEX_TEXT = {
   let recordsView = 'records';
   const CHANGE_HISTORY = [
     {
+      date: '2026-12-02',
+      title: '蹦跳红烧鱼冲刺距离与森林靴控制调整',
+      status: '已调整',
+      problem: '蹦跳红烧鱼的冲刺距离不随难度变化；森林靴的 100% 减速对依靠冲刺移动的蹦跳红烧鱼无效。',
+      fix: '蹦跳红烧鱼的冲刺距离改为普通 1.3 米、困难 1.4 米、极难 1.6 米；森林靴主动技能改为眩晕半径 4 米内的非精英敌人 3 秒，并让眩晕能够中断红烧鱼的冲刺。'
+    },
+    {
       date: '2026-12-01',
       title: '第四关熔炼内容、武器调整与图标加入',
       status: '已加入',
@@ -3104,6 +3111,7 @@ const WEAPON_CODEX_TEXT = {
       damage: stats.damage,
       speed: stats.speed,
       baseSpeed: stats.speed,
+      jumpDashDistance: stats.jumpDashDistance || 0,
       splitCount: stats.splitCount || 0,
       damageCap: stats.damageCap === undefined ? Infinity : stats.damageCap,
       flatReduction: stats.flatReduction || 0,
@@ -9729,9 +9737,9 @@ const WEAPON_CODEX_TEXT = {
       color: '#8ee06a'
     });
     for (const enemy of state.enemies) {
-      if (enemy.dead || enemy.isElite || enemy.isBoss || enemy.immuneSlow) continue;
+      if (enemy.dead || enemy.isElite || enemy.isBoss) continue;
       if (dist2(player.x, player.y, enemy.x, enemy.y) > 4 * 4) continue;
-      applyEnemySlow(enemy, 0, 3);
+      applyEnemyStun(enemy, 3);
       state.forestRoots.push({
         enemyId: enemy.id,
         timer: 3,
@@ -9748,7 +9756,6 @@ const WEAPON_CODEX_TEXT = {
         root.timer = 0;
         continue;
       }
-      if (!target.immuneSlow) applyEnemySlow(target, 0, Math.max(0.05, root.timer));
       for (const enemy of state.enemies) {
         if (enemy === target || enemy.dead || enemy.isElite || enemy.isBoss) continue;
         if (root.contactHits.has(enemy.id)) continue;
@@ -13613,7 +13620,7 @@ const WEAPON_CODEX_TEXT = {
       jumpTimer: type.jumpDash ? type.jumpDash.interval : 0,
       jumpDashInterval: type.jumpDash ? type.jumpDash.interval : 0,
       jumpDashDuration: type.jumpDash ? type.jumpDash.duration : 0,
-      jumpDashDistance: type.jumpDash ? type.jumpDash.distance : 0,
+      jumpDashDistance: stats.jumpDashDistance || 0,
       jumpDashTimer: 0,
       jumpElapsed: 0,
       fishSide: 1,
@@ -13983,6 +13990,7 @@ const WEAPON_CODEX_TEXT = {
     }
 
     if (enemy.type === 'jumpingFish') {
+      if (enemy.stunTimer > 0) return false;
       if (enemy.jumpDashTimer > 0) {
         enemy.jumpDashTimer -= dt;
         enemy.jumpElapsed += dt;
