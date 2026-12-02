@@ -2491,7 +2491,8 @@ body {
 #hud.touch-mode .weapon-card {
   width: clamp(104px, 30vw, 126px);
   min-height: 44px;
-  padding: 7px 9px;
+  /* Reserve a bottom row for the 25px HUD icon. */
+  padding: 7px 9px 28px;
   border-radius: 11px;
   cursor: pointer;
   touch-action: none;
@@ -2557,9 +2558,11 @@ body {
 }
 
 #hud.touch-mode .cd-track {
+  position: absolute;
+  left: 9px;
+  right: 35px;
+  bottom: 16px;
   height: 3px;
-  /* Leave room for the 25px HUD icon at the card's bottom-right. */
-  width: calc(100% - 26px);
 }
 
 #hud.touch-mode .joystick {
