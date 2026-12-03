@@ -19,6 +19,9 @@
   const RUIN_RADIUS = 1.4;
   const RUIN_HOLD_TIME = 10;
   const RUIN_PROFICIENCY = 20;
+  const TUTORIAL_VERSION = 1;
+  const TUTORIAL_INTRO_STEPS = ['starter', 'relic', 'settings', 'guide', 'demo', 'start'];
+  const TUTORIAL_POST_STEPS = ['records', 'codex', 'inventory', 'crafting'];
 
   const PLAYER = {
     baseHp: 30,
@@ -38,7 +41,7 @@
     bossTime: 600,
     spawnFirstDelay: 1,
     spawnIntervalStart: 1.2,
-    spawnIntervalEnd: 1.12,
+    spawnIntervalEnd: 1.08,
     minSpawnDistance: 13.5,
     maxSpawnDistance: 17
   };
@@ -535,7 +538,7 @@
 
   const WEAPON_CODEX = {
     arcane: { category: '新手', tags: ['追踪', '真伤'], damage: ['能量', '真实'], detail: '向随机方向发射法球，随后自动追踪目标；1级增加伤害和射弹速度；2级可切专注模式获得穿透和弹速；3级命中可短暂眩晕。' },
-    poisonBow: { category: '新手', tags: ['自动', '远程', '毒'], damage: ['物理', '尖刺', '毒','持续'], detail: '自动射击最近敌人；造成物理尖刺伤害并附加毒系持续伤害。1级强化持续伤害并解锁对单的强毒模式；2级加快射速并每4发射出一次强化箭；3级对已中毒目标追加毒真伤。' },
+    poisonBow: { category: '新手', tags: ['自动', '远程', '中毒'], damage: ['物理', '尖刺', '毒','持续'], detail: '自动射击最近敌人；造成物理尖刺伤害并附加毒系持续伤害。1级强化持续伤害并解锁对单的强毒模式；2级加快射速并每4发射出一次强化箭；3级对已中毒目标追加毒真伤。' },
     rabbit: { category: '新手', tags: ['召唤', '冲刺'], damage: ['物理'], detail: '召唤兔子朝最近的敌人冲刺攻击，主动技能小型爆发；1级增加一只锁最高血量敌方的兔子但降低伤害；2级冲刺更远、伤害增加；3级主动技能持续更久。' },
     springTrap: { category: '新手', tags: ['陷阱', '控制', '减速'], damage: ['物理'], detail: '被动移速+20%；静止1秒布置弹簧陷阱，踩中的敌人被弹飞并在落地时受伤；1级提升触发次数、放置上限；2级提升击退距离和伤害；3级附加永久减速。' },
     piranha: { category: '新手', tags: ['锁定', '持续', '减速'], damage: ['物理'], detail: '锁定近处最高血量敌人并持续减速；周期性撕咬，咬痕会提高后续伤害；1级提高基础伤害；2级缩短攻击间隔；3级主动技能额外的咬痕，并加强减速效果。' },
@@ -552,10 +555,10 @@
     shadowSpear: { category: '进阶', tags: ['穿透', '冲刺'], damage: ['物理','能量', '尖刺'], detail: '自动发射高穿透的幻影矛；主动技能短距离无敌冲刺；1级增加射弹速度和射程；2级加快技能冷却时间；3级使攻击到的敌人下一次受到伤害提高。' },
     banana: { category: '进阶', tags: ['追踪', '体力'], damage: ['物理'], detail: '投掷追踪回旋镖，击中敌人恢复体力；主动技能立即回复体力；1级缩短攻击间隔；2级提高获取战利品概率；3级提高伤害。' },
     fruitStaff: { category: '老手', tags: ['成长', '爆发'], damage: ['物理', '爆炸'], detail: '生长模式积攒营养和加速，结果模式散落果实并爆炸；主动键切换模式，营养越高爆发越强；1级初始获取大量营养，并减少结果模式的营养消耗；2级提高营养储存上限；3级在营养较低时立刻获取营养。' },
-    focusGauntlet: { category: '老手', tags: ['单体', '专注'], damage: ['物理'], detail: '近身单体持续攻击，逐渐提高伤害；范围内敌人越多，单次伤害上限越低；1级可切换远距模式，获得更大的射程；2级攻击敌人附加高额减速；3级提高最高单次伤害上限，缩短增伤间隔。' },
+    focusGauntlet: { category: '老手', tags: ['单体', '专注'], damage: ['物理'], detail: '近身单体持续攻击，逐渐提高伤害；范围内敌人越多，单次伤害上限越低；1级可切换远距模式，获得更大的射程；2级攻击敌人附加 50% 减速，持续 0.4 秒；3级提高最高单次伤害上限，缩短增伤间隔。' },
     iceWhisper: { category: '老手', tags: ['吟唱', '减速', '易伤'], damage: ['冰'], detail: '静止吟唱后释放环形冰波，造成易伤、减速；1级加快吟唱；2级施加短暂冻结；3级增加范围和伤害。' },
     evilEntangle: { category: '老手', tags: ['诅咒', '真伤'], damage: ['能量','真实','持续'], detail: '每隔一段时间诅咒目标，使其按当前移速持续受到真实伤害；主动技能对一定范围内所有目标施加诅咒；1级加快技能冷却；2级增加诅咒的基础伤害；3级减少自动攻击的冷却，降低被诅咒目标的接触伤害。' },
-    iceStandoff: { category: '老手', tags: ['吟唱', '锁定', '加速', '冰冻'], damage: ['冰'], detail: '短暂吟唱后持续攻击范围内最高血量敌人，同时提高自身移速，范围内敌方越多伤害越低；每次造成伤害会冰冻目标0.2秒，精英减半。1级使得造成的最低伤害有下限；2级对高生命值敌人伤害提高；3级降低吟唱时间，提高持续时间。' },
+    iceStandoff: { category: '老手', tags: ['吟唱', '锁定', '加速', '冰冻'], damage: ['冰','真实'], detail: '短暂吟唱后持续攻击范围内最高血量敌人，同时提高自身移速，范围内敌方越多伤害越低；每次造成伤害会冰冻目标0.2秒，精英减半。1级使得造成的最低伤害有下限；2级对高生命值敌人伤害提高；3级降低吟唱时间，提高持续时间。' },
     colorCandy: { category: '老手', tags: ['撒糖', '随机', '延迟落地'], damage: ['物理', '冰', '毒', '能量'], detail: '向周围抛撒糖果；飞行碰撞或落地后踩中都会造成随机属性伤害；1级获得主动技能，短时间大量铺设糖果；2级自动选择更优属性；3级增加数量与伤害。' },
     deathKnife: { category: '老手', tags: ['积攒', '爆发'], damage: ['能量'], detail: '积攒殒命值，主动消耗全部殒命值对最近敌人造成能量爆发，击杀恢复殒命值和生命值；1级提高殒命值获取效率，入场获得一定殒命值；2级在满殒命值时提高移速并造成双倍伤害；3级斩杀精英目标获得额外收益。' },
     forestBoots: { category: '老手', tags: ['陷阱', '轨迹', '区域'], damage: ['毒', '尖刺'], detail: '移速+10%；移动时留下尖刺丛，对经过的敌人造成伤害和减速；主动技能瞬间眩晕周围非精英敌人3秒，碰触被眩晕者的敌人受伤；1级增加尖刺丛半径和使用次数；2级提高尖刺丛伤害；3级提高尖刺从存在时间。' },
@@ -568,8 +571,8 @@
     necroBook: { category: '社区', tags: ['召唤', '护卫', '格挡'], damage: ['能量'], detail: '击杀积攒魂魄并加速；吟唱召唤跟随玩家的亡灵护卫，护卫近战并替玩家承担远程伤害；1级在入场时召唤护卫，并使得溢出魂魄恢复护卫HP；2级提高魂魄上限和伤害；3级可以远程攻击。' },
     durianBox: { category: '社区', tags: ['叠层', '光环', '易伤'], damage: ['物理', '毒', '持续'], detail: '投掷榴莲酥叠加气味并放大敌人；2层起释放毒气场；1级提高伤害和放大倍数；2级附加易伤，并可主动切换随机/最远/最近/最高血索敌；3级增加毒系持续伤害和毒气场半径。' },
     stickyGrenade: { category: '社区', tags: ['投掷', '范围', '延迟'], damage: ['物理', '爆炸'], detail: '向近处随机敌人投掷粘性手雷，一段时间后范围爆炸；1级使得手雷吸引范围内敌方；2级获得主动技能，可让范围内敌人全部粘雷；3级增加伤害和爆炸半径。' },
-    colorBalloon: { category: '社区', tags: ['蓄力', '追踪', '爆炸'], damage: ['爆炸', '物理'], detail: '按住主动蓄气后松开，放出追踪气球，遇到敌人造成爆炸伤害并击退；蓄满会原地爆炸并自伤；1级提高气球的移速和击退距离；2级爆炸后带有眩晕效果；3级增加伤害和爆炸半径。' },
-    balloonPump: { category: '社区', tags: ['组合', '升空', '自动化'], damage: ['爆炸', '物理'], detail: '单独携带时持续扇形喷气击退敌人；与彩色气球同带时自动吹气球，主动技能升空后大爆炸；1级加快气球吹气速度，增加喷气的距离和伤害；2级爆炸附带多属性真伤，增加喷气距离和角度；3级气球二次爆炸，技能的伤害和击退增加，喷气伤害增加。' },
+    colorBalloon: { category: '社区', tags: ['蓄力', '追踪', '爆炸'], damage: ['物理', '爆炸'], detail: '按住主动蓄气后松开，放出追踪气球，遇到敌人造成爆炸伤害并击退；蓄满会原地爆炸并自伤；1级提高气球的移速和击退距离；2级爆炸后带有眩晕效果；3级增加伤害和爆炸半径。' },
+    balloonPump: { category: '社区', tags: ['组合', '升空', '自动化'], damage: ['物理', '爆炸'], detail: '单独携带时持续扇形喷气击退敌人；与彩色气球同带时自动吹气球，主动技能升空后大爆炸；1级加快气球吹气速度，增加喷气的距离和伤害；2级爆炸附带多属性真伤，增加喷气距离和角度；3级气球二次爆炸，技能的伤害和击退增加，喷气伤害增加。' },
     starStaff: { category: '社区', tags: ['分裂', '追踪', '弹幕'], damage: ['物理'], detail: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动向五个方向各发射三枚星星弹；1级缩短技能冷却，增加星星弹伤害；2级星星弹会在第 4 秒自动分裂，提高攻速；3级让碎片开始追踪。' },
     energyTowerBox: { category: '社区', tags: ['建造', '线阱', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，最多 3 座，达到上限后再次建造会移除最早的一座；玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；1级提高伤害；2级塔会发射穿透光束；3级让线上敌人减速 25%。' },
     symbioticVulture: { category: '社区', tags: ['召唤', '斩杀', '恢复'], damage: ['物理'], detail: '召唤共生秃鹫，锁定玩家 5 米内血量最低的敌人高速追击并持续撕咬；目标已损失生命越多伤害越高，击杀有概率为玩家回血；1级提高移速；2级提高伤害；3级增强回血效果。' },
@@ -579,12 +582,12 @@
     frostCannon: { category: '社区', tags: ['蓄力', '贯穿', '冰冻'], damage: ['冰', '能量'], detail: '按住蓄力积攒凝结核，松开后向移动方向释放贯穿寒霜光线；凝结核越多，光线越宽、越远、伤害越高；1级光线造成冰冻；2级提高凝结核上限，蓄力时提高移速；3级额外附加能量伤害。' },
     outlawShotgun: { category: '社区', tags: ['成长', '散弹', '穿透'], damage: ['物理'], detail: '朝最近的敌人发射扇形散弹；本局每50击杀获得增加1颗弹丸；1级增加子弹伤害；2级概率暴击；3级增加炸弹伤害，获得主动技能，让下一轮散弹穿透提升至5。' },
     mudRoller: { category: '社区', tags: ['弹射', '分裂', '爆炸'], damage: ['物理', '爆炸'], detail: '向最近敌人释放缓慢泥滚球，命中后范围爆炸，并向速度方向两侧分裂出更小的泥滚球；1级缩短攻击间隔；2级提高初始爆炸伤害；3级提高初始爆炸半径。' },
-    baseballBat: { category: '社区', tags: ['击退', '贯穿', '防御'], damage: ['物理'], detail: '主动技能将1.2米内最近的非精英敌人高速击飞，使其撞伤沿途敌人并落地重击；技能冷却期间受到的伤害降低20%；1级增加范围；2级缩短冷却，未命中时额外缩短冷却；3级提高碰撞和落地伤害。' },
+    baseballBat: { category: '社区', tags: ['击退', '贯穿', '防御'], damage: ['物理'], detail: '主动技能将1.2米内最近的非精英敌人高速击飞，使其撞伤沿途敌人并落地重击；对精英只造成伤害；技能冷却期间受到的伤害降低20%；1级增加范围；2级缩短冷却，未命中时额外缩短冷却；3级提高碰撞和落地伤害。' },
     fleshPillar: { category: '熔炼', tags: ['近战', '三重伤害', '爆发', '群爆'], damage: ['物理', '冰', '毒', '爆炸'], detail: '6米内敌人死亡时积攒血肉原料；挥棒造成物理/冰/毒三段伤害，主动技能消耗血肉原料发射会爆炸的血肉弹；1级在入场时获得少量血肉原料；2级增加血肉弹的爆炸半径；3级降低自动攻击的冷却，提高血肉弹的伤害。' },
     undertaker: { category: '熔炼', tags: ['复活', '穿透', '自伤'], damage: ['能量', '真实'], detail: '每 4.8 秒失去 1HP；每秒发射缓慢、高穿透的灵魂球造成能量真实伤害；主动静止吟唱建造墓碑，受致命伤时传送到墓碑复活；1级增加灵魂球的伤害；2级增加复活时的HP；3级增加生命恢复和灵魂球伤害。' },
     chimera: { category: '熔炼', tags: ['召唤', '协同'], damage: ['能量', '尖刺'], detail: '每存在一只幻造兽，玩家生命上限 -5；主动召唤幻造兽，幻造兽跟随玩家并自动发射高穿透幻造尖刺，每次射击后向随机方向跳跃；1级增加幻造兽生命值；2级增加幻造兽造成的伤害；3级加快幻造兽的攻速。' },
-    corruptedMushroom: { category: '熔炼', tags: ['成长', '陷阱', '减速', '毒'], damage: ['毒'], detail: '地图上生成菌群，停留收集获得菌丝之力；主动放置腐化蘑菇林，持续减速并每秒造成随菌丝之力提高的毒系伤害；1级提高地图上菌群数量，并增加腐化蘑菇林的持续时间；2级缩短收集时长；3级增加腐化蘑菇林范围，初始获得菌丝之力。' },
-    oscillationSafe: { category: '熔炼', tags: ['随机', '弹射', '大奖'], damage: ['物理', '爆炸'], detail: '四位密码槽每秒随机变化，匹配内置密码时开启并获得32个遗迹银币；自动投掷会弹射的铜币，主动技能投出大量铜币；1级提高铜币速度；2级提高铜币伤害和弹射次数；3级使铜币弹射多次后爆炸。' },
+    corruptedMushroom: { category: '熔炼', tags: ['成长', '陷阱', '减速'], damage: ['毒'], detail: '地图上生成菌群，停留收集获得菌丝之力；主动放置腐化蘑菇林，持续减速并每秒造成随菌丝之力提高的毒系伤害；1级提高地图上菌群数量，并增加腐化蘑菇林的持续时间；2级缩短收集时长；3级增加腐化蘑菇林范围，初始获得菌丝之力。' },
+    oscillationSafe: { category: '熔炼', tags: ['随机', '弹射', '大奖'], damage: ['物理', '爆炸'], detail: '四位密码槽每秒随机变化，匹配内置密码时开启并获得大量遗迹银币；自动投掷会弹射的铜币，主动技能投出大量铜币；1级提高铜币速度；2级提高铜币伤害和弹射次数；3级使铜币弹射多次后爆炸。' },
     waterShuriken: { category: '熔炼', tags: ['追踪', '易伤', '成长'], damage: ['冰', '尖刺'], detail: '自动向移动方向发射追踪飞水手里剑，数量随时间增长；主动技能召唤巨大手里剑，停止手里剑自动攻击并让移速×2；1级提高手里剑伤害；2级提高初始数量；3级手里剑附加易伤。' },
     shardPlate: { category: '熔炼', tags: ['弹幕', '恢复'], damage: ['物理', '尖刺'], detail: '每秒向5.5米内随机敌人投掷瓷盘，命中或到期后裂成瓷片；主动技能消耗背包中的回味回血并短暂加速；1级增加分裂瓷片的数量；2级增强技能恢复量和减少冷却；3级瓷盘附带眩晕。' },
     aromaTornado: { category: '熔炼', tags: ['弹幕', '弹射', '漩涡'], damage: ['能量'], detail: '每秒发射撞墙反弹的香味龙卷；每40秒获得1个回味；主动技能在6米内最高血量敌人处生成吸引敌人的香味漩涡；1级降低技能冷却；2级提高龙卷的速度和穿透；3级增加技能的持续时间、半径、伤害。' }
@@ -597,16 +600,16 @@ const WEAPON_CODEX_TEXT = {
     "active": "熟练2解锁。",
     "levels": [
       "奥术法球转向角速度增加25%，奥术球的伤害提高至13.",
-      "可切换专注模式，每0.6秒发射一个奥术尖刺，穿透为4点（最多命中4个敌人），弹速+40%，伤害和类型不变。命中首个敌人后将沿直线飞行。切换冷却1秒。",
+      "可切换专注模式，每0.6秒发射一个奥术尖刺，穿透为6点（最多命中6个敌人），弹速+40%，伤害和类型不变。命中首个敌人后将沿直线飞行。切换冷却1秒。",
       "击中任意目标都有10%造成眩晕0.5秒。"
     ]
   },
   "poisonBow": {
     "passive": "无。",
-    "auto": "对10米内最近的敌方每隔0.7秒射出一发穿透3的弓箭，造成19点物理尖刺伤害，附加不可叠加的毒系持续伤害（每0.7秒造成3点毒系持续伤害，持续1.5秒）。",
+    "auto": "对10米内最近的敌方每隔0.7秒射出一发穿透3的弓箭，造成19点物理尖刺伤害，附加不可叠加的毒系持续伤害（每0.7秒造成4点毒系持续伤害，持续1.5秒）。",
     "active": "熟练1解锁",
     "levels": [
-      "毒的持续时间延长至3秒，伤害提高至4点。主动释放：切换强毒模式，箭矢无视其他单位直接攻击血量最高的敌方单位，持续伤害可以叠加，穿透降为1。切换冷却1秒。",
+      "毒的持续时间延长至3秒，伤害提高至5点。主动释放：切换强毒模式，箭矢无视其他单位直接攻击血量最高的敌方单位，持续伤害可以叠加，穿透降为1。切换冷却1秒。",
       "攻击间隔缩短为0.6秒。非强毒模式下，每4次攻击发射一支穿透8，弹速更快的弓箭。强毒模式下，每4次攻击发射一支持续伤害时间长达6秒的箭矢。",
       "箭矢命中处于中毒的目标额外造成6点毒系真实伤害。"
     ]
@@ -633,7 +636,7 @@ const WEAPON_CODEX_TEXT = {
   },
   "piranha": {
     "passive": "无。",
-    "auto": "锁定10米内当前血量最高的敌方单位，使其移速降低25%，并且每0.5秒受到(22+2×咬痕层数)点物理伤害，直到目标死亡会重新锁定。锁定目标期间，该目标每次受到食人鱼的伤害后，叠加一层咬痕，单个目标最多叠加10层，切换锁定目标会失去所有咬痕（除非是熟练3级用主动技能锁定，会从2层开始）。目标离开6米范围解除锁定并使食人鱼重新锁定目标。",
+    "auto": "锁定10米内当前血量最高的敌方单位，使其移速降低25%，并且每0.5秒受到(22+2×咬痕层数)点物理伤害，直到目标死亡会重新锁定。锁定目标期间，该目标每次受到食人鱼的伤害后，叠加一层咬痕，单个目标最多叠加10层，切换锁定目标会失去所有咬痕。目标离开6米范围解除锁定并使食人鱼重新锁定目标。",
     "active": "重新选择当前10米内当前血量最高的敌方单位，如果锁定的已经是10米内血量最高的敌方单位，则锁定10米内随机的目标，如果没有其他可选目标，技能无效果。技能冷却1秒。",
     "levels": [
       "伤害公式变为(30+2×咬痕层数)",
@@ -674,11 +677,11 @@ const WEAPON_CODEX_TEXT = {
   "spikeMine": {
     "passive": "无。",
     "auto": "无。",
-    "active": "静止2秒原地布置一个尖刺地雷陷阱（陷阱），有75尖刺值，敌人碰到时，造成等同于其剩余HP的物理尖刺真实伤害，并扣除等量尖刺值；若尖刺地雷的尖刺值低于该敌人剩余HP，则造成等同于剩余尖刺值的物理尖刺真实伤害，同时尖刺地雷消失。尖刺地雷消失时，造成范围3米的24-12物理爆炸伤害，该伤害随距离线性递减。场上最多存在3颗尖刺地雷，否则最早放置的会消失。",
+    "active": "静止2秒原地布置一个尖刺地雷陷阱（陷阱），有150尖刺值，敌人碰到时，造成等同于其剩余HP的物理尖刺真实伤害，并扣除等量尖刺值；若尖刺地雷的尖刺值低于该敌人剩余HP，则造成等同于剩余尖刺值的物理尖刺真实伤害，同时尖刺地雷消失。尖刺地雷消失时，造成范围3米的48-24物理爆炸伤害，该伤害随距离线性递减。场上最多存在3颗尖刺地雷，否则最早放置的会消失。",
     "levels": [
-      "放置地雷的时间缩短至1.6秒，尖刺值提高至95",
+      "放置地雷的时间缩短至1.6秒，尖刺值提高至200",
       "改为静止时自动开始计时，静止1.6秒准备一颗备用地雷；移动只会暂停计时，不会清空进度。原来的主动释放改为：当有备用地雷时，立刻消耗一颗，原地布置一颗地雷。最多储存2颗备用地雷。",
-      "尖刺值提高至110。爆炸造成伤害时眩晕范围内非精英敌人0.8秒。"
+      "尖刺值提高至240。爆炸造成伤害时眩晕范围内非精英敌人0.8秒。"
     ]
   },
   "gravityBook": {
@@ -704,7 +707,7 @@ const WEAPON_CODEX_TEXT = {
   "lightningRod": {
     "passive": "无。",
     "auto": "无。",
-    "active": "停止仅玩家自身的攻击并静止2秒，建造一个避雷针（陷阱），生命值60。避雷针每隔随机1至3.2秒释放一个落雷，对范围3.6米的所有敌人造成40-20点能量伤害，该伤害随着距离线性递减。场上最多存在3个避雷针，否则最早建造的避雷针消失。",
+    "active": "静止2秒，建造一个避雷针（陷阱），生命值60。避雷针每隔随机1至3.2秒释放一个落雷，对范围3.6米的所有敌人造成40-20点能量伤害，该伤害随着距离线性递减。场上最多存在3个避雷针，否则最早建造的避雷针消失。",
     "levels": [
       "避雷针放置上限+1",
       "落雷攻击间隔改为1至2.4秒，新建的避雷针伤害增加至50-25。",
@@ -722,11 +725,11 @@ const WEAPON_CODEX_TEXT = {
     ]
   },
   "bareHand": {
-    "passive": "每9秒获得一个白刃，最多持有1个。持有白刃时，当受到敌人的接触伤害，消耗一个白刃，免疫此次伤害并以被免疫伤害的500%作为物理真实伤害返回攻击者（若该次伤害为0则返回0，不消耗）。",
+    "passive": "每7秒获得一个白刃，最多持有1个。持有白刃时，当受到敌人的接触伤害，消耗一个白刃，免疫此次伤害并以被免疫伤害的500%作为物理真实伤害返回攻击者（若该次伤害为0则返回0，不消耗）。",
     "auto": "无。",
     "active": "当持有白刃时可释放，消耗一个白刃，并且每0.1秒朝随机方向发射5支穿透为2的小刀，小刀每次造成12点物理伤害，持续0.8秒，持续期间不可再次释放此技能。",
     "levels": [
-      "获得白刃的冷却-1.5秒。",
+      "获得白刃的冷却-1秒。",
       "主动技能的小刀的伤害变为15点，持续时间+0.2秒。",
       "持有白刃的最大数量+1。"
     ]
@@ -777,7 +780,7 @@ const WEAPON_CODEX_TEXT = {
     "active": "熟练1解锁",
     "levels": [
       "主动释放：切换为远距模式，半径变为2.7米，切换冷却1秒，切换不重置当前伤害。",
-      "攻击使得敌人减速50%，持续0.4s",
+      "攻击使得敌人减速40%，持续0.4s",
       "最高每次伤害可达到24。伤害增加间隔从每秒减少至每0.5秒"
     ]
   },
@@ -813,12 +816,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "colorCandy": {
     "passive": "无",
-    "auto": "每秒向周围0-2.8米随机方向和距离撒下9个多彩糖果。多彩糖果存在5秒，当敌人踩到多彩糖果时，受到11-13点随机类型（物理，冰系，毒系，能量）的伤害。",
+    "auto": "每秒向周围0-2.8米随机方向和距离撒下12个多彩糖果。多彩糖果存在5秒，当敌人踩到多彩糖果时，受到11-13点随机类型（物理，冰系，毒系，能量）的伤害。",
     "active": "熟练1解锁",
     "levels": [
       "获得主动技能：在1秒内攻击冷却降低至0.2s。技能冷却20秒。",
       "多彩糖果在伤害敌人时会自动变为能伤害到该敌人的最高伤害的（物理，冰系，毒系，能量）属性。",
-      "每次撒出12个糖果。伤害提高至13-15点。"
+      "每次撒出14个糖果。伤害提高至13-15点。"
     ]
   },
   "deathKnife": {
@@ -853,10 +856,10 @@ const WEAPON_CODEX_TEXT = {
   },
   "cheatCode": {
     "passive": "受到伤害后无敌并免疫所有debuff，持续3秒，该被动冷却30秒。",
-    "auto": "锁定8米内一个随机敌人，持续2.4秒后，若为非精英，将其秒杀；若为精英敌人，对其造成240点能量真实伤害，造成伤害后重新随机锁定。",
+    "auto": "锁定8米内一个随机敌人，持续2.5秒后，若为非精英，将其秒杀；若为精英敌人，对其造成240点能量真实伤害，造成伤害后重新随机锁定。",
     "active": "熟练2解锁",
     "levels": [
-      "锁定时间缩短至2秒",
+      "锁定时间缩短至2.2秒",
       "获得主动技能：立即造成3次自动攻击的效果。冷却20秒。",
       "被动效果的冷却缩短至25秒，并且持续期间移速提高20%。"
     ]
@@ -913,12 +916,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "durianBox": {
     "passive": "无。",
-    "auto": "每0.6秒朝8米内最近的敌人丢出一个榴莲酥（熟练2后可切换随机/最远/最近/最高血目标），击中的敌人受到10点物理伤害，并附加1层榴莲气味状态。敌方拥有榴莲气味状态时体型×1.1，拥有2层榴莲气味及以上时，释放半径2.8米的榴莲气场，敌方处于榴莲气场内就会附加榴毒状态。榴毒状态下每0.5秒受到3点毒系持续伤害，不可叠加。榴莲气味持续6秒，最多3层；气场对携带者自身也生效；榴毒刷新持续时间。",
+    "auto": "每0.6秒朝8米内最近的敌人丢出一个榴莲酥（熟练2后可切换随机/最远/最近/最高血目标），击中的敌人受到10点物理伤害，并附加1层榴莲气味状态。敌方拥有榴莲气味状态时体型×1.1，拥有2层榴莲气味及以上时，释放半径2.8米的榴莲气场，敌方处于榴莲气场内就会附加榴毒状态。榴毒状态下每0.5秒受到4点毒系持续伤害，不可叠加。榴莲气味持续6秒，最多3层；气场对携带者自身也生效；榴毒刷新持续时间。",
     "active": "熟练2解锁。",
     "levels": [
       "投掷更大的榴莲派，伤害提高至14，拥有榴莲气味状态的敌方体型变为×1.2。",
-      "获得主动：可轮流切换瞄准8米内随机/最远/最近/最高血量的目标，游戏内会显示当前索敌模式。榴毒状态附加12%易伤。",
-      "榴毒状态下的毒系持续伤害增加到4点。榴莲气场半径扩大至3.2米。"
+      "按主动键可轮流切换瞄准8米内随机/最远/最近/最高血量的目标。榴毒状态附加12%易伤。",
+      "榴毒状态下的毒系持续伤害增加到6点。榴莲气场半径扩大至3.2米。"
     ]
   },
   "stickyGrenade": {
@@ -1064,7 +1067,7 @@ const WEAPON_CODEX_TEXT = {
   "corruptedMushroom": {
     "passive": "地图上的3处随机位置会出现菌群。玩家在菌群范围内停留5秒可收集该菌群（和遗迹一样），获得1层菌丝之力，最多80层；每收集1处菌群，地图上会立刻在随机另一处刷新1处菌群。",
     "auto": "无。",
-    "active": "在玩家位置放置半径3.2米的腐化蘑菇林，持续12秒。腐化蘑菇林内的敌方减速40%，并每秒受到（14+菌丝之力层数）点毒系伤害。冷却6秒，技能使用后立即开始冷却。",
+    "active": "在玩家位置放置半径3.2米的腐化蘑菇林，持续12秒。腐化蘑菇林内的敌方减速25%，并每秒受到（14+菌丝之力层数）点毒系伤害。冷却6秒，技能使用后立即开始冷却。",
     "levels": [
       "地图上菌群数量提高至4；腐化蘑菇林持续时间提高至15秒。",
       "收集菌群所需时间缩短至3.6秒。",
@@ -1072,7 +1075,7 @@ const WEAPON_CODEX_TEXT = {
     ]
   },
   "oscillationSafe": {
-    "passive": "保险箱有4位密码槽，每位可能为A/B/C/D，共256种组合；每秒随机切换密码槽。当密码槽与保险箱内置密码完全一致时宝箱打开，密码槽锁定为D D D D，玩家获得32个遗迹银币。每局最多开启1次。",
+    "passive": "保险箱有4位密码槽，每位可能为A/B/C/D，共256种组合；每秒随机切换密码槽。当密码槽与保险箱内置密码完全一致时宝箱打开，密码槽锁定为D D D D，玩家获得10个遗迹银币。每局最多开启1次。",
     "auto": "每秒朝6米内随机敌人投出1枚铜币，铜币造成12点物理伤害；命中后选取除已命中目标外最近的敌人弹射，总共命中4次后消失。没有命中时到达生命周期消失。",
     "active": "立刻丢出（1+当前密码槽中A数量×1+B数量×2+C数量×3+D数量×4）枚铜币，冷却25秒。",
     "levels": [
@@ -1124,7 +1127,7 @@ const WEAPON_CODEX_TEXT = {
   "baseballBat": {
     "passive": "主动技能冷却时，受到的伤害降低20%。",
     "auto": "无。",
-    "active": "使1.2米内最近的非精英敌方单位以15米/秒的速度击退1秒（若目标与玩家完全重合则朝随机方向击飞），并撞击沿途的所有敌人，对碰到的敌方造成32点物理伤害并击退1.2米；目标落地后受到160点物理伤害。冷却6秒。即使没有击中敌人也会进入冷却。",
+    "active": "使1.2米内最近的敌方单位以15米/秒的速度击退1秒（若目标与玩家完全重合则朝随机方向击飞），并撞击沿途的所有敌人，对碰到的敌方造成32点物理伤害并击退1.2米；目标落地后受到160点物理伤害。若目标是精英，则直接造成160点物理伤害，不造成击退。冷却6秒。即使没有击中敌人也会进入冷却。",
     "levels": [
       "攻击范围提高至1.4米。",
       "技能冷却降低至5秒；没有击中任何敌人时，技能冷却立刻缩短3秒。",
@@ -1584,7 +1587,7 @@ const WEAPON_CODEX_TEXT = {
     fertileNucleus: '制造台合成（需丰饶原核蓝图与材料）',
     lv999Cassette: '制造台合成（需Lv999卡带蓝图与材料）',
     banquetMask: '制造台合成（需晚宴面具蓝图与材料）',
-    memorialCoat: '制造台合成（需纪念战袍蓝图与材料）',
+    memorialCoat: '制造台合成（需纪念风衣蓝图与材料）',
     falseSerpent: '社区商店购买（160 社区货币）',
     calmNightLight: '社区商店购买（160 社区货币）',
     ritualCandle: '社区商店购买（160 社区货币）',
@@ -1610,15 +1613,16 @@ const WEAPON_CODEX_TEXT = {
     grotesqueCell: '15%：怪诞主理人',
     guestInvite: '首次完成第四大关（任意难度）'
   };
+//弹幕内容
   const DANMAKU_LINES = {
     damage: [
       '这操作诗人', '拳头硬了', '这也能吃到？', '走位是选修课吗？',
-      '血条先下班了', '建议把受击音效换成掌声', '怪都没用力，你怎么躺了',
-      '别慌，慌也没用', '这波不亏，血条亏了', '操作很稳，稳在原地挨打',
+      '血条先下班了', '建议把受击音效换成掌声', '怪都没用力，主播怎么躺了',
+      '别慌，慌也没用', '狂吃三大碗', '操作很稳，稳在原地挨打',
       '早提醒主播了就不听啊'
     ],
     staminaFull: [
-      '体力条存着过年？', '体力满了，脚是租的？',
+      '体力条存着过年？', '弹幕别吵，主播在规划体力条',
       '跑步键被你封印了？', '满体力站桩，战术大师'
     ],
     kill: [
@@ -1629,13 +1633,13 @@ const WEAPON_CODEX_TEXT = {
       '主播你麦没开', '主播怎么不看弹幕？', '坐等翻车'
     ],
     eliteKill: [
-      '精英：我死得很有尊严', '这精英是来送快递的？', '精英怪，精英盒饭'
+      '精英：我死得很有尊严', '这精英是来送快递的？', '精英怪，简直是精英盒饭'
     ],
     bossWarning: [
       '高能预警', 'BOSS：我来收作业了', '准备交学费', '前方高能，操作低能'
     ],
     bossSpawn: [
-      'BOSS来了，作业交一下', '上强度了，别装死', '终于有人来治你了'
+      'BOSS来了，作业交一下', '上强度了', '终于有人来治你了'
     ],
     bossKill: [
       '就这？', 'BOSS：我还会回来的（不会）', '辛苦了，奖励你一个结算'
@@ -1649,10 +1653,11 @@ const WEAPON_CODEX_TEXT = {
       '体力见底，嘴还硬', '跑啊，怎么不跑了？', '没体力了，开始用脸走位？'
     ],
     levelUp: [
-      '升级了，操作没升', '等级上去了，脑子没跟上', '升级奖励：继续挨打'
+      '升级了，操作没升', '等级上去了，脑子没跟上', '升级奖励：继续挨打',
+      '赶紧体验新武器'
     ],
     revive: [
-      '复活了，操作没复活', '这波复活，下波还死', '仰卧起坐冠军',
+      '复活了，然后再挂一遍', '这波复活，下波还死', '仰卧起坐冠军',
       '这游戏还能复活？'
     ]
   };
@@ -1848,7 +1853,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 1500, damage: 20, speed: 0.8, projectileDamage: 4 },
         hard: { hp: 1800, damage: 20, speed: 1.0, projectileDamage: 5 },
-        extreme: { hp: 2000, damage: 20, speed: 1.2, projectileDamage: 5 }
+        extreme: { hp: 2200, damage: 20, speed: 1.2, projectileDamage: 5 }
       }
     },
     witheredRose: {
@@ -1913,7 +1918,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 160, damage: 2, speed: 0.4 },
         hard: { hp: 190, damage: 2, speed: 0.4 },
-        extreme: { hp: [210, 240], damage: 3, speed: 0.5 }
+        extreme: { hp: [220, 250], damage: 3, speed: 0.5 }
       }
     },
     newbornWraith: {
@@ -2099,8 +2104,8 @@ const WEAPON_CODEX_TEXT = {
       throwRange: 5,
       stats: {
         normal: { hp: 55, damage: 3, speed: 0.8 },
-        hard: { hp: 70, damage: 4, speed: 0.9 },
-        extreme: { hp: [90, 120], damage: 4, speed: 1 }
+        hard: { hp: 70, damage: 4, speed: 1 },
+        extreme: { hp: [90, 120], damage: 4, speed: 1.1 }
       }
     },
     dramaPot: {
@@ -2209,9 +2214,9 @@ const WEAPON_CODEX_TEXT = {
       bossSkillInterval: 10,
       teleport: { trigger: 8, distance: 5 },
       stats: {
-        normal: { hp: 2200, damage: 20, speed: 0 },
-        hard: { hp: 2700, damage: 20, speed: 0 },
-        extreme: { hp: 3200, damage: 20, speed: 0 }
+        normal: { hp: 2400, damage: 20, speed: 0 },
+        hard: { hp: 2900, damage: 20, speed: 0 },
+        extreme: { hp: 3600, damage: 20, speed: 0 }
       }
     }
   };
@@ -2444,7 +2449,7 @@ const WEAPON_CODEX_TEXT = {
       desc: '制造台材料：与回味×50、面具×1 一起制造晚宴面具。购买上限 1 张，无法出售。'
     },
     blueprintMemorialCoat: {
-      name: '纪念战袍蓝图',
+      name: '纪念风衣蓝图',
       value: 0,
       price: BLUEPRINT_PRICE,
       blueprint: true,
@@ -2510,7 +2515,7 @@ const WEAPON_CODEX_TEXT = {
         { id: 'poison', time: 100 },
         { id: 'ghost', time: 180 },
         { id: 'shieldDog', time: 240 },
-        { id: 'shieldSheep', time: 360 },
+        { id: 'shieldSheep', time: 330 },
         { id: 'poisonLizard', time: 420 }
       ],
       elites: [
@@ -2629,16 +2634,16 @@ const WEAPON_CODEX_TEXT = {
     weapon3: 'Digit3'
   };
   const DEFAULT_SETTINGS = {
-    background: 'none',
+    background: 'industrial',
     brightness: 100,
     volume: 70,
     joystickSide: 'left',
     keys: { ...DEFAULT_KEYBINDS }
   };
   const BACKGROUND_OPTIONS = [
+    { id: 'industrial', name: '工厂', desc: '灰色网格' },
     { id: 'none', name: '虚空', desc: '深色棋盘' },
     { id: 'desert', name: '赤沙峡谷', desc: '跃动沙海' },
-    { id: 'industrial', name: '工厂', desc: '灰色网格' },
     { id: 'abyss', name: '深渊巨兽', desc: '猩红齿环' }
   ];
   const DESERT_FLOW = {
@@ -2783,6 +2788,15 @@ const WEAPON_CODEX_TEXT = {
     upgradeReady: $('upgrade-ready'),
     ruinStatus: $('ruin-status'),
     runToast: $('run-toast'),
+    tutorialCoach: $('tutorial-coach'),
+    tutorialCoachKicker: $('tutorial-coach-kicker'),
+    tutorialCoachTitle: $('tutorial-coach-title'),
+    tutorialCoachText: $('tutorial-coach-text'),
+    tutorialCoachAction: $('tutorial-coach-action'),
+    tutorialCoachSkip: $('tutorial-coach-skip'),
+    tutorialCompleteToast: $('tutorial-complete-toast'),
+    tutorialCompleteClose: $('tutorial-complete-close'),
+    starterTutorial: $('starter-tutorial'),
     menuPlayerLevel: $('menu-player-level'),
     menuExpFill: $('menu-exp-fill'),
     menuExpText: $('menu-exp-text'),
@@ -2804,6 +2818,7 @@ const WEAPON_CODEX_TEXT = {
     resultEyebrow: $('result-eyebrow'),
     resultTitle: $('result-title'),
     resultSubtitle: $('result-subtitle'),
+    resultTutorialNote: $('result-tutorial-note'),
     statTime: $('stat-time'),
     statKills: $('stat-kills'),
     statDealt: $('stat-dealt'),
@@ -2934,7 +2949,8 @@ const WEAPON_CODEX_TEXT = {
       unlockTokens: createEmptyUnlockTokens(),
       starterSelected: false,
       starterWeaponIds: [],
-      unlockedRelics: ['fruitBag']
+      unlockedRelics: ['fruitBag'],
+      tutorial: createDefaultTutorial()
     },
     activeSlot: 1,
     rebindingAction: null,
@@ -2951,7 +2967,24 @@ const WEAPON_CODEX_TEXT = {
   let codexTab = 'weapons';
   let codexReturnToPause = false;
   let recordsView = 'records';
+  let tutorialStepKey = null;
+  let tutorialTargetElement = null;
+  let tutorialCompleteTimer = null;
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-03',
+      title: '低敌人数刷怪加速',
+      status: '已加入',
+      problem: '场上敌人少于 10 个时，普通刷怪节奏偏慢，清场后会出现等待。',
+      fix: '当场存活敌人少于 10 个时，普通刷怪、6 分钟后的怪群和事件刷怪速率统一 ×1.5；BOSS/精英的固定时间刷新不受影响。'
+    },
+    {
+      date: '2026-12-03',
+      title: '新存档新手引导',
+      status: '已加入',
+      problem: '新存档缺少开局构筑和菜单功能的引导，首局结束后也没有复盘入口提示。',
+      fix: '加入按存档槽保存的新手引导：开局武器 → 圣物 → 设置 → 游戏说明 → AI 演示 → 第一局；只有胜利/失败结束一局后，回主菜单才触发游戏记录 → 图鉴 → 背包/商店 → 制造台。中途退出不触发复盘引导，老存档不补引导；全部结束后弹出一次完成提示。'
+    },
     {
       date: '2026-12-03',
       title: '局内随机事件与临时祝福',
@@ -2970,21 +3003,21 @@ const WEAPON_CODEX_TEXT = {
       date: '2026-12-02',
       title: '武器卡冷却条统一为主动技能冷却',
       status: '已调整',
-      problem: '部分武器卡冷却条显示自动攻击间隔，模式切换类主动技能有的没有切换冷却。',
+      problem: '部分武器卡冷却条显示自动攻击间隔，不统一规范会很混乱，模式切换类主动技能有的没有切换冷却。',
       fix: '冷却条只显示主动技能冷却，自动攻击冷却不再占用冷却条；没有主动技能或主动技能没有冷却时冷却条保持为满。奥术球、毒弓和经验卷轴新增1秒模式切换冷却，冰刺枪和榴莲盒可无冷却连续切换索敌目标；已有模式切换冷却的武器沿用原时长。'
     },
     {
       date: '2026-12-02',
       title: '社区武器：泥滚球与棒球棍加入',
       status: '已加入',
-      problem: '社区缺少会连续分裂的爆炸武器，以及围绕单体击飞和碰撞的主动武器。',
+      problem: '想加新武器。',
       fix: '加入泥滚球与棒球棍。泥滚球会自动发射慢速泥球，命中后范围爆炸并向两侧分裂出更小的泥球，带有渐变梯形拖尾和旋转滚动特效；棒球棍主动击飞近处非精英敌人，使其撞伤沿途敌人并落地重击，冷却期间提供20%减伤，未命中时显示红色 MISS。'
     },
     {
       date: '2026-12-02',
       title: '蹦跳红烧鱼冲刺距离与森林靴控制调整',
       status: '已调整',
-      problem: '蹦跳红烧鱼的冲刺距离不随难度变化；森林靴的 100% 减速对依靠冲刺移动的蹦跳红烧鱼无效。',
+      problem: '蹦跳红烧鱼的冲刺距离在低难度太困难，需要根据难度调整冲刺距离；森林靴原本的 100% 减速对依靠冲刺移动的蹦跳红烧鱼无效。',
       fix: '蹦跳红烧鱼的冲刺距离改为普通 1.3 米、困难 1.4 米、极难 1.6 米；森林靴主动技能改为眩晕半径 4 米内的非精英敌人 3 秒，并让眩晕能够中断红烧鱼的冲刺。'
     },
     {
@@ -2998,7 +3031,7 @@ const WEAPON_CODEX_TEXT = {
       date: '2026-12-01',
       title: '背景更新：深渊巨口与赤沙峡谷黄沙跃变',
       status: '已更新',
-      problem: '幽光林地太格格不入；赤沙峡谷的沙纹由相机边缘起算，玩家移动时会出现锚点跳变。',
+      problem: '原先的背景幽光林地太格格不入；赤沙峡谷的沙纹由相机边缘起算，玩家移动时会出现锚点跳变。',
       fix: '将幽光林地替换为深渊巨口，加入 10/20/30 米三层反向旋转齿环；赤沙峡谷改用固定世界格点沙纹，并让黄沙每 3 秒跃变一次垂直位置，其余时间保持静止。'
     },
     {
@@ -3184,6 +3217,7 @@ const WEAPON_CODEX_TEXT = {
     maybeOpenStarterSelection();
     resizeCanvas();
     startMenuDemo();
+    syncTutorialTip();
   }
 
   function getWeaponById(id) {
@@ -3208,6 +3242,11 @@ const WEAPON_CODEX_TEXT = {
     return count;
   }
 
+  // 场上敌人少于 10 个时，刷怪计时按 1.5 倍速率推进（等价于间隔 ÷ 1.5）。
+  function getLowEnemySpawnRateMultiplier() {
+    return getAliveEnemyCount() < 10 ? 1.5 : 1;
+  }
+
   function refreshStartButton() {
     const level = getLevelConfig();
     const difficulty = DIFFICULTIES[state.difficulty] || DIFFICULTIES.normal;
@@ -3224,6 +3263,65 @@ const WEAPON_CODEX_TEXT = {
     return JSON.parse(JSON.stringify(value));
   }
 
+  function createDefaultTutorial() {
+    return {
+      version: TUTORIAL_VERSION,
+      intro: {
+        starter: false,
+        relic: false,
+        settings: false,
+        guide: false,
+        demo: false,
+        start: false
+      },
+      introDismissed: false,
+      firstRunCompleted: false,
+      postRunPending: false,
+      postRun: {
+        records: false,
+        codex: false,
+        inventory: false,
+        crafting: false
+      },
+      postRunDismissed: false,
+      completeNoticeShown: false
+    };
+  }
+
+  function normalizeTutorial(rawTutorial, legacyHasProgress) {
+    const tutorial = createDefaultTutorial();
+    if (!rawTutorial || typeof rawTutorial !== 'object') {
+      if (legacyHasProgress) {
+        for (const step of TUTORIAL_INTRO_STEPS) tutorial.intro[step] = true;
+        for (const step of TUTORIAL_POST_STEPS) tutorial.postRun[step] = true;
+        tutorial.introDismissed = true;
+        tutorial.firstRunCompleted = true;
+        tutorial.postRunPending = false;
+        tutorial.postRunDismissed = true;
+        tutorial.completeNoticeShown = true;
+      }
+      return tutorial;
+    }
+    tutorial.version = TUTORIAL_VERSION;
+    tutorial.introDismissed = Boolean(rawTutorial.introDismissed);
+    tutorial.firstRunCompleted = Boolean(rawTutorial.firstRunCompleted);
+    tutorial.postRunPending = Boolean(rawTutorial.postRunPending);
+    tutorial.postRunDismissed = Boolean(rawTutorial.postRunDismissed);
+    tutorial.completeNoticeShown = Boolean(rawTutorial.completeNoticeShown)
+      || (tutorial.introDismissed && tutorial.firstRunCompleted && tutorial.postRunDismissed);
+    if (rawTutorial.intro && typeof rawTutorial.intro === 'object') {
+      for (const step of TUTORIAL_INTRO_STEPS) {
+        tutorial.intro[step] = Boolean(rawTutorial.intro[step]);
+      }
+    }
+    if (rawTutorial.postRun && typeof rawTutorial.postRun === 'object') {
+      for (const step of TUTORIAL_POST_STEPS) {
+        tutorial.postRun[step] = Boolean(rawTutorial.postRun[step]);
+      }
+    }
+    return tutorial;
+  }
+
   function createDefaultProfile(slot = 1) {
     return {
       slot,
@@ -3237,6 +3335,7 @@ const WEAPON_CODEX_TEXT = {
       starterSelected: false,
       starterWeaponIds: [],
       storeInitialized: true,
+      tutorial: createDefaultTutorial(),
       unlockedRelics: ['fruitBag'],
       settings: cloneData(DEFAULT_SETTINGS),
       records: [],
@@ -3313,6 +3412,7 @@ const WEAPON_CODEX_TEXT = {
         ? true
         : Boolean(raw.starterSelected);
     }
+    profile.tutorial = normalizeTutorial(raw.tutorial, legacyHasProgress);
     profile.starterWeaponIds = Array.isArray(raw.starterWeaponIds)
       ? raw.starterWeaponIds.filter((id) => getWeaponById(id)).slice(0, 3)
       : [];
@@ -3406,6 +3506,7 @@ const WEAPON_CODEX_TEXT = {
       unlockTokens: createEmptyUnlockTokens(),
       starterSelected: Boolean(profile.starterSelected),
       starterWeaponIds: Array.isArray(profile.starterWeaponIds) ? profile.starterWeaponIds.slice(0, 3) : [],
+      tutorial: cloneData(profile.tutorial || createDefaultTutorial()),
       unlockedRelics: Array.isArray(profile.unlockedRelics)
         ? [...new Set(['fruitBag', ...profile.unlockedRelics.filter((id) => getRelicById(id))])]
         : ['fruitBag']
@@ -3466,6 +3567,7 @@ const WEAPON_CODEX_TEXT = {
     profile.starterWeaponIds = Array.isArray(state.progress.starterWeaponIds)
       ? state.progress.starterWeaponIds.slice(0, 3)
       : [];
+    profile.tutorial = cloneData(state.progress.tutorial || createDefaultTutorial());
     profile.storeInitialized = true;
     profile.unlockedRelics = [...new Set(['fruitBag', ...(state.progress.unlockedRelics || [])])];
     profile.updatedAt = Date.now();
@@ -3476,12 +3578,320 @@ const WEAPON_CODEX_TEXT = {
     }
   }
 
+  function getTutorialData() {
+    return state.progress && state.progress.tutorial ? state.progress.tutorial : null;
+  }
+
+  function getTutorialStepInfo(step) {
+    const info = {
+      relic: {
+        target: 'relic-select-btn',
+        title: '圣物',
+        text: '圣物提供被动强化，最多携带 3 件。新存档目前只有水果袋，之后击杀指定敌人或首次通关会解锁更多。',
+        action: '查看圣物'
+      },
+      settings: {
+        target: 'help-btn',
+        title: '设置',
+        text: '这里可以改键位、切换背景、调整亮度和音量。先确认移动和主动技能按键。',
+        action: '打开设置'
+      },
+      guide: {
+        target: 'guide-btn',
+        title: '游戏说明',
+        text: '伤害类型、熟练度、武器解锁和局内成长都在这里。遇到不懂的机制可以随时回来查看。',
+        action: '打开说明'
+      },
+      demo: {
+        target: 'menu-demo-toggle',
+        title: 'AI 演示',
+        text: '点击左上角“隐藏菜单”可以观看 AI 实战演示。看完再点一次展开菜单。',
+        action: '隐藏菜单'
+      },
+      start: {
+        target: 'start-btn',
+        title: '开始第一局',
+        text: '构筑已经就绪。进入对局后先保命并积攒熟练度；主动技能使用 1 / 2 / 3 或点击武器卡。',
+        action: '开始游戏'
+      },
+      records: {
+        target: 'records-btn',
+        title: '游戏记录',
+        text: '游戏记录会保存每局的结果、击杀和伤害。可以先看看刚才这一局。',
+        action: '查看记录'
+      },
+      codex: {
+        target: 'codex-btn',
+        title: '图鉴',
+        text: '图鉴可以查武器、圣物和敌人的详细机制，适合在遇到新敌人后查阅。',
+        action: '打开图鉴'
+      },
+      inventory: {
+        target: 'inventory-btn',
+        title: '背包 / 商店',
+        text: '背包里可以出售战利品、查看社区货币，并在商店购买武器和圣物。',
+        action: '打开背包'
+      },
+      crafting: {
+        target: 'crafting-open',
+        title: '制造台',
+        text: '制造台会消耗蓝图和材料，合成熔炼武器与圣物。现在可以点开看看，也可以跳过。',
+        action: '打开制造台'
+      }
+    };
+    return info[step] || null;
+  }
+
+  function getTutorialPresentation(step) {
+    const info = getTutorialStepInfo(step);
+    if (!info) return null;
+    if (step === 'crafting' && !ui.crafting.classList.contains('hidden')) {
+      return {
+        ...info,
+        target: 'crafting-close',
+        title: '制造台',
+        text: '左侧选择配方，右侧查看材料。制造会消耗蓝图和材料；完成后回到背包即可。',
+        action: '返回背包'
+      };
+    }
+    return info;
+  }
+
+  function getCurrentTutorialStep() {
+    if (state.mode !== 'menu' || !state.progress || !state.progress.starterSelected) return null;
+    const tutorial = getTutorialData();
+    if (!tutorial) return null;
+    if (!tutorial.introDismissed) {
+      for (const step of TUTORIAL_INTRO_STEPS) {
+        if (step === 'starter') continue;
+        if (!tutorial.intro[step]) return step;
+      }
+    }
+    if (tutorial.firstRunCompleted && tutorial.postRunPending && !tutorial.postRunDismissed) {
+      for (const step of TUTORIAL_POST_STEPS) {
+        if (!tutorial.postRun[step]) return step;
+      }
+    }
+    return null;
+  }
+
+  function isTutorialOverlayBlocking(step) {
+    const overlays = [
+      ui.help,
+      ui.guide,
+      ui.records,
+      ui.codex,
+      ui.weaponSelect,
+      ui.relicSelect,
+      ui.levelUnlock,
+      ui.starterSelect,
+      ui.inventory,
+      ui.crafting,
+      ui.result,
+      ui.saveDeleteConfirm,
+      ui.blessingSelect
+    ];
+    for (const overlay of overlays) {
+      if (!overlay || overlay.classList.contains('hidden')) continue;
+      if (step === 'crafting' && (overlay === ui.inventory || overlay === ui.crafting)) continue;
+      return true;
+    }
+    return false;
+  }
+
+  function clearTutorialTarget() {
+    if (tutorialTargetElement) {
+      tutorialTargetElement.classList.remove('tutorial-target');
+      tutorialTargetElement = null;
+    }
+  }
+
+  function positionTutorialTip(target) {
+    if (!ui.tutorialCoach || !target) return;
+    const card = ui.tutorialCoach;
+    const rect = target.getBoundingClientRect();
+    const margin = 12;
+    const cardWidth = card.offsetWidth;
+    const cardHeight = card.offsetHeight;
+    let left = clamp(rect.left + rect.width / 2 - cardWidth / 2, margin, window.innerWidth - cardWidth - margin);
+    let top = rect.bottom + 12;
+    if (top + cardHeight > window.innerHeight - margin) {
+      top = rect.top - cardHeight - 12;
+    }
+    if (top < margin) top = window.innerHeight - cardHeight - margin;
+    card.style.left = `${left}px`;
+    card.style.top = `${top}px`;
+    card.style.right = 'auto';
+    card.style.bottom = 'auto';
+  }
+
+  function hideTutorialTip() {
+    clearTutorialTarget();
+    tutorialStepKey = null;
+    setHidden(ui.tutorialCoach, true);
+  }
+
+  function syncTutorialTip() {
+    clearTutorialTarget();
+    const step = getCurrentTutorialStep();
+    if (!step) {
+      tutorialStepKey = null;
+      setHidden(ui.tutorialCoach, true);
+      return;
+    }
+    if (ui.menu.classList.contains('is-collapsed') || isTutorialOverlayBlocking(step)) {
+      tutorialStepKey = null;
+      setHidden(ui.tutorialCoach, true);
+      return;
+    }
+    const info = getTutorialPresentation(step);
+    const target = info ? document.getElementById(info.target) : null;
+    if (!info || !target || target.getClientRects().length === 0) {
+      tutorialStepKey = null;
+      setHidden(ui.tutorialCoach, true);
+      return;
+    }
+    tutorialStepKey = step;
+    ui.tutorialCoachTitle.textContent = info.title;
+    ui.tutorialCoachText.textContent = info.text;
+    ui.tutorialCoachAction.textContent = info.action;
+    setHidden(ui.tutorialCoach, false);
+    target.classList.add('tutorial-target');
+    tutorialTargetElement = target;
+    if (typeof target.scrollIntoView === 'function') {
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    positionTutorialTip(target);
+  }
+
+  function completeTutorialStep(step) {
+    const tutorial = getTutorialData();
+    if (!tutorial || !step) return;
+    if (TUTORIAL_INTRO_STEPS.includes(step)) {
+      tutorial.intro[step] = true;
+      if (step === 'start' || TUTORIAL_INTRO_STEPS.every((item) => tutorial.intro[item])) {
+        tutorial.introDismissed = true;
+      }
+    } else if (TUTORIAL_POST_STEPS.includes(step)) {
+      tutorial.postRun[step] = true;
+      if (TUTORIAL_POST_STEPS.every((item) => tutorial.postRun[item])) {
+        tutorial.postRunPending = false;
+        tutorial.postRunDismissed = true;
+      }
+    }
+    saveActiveSlot();
+    syncTutorialTip();
+    maybeShowTutorialCompleteNotice();
+  }
+
+  function finishIntroTutorial() {
+    const tutorial = getTutorialData();
+    if (!tutorial) return;
+    for (const step of TUTORIAL_INTRO_STEPS) tutorial.intro[step] = true;
+    tutorial.introDismissed = true;
+    saveActiveSlot();
+    syncTutorialTip();
+  }
+
+  function isTutorialFullyComplete(tutorial) {
+    return Boolean(
+      tutorial
+      && tutorial.introDismissed
+      && tutorial.firstRunCompleted
+      && tutorial.postRunDismissed
+    );
+  }
+
+  function showTutorialCompleteNotice() {
+    if (!ui.tutorialCompleteToast) return;
+    if (tutorialCompleteTimer) clearTimeout(tutorialCompleteTimer);
+    setHidden(ui.tutorialCompleteToast, false);
+    tutorialCompleteTimer = setTimeout(() => {
+      tutorialCompleteTimer = null;
+      setHidden(ui.tutorialCompleteToast, true);
+    }, 10000);
+  }
+
+  function hideTutorialCompleteNotice() {
+    if (tutorialCompleteTimer) {
+      clearTimeout(tutorialCompleteTimer);
+      tutorialCompleteTimer = null;
+    }
+    if (ui.tutorialCompleteToast) setHidden(ui.tutorialCompleteToast, true);
+  }
+
+  function maybeShowTutorialCompleteNotice() {
+    const tutorial = getTutorialData();
+    if (!tutorial || tutorial.completeNoticeShown || !isTutorialFullyComplete(tutorial)) return;
+    tutorial.completeNoticeShown = true;
+    saveActiveSlot();
+    showTutorialCompleteNotice();
+  }
+
+  function finishPostRunTutorial() {
+    const tutorial = getTutorialData();
+    if (!tutorial) return;
+    for (const step of TUTORIAL_POST_STEPS) tutorial.postRun[step] = true;
+    tutorial.postRunPending = false;
+    tutorial.postRunDismissed = true;
+    saveActiveSlot();
+    syncTutorialTip();
+    maybeShowTutorialCompleteNotice();
+  }
+
+  function skipTutorialStep() {
+    const step = getCurrentTutorialStep();
+    if (!step || step === 'starter') return;
+    if (step === 'start') {
+      finishIntroTutorial();
+      return;
+    }
+    if (step === 'inventory' || step === 'crafting') {
+      finishPostRunTutorial();
+      return;
+    }
+    completeTutorialStep(step);
+  }
+
+  function runTutorialAction(step) {
+    if (step === 'demo') {
+      toggleMenuDemoView();
+      return;
+    }
+    if (step === 'crafting') {
+      if (ui.crafting.classList.contains('hidden')) {
+        showCrafting();
+      } else {
+        hideCrafting();
+      }
+      return;
+    }
+    if (step === 'relic') return openRelicSelect();
+    if (step === 'settings') return showHelp();
+    if (step === 'guide') return showGuide();
+    if (step === 'start') return startRun();
+    if (step === 'records') return showRecords();
+    if (step === 'codex') return showCodex('weapons');
+    if (step === 'inventory') return showInventory();
+  }
+
+  function markRunCompletedForTutorial() {
+    const tutorial = getTutorialData();
+    if (!tutorial) return;
+    if (!tutorial.firstRunCompleted) {
+      tutorial.firstRunCompleted = true;
+      tutorial.postRunPending = true;
+      saveActiveSlot();
+    }
+  }
+
   function getActiveProfile() {
     return saveData ? saveData.slots[state.activeSlot - 1] : null;
   }
 
   function switchSaveSlot(slot) {
     if (!saveData || slot < 1 || slot > SAVE_SLOT_COUNT || slot === state.activeSlot) return;
+    hideTutorialCompleteNotice();
     saveActiveSlot();
     saveData.activeSlot = slot;
     applyProfile(saveData.slots[slot - 1]);
@@ -3493,6 +3903,7 @@ const WEAPON_CODEX_TEXT = {
     setDifficulty(state.difficulty);
     refreshControlHint();
     saveActiveSlot();
+    syncTutorialTip();
   }
 
   function recordRun(victory) {
@@ -3711,16 +4122,19 @@ const WEAPON_CODEX_TEXT = {
       ui.saveDeleteText.textContent = `确定要删除 ${slot} 号存档吗？该存档的等级、货币、战利品、解锁武器和记录都会清空，此操作不可恢复。`;
     }
     setHidden(ui.saveDeleteConfirm, false);
+    syncTutorialTip();
   }
 
   function hideDeleteSaveConfirm() {
     state.pendingDeleteSlot = null;
     setHidden(ui.saveDeleteConfirm, true);
+    syncTutorialTip();
   }
 
   function confirmDeleteSave() {
     const slot = state.pendingDeleteSlot;
     if (!saveData || !slot) return hideDeleteSaveConfirm();
+    hideTutorialCompleteNotice();
     saveData.slots[slot - 1] = createDefaultProfile(slot);
     if (slot === state.activeSlot) {
       applyProfile(saveData.slots[slot - 1]);
@@ -3741,6 +4155,7 @@ const WEAPON_CODEX_TEXT = {
     renderSaveSlots();
     if (ui.settingsHint) ui.settingsHint.textContent = `${slot} 号存档已删除。`;
     if (slot === state.activeSlot) saveActiveSlot();
+    syncTutorialTip();
   }
 
   function refreshSettingsUi() {
@@ -3795,6 +4210,7 @@ const WEAPON_CODEX_TEXT = {
   function showRecords() {
     const profile = getActiveProfile();
     if (!profile) return;
+    syncTutorialTip();
     const records = profile.records;
     if (records.length === 0) {
       ui.recordsList.innerHTML = '<div class="record-empty">还没有游戏记录。完成一局后会出现在这里。</div>';
@@ -3818,21 +4234,31 @@ const WEAPON_CODEX_TEXT = {
     }
     setRecordsView('records');
     setHidden(ui.records, false);
+    syncTutorialTip();
   }
 
   function hideRecords() {
     setHidden(ui.records, true);
+    if (getCurrentTutorialStep() === 'records') {
+      completeTutorialStep('records');
+    }
     maybeOpenStarterSelection();
+    syncTutorialTip();
   }
 
   function showGuide() {
     if (state.mode !== 'menu') return;
     setHidden(ui.guide, false);
+    syncTutorialTip();
   }
 
   function hideGuide() {
     setHidden(ui.guide, true);
+    if (getCurrentTutorialStep() === 'guide') {
+      completeTutorialStep('guide');
+    }
     maybeOpenStarterSelection();
+    syncTutorialTip();
   }
 
   function addLootText(x, y, text) {
@@ -4205,12 +4631,21 @@ const WEAPON_CODEX_TEXT = {
     renderInventory();
     setHidden(ui.crafting, true);
     setHidden(ui.inventory, false);
+    if (getCurrentTutorialStep() === 'inventory') {
+      completeTutorialStep('inventory');
+    } else {
+      syncTutorialTip();
+    }
   }
 
   function hideInventory() {
     setHidden(ui.inventory, true);
     setHidden(ui.crafting, true);
+    if (getCurrentTutorialStep() === 'inventory' || getCurrentTutorialStep() === 'crafting') {
+      finishPostRunTutorial();
+    }
     maybeOpenStarterSelection();
+    syncTutorialTip();
   }
 
   function showCrafting() {
@@ -4218,12 +4653,18 @@ const WEAPON_CODEX_TEXT = {
     renderCrafting();
     setHidden(ui.inventory, true);
     setHidden(ui.crafting, false);
+    syncTutorialTip();
   }
 
   function hideCrafting() {
     setHidden(ui.crafting, true);
     renderInventory();
     setHidden(ui.inventory, false);
+    if (getCurrentTutorialStep() === 'crafting') {
+      completeTutorialStep('crafting');
+    } else {
+      syncTutorialTip();
+    }
   }
 
   function purchaseCommunityWeapon(id) {
@@ -4547,17 +4988,21 @@ const WEAPON_CODEX_TEXT = {
     renderCodex();
     if (codexReturnToPause) setHidden(ui.pause, true);
     setHidden(ui.codex, false);
+    syncTutorialTip();
   }
 
   function hideCodex() {
     setHidden(ui.codex, true);
     const returnToPause = codexReturnToPause && state.mode === 'paused';
+    const wasTutorialCodex = getCurrentTutorialStep() === 'codex';
     codexReturnToPause = false;
     if (returnToPause) {
       setHidden(ui.pause, false);
       return;
     }
+    if (wasTutorialCodex) completeTutorialStep('codex');
     maybeOpenStarterSelection();
+    syncTutorialTip();
   }
 
   function isWeaponUnlocked(id) {
@@ -4796,6 +5241,7 @@ const WEAPON_CODEX_TEXT = {
 
   function openRelicSelect() {
     if (state.mode !== 'menu') return;
+    syncTutorialTip();
     const unlockedRelics = getUnlockedRelics();
     const unlockedIds = unlockedRelics.map((relic) => relic.id);
     const forcedAll = unlockedIds.length < 3 && !relicIdsHaveConflict(unlockedIds);
@@ -4807,12 +5253,18 @@ const WEAPON_CODEX_TEXT = {
     }
     renderRelicSelect();
     setHidden(ui.relicSelect, false);
+    syncTutorialTip();
   }
 
   function closeRelicSelect() {
     setHidden(ui.relicSelect, true);
     if (document.activeElement && typeof document.activeElement.blur === 'function') {
       document.activeElement.blur();
+    }
+    if (getCurrentTutorialStep() === 'relic') {
+      completeTutorialStep('relic');
+    } else {
+      syncTutorialTip();
     }
   }
 
@@ -4994,11 +5446,13 @@ const WEAPON_CODEX_TEXT = {
     starterDraft = [];
     renderStarterSelect();
     setHidden(ui.starterSelect, false);
+    syncTutorialTip();
   }
 
   function hideStarterSelect() {
     starterDraft = [];
     setHidden(ui.starterSelect, true);
+    syncTutorialTip();
   }
 
   function renderStarterSelect() {
@@ -5061,6 +5515,7 @@ const WEAPON_CODEX_TEXT = {
     state.progress.starterWeaponIds = starterDraft.slice();
     hideStarterSelect();
     saveActiveSlot();
+    completeTutorialStep('starter');
     renderMenuLoadout();
     refreshMenuProgress();
     refreshStartButton();
@@ -5096,11 +5551,13 @@ const WEAPON_CODEX_TEXT = {
     unlockDraftId = null;
     renderLevelUnlock();
     setHidden(ui.levelUnlock, false);
+    syncTutorialTip();
   }
 
   function hideLevelUnlock() {
     unlockDraftId = null;
     setHidden(ui.levelUnlock, true);
+    syncTutorialTip();
   }
 
   function renderLevelUnlock() {
@@ -5294,10 +5751,12 @@ const WEAPON_CODEX_TEXT = {
       maybeOpenStarterSelection();
       return;
     }
+    syncTutorialTip();
     weaponDraft = state.loadout.filter((id) => isWeaponUnlocked(id)).slice(0, 3);
     weaponLevelDraft = { ...state.weaponLevels };
     renderWeaponSelect();
     setHidden(ui.weaponSelect, false);
+    syncTutorialTip();
   }
 
   function closeWeaponSelect() {
@@ -5305,6 +5764,7 @@ const WEAPON_CODEX_TEXT = {
     if (document.activeElement && typeof document.activeElement.blur === 'function') {
       document.activeElement.blur();
     }
+    syncTutorialTip();
   }
 
   function getDraftLevel(id) {
@@ -5479,6 +5939,14 @@ const WEAPON_CODEX_TEXT = {
 
   function bindEvents() {
     $('start-btn').addEventListener('click', startRun);
+    ui.tutorialCoachAction.addEventListener('click', () => {
+      if (tutorialStepKey) runTutorialAction(tutorialStepKey);
+    });
+    ui.tutorialCoachSkip.addEventListener('click', skipTutorialStep);
+    ui.tutorialCompleteClose.addEventListener('click', hideTutorialCompleteNotice);
+    window.addEventListener('resize', () => {
+      if (tutorialStepKey) syncTutorialTip();
+    });
     ui.menuDemoToggle.addEventListener('click', toggleMenuDemoView);
     $('weapon-select-btn').addEventListener('click', openWeaponSelect);
     $('weapon-random').addEventListener('click', randomizeWeaponDraft);
@@ -6024,6 +6492,8 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function beginRun() {
+    hideTutorialTip();
+    hideTutorialCompleteNotice();
     state.rebindingAction = null;
     state.mode = 'playing';
     if (window.GameAudio && !menuDemo) {
@@ -6138,6 +6608,7 @@ const WEAPON_CODEX_TEXT = {
       maybeOpenStarterSelection();
       return;
     }
+    finishIntroTutorial();
     stopMenuDemo();
     beginRun();
   }
@@ -6240,6 +6711,7 @@ const WEAPON_CODEX_TEXT = {
     setHidden(ui.starterSelect, true);
     maybeOpenStarterSelection();
     startMenuDemo();
+    syncTutorialTip();
   }
 
   function stopMenuDemo() {
@@ -6271,6 +6743,11 @@ const WEAPON_CODEX_TEXT = {
       ui.menuDemoToggle.focus({ preventScroll: true });
     }
     updateCamera();
+    if (collapsed && getCurrentTutorialStep() === 'demo') {
+      completeTutorialStep('demo');
+    } else {
+      syncTutorialTip();
+    }
   }
 
   function canRestartMenuDemo() {
@@ -6525,13 +7002,18 @@ const WEAPON_CODEX_TEXT = {
     refreshSettingsUi();
     if (ui.settingsHint) ui.settingsHint.textContent = '关卡结算、返回主菜单和修改设置后自动保存。';
     setHidden(ui.help, false);
+    syncTutorialTip();
   }
 
   function hideHelp() {
     state.rebindingAction = null;
     saveActiveSlot();
     setHidden(ui.help, true);
+    if (getCurrentTutorialStep() === 'settings') {
+      completeTutorialStep('settings');
+    }
     maybeOpenStarterSelection();
+    syncTutorialTip();
   }
 
   function pauseGame() {
@@ -6578,6 +7060,7 @@ const WEAPON_CODEX_TEXT = {
       GameAudio.sfx(victory ? 'victory' : 'defeat');
       GameAudio.setScene('menu');
     }
+    markRunCompletedForTutorial();
     recordRun(victory);
     resetInput();
     setHidden(ui.pause, true);
@@ -6600,6 +7083,12 @@ const WEAPON_CODEX_TEXT = {
     ui.statTaken.textContent = String(Math.round(state.damageTaken));
     ui.statDifficulty.textContent = difficulty.name;
     ui.statLevel.textContent = level.name;
+    const tutorial = getTutorialData();
+    const showTutorialNote = Boolean(tutorial && tutorial.postRunPending && !tutorial.postRunDismissed);
+    setHidden(ui.resultTutorialNote, !showTutorialNote);
+    if (showTutorialNote) {
+      ui.resultTutorialNote.textContent = '首次对局结束：回主菜单后，引导会带你看记录、图鉴、背包和制造台。';
+    }
     const weapons = state.player ? state.player.weapons : [];
     const relicUnlockRows = state.runRelicUnlocks.map((id) => {
       const relic = getRelicById(id);
@@ -6620,6 +7109,7 @@ const WEAPON_CODEX_TEXT = {
     setHidden(ui.eventStatus, true);
     setHidden(ui.blessingSelect, true);
     setHidden(ui.result, false);
+    syncTutorialTip();
   }
 
   // ============================================================
@@ -6792,7 +7282,7 @@ const WEAPON_CODEX_TEXT = {
       fertileLastHp: maxHp,
       whiteBlades: 0,
       whiteBladeMax: hasBareHand ? 1 + (bareHandLevel >= 3 ? 1 : 0) : 0,
-      whiteBladeTimer: hasBareHand ? (bareHandLevel >= 1 ? 7.5 : 9) : 0,
+      whiteBladeTimer: hasBareHand ? (bareHandLevel >= 1 ? 6 : 7) : 0,
       thermalSpeedBonus: 0,
       rodSpeedTimer: 0,
       experienceGrowth: false,
@@ -7345,7 +7835,7 @@ const WEAPON_CODEX_TEXT = {
       for (const enemy of state.enemies) {
         if (enemy.dead) continue;
         if (dist2(player.x, player.y, enemy.x, enemy.y) <= 16) {
-          applyEnemySlow(enemy, 0.9, 0.15);
+          applyEnemySlow(enemy, 0.9, 0.15, 'thornTotem');
         }
       }
     }
@@ -8404,7 +8894,7 @@ const WEAPON_CODEX_TEXT = {
       }
     }
 
-    applyEnemySlow(target, weapon.level >= 3 ? 0.65 : 0.75, 0.2);
+    applyEnemySlow(target, weapon.level >= 3 ? 0.65 : 0.75, 0.2, 'piranha');
     weapon.timer -= dt;
     if (weapon.timer > 0) return;
 
@@ -8425,7 +8915,7 @@ const WEAPON_CODEX_TEXT = {
     weapon.targetId = target ? target.id : null;
     weapon.stacks = 0;
     weapon.timer = weapon.level >= 2 ? 0.4 : 0.5;
-    if (target) applyEnemySlow(target, weapon.level >= 3 ? 0.65 : 0.75, 0.2);
+    if (target) applyEnemySlow(target, weapon.level >= 3 ? 0.65 : 0.75, 0.2, 'piranha');
   }
 
   function activatePiranha(weapon) {
@@ -8488,7 +8978,7 @@ const WEAPON_CODEX_TEXT = {
     if (near) {
       const damage = weapon.level >= 3 ? 34 : weapon.level >= 2 ? 29 : 23;
       damageEnemy(near, damage, 'physical', false, 'immortalSword');
-      applyEnemySlow(near, 0.7, 0.5);
+      applyEnemySlow(near, 0.7, 0.5, 'immortalSword');
       weapon.timer = 0.4;
     } else {
       weapon.timer = 0.1;
@@ -8556,7 +9046,7 @@ const WEAPON_CODEX_TEXT = {
       r: 0.2,
       damage: weapon.level >= 1 ? 13 : 10,
       stunChance: weapon.level >= 3 ? 0.1 : 0,
-      pierce: spike ? 4 : 0,
+      pierce: spike ? 6 : 0,
       spike,
       straight: false,
       hitIds: new Set(),
@@ -8682,20 +9172,56 @@ const WEAPON_CODEX_TEXT = {
     return best;
   }
 
-  function applyEnemySlow(enemy, factor, duration) {
-    if (!enemy || enemy.dead || enemy.immuneSlow) return;
-    enemy.slowTimer = Math.max(enemy.slowTimer, duration);
-    enemy.slowFactor = Math.min(enemy.slowFactor, factor);
+  function recomputeEnemySlow(enemy) {
+    let factor = 1;
+    let slowTimer = 0;
+    for (const stack of Object.values(enemy.slowSources || {})) {
+      factor *= stack.factor;
+      slowTimer = Math.max(slowTimer, stack.timer);
+    }
+    enemy.slowFactor = factor;
+    enemy.slowTimer = slowTimer;
   }
 
-  function applyVulnerability(enemy, duration) {
+  function applyEnemySlow(enemy, factor, duration, source = 'unknown') {
+    if (!enemy || enemy.dead || enemy.immuneSlow) return;
+    if (!enemy.slowSources) enemy.slowSources = {};
+    const current = enemy.slowSources[source];
+    enemy.slowSources[source] = {
+      factor,
+      timer: Math.max(current ? current.timer : 0, duration)
+    };
+    recomputeEnemySlow(enemy);
+  }
+
+  function updateEnemySlowSources(enemy, dt) {
+    if (!enemy.slowSources) {
+      enemy.slowFactor = 1;
+      enemy.slowTimer = 0;
+      return;
+    }
+    for (const [source, stack] of Object.entries(enemy.slowSources)) {
+      if (stack.timer === Infinity) continue;
+      stack.timer -= dt;
+      if (stack.timer <= 0) delete enemy.slowSources[source];
+    }
+    recomputeEnemySlow(enemy);
+  }
+
+  function applyVulnerability(enemy, source, duration) {
     if (!enemy || enemy.dead) return;
     let target = enemy;
     if (enemy.wormHeadId) {
       const head = state.enemies.find((item) => item.id === enemy.wormHeadId && !item.dead);
       if (head) target = head;
     }
-    target.vulnerableTimer = Math.max(target.vulnerableTimer || 0, duration);
+    const field = source === 'waterShuriken'
+      ? 'waterVulnerableTimer'
+      : source === 'launcherBox'
+        ? 'launcherVulnerableTimer'
+        : null;
+    if (!field) return;
+    target[field] = Math.max(target[field] || 0, duration);
   }
 
   function applyEnemyStun(enemy, duration) {
@@ -8919,7 +9445,7 @@ const WEAPON_CODEX_TEXT = {
       id: nextEntityId++,
       x: state.player.x,
       y: state.player.y,
-      spike: weapon.level >= 3 ? 110 : weapon.level >= 1 ? 95 : 75,
+      spike: weapon.level >= 3 ? 240 : weapon.level >= 1 ? 200 : 150,
       level: weapon.level,
       dead: false
     });
@@ -8954,7 +9480,7 @@ const WEAPON_CODEX_TEXT = {
       if (enemy.dead) continue;
       const distance = Math.hypot(enemy.x - mine.x, enemy.y - mine.y);
       if (distance > 3) continue;
-      const damage = 24 - 12 * (distance / 3);
+      const damage = 48 - 24 * (distance / 3);
       damageEnemy(enemy, damage, 'physical', false, 'spikeMine', { explosion: true });
       if (mine.level >= 3 && !enemy.isElite) applyEnemyStun(enemy, 0.8);
     }
@@ -9060,7 +9586,7 @@ const WEAPON_CODEX_TEXT = {
       for (const enemy of state.enemies) {
         if (enemy.dead) continue;
         if (dist2(field.x, field.y, enemy.x, enemy.y) <= field.r * field.r) {
-          applyEnemySlow(enemy, field.slow, 0.15);
+          applyEnemySlow(enemy, field.slow, 0.15, 'gravityBook');
         }
       }
     }
@@ -9242,7 +9768,7 @@ const WEAPON_CODEX_TEXT = {
       if (distance > radius) continue;
       const damage = maxDamage - (maxDamage - minDamage) * (distance / radius);
       damageEnemy(enemy, damage, 'ice', false, 'iceBurst', { explosion: true });
-      applyEnemySlow(enemy, 0.85, 2);
+      applyEnemySlow(enemy, 0.85, 2, 'iceBurst');
     }
     addEffect({
       kind: 'ring',
@@ -9261,7 +9787,7 @@ const WEAPON_CODEX_TEXT = {
       player.whiteBladeTimer -= dt;
       if (player.whiteBladeTimer <= 0) {
         player.whiteBlades += 1;
-        player.whiteBladeTimer = weapon.level >= 1 ? 7.5 : 9;
+        player.whiteBladeTimer = weapon.level >= 1 ? 6 : 7;
       }
     }
 
@@ -9433,8 +9959,8 @@ const WEAPON_CODEX_TEXT = {
       kind: 'banana',
       x: player.x,
       y: player.y,
-      vx: Math.cos(angle) * 6,
-      vy: Math.sin(angle) * 6,
+      vx: Math.cos(angle) * 4,
+      vy: Math.sin(angle) * 4,
       life: 10,
       r: 0.12,
       damage: weapon.level >= 3 ? 41 : 33,
@@ -9559,6 +10085,9 @@ const WEAPON_CODEX_TEXT = {
     weapon.punchPulse = 0.18;
 
     damageEnemy(target, weapon.focusDamage, 'physical', false, 'focusGauntlet');
+    if (weapon.level >= 2 && !target.dead) {
+      applyEnemySlow(target, 0.6, 0.4, 'focusGauntlet');
+    }
     weapon.timer = 0.2;
   }
 
@@ -9693,7 +10222,7 @@ const WEAPON_CODEX_TEXT = {
 
   function scatterCandies(weapon) {
     const player = state.player;
-    const count = weapon.level >= 3 ? 12 : 10;
+    const count = weapon.level >= 3 ? 14 : 12;
     for (let i = 0; i < count; i += 1) {
       const angle = Math.random() * Math.PI * 2;
       const distance = 0.4 + Math.sqrt(Math.random()) * 2.4;
@@ -9964,7 +10493,7 @@ const WEAPON_CODEX_TEXT = {
         patch.used.add(enemy.id);
         patch.uses -= 1;
         damageEnemy(enemy, patch.damage, 'poison', false, 'forestBoots', { spike: true });
-        applyEnemySlow(enemy, 0.8, 2);
+        applyEnemySlow(enemy, 0.8, 2, 'forestBoots');
         if (patch.uses <= 0) {
           patch.dead = true;
           break;
@@ -10038,7 +10567,7 @@ const WEAPON_CODEX_TEXT = {
       }
       target = candidates[Math.floor(Math.random() * candidates.length)];
       weapon.cheatTargetId = target.id;
-      weapon.cheatTimer = (weapon.level >= 1 ? 2 : 2.4) * (player.hasLv999Cassette ? 0.5 : 1);
+      weapon.cheatTimer = (weapon.level >= 1 ? 2.2 : 2.5) * (player.hasLv999Cassette ? 0.5 : 1);
       return;
     }
 
@@ -10791,7 +11320,7 @@ const WEAPON_CODEX_TEXT = {
         continue;
       }
       if (!enemy.durianPoison) {
-        enemy.durianPoison = { timer: 0.5, tickDamage: weapon.level >= 3 ? 4 : 3 };
+        enemy.durianPoison = { timer: 0.5, tickDamage: weapon.level >= 3 ? 6 : 4 };
       }
       enemy.durianVulnerable = weapon.level >= 2;
       enemy.durianPoison.timer -= dt;
@@ -12419,7 +12948,7 @@ const WEAPON_CODEX_TEXT = {
       for (const enemy of state.enemies) {
         if (!isEnemyTargetable(enemy)) continue;
         if (dist2(forest.x, forest.y, enemy.x, enemy.y) > forest.r * forest.r) continue;
-        applyEnemySlow(enemy, 0.6, 0.2);
+        applyEnemySlow(enemy, 0.75, 0.2, 'corruptedMushroom');
       }
       forest.tickTimer -= dt;
       if (forest.tickTimer <= 0) {
@@ -12443,9 +12972,9 @@ const WEAPON_CODEX_TEXT = {
     weapon.safeOpened = true;
     weapon.passwordSlots = ['D', 'D', 'D', 'D'];
     const player = state.player;
-    for (let i = 0; i < 32; i += 1) state.progress.inventory.push('ruinSilver');
-    addDamageNumber(player.x, player.y - 1, '遗迹银币 +32', '#ffe08a');
-    showRunNotice('振荡保险箱开启 · 获得 32 个遗迹银币', '#ffe08a', 4, true);
+    for (let i = 0; i < 10; i += 1) state.progress.inventory.push('ruinSilver');
+    addDamageNumber(player.x, player.y - 1, '遗迹银币 +10', '#ffe08a');
+    showRunNotice('振荡保险箱开启 · 遗迹银币+10', '#ffe08a', 4, true);
   }
 
   function updateOscillationSafeWeapon(weapon, dt) {
@@ -13048,7 +13577,7 @@ const WEAPON_CODEX_TEXT = {
     let target = null;
     let bestDistance = range * range;
     for (const enemy of state.enemies) {
-      if (!isEnemyTargetable(enemy) || enemy.isElite || enemy.isBoss || enemy.wormHeadId) continue;
+      if (!isEnemyTargetable(enemy) || enemy.isBoss || enemy.wormHeadId || enemy.isRift) continue;
       const distance = dist2(player.x, player.y, enemy.x, enemy.y);
       if (distance <= bestDistance) {
         bestDistance = distance;
@@ -13077,6 +13606,33 @@ const WEAPON_CODEX_TEXT = {
     const angle = gap < 0.001
       ? Math.random() * Math.PI * 2
       : Math.atan2(target.y - player.y, target.x - player.x);
+
+    if (target.isElite) {
+      const eliteDamage = weapon.level >= 3 ? 188 : 160;
+      damageEnemy(target, eliteDamage, 'physical', false, 'baseballBat');
+      addEffect({
+        kind: 'ring',
+        x: target.x,
+        y: target.y,
+        r: 1.35,
+        life: 0.28,
+        maxLife: 0.28,
+        color: '#ffd27a'
+      });
+      addEffect({
+        kind: 'semicircle',
+        x: player.x,
+        y: player.y,
+        r: range + 0.5,
+        angle,
+        life: 0.22,
+        maxLife: 0.22,
+        color: '#ffd27a'
+      });
+      state.shake = Math.max(state.shake, 0.2);
+      return;
+    }
+
     target.bounce = null;
     target.baseballLaunch = {
       elapsed: 0,
@@ -13178,7 +13734,7 @@ const WEAPON_CODEX_TEXT = {
           const damage = effect.damageMax
             - (effect.damageMax - effect.damageMin) * (distance / effect.maxRadius);
           damageEnemy(enemy, damage, 'ice', false, 'iceWhisper');
-          applyEnemySlow(enemy, 0.75, 5);
+          applyEnemySlow(enemy, 0.75, 5, 'iceWhisper');
           enemy.fragileTimer = 5;
           if (effect.level >= 2) applyEnemyStun(enemy, 0.8);
         }
@@ -13939,6 +14495,7 @@ const WEAPON_CODEX_TEXT = {
       baseballLaunch: null,
       slowTimer: 0,
       slowFactor: 1,
+      slowSources: {},
       contactCd: 0,
       undeadContactCd: 0,
       launcherContactCd: 0,
@@ -13956,7 +14513,8 @@ const WEAPON_CODEX_TEXT = {
       durianVulnerable: false,
       durianInsideAura: false,
       acidVulnerableTimer: 0,
-      vulnerableTimer: 0,
+      waterVulnerableTimer: 0,
+      launcherVulnerableTimer: 0,
       frostbite: null,
       iceLastX: undefined,
       iceLastY: undefined,
@@ -14230,7 +14788,7 @@ const WEAPON_CODEX_TEXT = {
     }
 
     if (state.time >= 360) {
-      state.packTimer -= dt;
+      state.packTimer -= dt * getLowEnemySpawnRateMultiplier();
       if (state.packTimer <= 0) {
         state.packTimer = 20;
         if (Math.random() < 0.25) spawnEnemyPack();
@@ -14242,7 +14800,7 @@ const WEAPON_CODEX_TEXT = {
       return;
     }
 
-    state.spawnTimer -= dt;
+    state.spawnTimer -= dt * getLowEnemySpawnRateMultiplier();
     if (state.spawnTimer > 0) return;
 
     if (state.initialBurst) {
@@ -14814,6 +15372,7 @@ const WEAPON_CODEX_TEXT = {
     segment.maxHp = head.maxHp;
     segment.slowFactor = head.slowFactor;
     segment.slowTimer = head.slowTimer;
+    segment.slowSources = head.slowSources ? { ...head.slowSources } : {};
 
     let previous = head;
     if (segment.wormSegmentIndex > 1) {
@@ -14855,10 +15414,7 @@ const WEAPON_CODEX_TEXT = {
       enemy.confusedTimer = Math.max(0, (enemy.confusedTimer || 0) - dt);
       enemy.hitFlash = Math.max(0, enemy.hitFlash - dt);
 
-      if (enemy.slowTimer > 0) {
-        enemy.slowTimer = Math.max(0, enemy.slowTimer - dt);
-        if (enemy.slowTimer === 0) enemy.slowFactor = 1;
-      }
+      updateEnemySlowSources(enemy, dt);
 
       if (enemy.acidVulnerableTimer > 0) {
         enemy.acidVulnerableTimer = Math.max(0, enemy.acidVulnerableTimer - dt);
@@ -14925,8 +15481,11 @@ const WEAPON_CODEX_TEXT = {
         enemy.fragileTimer = Math.max(0, enemy.fragileTimer - dt);
       }
 
-      if (enemy.vulnerableTimer > 0) {
-        enemy.vulnerableTimer = Math.max(0, enemy.vulnerableTimer - dt);
+      if (enemy.waterVulnerableTimer > 0) {
+        enemy.waterVulnerableTimer = Math.max(0, enemy.waterVulnerableTimer - dt);
+      }
+      if (enemy.launcherVulnerableTimer > 0) {
+        enemy.launcherVulnerableTimer = Math.max(0, enemy.launcherVulnerableTimer - dt);
       }
 
       if (enemy.curse) {
@@ -14975,7 +15534,7 @@ const WEAPON_CODEX_TEXT = {
           if (enemy.type === 'absurdPlate') {
             const form = enemy.plateForm === 'spoon' ? 'spoon' : 'fork';
             enemy.thrower = form;
-            enemy.throwSpeed = form === 'fork' ? 3.2 : 2;
+            enemy.throwSpeed = form === 'fork' ? 3.6 : 2.4;
             enemy.throwLife = form === 'fork' ? 2 : 6;
           }
           spawnEnemyProjectile(enemy, throwTarget);
@@ -15084,7 +15643,7 @@ const WEAPON_CODEX_TEXT = {
       if (distance <= contactDistance && enemy.contactCd <= 0) {
         let applied = false;
         if (target.type === 'player' && player.hasAcidArmor) {
-          applyEnemySlow(enemy, 0.8, 5);
+          applyEnemySlow(enemy, 0.8, 5, 'acidArmor');
           enemy.acidVulnerableTimer = Math.max(enemy.acidVulnerableTimer || 0, 5);
         }
         if (target.type === 'bomb') {
@@ -15159,7 +15718,7 @@ const WEAPON_CODEX_TEXT = {
       enemy.y = bounce.ty;
       enemy.bounce = null;
       if (bounce.damage > 0) damageEnemy(enemy, bounce.damage, 'physical', false, bounce.sourceId || null);
-      if (bounce.slow) applyEnemySlow(enemy, 0.75, Infinity);
+      if (bounce.slow) applyEnemySlow(enemy, 0.75, Infinity, bounce.sourceId || 'springTrap');
     }
   }
 
@@ -15417,7 +15976,7 @@ const WEAPON_CODEX_TEXT = {
 
   function applyEnemyPoison(enemy, weapon, special = false) {
     if (!enemy || enemy.dead || enemy.immunePoison || enemy.immuneDot) return;
-    const tickDamage = weapon.level >= 1 ? 4 : 3;
+    const tickDamage = weapon.level >= 1 ? 5 : 4;
     const duration = special ? 6 : weapon.level >= 1 ? 3 : 1.5;
     const stacks = weapon.strongMode
       ? Math.min(10, (enemy.poison ? enemy.poison.stacks : 0) + 1)
@@ -15513,25 +16072,20 @@ const WEAPON_CODEX_TEXT = {
       damage *= player.lowHpAmp;
     }
 
-    if (damage > 0 && !isTrue && enemy.fragileTimer > 0) {
-      damage *= 1.25;
-    }
-
-    if (damage > 0 && !isTrue && enemy.vulnerableTimer > 0) {
-      damage *= 1.12;
-    }
-
-    if (damage > 0 && !isTrue && enemy.durianVulnerable) {
-      damage *= 1.12;
-    }
-
-    if (damage > 0 && !isTrue && enemy.acidVulnerableTimer > 0) {
-      damage *= 1.2;
-    }
-
-    if (damage > 0 && !isTrue && enemy.vulnerable) {
-      damage *= 1.25;
-      enemy.vulnerable = false;
+    if (damage > 0 && !isTrue) {
+      let vulnerabilityBonus = 0;
+      let consumeShadowVulnerability = false;
+      if (enemy.fragileTimer > 0) vulnerabilityBonus += 0.25;
+      if (enemy.waterVulnerableTimer > 0) vulnerabilityBonus += 0.12;
+      if (enemy.launcherVulnerableTimer > 0) vulnerabilityBonus += 0.12;
+      if (enemy.durianVulnerable) vulnerabilityBonus += 0.12;
+      if (enemy.acidVulnerableTimer > 0) vulnerabilityBonus += 0.2;
+      if (enemy.vulnerable) {
+        vulnerabilityBonus += 0.25;
+        consumeShadowVulnerability = true;
+      }
+      if (vulnerabilityBonus > 0) damage *= 1 + vulnerabilityBonus;
+      if (consumeShadowVulnerability) enemy.vulnerable = false;
     }
 
     if (damage > 0 && !isTrue && enemy.damageVulnerable > 1) {
@@ -15609,8 +16163,7 @@ const WEAPON_CODEX_TEXT = {
     }
 
     if (enemy.type === 'waterElement' && effectiveType === 'ice') {
-      enemy.slowTimer = Math.max(enemy.slowTimer, 2);
-      enemy.slowFactor = Math.min(enemy.slowFactor, 0.2);
+      applyEnemySlow(enemy, 0.2, 2, 'waterElementIce');
     }
 
     if (
@@ -16197,10 +16750,10 @@ const WEAPON_CODEX_TEXT = {
         if (target) {
           const desired = Math.atan2(target.y - projectile.y, target.x - projectile.x);
           const current = Math.atan2(projectile.vy, projectile.vx);
-          const maxTurn = (Math.PI / 4) * dt;
+          const maxTurn = (Math.PI / 3) * dt;
           const nextAngle = current + clamp(normalizeAngle(desired - current), -maxTurn, maxTurn);
-          projectile.vx = Math.cos(nextAngle) * 2;
-          projectile.vy = Math.sin(nextAngle) * 2;
+          projectile.vx = Math.cos(nextAngle) * 4;
+          projectile.vy = Math.sin(nextAngle) * 4;
         }
         projectile.spin += 9 * dt;
       } else if (projectile.kind === 'experienceOrb') {
@@ -16509,7 +17062,7 @@ const WEAPON_CODEX_TEXT = {
           if (enemy.dead) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
-            applyEnemySlow(enemy, 0.75, 1);
+            applyEnemySlow(enemy, 0.75, 1, 'iceSpikeGun');
             if (projectile.level >= 1) {
               damageEnemy(enemy, 20, 'ice', true, 'iceSpikeGun');
             }
@@ -16539,7 +17092,7 @@ const WEAPON_CODEX_TEXT = {
             projectile.hitIds.add(enemy.id);
             const bonus = projectile.eliteBonus && enemy.isElite ? projectile.eliteBonus : 0;
             damageEnemy(enemy, projectile.damage + bonus, 'physical', false, 'launcherBox', { spike: true });
-            if (projectile.vulnerable && !enemy.dead) applyVulnerability(enemy, 5);
+            if (projectile.vulnerable && !enemy.dead) applyVulnerability(enemy, 'launcherBox', 5);
             projectile.pierce -= 1;
             if (projectile.pierce <= 0) {
               projectile.dead = true;
@@ -16653,7 +17206,7 @@ const WEAPON_CODEX_TEXT = {
           projectile.hitIds.add(hitId);
           damageEnemy(enemy, projectile.damage, 'ice', false, 'waterShuriken', { spike: true });
           if (projectile.level >= 3 && !enemy.dead) {
-            applyVulnerability(enemy, 5);
+            applyVulnerability(enemy, 'waterShuriken', 5);
           }
           projectile.pierce -= 1;
           if (projectile.pierce <= 0) {
@@ -17254,7 +17807,7 @@ const WEAPON_CODEX_TEXT = {
     const active = getActiveEvent();
     const eventState = state.eventState;
     if (!active || active.id !== 'slimeCloud' || !eventState) return;
-    active.data.spawnTimer -= dt;
+    active.data.spawnTimer -= dt * getLowEnemySpawnRateMultiplier();
     while (active.data.spawnTimer <= 0 && active.timeLeft > 0) {
       active.data.spawnTimer += 2;
       const viewScale = getViewScale();
@@ -17331,7 +17884,7 @@ const WEAPON_CODEX_TEXT = {
       finishEvent();
       return;
     }
-    active.data.spawnTimer -= dt;
+    active.data.spawnTimer -= dt * getLowEnemySpawnRateMultiplier();
     while (active.data.spawnTimer <= 0 && active.timeLeft > 0) {
       active.data.spawnTimer += 1.2;
       const elite = Math.random() < 0.04 && ALL_ELITE_ENEMY_IDS.length > 0;

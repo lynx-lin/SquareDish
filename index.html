@@ -138,6 +138,25 @@
     </div>
   </div>
 
+  <div id="tutorial-coach" class="tutorial-coach hidden" role="dialog" aria-live="polite">
+    <p id="tutorial-coach-kicker" class="tutorial-coach-kicker">新手引导</p>
+    <h3 id="tutorial-coach-title"></h3>
+    <p id="tutorial-coach-text" class="tutorial-coach-text"></p>
+    <div class="tutorial-coach-actions">
+      <button id="tutorial-coach-action" class="primary" type="button"></button>
+      <button id="tutorial-coach-skip" type="button">跳过本步</button>
+    </div>
+  </div>
+
+  <div id="tutorial-complete-toast" class="tutorial-complete-toast hidden" role="status" aria-live="polite">
+    <span class="tutorial-complete-mark" aria-hidden="true">✓</span>
+    <div class="tutorial-complete-copy">
+      <strong>新手引导完成</strong>
+      <p>你已经了解开局构筑、菜单设置和局外成长入口，之后可以自由探索。</p>
+    </div>
+    <button id="tutorial-complete-close" type="button">知道了</button>
+  </div>
+
   <div id="weapon-select" class="overlay hidden">
     <div class="panel weapon-select-panel">
       <p class="eyebrow">LOADOUT</p>
@@ -186,6 +205,7 @@
     <div class="panel weapon-select-panel">
       <p class="eyebrow">NEW SAVE</p>
       <h2>选择 3 件开局武器</h2>
+      <p id="starter-tutorial" class="starter-tutorial">新手提示：先选 3 件新手武器。它们会成为本存档的首套出战武器，之后还能通过人物升级解锁更多武器。</p>
       <p id="starter-select-count" class="subtitle compact">已选 0 / 3</p>
       <div id="starter-select-grid" class="weapon-select-grid"></div>
       <p id="starter-select-hint" class="weapon-select-hint">必须正好选择 3 件新手武器。</p>
@@ -265,7 +285,7 @@
       <div class="guide-content">
         <section class="guide-section">
           <h3>游戏介绍</h3>
-          <p>本作完全免费。选择关卡与难度后进入对局。撑过 10 分钟并击败最终 BOSS 即可通关；生命归零则失败。背景设定可自行脑补:P。</p>
+          <p>先选择携带的武器和圣物，再选择关卡与难度后进入对局。撑过 10 分钟并击败最终 BOSS 即可通关。游戏的主要玩法在于：用不同的武器和圣物搭配来实现通关，并收集解锁多样的武器和圣物。不同于肉鸽的局内随机成长，你的构筑在开局就完全由你确定。背景设定可自行脑补:P。</p>
         </section>
         <section class="guide-section">
           <h3>基本操作</h3>
@@ -273,11 +293,11 @@
         </section>
         <section class="guide-section">
           <h3>战前准备</h3>
-          <p>每局携带 3 件武器和最多 3 件圣物。新存档需要先从 7 件新手武器中选择 3 件作为开局武器。</p>
+          <p>每局携带 3 件武器和最多 3 件圣物。武器的熟练度提升后，仍然以低等级进行游戏。新存档会先从 7 件新手武器中选择 3 件作为开局武器。</p>
         </section>
         <section class="guide-section">
           <h3>局内成长</h3>
-          <p>击杀敌人可获得人物经验和战利品，随着时间增长经验会减少。击杀与存活时间都会积累武器熟练度。人物升级会获得武器解锁额度；熟练度达到 300 / 700 / 1200 后分别开放 1 / 2 / 3 级效果。</p>
+          <p>击杀敌人可获得人物经验和战利品，随着时间增长经验会减少。击杀与存活时间都会积累武器熟练度。人物升级会获得武器解锁额度；熟练度达到 300 / 700 / 1200 后分别开放 1 / 2 / 3 级效果。局内可能有随机事件来强化局内的属性。</p>
         </section>
         <section class="guide-section">
           <h3>武器解锁与存档</h3>
@@ -289,11 +309,11 @@
         </section>
         <section class="guide-section">
           <h3>武器优劣</h3>
-          <p>大部分武器都具有独特之处，而不是纯粹靠数值碾压，选择最契合某个关卡的三个武器和三个圣物来通关吧！</p>
+          <p>大部分武器不纯粹靠数值碾压，都具有一定独特之处，例如交互方式、擅长应对的敌怪、属性特点、操作复杂度、成长性、和其他武器的适配性等。选择最契合某个关卡的三个武器和三个圣物来通关吧！</p>
         </section>
         <section class="guide-section">
           <h3>玩家数据</h3>
-          <p>玩家的基础生命值为30，移动速度1.2m/s，奔跑速度2.4m/s，奔跑体力消耗20/s，体力恢复10/s，玩家半径0.4m，自然恢复速度0.2/s。</p>
+          <p>玩家的基础生命值为30，移动速度1.2m/s，奔跑速度2.4m/s，奔跑体力消耗20/s，体力恢复10/s，玩家半径0.4m，自然恢复速度0.2/s，取消奔跑1s后开始恢复体力。</p>
         </section>
         <!-- 后续说明条目从这里继续追加。 -->
       </div>
@@ -323,6 +343,7 @@
       <p id="result-eyebrow" class="eyebrow">RESULT</p>
       <h2 id="result-title">胜利</h2>
       <p id="result-subtitle" class="subtitle"></p>
+      <p id="result-tutorial-note" class="result-tutorial-note hidden"></p>
       <div class="stats">
         <div><span>存活时间</span><strong id="stat-time">0:00</strong></div>
         <div><span>击杀</span><strong id="stat-kills">0</strong></div>
