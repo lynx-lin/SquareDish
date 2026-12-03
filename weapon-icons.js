@@ -44,6 +44,8 @@
     spiderTowerBox: '#b7a4ff',
     frostCannon: '#9fe8ff',
     outlawShotgun: '#ffb36b',
+    mudRoller: '#b98555',
+    baseballBat: '#ffd27a',
     fleshPillar: '#ff7b8a',
     undertaker: '#b79bd6',
     chimera: '#c7a6ff',
@@ -673,6 +675,31 @@
         line(30, 41, 30, 45, accent, 1.5);
         poly([[17, 50], [23, 48], [25, 54], [19, 56]], '#ffd08a', true, 1.2);
         line(19, 51, 22, 50, '#ffb36b', 0.8);
+        break;
+      case 'mudRoller':
+        line(8, 23, 23, 28, '#6f4a2d', 3);
+        line(7, 35, 22, 37, '#6f4a2d', 2.4);
+        circle(38, 34, 15, accent, true, 0);
+        circle(38, 34, 15, '#e0af78', false, 2);
+        circle(30, 28, 4.5, '#c28b57', true, 0);
+        dot(44, 39, 2, '#4f321d');
+        dot(35, 40, 1.5, '#4f321d');
+        circle(18, 48, 4.5, '#9a653d', true, 0);
+        circle(52, 18, 3.5, '#9a653d', true, 0);
+        line(12, 16, 18, 20, accent, 2);
+        line(46, 49, 52, 53, accent, 2);
+        break;
+      case 'baseballBat':
+        poly([[12, 53], [16, 57], [50, 25], [46, 21]], '#b9783d', true, 1.5);
+        poly([[46, 21], [50, 25], [57, 18], [53, 14]], '#e4b977', true, 1.5);
+        line(14, 51, 18, 55, '#5e351b', 1.8);
+        line(49, 23, 55, 17, '#fff0c0', 1.2);
+        circle(44, 47, 8, '#fff4dc', true, 0);
+        circle(44, 47, 8, '#c9a26a', false, 1.5);
+        arc(40, 43, 5, 0.2, 1.2, '#b98b55', 1.1);
+        arc(48, 51, 5, Math.PI + 0.2, Math.PI + 1.2, '#b98b55', 1.1);
+        line(30, 53, 35, 55, '#ffd27a', 1.5);
+        line(28, 58, 34, 59, '#ffd27a', 1.2);
         break;
       case 'fleshPillar':
         poly([[20, 22], [44, 22], [46, 50], [18, 50]], accent, false, 2.2);

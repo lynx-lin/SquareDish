@@ -162,6 +162,39 @@ button {
   letter-spacing: 0.08em;
 }
 
+.event-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(520px, 82vw);
+  margin-top: 6px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 210, 122, 0.35);
+  border-radius: 999px;
+  background: rgba(40, 28, 15, 0.72);
+  color: #ffd29a;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.event-status strong {
+  font-size: 11px;
+  color: #ffe4b0;
+}
+
+.event-status span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#event-status-timer {
+  color: #fff1cf;
+  font-variant-numeric: tabular-nums;
+}
+
 .boss-bar {
   width: 360px;
   max-width: 80vw;
@@ -1255,6 +1288,69 @@ button {
   color: var(--muted);
   font-size: 11px;
   line-height: 1.6;
+}
+
+.blessing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 4px;
+}
+
+.blessing-card {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid rgba(123, 213, 255, 0.25);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(24, 46, 68, 0.92), rgba(22, 28, 48, 0.92));
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.blessing-card:hover,
+.blessing-card:focus-visible {
+  border-color: rgba(255, 216, 107, 0.7);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.blessing-card strong {
+  color: #ffe2a6;
+  font-size: 16px;
+}
+
+.blessing-card span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.blessing-panel {
+  width: min(760px, 100%);
+}
+
+@media (max-width: 640px) {
+  .blessing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blessing-card {
+    min-height: 0;
+    padding: 12px 14px;
+  }
+
+  .event-status {
+    max-width: 86vw;
+    font-size: 9px;
+  }
+
+  .event-status strong {
+    font-size: 10px;
+  }
 }
 
 .menu-actions {
@@ -2729,6 +2825,21 @@ body {
   padding: 3px 8px;
   transform: translateX(-50%);
   font-size: 9px;
+}
+
+#hud.touch-mode .event-status {
+  position: absolute;
+  top: calc(166px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  max-width: 88vw;
+  margin: 0;
+  padding: 4px 9px;
+  transform: translateX(-50%);
+  font-size: 9px;
+}
+
+#hud.touch-mode .event-status strong {
+  font-size: 10px;
 }
 
 #hud.touch-mode .hud-top-right {

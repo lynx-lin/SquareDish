@@ -29,6 +29,11 @@
     <div class="hud-top-center">
       <div id="timer" class="timer">00:00</div>
       <div id="timer-caption" class="timer-caption">BOSS 将在 10:00 出现</div>
+      <div id="event-status" class="event-status hidden">
+        <strong id="event-status-name"></strong>
+        <span id="event-status-desc"></span>
+        <span id="event-status-timer"></span>
+      </div>
       <div id="ruin-status" class="ruin-status hidden">遗迹共鸣 0.0 / 10s</div>
       <div id="boss-bar" class="boss-bar hidden">
         <div id="boss-name" class="boss-name">咒术师</div>
@@ -129,7 +134,7 @@
         <button id="records-btn" type="button">游戏记录</button>
       </div>
 
-      <p class="fineprint">本版包含第一至第四大关、7 新手 + 10 进阶 + 10 老手 + 17 社区 + 8 熔炼武器（共 52 种，出战选 3 种）和 65 种圣物（赛前选 3 种）；社区道具页还可购买 15 张制造蓝图，在制造台合成熔炼武器与圣物。</p>
+      <p class="fineprint">本版包含第一至第四大关、7 新手 + 10 进阶 + 10 老手 + 19 社区 + 8 熔炼武器（共 54 种，出战选 3 种）和 65 种圣物（赛前选 3 种）；社区道具页还可购买 15 张制造蓝图，在制造台合成熔炼武器与圣物。</p>
     </div>
   </div>
 
@@ -303,6 +308,7 @@
     <div class="panel small-panel">
       <p class="eyebrow">PAUSED</p>
       <h2>已暂停</h2>
+      <p id="pause-blessings" class="subtitle compact hidden"></p>
       <div class="menu-actions vertical">
         <button id="pause-resume" class="primary" type="button">继续</button>
         <button id="pause-codex" type="button">图鉴</button>
@@ -417,6 +423,15 @@
       <div class="menu-actions">
         <button id="codex-close" class="primary" type="button">关闭</button>
       </div>
+    </div>
+  </div>
+
+  <div id="blessing-select" class="overlay hidden">
+    <div class="panel blessing-panel">
+      <p class="eyebrow">BLESSING</p>
+      <h2>选择一项临时祝福</h2>
+      <p class="subtitle compact">祝福仅在本局有效。</p>
+      <div id="blessing-options" class="blessing-grid"></div>
     </div>
   </div>
 

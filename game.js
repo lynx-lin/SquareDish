@@ -71,370 +71,278 @@
     {
       id: 'arcane',
       name: '奥术球',
-      cooldown: 0.2,
       activeUnlockLevel: 2,
-      desc: '快速发射追踪法球，造成能量真实伤害。'
     },
     {
       id: 'poisonBow',
       name: '毒弓',
-      cooldown: 0.7,
       activeUnlockLevel: 1,
-      desc: '快速发射毒箭射向最近敌人，造成物理尖刺伤害，并附加毒系持续伤害。'
     },
     {
       id: 'rabbit',
       name: '兔子饲养手册',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '兔子始终朝离玩家最近的敌人冲刺，伤害沿途的敌人，造成物理伤害。'
     },
     {
       id: 'springTrap',
       name: '弹簧陷阱工具箱',
-      cooldown: 0.6,
       activeUnlockLevel: 0,
       passiveMoveSpeed: 0.2,
-      desc: '移速 +20%；静止 1s 布置弹簧陷阱，弹飞并伤害敌人，造成物理伤害。'
     },
     {
       id: 'piranha',
       name: '食人鱼',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '锁定一定范围内血量最高敌人，造成物理伤害，同一目标持续撕咬逐渐提高伤害。'
     },
     {
       id: 'immortalSword',
       name: '永生剑',
-      cooldown: 0.4,
       activeUnlockLevel: 1,
-      desc: '近身自动斩击，造成物理伤害；脱战后蓄力，敌人靠近时释放无限穿透剑气，造成物理真实伤害。'
     },
     {
       id: 'musicBomb',
       name: '音乐炸弹工具箱',
-      cooldown: 4,
       activeUnlockLevel: 0,
-      desc: '每隔一定时间获得音乐炸弹，放置后吸引敌人并在生命值耗尽后爆炸，造成物理爆炸伤害。'
     },
     {
       id: 'thermalGun',
       name: '热能枪',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '攒满热能后发射射线，造成能量伤害；满热量会自伤，熟练升级后改为加速。'
     },
     {
       id: 'spikeMine',
       name: '尖刺地雷工具箱',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '静止布置尖刺地雷，踩中后造成剩余尖刺值的物理尖刺伤害并在消失时爆炸。'
     },
     {
       id: 'gravityBook',
       name: '重力法书',
-      cooldown: 1,
       activeUnlockLevel: 1,
-      desc: '每秒在最高生命值的敌人处生成重力场，造成伤害并减速；熟练1解锁快速吟唱。'
     },
     {
       id: 'experienceScroll',
       name: '经验卷轴',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '生成环绕经验球攻击近身敌人；可切换成长模式，其他武器熟练度获取 ×2，但移速 -20%。'
     },
     {
       id: 'lightningRod',
       name: '避雷针工具箱',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '静止建造避雷针，自动落雷攻击范围内敌人，造成能量伤害。'
     },
     {
       id: 'iceBurst',
       name: '寒冰爆裂球',
-      cooldown: 1.5,
       activeUnlockLevel: 2,
-      desc: '向六个方向发射冰球，爆炸并减速，造成冰系爆炸伤害；熟练2解锁五连投掷。'
     },
     {
       id: 'bareHand',
       name: '空手接白刃',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '随时间获得白刃，白刃格挡一次接触攻击并反伤；主动消耗白刃发射飞刀，造成物理伤害。'
     },
     {
       id: 'flameCart',
       name: '火焰车',
-      cooldown: 0.5,
       activeUnlockLevel: 1,
-      desc: '召唤火焰车冲向移动方向，造成能量属性的碰撞和持续伤害。'
     },
     {
       id: 'shadowSpear',
       name: '暗影长矛',
-      cooldown: 0.7,
       activeUnlockLevel: 0,
-      desc: '发射穿透很高的高速幻影矛，造成能量伤害；主动技能短距离无敌冲刺。'
     },
     {
       id: 'banana',
       name: '香蕉回旋镖',
-      cooldown: 0.7,
       activeUnlockLevel: 0,
-      desc: '投掷追踪回旋镖，造成物理伤害，击中恢复体力；主动技能恢复50体力。'
     },
     {
       id: 'fruitStaff',
       name: '果物法杖',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '生长模式积攒营养和加速，结果模式散落果实并爆炸，造成物理爆炸伤害。'
     },
     {
       id: 'focusGauntlet',
       name: '专心拳套',
-      cooldown: 0.2,
       activeUnlockLevel: 1,
-      desc: '近身单体持续造成物理伤害，范围内敌方越少伤害越高。'
     },
     {
       id: 'iceWhisper',
       name: '冰语',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '静止吟唱后释放大范围环形冰波，造成伤害时附加减速和易伤。'
     },
     {
       id: 'evilEntangle',
       name: '邪恶缠绕',
-      cooldown: 1.2,
       activeUnlockLevel: 0,
-      desc: '诅咒敌人，使其永久受到基于移速的持续的能量真实伤害。'
     },
     {
       id: 'iceStandoff',
       name: '冰寒对峙',
-      cooldown: 1,
       activeUnlockLevel: 0,
-      desc: '短暂吟唱后持续攻击范围内最高血量敌人，并提高少量移速。'
     },
     {
       id: 'colorCandy',
       name: '多彩糖果',
-      cooldown: 1,
       activeUnlockLevel: 1,
-      desc: '向周围抛撒大量糖果；对碰到的敌人造成随机属性伤害。'
     },
     {
       id: 'deathKnife',
       name: '殒命刀',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '积攒殒命值，主动消耗全部殒命值对最近敌人造成能量伤害，击杀恢复殒命值和生命值。'
     },
     {
       id: 'forestBoots',
       name: '森林靴',
-      cooldown: 25,
       activeUnlockLevel: 0,
       passiveMoveSpeed: 0.1,
-      desc: '移速+10%，移动时留下伤害并减速敌人的尖刺丛；主动眩晕周围非精英敌人。'
     },
     {
       id: 'bloodKnife',
       name: '鲜血飞刀',
-      cooldown: 1.5,
       activeUnlockLevel: 2,
-      desc: '自动消耗生命值发射环形飞刀，击杀时回血；熟练2解锁暂时的伤害强化。'
     },
     {
       id: 'cheatCode',
       name: '作弊代码',
-      cooldown: 0.5,
       activeUnlockLevel: 2,
-      desc: '锁定敌人数秒后秒杀非精英或重创精英；受伤后获得短暂无敌。'
     },
     {
       id: 'poisonSacBook',
       name: '毒胞召唤书',
-      cooldown: 2,
       activeUnlockLevel: 0,
-      desc: '静止吟唱召唤毒胞，毒胞追敌自爆并传播胞毒，感染者死亡后变成新毒胞。'
     },
     {
       id: 'iceSpikeGun',
       name: '冰刺枪',
-      cooldown: 0.5,
       activeUnlockLevel: 2,
-      desc: '发射冰球减速并留下冰刺地，敌人移动时受到伤害；熟练2可切换索敌。'
     },
     {
       id: 'deathDice',
       name: '致命骰子',
-      cooldown: 2,
       activeUnlockLevel: 99,
       noActive: true,
-      desc: '每投一次骰子，随机触发回血、重击、骰盾、弹幕、全屏真伤或连锁重投。'
     },
     {
       id: 'launcherBox',
       name: '发射器工具箱',
-      cooldown: 1.5,
       activeUnlockLevel: 0,
-      desc: '静止建造发射器，自动向敌人射穿透箭；发射器会被摧毁！'
     },
     {
       id: 'necroBook',
       name: '亡灵之书',
-      cooldown: 1,
       activeUnlockLevel: 0,
-      desc: '击杀积攒魂魄并加速；吟唱后消耗魂魄并召唤跟随玩家、替玩家承受远程伤害的亡灵护卫。'
     },
     {
       id: 'durianBox',
       name: '榴莲盒',
-      cooldown: 0.8,
       activeUnlockLevel: 2,
-      desc: '投掷榴莲酥叠加气味并放大敌人体型；拥有多层气味的敌人产生持续伤害场。'
     },
     {
       id: 'stickyGrenade',
       name: '粘性手雷',
-      cooldown: 1.6,
       activeUnlockLevel: 2,
-      desc: '向一定范围内随机敌人投掷粘性手雷，一段时间后范围爆炸；熟练2可让范围内敌人全部粘雷。'
     },
     {
       id: 'colorBalloon',
       name: '彩色气球',
-      cooldown: 0.4,
       activeUnlockLevel: 0,
-      desc: '按住主动蓄气 2–3 秒后松开，放出追踪气球；按满 3 秒会在原地爆炸并自伤！'
     },
     {
       id: 'balloonPump',
       name: '气球吹气装置',
-      cooldown: 0.3,
       activeUnlockLevel: 0,
-      desc: '单独携带时持续喷气；与彩色气球同带时自动吹气球，主动技能升空 3 秒后爆炸。'
     },
     {
       id: 'starStaff',
       name: '星星法杖',
-      cooldown: 1.2,
       activeUnlockLevel: 0,
-      desc: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动技能向五个方向各发射三枚星星弹。'
     },
     {
       id: 'energyTowerBox',
       name: '能量塔工具箱',
-      cooldown: 3,
       activeUnlockLevel: 0,
-      desc: '静止 3 秒建造能量塔，与玩家之间形成持续伤害敌方的能量线；熟练 2 后塔会发射穿透光束。'
     },
     {
       id: 'symbioticVulture',
       name: '共生秃鹫',
-      cooldown: 0.3,
       activeUnlockLevel: 99,
       noActive: true,
-      desc: '召唤共生秃鹫，锁定 5 米内血量最低的敌人持续撕咬；击杀敌人有概率为玩家恢复生命值。'
     },
     {
       id: 'bloodGlory',
       name: '血耀',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '损失生命值时向 12 个方向发射光芒；主动技能持续烧血 5 秒。'
     },
     {
       id: 'scavengerCrown',
       name: '拾荒者王冠',
-      cooldown: 0.5,
       activeUnlockLevel: 3,
-      desc: '入场或每过一段时间召唤拾荒猴，朝近处敌人投掷竹矛或竹制雷管；靠近后跟随玩家，熟练 3 可短时间强化跟随猴子的攻击。'
     },
     {
       id: 'spiderTowerBox',
       name: '蜘蛛塔工具箱',
-      cooldown: 0.3,
       activeUnlockLevel: 0,
-      desc: '停在地图中心建造蜘蛛塔；建成后发送信号切换喷丝、狙杀或蜕壳模式，蜕壳可积累新生强化后续攻击。'
     },
     {
       id: 'frostCannon',
       name: '寒霜巨炮',
-      cooldown: 0.5,
       activeUnlockLevel: 0,
-      desc: '按住蓄力积攒凝结核，松开后向移动方向释放贯穿寒霜光线；凝结核越多，光线越宽、越远、伤害越高。'
     },
     {
       id: 'outlawShotgun',
       name: '亡命霰弹枪',
-      cooldown: 1.2,
       activeUnlockLevel: 3,
-      desc: '每 1.2 秒向最近敌人发射扇形散弹；本局每 50 击杀增加1个弹丸，熟练 3 可强化下一轮穿透。'
+    },
+    {
+      id: 'mudRoller',
+      name: '泥滚球',
+      activeUnlockLevel: 99,
+      noActive: true,
+    },
+    {
+      id: 'baseballBat',
+      name: '棒球棍',
+      activeUnlockLevel: 0,
+      cooldownDamageReduction: 0.2,
     },
     {
       id: 'fleshPillar',
       name: '血肉柱',
-      cooldown: 1.2,
       activeUnlockLevel: 0,
-      desc: '附近敌人死亡时积攒血肉原料；挥棒造成物理/冰/毒三段伤害，主动技能消耗血肉原料发射会爆炸的血肉弹。'
     },
     {
       id: 'undertaker',
       name: '送葬人',
-      cooldown: 1,
       activeUnlockLevel: 0,
-      desc: '持续损失少量生命并发射缓慢高穿透的灵魂球；主动技能建造墓碑，受致命伤时传送到墓碑复活。'
     },
     {
       id: 'chimera',
       name: '幻造兽',
-      cooldown: 8,
       activeUnlockLevel: 0,
-      desc: '召唤幻造兽与玩家协同射击；每只幻造兽都会降低玩家 5 点生命上限。'
     },
     {
       id: 'corruptedMushroom',
       name: '腐化蘑菇',
-      cooldown: 6,
       activeUnlockLevel: 0,
-      desc: '收集地图上的菌群积攒菌丝之力，以提高伤害；主动技能放置持续减速并造成毒伤的腐化蘑菇林。'
     },
     {
       id: 'oscillationSafe',
       name: '振荡保险箱',
-      cooldown: 1,
       activeUnlockLevel: 0,
-      desc: '密码槽每秒随机变化，匹配内置密码时开启并获得遗迹银币；自动投掷弹射铜币；主动技能投掷大量铜币。'
     },
     {
       id: 'waterShuriken',
       name: '飞水手里剑',
-      cooldown: 1,
       activeUnlockLevel: 0,
-      desc: '扇形发射追踪飞水手里剑，随着时间手里剑数量变多；主动技能短暂加速。'
     },
     {
       id: 'shardPlate',
       name: '破片瓷盘',
-      cooldown: 1,
       activeUnlockLevel: 0,
-      desc: '每秒向 5.5m 内随机3个敌人投掷瓷盘，命中或消失后裂成瓷片；主动消耗回味战利品回血并短暂加速。'
     },
     {
       id: 'aromaTornado',
       name: '香味龙卷',
-      cooldown: 1,
       activeUnlockLevel: 0,
-      desc: '每秒发射会在地图边界反弹的香味龙卷；每 40 秒获得一个回味；主动技能在 6m 内最高血量敌人处生成吸引漩涡。'
     }
   ];
 
@@ -442,7 +350,8 @@
     'poisonSacBook', 'iceSpikeGun', 'deathDice', 'launcherBox', 'necroBook',
     'durianBox', 'stickyGrenade', 'colorBalloon', 'balloonPump',
     'starStaff', 'energyTowerBox', 'symbioticVulture', 'bloodGlory',
-    'scavengerCrown', 'spiderTowerBox', 'frostCannon', 'outlawShotgun'
+    'scavengerCrown', 'spiderTowerBox', 'frostCannon', 'outlawShotgun',
+    'mudRoller', 'baseballBat'
   ];
   const SMELTING_WEAPON_IDS = [
     'fleshPillar', 'undertaker', 'chimera',
@@ -635,7 +544,7 @@
     thermalGun: { category: '进阶', tags: ['充能', '射线', '自伤'], damage: ['能量'], detail: '持续积攒热量，敌人越多积攒越快，主动消耗热量朝最高血量敌人发射射线，满热会自伤；1级后取消满热量自伤并改为加速；2级消耗热量后按比例返还；3级能造成范围伤害。' },
     spikeMine: { category: '进阶', tags: ['陷阱', '尖刺', '爆炸'], damage: ['物理', '尖刺', '真实', '爆炸'], detail: '静止布置地雷；踩中后根据剩余尖刺值造成真伤并在消失时爆炸；1级缩短放置时间并提高尖刺值；2级获得备用雷与主动放置能力；3级提高尖刺值并在爆炸时造成眩晕。' },
     gravityBook: { category: '进阶', tags: ['区域', '减速', '聚怪'], damage: ['能量', '真实'], detail: '自动在最高血量敌方的位置布置重力场，造成能量真伤并减速；1级可切换高速模式，加快攻击速度，在随机敌人处布置重力场；2级能吸引非精英敌方；3级扩大范围、提高伤害。' },
-    experienceScroll: { category: '进阶', tags: ['增益', '蓄能', '爆发'], damage: ['能量'], detail: '自动生成可存储的经验球，经验球攻击近身的敌人；可切换为成长模式，其他武器熟练度获取 ×2，自身移速 -20%；1级增加经验球的生产速度和伤害；2级存储上限提高，经验球击杀敌方立刻返还1个经验球；3级把溢出的熟练度转化为护盾。' },
+    experienceScroll: { category: '进阶', tags: ['增益', '蓄能', '防身'], damage: ['能量'], detail: '自动生成可存储的经验球，经验球攻击近身的敌人；可切换为成长模式，其他武器熟练度获取 ×2，自身移速 -20%；1级增加经验球的生产速度和伤害；2级存储上限提高，经验球击杀敌方立刻返还1个经验球；3级把溢出的熟练度转化为护盾。' },
     lightningRod: { category: '进阶', tags: ['建造', '落雷'], damage: ['能量'], detail: '静止建造避雷针，自动落雷伤害周围敌人；1级提高放置上限；2级加快落雷速度并提高伤害；3级增加攻击半径，并在落雷时提高范围内玩家的移速。' },
     iceBurst: { category: '进阶', tags: ['爆炸', '减速'], damage: ['冰', '爆炸'], detail: '向六个固定方向投掷冰球，爆炸造成冰伤并减速；1级降低攻击间隔；2解锁五连投掷；3级增加范围、伤害，1.5秒后自动爆炸。' },
     bareHand: { category: '进阶', tags: ['格挡', '反伤', '乱射'], damage: ['物理', '真实'], detail: '每隔一段时间获得白刃，白刃格挡一次接触攻击并反伤；可主动消耗白刃发射大量飞刀；1级加快白刃获取速度；2级增加小刀伤害和数量；3级可以储存两把白刃。' },
@@ -655,20 +564,22 @@
     poisonSacBook: { category: '社区', tags: ['召唤', '自爆', '传播'], damage: ['毒', '爆炸', '持续'], detail: '静止吟唱召唤毒胞，毒胞追敌自爆并传播胞毒；被感染的敌人死亡后会变成新的毒胞；1级使感染的敌人受到持续伤害；2级加快吟唱、加快毒胞移速；3级一次召唤2个毒胞。' },
     iceSpikeGun: { category: '社区', tags: ['地面','高频','距离伤害'], damage: ['冰', '物理', '尖刺'], detail: '冰球减速并留下冰刺地，敌人在其中移动会随距离高频受伤；1级使冰球有伤害；2级可切换随机/最远/最近/最高血索敌；3级提高冰刺地的半径和持续时间。' },
     deathDice: { category: '社区', tags: ['随机', '骰子', '防御'], damage: ['物理', '能量', '真实'], detail: '每隔一段时间投骰子，触发重击、骰盾、弹幕、全屏真伤或连锁重投；1级把无效果的骰面换成回血；2级不会掷出当前无效的点数；3级加快攻速。' },
-    launcherBox: { category: '社区', tags: ['建造', '穿透', '阵地'], damage: ['物理', '尖刺'], detail: '静止建造发射器，自动向近处敌人发射穿透箭；发射器有生命值并可被敌人攻击；1级增加发射器的熟练上限；2级提高发射器的生命值和穿透；3级对精英额外造成伤害。' },
+    launcherBox: { category: '社区', tags: ['建造', '穿透', '阵地', '易伤'], damage: ['物理', '尖刺'], detail: '静止建造发射器，自动向近处敌人发射穿透箭；发射器有生命值并可被敌人攻击；1级增加发射器的建造上限，命中敌人附加易伤；2级提高发射器的生命值和穿透；3级优先瞄准精英并对其额外造成伤害。' },
     necroBook: { category: '社区', tags: ['召唤', '护卫', '格挡'], damage: ['能量'], detail: '击杀积攒魂魄并加速；吟唱召唤跟随玩家的亡灵护卫，护卫近战并替玩家承担远程伤害；1级在入场时召唤护卫，并使得溢出魂魄恢复护卫HP；2级提高魂魄上限和伤害；3级可以远程攻击。' },
     durianBox: { category: '社区', tags: ['叠层', '光环', '易伤'], damage: ['物理', '毒', '持续'], detail: '投掷榴莲酥叠加气味并放大敌人；2层起释放毒气场；1级提高伤害和放大倍数；2级附加易伤，并可主动切换随机/最远/最近/最高血索敌；3级增加毒系持续伤害和毒气场半径。' },
     stickyGrenade: { category: '社区', tags: ['投掷', '范围', '延迟'], damage: ['物理', '爆炸'], detail: '向近处随机敌人投掷粘性手雷，一段时间后范围爆炸；1级使得手雷吸引范围内敌方；2级获得主动技能，可让范围内敌人全部粘雷；3级增加伤害和爆炸半径。' },
     colorBalloon: { category: '社区', tags: ['蓄力', '追踪', '爆炸'], damage: ['爆炸', '物理'], detail: '按住主动蓄气后松开，放出追踪气球，遇到敌人造成爆炸伤害并击退；蓄满会原地爆炸并自伤；1级提高气球的移速和击退距离；2级爆炸后带有眩晕效果；3级增加伤害和爆炸半径。' },
-    balloonPump: { category: '社区', tags: ['组合', '升空', '自动化'], damage: ['爆炸', '物理'], detail: '单独携带时持续扇形喷气击退敌人；与彩色气球同带时自动吹气球，主动技能升空后大爆炸，并共享气球熟练等级加成；1级加快气球吹气速度，增加喷气的距离和伤害；2级爆炸附带多属性真伤，增加喷气的距离和角度；3级气球会二次爆炸，技能的伤害和击退距离增加，喷气的伤害增加。' },
+    balloonPump: { category: '社区', tags: ['组合', '升空', '自动化'], damage: ['爆炸', '物理'], detail: '单独携带时持续扇形喷气击退敌人；与彩色气球同带时自动吹气球，主动技能升空后大爆炸；1级加快气球吹气速度，增加喷气的距离和伤害；2级爆炸附带多属性真伤，增加喷气距离和角度；3级气球二次爆炸，技能的伤害和击退增加，喷气伤害增加。' },
     starStaff: { category: '社区', tags: ['分裂', '追踪', '弹幕'], damage: ['物理'], detail: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动向五个方向各发射三枚星星弹；1级缩短技能冷却，增加星星弹伤害；2级星星弹会在第 4 秒自动分裂，提高攻速；3级让碎片开始追踪。' },
-    energyTowerBox: { category: '社区', tags: ['建造', '线阱', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；1级提高伤害；2级塔会发射穿透光束；3级让线上敌人减速 25%。' },
+    energyTowerBox: { category: '社区', tags: ['建造', '线阱', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，最多 3 座，达到上限后再次建造会移除最早的一座；玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；1级提高伤害；2级塔会发射穿透光束；3级让线上敌人减速 25%。' },
     symbioticVulture: { category: '社区', tags: ['召唤', '斩杀', '恢复'], damage: ['物理'], detail: '召唤共生秃鹫，锁定玩家 5 米内血量最低的敌人高速追击并持续撕咬；目标已损失生命越多伤害越高，击杀有概率为玩家回血；1级提高移速；2级提高伤害；3级增强回血效果。' },
     bloodGlory: { category: '社区', tags: ['反击', '全方位', '尖刺'], damage: ['能量', '尖刺'], detail: '每当你损失生命值，向周围 12 个方向发射细长光芒，对敌人造成能量尖刺伤害，每束独立结算；主动技能持续烧血 5 秒。1级增加光束的范围和伤害；2级使技能结束后回血，3级低血量时提高自然恢复。' },
     scavengerCrown: { category: '社区', tags: ['召唤', '成长', '投掷'], damage: ['毒', '物理', '尖刺', '爆炸'], detail: '入场或每过一段时间召唤拾荒猴，会自动投掷竹矛或竹制雷管；玩家靠近后开始跟随；1级降低拾荒猴刷新时间；2级降低拾荒猴攻击间隔；3级获得主动技能，短时间提高跟随使拾荒猴的攻速。' },
     spiderTowerBox: { category: '社区', tags: ['建造', '支援', '成长'], damage: ['毒'], detail: '在地图正中心建造蜘蛛塔，建成后主动发送信号切换喷丝、狙杀或蜕壳模式；蜕壳积累新生强化后续攻击；1级减少建造时间；2级再次减少建造时间；3级初始获得1点新生。' },
     frostCannon: { category: '社区', tags: ['蓄力', '贯穿', '冰冻'], damage: ['冰', '能量'], detail: '按住蓄力积攒凝结核，松开后向移动方向释放贯穿寒霜光线；凝结核越多，光线越宽、越远、伤害越高；1级光线造成冰冻；2级提高凝结核上限，蓄力时提高移速；3级额外附加能量伤害。' },
     outlawShotgun: { category: '社区', tags: ['成长', '散弹', '穿透'], damage: ['物理'], detail: '朝最近的敌人发射扇形散弹；本局每50击杀获得增加1颗弹丸；1级增加子弹伤害；2级概率暴击；3级增加炸弹伤害，获得主动技能，让下一轮散弹穿透提升至5。' },
+    mudRoller: { category: '社区', tags: ['弹射', '分裂', '爆炸'], damage: ['物理', '爆炸'], detail: '向最近敌人释放缓慢泥滚球，命中后范围爆炸，并向速度方向两侧分裂出更小的泥滚球；1级缩短攻击间隔；2级提高初始爆炸伤害；3级提高初始爆炸半径。' },
+    baseballBat: { category: '社区', tags: ['击退', '贯穿', '防御'], damage: ['物理'], detail: '主动技能将1.2米内最近的非精英敌人高速击飞，使其撞伤沿途敌人并落地重击；技能冷却期间受到的伤害降低20%；1级增加范围；2级缩短冷却，未命中时额外缩短冷却；3级提高碰撞和落地伤害。' },
     fleshPillar: { category: '熔炼', tags: ['近战', '三重伤害', '爆发', '群爆'], damage: ['物理', '冰', '毒', '爆炸'], detail: '6米内敌人死亡时积攒血肉原料；挥棒造成物理/冰/毒三段伤害，主动技能消耗血肉原料发射会爆炸的血肉弹；1级在入场时获得少量血肉原料；2级增加血肉弹的爆炸半径；3级降低自动攻击的冷却，提高血肉弹的伤害。' },
     undertaker: { category: '熔炼', tags: ['复活', '穿透', '自伤'], damage: ['能量', '真实'], detail: '每 4.8 秒失去 1HP；每秒发射缓慢、高穿透的灵魂球造成能量真实伤害；主动静止吟唱建造墓碑，受致命伤时传送到墓碑复活；1级增加灵魂球的伤害；2级增加复活时的HP；3级增加生命恢复和灵魂球伤害。' },
     chimera: { category: '熔炼', tags: ['召唤', '协同'], damage: ['能量', '尖刺'], detail: '每存在一只幻造兽，玩家生命上限 -5；主动召唤幻造兽，幻造兽跟随玩家并自动发射高穿透幻造尖刺，每次射击后向随机方向跳跃；1级增加幻造兽生命值；2级增加幻造兽造成的伤害；3级加快幻造兽的攻速。' },
@@ -686,7 +597,7 @@ const WEAPON_CODEX_TEXT = {
     "active": "熟练2解锁。",
     "levels": [
       "奥术法球转向角速度增加25%，奥术球的伤害提高至13.",
-      "可切换专注模式，每0.6秒发射一个奥术尖刺，穿透为4点（最多命中4个敌人），弹速+40%，伤害和类型不变。命中首个敌人后将沿直线飞行。",
+      "可切换专注模式，每0.6秒发射一个奥术尖刺，穿透为4点（最多命中4个敌人），弹速+40%，伤害和类型不变。命中首个敌人后将沿直线飞行。切换冷却1秒。",
       "击中任意目标都有10%造成眩晕0.5秒。"
     ]
   },
@@ -695,7 +606,7 @@ const WEAPON_CODEX_TEXT = {
     "auto": "对10米内最近的敌方每隔0.7秒射出一发穿透3的弓箭，造成19点物理尖刺伤害，附加不可叠加的毒系持续伤害（每0.7秒造成3点毒系持续伤害，持续1.5秒）。",
     "active": "熟练1解锁",
     "levels": [
-      "毒的持续时间延长至3秒，伤害提高至4点。主动释放：切换强毒模式，箭矢无视其他单位直接攻击血量最高的敌方单位，持续伤害可以叠加，穿透降为1。",
+      "毒的持续时间延长至3秒，伤害提高至4点。主动释放：切换强毒模式，箭矢无视其他单位直接攻击血量最高的敌方单位，持续伤害可以叠加，穿透降为1。切换冷却1秒。",
       "攻击间隔缩短为0.6秒。非强毒模式下，每4次攻击发射一支穿透8，弹速更快的弓箭。强毒模式下，每4次攻击发射一支持续伤害时间长达6秒的箭矢。",
       "箭矢命中处于中毒的目标额外造成6点毒系真实伤害。"
     ]
@@ -783,7 +694,7 @@ const WEAPON_CODEX_TEXT = {
   "experienceScroll": {
     "passive": "每0.5秒产生一个小经验球环绕在自身周围，最多储存12个。",
     "auto": "当有敌人距离自己1.8米以内时，消耗小经验球以高速命中1.8米内的随机目标，造成12点能量伤害。该攻击没有攻击间隔。",
-    "active": "可切换为成长模式，其他武器获得熟练度×2，但自身移速降低20%。",
+    "active": "可切换为成长模式，其他武器获得熟练度×2，但自身移速降低20%。切换冷却1秒。",
     "levels": [
       "小经验球产生的冷却变为0.4秒，伤害提高至15。",
       "小经验球的存储上限提高至24个。小经验球击杀敌方目标时立即获得1个小经验球。",
@@ -932,12 +843,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "bloodKnife": {
     "passive": "无。",
-    "auto": "每1.5秒造成2点自伤，并向周围发射等间隔的24发快速射弹，对受攻击的敌方造成20点物理尖刺伤害。当射弹击杀敌方时，为玩家恢复1HP。低于15HP时不释放自动攻击。",
+    "auto": "每1.5秒造成2点自伤，并向周围发射等间隔的24发快速射弹，对受攻击的敌方造成24点物理尖刺伤害。当射弹击杀敌方时，为玩家恢复1HP。低于15HP时不释放自动攻击。",
     "active": "熟练2解锁",
     "levels": [
       "生命值低于15时立刻恢复10HP，冷却20s。",
       "获得主动技能：对自己造成10点自伤，然后鲜血飞刀的伤害翻倍，持续10秒。冷却10秒。",
-      "鲜血飞刀的伤害提高至25点。"
+      "鲜血飞刀的伤害提高至28点。"
     ]
   },
   "cheatCode": {
@@ -983,11 +894,11 @@ const WEAPON_CODEX_TEXT = {
   "launcherBox": {
     "passive": "无。",
     "auto": "无。",
-    "active": "停止仅玩家自身的攻击并静止1.5秒，原地建造一个发射器（陷阱）。发射器血量30，每0.8秒向6米内最近的敌方方向发射穿透2的弓箭，造成10点物理尖刺伤害。最多同时存在4个发射器，否则最早建的发射器消失。",
+    "active": "停止仅玩家自身的攻击并静止1.5秒，原地建造一个发射器（陷阱）。发射器血量30，每0.8秒向6米内最近的敌方方向发射穿透4的弓箭，造成10点物理尖刺伤害。最多同时存在4个发射器，否则最早建的发射器消失。熟练3级时优先瞄准6米内最近的精英。",
     "levels": [
-      "发射器上限+1",
-      "新建的发射器生命值提高至40，穿透提高至3。",
-      "新建的发射器对精英级敌人造成伤害+5"
+      "发射器上限+1；发射器命中的敌人附加12%易伤，持续5秒。",
+      "新建的发射器生命值提高至40，穿透提高至5。",
+      "发射器优先瞄准6米内最近的精英；对精英级敌人造成伤害+10"
     ]
   },
   "necroBook": {
@@ -1053,7 +964,7 @@ const WEAPON_CODEX_TEXT = {
   "energyTowerBox": {
     "passive": "无。",
     "auto": "无。",
-    "active": "静止3秒建造一座能量塔，最多建造3座。玩家在7.2米内时，塔与玩家之间形成宽0.6米的蓝色能量线，每0.2秒对线上的所有敌方造成15点能量伤害。能量塔没有生命值，不会被敌方伤害。",
+    "active": "静止3秒建造一座能量塔，最多建造3座；达到上限后再次建造会移除最早建造的一座。玩家在7.2米内时，塔与玩家之间形成宽0.6米的蓝色能量线，每0.2秒对线上的所有敌方造成15点能量伤害。能量塔没有生命值，不会被敌方伤害。",
     "levels": [
       "能量线伤害提高至18。",
       "能量塔每1.5秒朝7.2米内的随机敌方发射穿透5、伤害8的高速光束。",
@@ -1071,11 +982,11 @@ const WEAPON_CODEX_TEXT = {
     ]
   },
   "bloodGlory": {
-    "passive": "每当你损失生命值（内置冷却0.1秒），向周围12个均匀方向发射长5米的光芒；每支光芒独立结算，同一敌人可被多束命中，每束造成12点能量尖刺伤害。",
+    "passive": "每当你损失生命值（内置冷却0.1秒），向周围12个均匀方向发射长5米的光芒；每支光芒独立结算，同一敌人可被多束命中，每束造成16点能量尖刺伤害。",
     "auto": "无。",
     "active": "接下来的5秒，每0.5秒受到1点自伤；持续时间结束后进入15秒冷却。",
     "levels": [
-      "光芒长度提高至5.5米，伤害提高至15。",
+      "光芒长度提高至5.5米，伤害提高至20。",
       "主动持续时间结束后恢复6HP。",
       "生命值低于30时，自然生命恢复+0.2/s。"
     ]
@@ -1182,22 +1093,42 @@ const WEAPON_CODEX_TEXT = {
   },
   "shardPlate": {
     "passive": "无。",
-    "auto": "每秒向自身5.5米内最多3个随机敌人投掷瓷盘，造成17点物理伤害，命中敌人或到期时分裂为6-8枚随机方向瓷片，瓷片命中敌人造成5点物理尖刺伤害。瓷片在0.5秒时速度反向并翻倍。",
+    "auto": "每秒向自身5.5米内最多3个随机敌人投掷瓷盘，造成17点物理伤害，命中敌人或到期时分裂为5-7枚随机方向瓷片，瓷片命中敌人造成5点物理尖刺伤害。瓷片在0.5秒时速度反向并翻倍。",
     "active": "若背包中有回味，消耗1个，恢复4HP并使移速提高20%，持续3秒，冷却15秒；没有回味时无法使用。",
     "levels": [
-      "瓷片数量提高至9-12枚。",
+      "瓷片数量提高至7-9枚。",
       "主动冷却降低至12秒，恢复量提高至5HP。",
       "瓷盘命中非精英敌人时眩晕0.7秒；瓷片穿透提高至3。"
     ]
   },
   "aromaTornado": {
     "passive": "每存活40秒获得1个回味。",
-    "auto": "每秒朝最近的敌人发射香味龙卷：射弹速度24m/s、生命周期10秒、半径0.5米、穿透8，对沿途敌人造成21点能量伤害。每个龙卷记录伤害过的敌人，不会再次伤害记录过的敌人；碰到地图边界反弹并清空记录。",
+    "auto": "每秒朝最近的敌人发射香味龙卷：射弹速度24m/s、生命周期10秒、半径0.5米、穿透8，对沿途敌人造成17点能量伤害。每个龙卷记录伤害过的敌人，不会再次伤害记录过的敌人；碰到地图边界反弹并清空记录。",
     "active": "在6米内生命值最高的敌人位置生成持续6秒、半径2.4米的香味漩涡，每0.2秒平滑吸引范围内敌人并造成6点能量伤害；对BOSS无效。冷却30秒。",
     "levels": [
       "主动冷却降低至25秒。",
       "香味龙卷射弹速度提高25%，穿透提高25%。",
       "香味漩涡持续时间增加1秒，半径提高至2.7米，伤害提高至7点。"
+    ]
+  },
+  "mudRoller": {
+    "passive": "无。",
+    "auto": "每3秒朝最近的敌人方向释放泥滚球：生命周期10秒、射弹速度2米/秒、半径0.6米。碰到敌方后造成半径2米的爆炸，对范围内敌方造成34-17点物理爆炸伤害，伤害随距离线性递减。每次爆炸后向速度方向两侧各分裂出2个更小的泥滚球：半径-0.15米、爆炸半径-0.3米、伤害×0.75、生命周期-2秒。半径降至0.15米时不再分裂。",
+    "active": "无。",
+    "levels": [
+      "自动攻击间隔降低至2.5秒。",
+      "初始泥滚球的爆炸伤害提高至40-20。",
+      "初始泥滚球的爆炸半径提高至2.4米。"
+    ]
+  },
+  "baseballBat": {
+    "passive": "主动技能冷却时，受到的伤害降低20%。",
+    "auto": "无。",
+    "active": "使1.2米内最近的非精英敌方单位以15米/秒的速度击退1秒（若目标与玩家完全重合则朝随机方向击飞），并撞击沿途的所有敌人，对碰到的敌方造成32点物理伤害并击退1.2米；目标落地后受到160点物理伤害。冷却6秒。即使没有击中敌人也会进入冷却。",
+    "levels": [
+      "攻击范围提高至1.4米。",
+      "技能冷却降低至5秒；没有击中任何敌人时，技能冷却立刻缩短3秒。",
+      "目标落地伤害提高至188，沿途碰到的敌方受到的伤害提高至39。"
     ]
   }
 };
@@ -1494,7 +1425,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'falseSerpent',
       name: '虚与委蛇',
       hp: 4,
-      desc: '+4HP；耐力值上限、恢复速率、消耗速率翻倍。'
+      desc: '+4HP体力值上限、恢复速率、消耗速率翻倍。'
     },
     {
       id: 'calmNightLight',
@@ -1518,7 +1449,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'spinachCan',
       name: '菠菜罐头',
       hp: 4,
-      desc: '+4HP；每隔 120 秒，耐力值恢复到最大值。'
+      desc: '+4HP；每隔 120 秒，体力值恢复到最大值。'
     },
     {
       id: 'focusCrown',
@@ -1566,7 +1497,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'bulletScreen',
       name: '弹幕开启',
       hp: 4,
-      desc: '+4HP；会感受到弹幕的冲击：标记最高血量敌人、受伤/满耐力/击杀时飘出阴阳弹幕，BOSS 前 10 秒刷屏“前方高能”。'
+      desc: '+4HP；会感受到弹幕的冲击：标记最高血量敌人、受伤/满体力/击杀时飘出阴阳弹幕，BOSS 前 10 秒刷屏“前方高能”。'
     },
     {
       id: 'gauzeShield',
@@ -1608,7 +1539,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'memorialCoat',
       name: '纪念风衣',
       hp: 8,
-      desc: '+8HP；最大耐力 +20；耐力恢复不再有 1 秒冷却。'
+      desc: '+8HP；最大体力 -10；体力恢复不再有 1 秒冷却。'
     }
   ];
 // 未解锁时介绍圣物来源
@@ -1687,7 +1618,7 @@ const WEAPON_CODEX_TEXT = {
       '早提醒主播了就不听啊'
     ],
     staminaFull: [
-      '耐力条存着过年？', '体力满了，脚是租的？',
+      '体力条存着过年？', '体力满了，脚是租的？',
       '跑步键被你封印了？', '满体力站桩，战术大师'
     ],
     kill: [
@@ -2657,6 +2588,32 @@ const WEAPON_CODEX_TEXT = {
   const ALL_NORMAL_ENEMY_IDS = LEVEL_ORDER.flatMap(
     (levelId) => LEVELS[levelId].normals.map((entry) => entry.id)
   );
+  const ALL_ELITE_ENEMY_IDS = LEVEL_ORDER.flatMap(
+    (levelId) => LEVELS[levelId].elites.map((entry) => entry.id)
+  );
+
+  const EVENT_CHECK_INTERVAL = 30;
+  const EVENT_CHECK_COUNT = 20;
+  const EVENT_DEFS = [
+    { id: 'slimeCloud', name: '史莱姆云', desc: '气球史莱姆和钱包从屏幕边缘飘来。', duration: 20 },
+    { id: 'sandstorm', name: '沙尘暴', desc: '沙尘牵引并减速，结束后移速提高。', duration: 20 },
+    { id: 'abyssRift', name: '深渊裂隙', desc: '击杀裂隙可获得生命上限奖励。', duration: 20 },
+    { id: 'scavengerSupport', name: '拾荒猴支援', desc: '两只拾荒猴前来支援。', duration: 2 },
+    { id: 'scorchingSun', name: '烈日', desc: '敌人燃烧，但刷怪加快且体力停止恢复。', duration: 20 },
+    { id: 'bloodAltar', name: '鲜血祭坛', desc: '地图中央 | 站立 5 秒，献祭 BOSS 生命上限换取祝福。', duration: 4 },
+    { id: 'bloodMoon', name: '血月', desc: '刷怪加快，战利品概率提高。', duration: 20 },
+    { id: 'meteorShower', name: '流星雨', desc: '陨石随机落下，伤害敌我双方。', duration: 20 },
+    { id: 'merchant', name: '商队', desc: '站在商品上 2 秒，用资源购买临时强化。', duration: 30 },
+    { id: 'windyDay', name: '大风天', desc: '强风持续推动玩家。', duration: 20 }
+  ];
+  const BLESSINGS = [
+    { id: 'vitality', name: '生命祝福', desc: '生命上限 +5，并回复 5 点生命。' },
+    { id: 'protection', name: '守护祝福', desc: '受到的伤害 -10%。' },
+    { id: 'regen', name: '恢复祝福', desc: '自然恢复 +0.1/s。' },
+    { id: 'haste', name: '迅捷祝福', desc: '移动速度 +5%。' },
+    { id: 'staminaRegen', name: '体力祝福', desc: '体力恢复 +1/s。' },
+    { id: 'staminaMax', name: '体力容量', desc: '体力上限 +10，并回复 10 点体力。' }
+  ];
 
   const SAVE_STORAGE_KEY = 'survivor-prototype-save-v1';
   const SAVE_SLOT_COUNT = 3;
@@ -2680,9 +2637,9 @@ const WEAPON_CODEX_TEXT = {
   };
   const BACKGROUND_OPTIONS = [
     { id: 'none', name: '虚空', desc: '深色棋盘' },
-    { id: 'desert', name: '赤沙峡谷', desc: '黄沙每3秒跃变' },
+    { id: 'desert', name: '赤沙峡谷', desc: '跃动沙海' },
     { id: 'industrial', name: '工厂', desc: '灰色网格' },
-    { id: 'abyss', name: '深渊巨口', desc: '猩红齿环' }
+    { id: 'abyss', name: '深渊巨兽', desc: '猩红齿环' }
   ];
   const DESERT_FLOW = {
     stepInterval: 3,
@@ -2749,6 +2706,7 @@ const WEAPON_CODEX_TEXT = {
     help: $('help'),
     hud: $('hud'),
     pause: $('pause'),
+    pauseBlessings: $('pause-blessings'),
     result: $('result'),
     records: $('records'),
     recordsList: $('records-list'),
@@ -2768,6 +2726,12 @@ const WEAPON_CODEX_TEXT = {
     craftingCurrency: $('crafting-currency'),
     saveDeleteConfirm: $('save-delete-confirm'),
     saveDeleteText: $('save-delete-text'),
+    blessingSelect: $('blessing-select'),
+    blessingOptions: $('blessing-options'),
+    eventStatus: $('event-status'),
+    eventStatusName: $('event-status-name'),
+    eventStatusDesc: $('event-status-desc'),
+    eventStatusTimer: $('event-status-timer'),
     codex: $('codex'),
     codexContent: $('codex-content'),
     debug: $('debug'),
@@ -2908,6 +2872,10 @@ const WEAPON_CODEX_TEXT = {
     mushroomClusters: [],
     mushroomForests: [],
     undeadGuard: null,
+    eventState: null,
+    blessings: [],
+    runSpawnIntervalMultiplier: 1,
+    eventBossHpMultiplier: 1,
     grenades: [],
     balloons: [],
     balloonBursts: [],
@@ -2984,6 +2952,34 @@ const WEAPON_CODEX_TEXT = {
   let codexReturnToPause = false;
   let recordsView = 'records';
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-03',
+      title: '局内随机事件与临时祝福',
+      status: '已加入',
+      problem: '每局流程固定，缺少不依赖随机 build 的局内变化。',
+      fix: '加入每 30 秒判定一次的随机事件系统，当前包含史莱姆云、沙尘暴、深渊裂隙、拾荒猴支援、烈日、鲜血祭坛、血月、流星雨、商队和大风天；事件会显示 HUD 提示和剩余时间，祭坛与商队提供临时祝福，祝福仅本局有效。'
+    },
+    {
+      date: '2026-12-02',
+      title: '发射器工具箱新增易伤与精英优先',
+      status: '已调整',
+      problem: '发射器1级缺少功能，3级对精英增伤经常因索敌规则无法触发。',
+      fix: '熟练1起，发射器箭矢命中的敌人附加12%易伤，持续5秒；熟练3优先瞄准6米内最近的精英，并保留对精英的额外伤害。易伤与飞水手里剑共用计时，刷新不叠加。'
+    },
+    {
+      date: '2026-12-02',
+      title: '武器卡冷却条统一为主动技能冷却',
+      status: '已调整',
+      problem: '部分武器卡冷却条显示自动攻击间隔，模式切换类主动技能有的没有切换冷却。',
+      fix: '冷却条只显示主动技能冷却，自动攻击冷却不再占用冷却条；没有主动技能或主动技能没有冷却时冷却条保持为满。奥术球、毒弓和经验卷轴新增1秒模式切换冷却，冰刺枪和榴莲盒可无冷却连续切换索敌目标；已有模式切换冷却的武器沿用原时长。'
+    },
+    {
+      date: '2026-12-02',
+      title: '社区武器：泥滚球与棒球棍加入',
+      status: '已加入',
+      problem: '社区缺少会连续分裂的爆炸武器，以及围绕单体击飞和碰撞的主动武器。',
+      fix: '加入泥滚球与棒球棍。泥滚球会自动发射慢速泥球，命中后范围爆炸并向两侧分裂出更小的泥球，带有渐变梯形拖尾和旋转滚动特效；棒球棍主动击飞近处非精英敌人，使其撞伤沿途敌人并落地重击，冷却期间提供20%减伤，未命中时显示红色 MISS。'
+    },
     {
       date: '2026-12-02',
       title: '蹦跳红烧鱼冲刺距离与森林靴控制调整',
@@ -3864,7 +3860,7 @@ const WEAPON_CODEX_TEXT = {
     const banana = getPlayerWeapon('banana');
     const bananaBonus = banana && banana.level >= 2 ? 1.2 : 1;
     for (const entry of entries) {
-      const chance = Math.min(1, entry.chance * difficultyMultiplier * bananaBonus);
+      const chance = Math.min(1, entry.chance * difficultyMultiplier * bananaBonus * getEventLootMultiplier());
       if (Math.random() >= chance) continue;
       const item = LOOT_ITEMS[entry.id];
       if (!item) continue;
@@ -4132,7 +4128,7 @@ const WEAPON_CODEX_TEXT = {
             ${owned
               ? '<span class="owned">已拥有</span>'
               : `<button type="button" data-buy-weapon="${id}" ${state.progress.currency < COMMUNITY_WEAPON_PRICE ? 'disabled' : ''}>${COMMUNITY_WEAPON_PRICE} 币</button>`}
-            <small>${weapon.desc}</small>
+            <small>${getWeaponDetail(weapon)}</small>
           </div>
         `;
       }).join('');
@@ -4380,7 +4376,7 @@ const WEAPON_CODEX_TEXT = {
     const meta = WEAPON_CODEX[weapon.id];
     if (!meta) return '';
     const text = WEAPON_CODEX_TEXT[weapon.id] || { passive: '', auto: '', active: '', levels: ['', '', ''] };
-    const brief = codexText(meta.detail || weapon.desc);
+    const brief = codexText(meta.detail || getWeaponDetail(weapon));
     const tags = [meta.category, ...meta.tags].map((tag) => `<span class="codex-tag">${tag}</span>`).join('');
     const active = weapon.noActive || weapon.activeUnlockLevel >= 99
       ? '无主动'
@@ -4914,7 +4910,7 @@ const WEAPON_CODEX_TEXT = {
     const selected = getSelectedWeapons();
     ui.menuWeapons.innerHTML = selected.length > 0
       ? selected.map((weapon) => (
-          `<li><div class="loadout-weapon-head">${weaponIconMarkup(weapon.id, 'menu')}<strong>${weapon.name}<em>Lv${getWeaponLevel(weapon.id)} · 熟练 ${formatNumber(getWeaponProficiency(weapon.id))}</em></strong></div><span>${weapon.desc}</span></li>`
+          `<li><div class="loadout-weapon-head">${weaponIconMarkup(weapon.id, 'menu')}<strong>${weapon.name}<em>Lv${getWeaponLevel(weapon.id)} · 熟练 ${formatNumber(getWeaponProficiency(weapon.id))}</em></strong></div><span>${getWeaponDetail(weapon)}</span></li>`
         )).join('')
       : '<li class="loadout-empty">尚未选择开局武器</li>';
     hydrateWeaponIcons(ui.menuWeapons);
@@ -4927,6 +4923,11 @@ const WEAPON_CODEX_TEXT = {
 
   function getWeaponCategory(id) {
     return (WEAPON_CODEX[id] && WEAPON_CODEX[id].category) || '';
+  }
+
+  function getWeaponDetail(weapon) {
+    const meta = weapon && WEAPON_CODEX[weapon.id];
+    return (meta && meta.detail) || '';
   }
 
   function getNoviceWeapons() {
@@ -5008,7 +5009,7 @@ const WEAPON_CODEX_TEXT = {
         <div class="weapon-choice${selected ? ' is-selected' : ''}" data-starter-weapon="${weapon.id}" role="button" tabindex="0">
           <span class="weapon-choice-tag">${selected ? '已选' : '新手'}</span>
           <span class="weapon-choice-name">${weaponIconMarkup(weapon.id, 'option')}<span>${weapon.name}</span></span>
-          <span class="weapon-choice-desc">${weapon.desc}</span>
+          <span class="weapon-choice-desc">${getWeaponDetail(weapon)}</span>
         </div>
       `;
     }).join('');
@@ -5111,7 +5112,7 @@ const WEAPON_CODEX_TEXT = {
         <div class="weapon-choice${selected ? ' is-selected' : ''}" data-unlock-weapon="${weapon.id}" role="button" tabindex="0">
           <span class="weapon-choice-tag">${selected ? '已选' : category}</span>
           <span class="weapon-choice-name">${weapon.name}</span>
-          <span class="weapon-choice-desc">${weapon.desc}</span>
+          <span class="weapon-choice-desc">${getWeaponDetail(weapon)}</span>
         </div>
       `;
     }).join('');
@@ -5337,12 +5338,14 @@ const WEAPON_CODEX_TEXT = {
         const title = locked ? `熟练度达到 ${threshold} 后解锁` : `使用熟练 ${value} 级`;
         return `<button type="button" class="level-pill${value === level ? ' is-active' : ''}${locked ? ' is-locked-level' : ''}" data-weapon-level="${weapon.id}" data-level="${value}"${locked ? ' disabled' : ''} title="${title}">${value}</button>`;
       }).join('');
+      const codexDetail = WEAPON_CODEX[weapon.id] && WEAPON_CODEX[weapon.id].detail;
+      const description = unlocked ? (codexDetail || getWeaponDetail(weapon)) : lockedText;
 
       return `
         <div class="weapon-choice${selected ? ' is-selected' : ''}${unlocked ? '' : ' is-locked'}" data-weapon-id="${weapon.id}" role="button" tabindex="0">
           <span class="weapon-choice-tag">${unlocked ? (selected ? '已选' : '未选') : '未解锁'}</span>
           <span class="weapon-choice-name">${weaponIconMarkup(weapon.id, 'option')}<span>${weapon.name}</span></span>
-          <span class="weapon-choice-desc">${unlocked ? weapon.desc : lockedText}</span>
+          <span class="weapon-choice-desc">${description}</span>
           <span class="weapon-level-row">
             <span>熟练度 ${formatNumber(proficiency)}/1200</span>
             <span class="weapon-levels">${unlocked ? levelButtons : `<span class="weapon-locked-note">${lockedNote}</span>`}</span>
@@ -5915,6 +5918,111 @@ const WEAPON_CODEX_TEXT = {
   // 流程
   // ============================================================
 
+  function createEventState() {
+    const offset = 20 + Math.random() * 5;
+    return {
+      offset,
+      checks: 0,
+      spawned: 0,
+      seen: [],
+      nextCheck: EVENT_CHECK_INTERVAL - offset,
+      active: null,
+      flyers: [],
+      wallets: [],
+      sands: [],
+      rift: null,
+      altar: null,
+      merchant: null,
+      meteors: [],
+      wind: null,
+      sunTick: 0,
+      slimeSpawnTimer: 0,
+      blessingChoices: []
+    };
+  }
+
+  function getBlessingById(id) {
+    return BLESSINGS.find((blessing) => blessing.id === id) || null;
+  }
+
+  function applyBlessing(id) {
+    const blessing = getBlessingById(id);
+    const player = state.player;
+    if (!blessing || !player) return;
+    if (id === 'vitality') {
+      player.maxHp += 5;
+      player.hp = Math.min(player.maxHp, player.hp + 5);
+    } else if (id === 'protection') {
+      player.blessingDamageReduction = Math.min(0.6, (player.blessingDamageReduction || 0) + 0.1);
+    } else if (id === 'regen') {
+      player.regen += 0.1;
+    } else if (id === 'haste') {
+      player.moveSpeedMultiplier += 0.05;
+    } else if (id === 'staminaRegen') {
+      player.staminaRegen += 1;
+    } else if (id === 'staminaMax') {
+      player.staminaMax += 10;
+      player.stamina = Math.min(player.staminaMax, player.stamina + 10);
+    }
+    state.blessings.push(id);
+    addDamageNumber(player.x, player.y - 0.95, `祝福 · ${blessing.name}`, '#ffe2a6', 1.2);
+    showRunNotice(`获得祝福：${blessing.name}`, '#ffe2a6', 3);
+  }
+
+  function renderBlessingChoices() {
+    if (!ui.blessingOptions || !state.eventState) return;
+    const choices = state.eventState.blessingChoices;
+    ui.blessingOptions.innerHTML = choices.map((id) => {
+      const blessing = getBlessingById(id);
+      if (!blessing) return '';
+      return `
+        <button type="button" class="blessing-card" data-blessing="${blessing.id}">
+          <strong>${blessing.name}</strong>
+          <span>${blessing.desc}</span>
+        </button>
+      `;
+    }).join('');
+    ui.blessingOptions.querySelectorAll('[data-blessing]').forEach((button) => {
+      button.addEventListener('click', () => chooseBlessing(button.dataset.blessing));
+    });
+  }
+
+  function openBlessingSelect(count = 3) {
+    if (!state.eventState || state.mode !== 'playing') return;
+    const pool = BLESSINGS.map((blessing) => blessing.id);
+    for (let i = pool.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    state.eventState.blessingChoices = pool.slice(0, Math.min(count, pool.length));
+    state.mode = 'blessing';
+    resetInput();
+    renderBlessingChoices();
+    setHidden(ui.blessingSelect, false);
+    if (window.GameAudio) GameAudio.setPaused(true);
+  }
+
+  function chooseBlessing(id) {
+    if (state.mode !== 'blessing' || !state.eventState) return;
+    const picked = state.eventState.blessingChoices.includes(id) ? id : state.eventState.blessingChoices[0];
+    if (!picked) return;
+    applyBlessing(picked);
+    state.eventState.blessingChoices = [];
+    setHidden(ui.blessingSelect, true);
+    state.mode = 'playing';
+    state.acc = 0;
+    lastFrame = performance.now();
+    resetInput();
+    if (window.GameAudio) GameAudio.setPaused(false);
+    if (state.eventState.altar) {
+      state.eventState.altar = null;
+    }
+    if (state.eventState.active && state.eventState.active.id === 'bloodAltar') {
+      finishEvent('祝福已选择');
+    }
+    updateHud();
+  }
+
   function beginRun() {
     state.rebindingAction = null;
     state.mode = 'playing';
@@ -5971,6 +6079,10 @@ const WEAPON_CODEX_TEXT = {
     state.mushroomForests = [];
     state.undeadGuard = null;
     state.grenades = [];
+    state.eventState = createEventState();
+    state.blessings = [];
+    state.runSpawnIntervalMultiplier = 1;
+    state.eventBossHpMultiplier = 1;
     state.balloons = [];
     state.balloonBursts = [];
     state.damageNumbers = [];
@@ -6010,6 +6122,8 @@ const WEAPON_CODEX_TEXT = {
     setHidden(ui.result, true);
     setHidden(ui.levelUnlock, true);
     setHidden(ui.starterSelect, true);
+    setHidden(ui.blessingSelect, true);
+    setHidden(ui.eventStatus, true);
     setHidden(ui.runToast, true);
     setHidden(ui.hud, false);
     ui.resultTitle.className = '';
@@ -6081,6 +6195,10 @@ const WEAPON_CODEX_TEXT = {
     state.mushroomForests = [];
     state.undeadGuard = null;
     state.grenades = [];
+    state.eventState = createEventState();
+    state.blessings = [];
+    state.runSpawnIntervalMultiplier = 1;
+    state.eventBossHpMultiplier = 1;
     state.balloons = [];
     state.balloonBursts = [];
     state.damageNumbers = [];
@@ -6116,6 +6234,8 @@ const WEAPON_CODEX_TEXT = {
     setHidden(ui.result, true);
     setHidden(ui.hud, true);
     setHidden(ui.runToast, true);
+    setHidden(ui.eventStatus, true);
+    setHidden(ui.blessingSelect, true);
     setHidden(ui.levelUnlock, true);
     setHidden(ui.starterSelect, true);
     maybeOpenStarterSelection();
@@ -6419,6 +6539,19 @@ const WEAPON_CODEX_TEXT = {
     state.mode = 'paused';
     if (window.GameAudio) GameAudio.setPaused(true);
     resetInput();
+    if (ui.pauseBlessings) {
+      if (state.blessings.length > 0) {
+        const names = state.blessings
+          .map((id) => getBlessingById(id))
+          .filter(Boolean)
+          .map((blessing) => blessing.name)
+          .join('、');
+        ui.pauseBlessings.textContent = `本局祝福：${names}`;
+        setHidden(ui.pauseBlessings, false);
+      } else {
+        setHidden(ui.pauseBlessings, true);
+      }
+    }
     setHidden(ui.pause, false);
   }
 
@@ -6484,6 +6617,8 @@ const WEAPON_CODEX_TEXT = {
     state.noticeQueue = [];
     setHidden(ui.runToast, true);
     setHidden(ui.ruinStatus, true);
+    setHidden(ui.eventStatus, true);
+    setHidden(ui.blessingSelect, true);
     setHidden(ui.result, false);
   }
 
@@ -6503,7 +6638,7 @@ const WEAPON_CODEX_TEXT = {
     const scarf = hasRelic('scarf');
     const hasFalseSerpent = hasRelic('falseSerpent');
     const staminaScale = hasFalseSerpent ? 2 : 1;
-    const staminaBonus = hasRelic('memorialCoat') ? 20 : 0;
+    const staminaBonus = hasRelic('memorialCoat') ? -10 : 0;
     const conversionRelic = hasRelic('iceCrystal')
       ? 'ice'
       : hasRelic('inkBall')
@@ -6544,6 +6679,7 @@ const WEAPON_CODEX_TEXT = {
       poisonTicks: 0,
       poisonTimer: 0,
       regen: PLAYER.baseRegen + bonusRegen,
+      blessingDamageReduction: 0,
       runSpeed: PLAYER.runSpeed + (scarf ? 0.4 : 0),
       staminaRegen: (PLAYER.staminaRegen + (scarf ? 2 : 0)) * staminaScale,
       staminaDrain: PLAYER.staminaDrain * staminaScale,
@@ -6894,7 +7030,8 @@ const WEAPON_CODEX_TEXT = {
       * (player.vineRockTimer > 0 && !running ? 1.5 : 1)
       * (player.hasHeartburnLiquor ? 1.25 : 1)
       * (player.hasMagicCake && player.hp < player.maxHp * 0.5 ? 1.12 : 1)
-      * (frostChargeSpeed ? 1.2 : 1);
+      * (frostChargeSpeed ? 1.2 : 1)
+      * getEventPlayerSpeedMultiplier();
 
     player.currentMoveSpeed = moving ? speed * moveIntensity : 0;
     player.displayMoveSpeed = speed;
@@ -6905,6 +7042,10 @@ const WEAPON_CODEX_TEXT = {
       player.x = clamp(player.x + moveX * step, PLAYER.radius, WORLD.w - PLAYER.radius);
       player.y = clamp(player.y + moveY * step, PLAYER.radius, WORLD.h - PLAYER.radius);
     }
+    if (state.eventState && state.eventState.wind) {
+      player.x = clamp(player.x + state.eventState.wind.vx * dt, PLAYER.radius, WORLD.w - PLAYER.radius);
+      player.y = clamp(player.y + state.eventState.wind.vy * dt, PLAYER.radius, WORLD.h - PLAYER.radius);
+    }
     player.actualMoveSpeed = dt > 0
       ? Math.hypot(player.x - beforeMoveX, player.y - beforeMoveY) / dt
       : 0;
@@ -6914,7 +7055,7 @@ const WEAPON_CODEX_TEXT = {
       player.staminaDelay = player.hasMemorialCoat ? 0 : PLAYER.staminaDelay;
     } else {
       player.staminaDelay = Math.max(0, player.staminaDelay - dt);
-      if (player.staminaDelay === 0) {
+      if (player.staminaDelay === 0 && !isSunEventActive()) {
         player.stamina = Math.min(player.staminaMax, player.stamina + player.staminaRegen * dt);
       }
     }
@@ -7103,7 +7244,7 @@ const WEAPON_CODEX_TEXT = {
         player.spinachTimer = 120;
         if (player.stamina < player.staminaMax) {
           player.stamina = player.staminaMax;
-          addDamageNumber(player.x, player.y - 0.85, '菠菜罐头 · 耐力回满', '#b8f58a');
+          addDamageNumber(player.x, player.y - 0.85, '菠菜罐头 · 体力回满', '#b8f58a');
         }
       }
     }
@@ -7545,6 +7686,15 @@ const WEAPON_CODEX_TEXT = {
     if (player.gauzeLayers > 0) {
       damage *= 1 - player.gauzeLayers * 0.25;
     }
+    const cooldownGuard = player.weapons.find(
+      (weapon) => weapon.cooldownDamageReduction && weapon.activeCooldown > 0
+    );
+    if (cooldownGuard) {
+      damage *= 1 - cooldownGuard.cooldownDamageReduction;
+    }
+    if (player.blessingDamageReduction > 0) {
+      damage *= 1 - player.blessingDamageReduction;
+    }
     if (damage > 0 && player.damageCap < Infinity) {
       damage = Math.min(damage, player.damageCap);
     }
@@ -7806,6 +7956,12 @@ const WEAPON_CODEX_TEXT = {
         case 'outlawShotgun':
           updateOutlawShotgunWeapon(weapon, dt);
           break;
+        case 'mudRoller':
+          updateMudRollerWeapon(weapon, dt);
+          break;
+        case 'baseballBat':
+          updateBaseballBatWeapon(weapon, dt);
+          break;
         case 'balloonPump':
           updateBalloonPumpWeapon(weapon, dt);
           break;
@@ -7871,11 +8027,17 @@ const WEAPON_CODEX_TEXT = {
         }
         break;
       case 'arcane':
-        weapon.focusMode = !weapon.focusMode;
-        weapon.timer = 0;
+        if (weapon.switchCooldown <= 0) {
+          weapon.focusMode = !weapon.focusMode;
+          weapon.switchCooldown = 1;
+          weapon.timer = 0;
+        }
         break;
       case 'poisonBow':
-        weapon.strongMode = !weapon.strongMode;
+        if (weapon.switchCooldown <= 0) {
+          weapon.strongMode = !weapon.strongMode;
+          weapon.switchCooldown = 1;
+        }
         break;
       case 'springTrap':
         if (weapon.placeTimer <= 0) {
@@ -7914,8 +8076,11 @@ const WEAPON_CODEX_TEXT = {
         }
         break;
       case 'experienceScroll':
-        weapon.growthMode = !weapon.growthMode;
-        state.player.experienceGrowth = weapon.growthMode;
+        if (weapon.switchCooldown <= 0) {
+          weapon.growthMode = !weapon.growthMode;
+          weapon.switchCooldown = 1;
+          state.player.experienceGrowth = weapon.growthMode;
+        }
         break;
       case 'lightningRod':
         if (!weapon.building) {
@@ -8065,6 +8230,9 @@ const WEAPON_CODEX_TEXT = {
           addDamageNumber(state.player.x, state.player.y - 0.85, '贯穿装填', '#ffd27a');
         }
         break;
+      case 'baseballBat':
+        activateBaseballBat(weapon);
+        break;
       case 'balloonPump':
         activateBalloonFlight(weapon);
         break;
@@ -8147,6 +8315,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function updateArcaneWeapon(weapon, dt) {
+    weapon.switchCooldown = Math.max(0, weapon.switchCooldown - dt);
     weapon.timer -= dt;
     if (weapon.timer <= 0) {
       fireArcane(weapon);
@@ -8155,6 +8324,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function updatePoisonBowWeapon(weapon, dt) {
+    weapon.switchCooldown = Math.max(0, weapon.switchCooldown - dt);
     weapon.timer -= dt;
     if (weapon.timer > 0) return;
 
@@ -8458,7 +8628,7 @@ const WEAPON_CODEX_TEXT = {
           if (chosen) {
             const dashDistance = weapon.level >= 2 ? 5 : 4;
             startRabbitDash(rabbit, chosen, dashDistance);
-            rabbit.timer = weapon.activeTimer > 0 ? weapon.cooldown * 0.5 : weapon.cooldown;
+            rabbit.timer = weapon.activeTimer > 0 ? 0.25 : 0.5;
           } else {
             rabbit.timer = 0.1;
           }
@@ -8516,6 +8686,16 @@ const WEAPON_CODEX_TEXT = {
     if (!enemy || enemy.dead || enemy.immuneSlow) return;
     enemy.slowTimer = Math.max(enemy.slowTimer, duration);
     enemy.slowFactor = Math.min(enemy.slowFactor, factor);
+  }
+
+  function applyVulnerability(enemy, duration) {
+    if (!enemy || enemy.dead) return;
+    let target = enemy;
+    if (enemy.wormHeadId) {
+      const head = state.enemies.find((item) => item.id === enemy.wormHeadId && !item.dead);
+      if (head) target = head;
+    }
+    target.vulnerableTimer = Math.max(target.vulnerableTimer || 0, duration);
   }
 
   function applyEnemyStun(enemy, duration) {
@@ -8888,6 +9068,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function updateExperienceScrollWeapon(weapon, dt) {
+    weapon.switchCooldown = Math.max(0, weapon.switchCooldown - dt);
     const player = state.player;
     const maxOrbs = weapon.level >= 2 ? 24 : 12;
     weapon.orbTimer -= dt;
@@ -9810,7 +9991,7 @@ const WEAPON_CODEX_TEXT = {
     weapon.timer -= dt;
     if (weapon.timer > 0 || player.hp < 15) return;
     player.hp = Math.max(1, player.hp - 2);
-    const damage = (weapon.level >= 3 ? 25 : 20) * (weapon.bloodBuffTimer > 0 ? 2 : 1);
+    const damage = (weapon.level >= 3 ? 28 : 24) * (weapon.bloodBuffTimer > 0 ? 2 : 1);
     for (let i = 0; i < 24; i += 1) {
       const angle = (i / 24) * Math.PI * 2;
       state.projectiles.push({
@@ -10269,6 +10450,23 @@ const WEAPON_CODEX_TEXT = {
     showBuildComplete();
   }
 
+  function findLauncherTarget(launcher) {
+    if (launcher.level >= 3) {
+      let elite = null;
+      let bestDistance = 6 * 6;
+      for (const enemy of state.enemies) {
+        if (!isEnemyTargetable(enemy) || !enemy.isElite) continue;
+        const distance = dist2(launcher.x, launcher.y, enemy.x, enemy.y);
+        if (distance <= bestDistance) {
+          bestDistance = distance;
+          elite = enemy;
+        }
+      }
+      if (elite) return elite;
+    }
+    return nearestEnemy(launcher.x, launcher.y, 6);
+  }
+
   function updateLaunchers(dt) {
     for (const enemy of state.enemies) {
       if (enemy.dead) continue;
@@ -10291,7 +10489,7 @@ const WEAPON_CODEX_TEXT = {
       if (launcher.dead) continue;
       launcher.timer -= dt;
       if (launcher.timer > 0) continue;
-      const target = nearestEnemy(launcher.x, launcher.y, 6);
+      const target = findLauncherTarget(launcher);
       if (!target) {
         launcher.timer = 0.1;
         continue;
@@ -10307,8 +10505,9 @@ const WEAPON_CODEX_TEXT = {
         life: 3,
         r: 0.1,
         damage: 10,
-        pierce: launcher.level >= 2 ? 3 : 2,
-        eliteBonus: launcher.level >= 3 ? 5 : 0,
+        pierce: launcher.level >= 2 ? 5 : 4,
+        eliteBonus: launcher.level >= 3 ? 10 : 0,
+        vulnerable: launcher.level >= 1,
         hitIds: new Set(),
         dead: false
       });
@@ -11112,10 +11311,6 @@ const WEAPON_CODEX_TEXT = {
 
   function startEnergyTowerBuild(weapon) {
     if (weapon.building) return;
-    if (state.energyTowers.length >= 3) {
-      addDamageNumber(state.player.x, state.player.y - 0.8, '能量塔已满', '#8ea3c4');
-      return;
-    }
     beginStationaryAction();
     weapon.building = true;
     weapon.buildTimer = 3;
@@ -11123,8 +11318,10 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function placeEnergyTower(weapon) {
-    if (state.energyTowers.length >= 3) return;
     const player = state.player;
+    if (state.energyTowers.length >= 3) {
+      const oldest = state.energyTowers.shift();
+    }
     state.energyTowers.push({
       id: nextEntityId++,
       x: player.x,
@@ -11334,7 +11531,7 @@ const WEAPON_CODEX_TEXT = {
     if (player.bloodGloryCooldown > 0) return;
     player.bloodGloryCooldown = 0.1;
     const length = weapon.level >= 1 ? 5.5 : 5;
-    const damage = weapon.level >= 1 ? 15 : 12;
+    const damage = weapon.level >= 1 ? 20 : 16;
     const beamCount = 12;
     for (let i = 0; i < beamCount; i += 1) {
       const angle = (i / beamCount) * Math.PI * 2;
@@ -11380,8 +11577,8 @@ const WEAPON_CODEX_TEXT = {
     };
   }
 
-  function spawnScavengerMonkey() {
-    const point = randomScavengerMonkeyPoint();
+  function spawnScavengerMonkey(pointOverride = null) {
+    const point = pointOverride || randomScavengerMonkeyPoint();
     state.monkeys.push({
       id: nextEntityId++,
       x: point.x,
@@ -12418,7 +12615,7 @@ const WEAPON_CODEX_TEXT = {
     if (!projectile || projectile.split) return;
     projectile.split = true;
     projectile.dead = true;
-    const count = projectile.level >= 1 ? randomInt(9, 12) : randomInt(6, 8);
+    const count = projectile.level >= 1 ? randomInt(7, 9) : randomInt(5, 7);
     const pierce = projectile.level >= 3 ? 3 : 2;
     for (let i = 0; i < count; i += 1) {
       const angle = Math.random() * Math.PI * 2;
@@ -12428,7 +12625,7 @@ const WEAPON_CODEX_TEXT = {
         y: projectile.y,
         vx: Math.cos(angle) * 6,
         vy: Math.sin(angle) * 6,
-        life: 1.3,
+        life: 1.1,
         r: 0.1,
         damage: 5,
         pierce,
@@ -12494,7 +12691,7 @@ const WEAPON_CODEX_TEXT = {
       vy: Math.sin(angle) * speed,
       life: 10,
       r: 0.5,
-      damage: 21,
+      damage: 17,
       pierce,
       level: weapon.level,
       hitIds: new Set(),
@@ -12741,6 +12938,217 @@ const WEAPON_CODEX_TEXT = {
     }
     if (weapon.outlawPierceReady) weapon.outlawPierceReady = false;
     if (window.GameAudio) GameAudio.sfx('shotgunBlast');
+  }
+
+  function updateMudRollerWeapon(weapon, dt) {
+    weapon.timer -= dt;
+    if (weapon.timer > 0) return;
+
+    const player = state.player;
+    if (!player) return;
+    const target = nearestEnemy(player.x, player.y, Infinity);
+    if (!target) {
+      weapon.timer = 0.1;
+      return;
+    }
+    const angle = Math.atan2(target.y - player.y, target.x - player.x);
+    state.projectiles.push({
+      kind: 'mudRoller',
+      x: player.x,
+      y: player.y,
+      vx: Math.cos(angle) * 2,
+      vy: Math.sin(angle) * 2,
+      life: 10,
+      r: 0.6,
+      explosionRadius: weapon.level >= 3 ? 2.4 : 2,
+      damageMax: weapon.level >= 2 ? 40 : 34,
+      damageMin: weapon.level >= 2 ? 20 : 17,
+      level: weapon.level,
+      generation: 0,
+      ignoreEnemyId: null,
+      spin: Math.random() * Math.PI * 2,
+      dead: false
+    });
+    weapon.timer = weapon.level >= 1 ? 2.5 : 3;
+  }
+
+  function explodeMudRoller(projectile, triggerEnemy) {
+    if (!projectile || projectile.dead) return;
+    projectile.dead = true;
+    const radius = projectile.explosionRadius || 2;
+    const damageMax = projectile.damageMax || 46;
+    const damageMin = projectile.damageMin === undefined ? damageMax * 0.5 : projectile.damageMin;
+    if (window.GameAudio) GameAudio.explosion('mudRoller');
+    for (const enemy of state.enemies) {
+      if (!isEnemyTargetable(enemy)) continue;
+      const distance = Math.hypot(enemy.x - projectile.x, enemy.y - projectile.y);
+      if (distance > radius) continue;
+      const damage = damageMax - (damageMax - damageMin) * (distance / radius);
+      damageEnemy(enemy, damage, 'physical', false, 'mudRoller', { explosion: true });
+    }
+    addEffect({
+      kind: 'ring',
+      x: projectile.x,
+      y: projectile.y,
+      r: radius,
+      life: 0.28,
+      maxLife: 0.28,
+      color: '#b98555'
+    });
+    addEffect({
+      kind: 'ring',
+      x: projectile.x,
+      y: projectile.y,
+      r: Math.max(0.45, radius * 0.55),
+      life: 0.2,
+      maxLife: 0.2,
+      color: '#e2b07a'
+    });
+    state.shake = Math.max(state.shake, 0.08);
+
+    if (projectile.r <= 0.1501 || projectile.life <= 2) return;
+    const nextRadius = Math.max(0.15, projectile.r - 0.15);
+    const nextExplosionRadius = Math.max(0.1, radius - 0.3);
+    const nextLife = projectile.life - 2;
+    const baseAngle = Math.atan2(projectile.vy, projectile.vx);
+    for (const side of [-1, 1]) {
+      const spread = (20 + Math.random() * 10) * Math.PI / 180;
+      const angle = baseAngle + side * spread;
+      state.projectiles.push({
+        kind: 'mudRoller',
+        x: projectile.x,
+        y: projectile.y,
+        vx: Math.cos(angle) * 2,
+        vy: Math.sin(angle) * 2,
+        life: nextLife,
+        r: nextRadius,
+        explosionRadius: nextExplosionRadius,
+        damageMax: damageMax * 0.75,
+        damageMin: damageMin * 0.75,
+        level: projectile.level,
+        generation: (projectile.generation || 0) + 1,
+        ignoreEnemyId: triggerEnemy ? triggerEnemy.id : null,
+        spin: Math.random() * Math.PI * 2,
+        dead: false
+      });
+    }
+  }
+
+  function updateBaseballBatWeapon(weapon, dt) {
+    weapon.activeCooldown = Math.max(0, weapon.activeCooldown - dt);
+  }
+
+  function activateBaseballBat(weapon) {
+    if (weapon.activeCooldown > 0) return;
+    const player = state.player;
+    if (!player) return;
+    const range = weapon.level >= 1 ? 1.4 : 1.2;
+    weapon.activeCooldown = weapon.level >= 2 ? 5 : 6;
+
+    let target = null;
+    let bestDistance = range * range;
+    for (const enemy of state.enemies) {
+      if (!isEnemyTargetable(enemy) || enemy.isElite || enemy.isBoss || enemy.wormHeadId) continue;
+      const distance = dist2(player.x, player.y, enemy.x, enemy.y);
+      if (distance <= bestDistance) {
+        bestDistance = distance;
+        target = enemy;
+      }
+    }
+
+    const facing = player.facing || { x: 0, y: 1 };
+    if (!target) {
+      if (weapon.level >= 2) weapon.activeCooldown = Math.max(0, weapon.activeCooldown - 3);
+      addEffect({
+        kind: 'semicircle',
+        x: player.x,
+        y: player.y,
+        r: range + 0.5,
+        angle: Math.atan2(facing.y, facing.x),
+        life: 0.22,
+        maxLife: 0.22,
+        color: '#ffd27a'
+      });
+      addDamageNumber(player.x, player.y - 0.85, 'MISS', '#ff4d5e', 0.8);
+      return;
+    }
+
+    const gap = Math.hypot(target.x - player.x, target.y - player.y);
+    const angle = gap < 0.001
+      ? Math.random() * Math.PI * 2
+      : Math.atan2(target.y - player.y, target.x - player.x);
+    target.bounce = null;
+    target.baseballLaunch = {
+      elapsed: 0,
+      duration: 1,
+      speed: 15,
+      angle,
+      dirX: Math.cos(angle),
+      dirY: Math.sin(angle),
+      hitIds: new Set(),
+      level: weapon.level,
+      damage: weapon.level >= 3 ? 39 : 32
+    };
+    addEffect({
+      kind: 'semicircle',
+      x: player.x,
+      y: player.y,
+      r: range + 0.5,
+      angle,
+      life: 0.22,
+      maxLife: 0.22,
+      color: '#ffd27a'
+    });
+    addDamageNumber(target.x, target.y - target.r - 0.35, '击飞', '#ffd27a');
+  }
+
+  function updateBaseballLaunch(enemy, dt) {
+    const flight = enemy.baseballLaunch;
+    if (!flight) return;
+    flight.elapsed += dt;
+    const step = flight.speed * dt;
+    enemy.x = clamp(enemy.x + flight.dirX * step, enemy.r, WORLD.w - enemy.r);
+    enemy.y = clamp(enemy.y + flight.dirY * step, enemy.r, WORLD.h - enemy.r);
+
+    for (const other of state.enemies) {
+      if (other === enemy || !isEnemyTargetable(other)) continue;
+      if (other.wormHeadId === enemy.id) continue;
+      const hitId = other.wormHeadId || other.id;
+      if (flight.hitIds.has(hitId)) continue;
+      const hitDistance = enemy.r + other.r + 0.05;
+      if (dist2(enemy.x, enemy.y, other.x, other.y) > hitDistance * hitDistance) continue;
+      flight.hitIds.add(hitId);
+      damageEnemy(other, flight.damage, 'physical', false, 'baseballBat');
+      if (!other.dead) {
+        let hitAngle = Math.atan2(other.y - enemy.y, other.x - enemy.x);
+        if (dist2(enemy.x, enemy.y, other.x, other.y) < 0.0001) hitAngle = flight.angle;
+        applyEnemyKnockback(other, 1.2, hitAngle);
+      }
+      addEffect({
+        kind: 'ring',
+        x: other.x,
+        y: other.y,
+        r: 0.55,
+        life: 0.18,
+        maxLife: 0.18,
+        color: '#ffd27a'
+      });
+    }
+
+    if (flight.elapsed < flight.duration) return;
+    enemy.baseballLaunch = null;
+    const landingDamage = flight.level >= 3 ? 188 : 160;
+    damageEnemy(enemy, landingDamage, 'physical', false, 'baseballBat');
+    addEffect({
+      kind: 'ring',
+      x: enemy.x,
+      y: enemy.y,
+      r: 1.4,
+      life: 0.28,
+      maxLife: 0.28,
+      color: '#ffd27a'
+    });
+    state.shake = Math.max(state.shake, 0.2);
   }
 
   function distanceToSegment(px, py, ax, ay, bx, by) {
@@ -13443,6 +13851,9 @@ const WEAPON_CODEX_TEXT = {
     if (!type) return null;
 
     const stats = resolveEnemyStats(type, state.difficulty, state.time);
+    if (type.isBoss && state.eventBossHpMultiplier > 1) {
+      stats.hp *= state.eventBossHpMultiplier;
+    }
     const point = x === undefined || y === undefined ? randomSpawnPoint() : { x, y };
     const enemy = {
       id: nextEntityId++,
@@ -13525,6 +13936,7 @@ const WEAPON_CODEX_TEXT = {
       throwRange: type.throwRange || 0,
       thrown: false,
       bounce: null,
+      baseballLaunch: null,
       slowTimer: 0,
       slowFactor: 1,
       contactCd: 0,
@@ -13544,6 +13956,7 @@ const WEAPON_CODEX_TEXT = {
       durianVulnerable: false,
       durianInsideAura: false,
       acidVulnerableTimer: 0,
+      vulnerableTimer: 0,
       frostbite: null,
       iceLastX: undefined,
       iceLastY: undefined,
@@ -13855,7 +14268,9 @@ const WEAPON_CODEX_TEXT = {
       LEVEL.spawnIntervalStart,
       LEVEL.spawnIntervalEnd,
       progress
-    ) * intervalMultiplier;
+    ) * intervalMultiplier
+      * (state.runSpawnIntervalMultiplier || 1)
+      * getEventSpawnIntervalMultiplier();
   }
 
   function spawnEnemyPack() {
@@ -14424,6 +14839,12 @@ const WEAPON_CODEX_TEXT = {
 
     for (const enemy of state.enemies) {
       if (enemy.dead || state.mode !== 'playing') continue;
+      if (enemy.isRift) continue;
+
+      if (enemy.baseballLaunch) {
+        updateBaseballLaunch(enemy, dt);
+        continue;
+      }
 
       if (enemy.wormHeadId) {
         updateWormSegment(enemy, dt);
@@ -14504,8 +14925,8 @@ const WEAPON_CODEX_TEXT = {
         enemy.fragileTimer = Math.max(0, enemy.fragileTimer - dt);
       }
 
-      if (enemy.waterVulnerableTimer > 0) {
-        enemy.waterVulnerableTimer = Math.max(0, enemy.waterVulnerableTimer - dt);
+      if (enemy.vulnerableTimer > 0) {
+        enemy.vulnerableTimer = Math.max(0, enemy.vulnerableTimer - dt);
       }
 
       if (enemy.curse) {
@@ -14649,6 +15070,7 @@ const WEAPON_CODEX_TEXT = {
             * (enemy.energyLineSlow ? 0.75 : 1)
             * (enemy.spiderWebSlow ? 0.6 : 1)
             * (enemy.spiderTowerSlow ? 0.75 : 1)
+            * getEventEnemySpeedMultiplier()
             * dt * moveDirection;
           enemy.x += (dx / distance) * step;
           enemy.y += (dy / distance) * step;
@@ -15020,6 +15442,20 @@ const WEAPON_CODEX_TEXT = {
     if (enemy.fungusDowned || enemy.reviving) return;
     if (enemy.underground && !options.dot) return;
 
+    if (enemy.isRift) {
+      const riftDamage = Math.max(0, Number(amount) || 0);
+      enemy.hp -= riftDamage;
+      enemy.hitFlash = 0.08;
+      enemy.everDamaged = true;
+      state.damageDealt += riftDamage;
+      if (sourceId) {
+        state.damageByWeapon[sourceId] = (state.damageByWeapon[sourceId] || 0) + riftDamage;
+      }
+      addDamageNumber(enemy.x, enemy.y - 0.5, formatNumber(riftDamage), isTrue ? '#e5f9ff' : '#f2f7ff');
+      if (enemy.hp <= 0) completeAbyssRift(enemy);
+      return;
+    }
+
     const player = state.player;
     const conversion = player ? player.damageConversion : null;
     const effectiveType = conversion && type === 'physical' ? conversion : type;
@@ -15081,7 +15517,7 @@ const WEAPON_CODEX_TEXT = {
       damage *= 1.25;
     }
 
-    if (damage > 0 && !isTrue && enemy.waterVulnerableTimer > 0) {
+    if (damage > 0 && !isTrue && enemy.vulnerableTimer > 0) {
       damage *= 1.12;
     }
 
@@ -15221,6 +15657,11 @@ const WEAPON_CODEX_TEXT = {
     if (enemy.hp > 0) triggerFawnAuras(enemy);
 
     handleDinnerEnemyDamage(enemy);
+
+    if (enemy.hp <= 0 && enemy.isRift) {
+      completeAbyssRift(enemy);
+      return;
+    }
 
     if (enemy.hp <= 0) {
       killEnemy(enemy);
@@ -15527,7 +15968,7 @@ const WEAPON_CODEX_TEXT = {
     for (const entry of entries) {
       if (isRelicUnlocked(entry.id)) continue;
       if (entry.condition && !entry.condition(enemy)) continue;
-      const chance = Math.min(1, entry.chance * difficultyMultiplier);
+      const chance = Math.min(1, entry.chance * difficultyMultiplier * getEventLootMultiplier());
       if (Math.random() < chance) {
         unlockRelic(entry.id);
         break;
@@ -15814,6 +16255,8 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'aromaTornado') {
         projectile.spin += dt * 5;
+      } else if (projectile.kind === 'mudRoller') {
+        projectile.spin = (projectile.spin || 0) + dt * 6;
       }
 
       projectile.x += projectile.vx * dt;
@@ -16096,6 +16539,7 @@ const WEAPON_CODEX_TEXT = {
             projectile.hitIds.add(enemy.id);
             const bonus = projectile.eliteBonus && enemy.isElite ? projectile.eliteBonus : 0;
             damageEnemy(enemy, projectile.damage + bonus, 'physical', false, 'launcherBox', { spike: true });
+            if (projectile.vulnerable && !enemy.dead) applyVulnerability(enemy, 5);
             projectile.pierce -= 1;
             if (projectile.pierce <= 0) {
               projectile.dead = true;
@@ -16209,7 +16653,7 @@ const WEAPON_CODEX_TEXT = {
           projectile.hitIds.add(hitId);
           damageEnemy(enemy, projectile.damage, 'ice', false, 'waterShuriken', { spike: true });
           if (projectile.level >= 3 && !enemy.dead) {
-            enemy.waterVulnerableTimer = 5;
+            applyVulnerability(enemy, 5);
           }
           projectile.pierce -= 1;
           if (projectile.pierce <= 0) {
@@ -16286,6 +16730,14 @@ const WEAPON_CODEX_TEXT = {
             projectile.dead = true;
             break;
           }
+        }
+      } else if (projectile.kind === 'mudRoller') {
+        for (const enemy of state.enemies) {
+          if (!isEnemyTargetable(enemy) || enemy.id === projectile.ignoreEnemyId) continue;
+          const hitDistance = projectile.r + enemy.r;
+          if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) > hitDistance * hitDistance) continue;
+          explodeMudRoller(projectile, enemy);
+          break;
         }
       }
     }
@@ -16435,11 +16887,672 @@ const WEAPON_CODEX_TEXT = {
   // 更新循环
   // ============================================================
 
+  function getActiveEvent() {
+    return state.eventState ? state.eventState.active : null;
+  }
+
+  function isSunEventActive() {
+    const active = getActiveEvent();
+    return Boolean(active && active.id === 'scorchingSun');
+  }
+
+  function getEventPlayerSpeedMultiplier() {
+    const active = getActiveEvent();
+    if (active && active.id === 'sandstorm' && state.eventState.sands.length > 0) return 0.8;
+    return 1;
+  }
+
+  function getEventEnemySpeedMultiplier() {
+    const active = getActiveEvent();
+    if (active && active.id === 'sandstorm' && state.eventState.sands.length > 0) return 0.8;
+    return 1;
+  }
+
+  function getEventSpawnIntervalMultiplier() {
+    const active = getActiveEvent();
+    if (!active) return 1;
+    if (active.id === 'scorchingSun') return 0.8;
+    if (active.id === 'bloodMoon') return 0.4;
+    return 1;
+  }
+
+  function getEventLootMultiplier() {
+    const active = getActiveEvent();
+    return active && active.id === 'bloodMoon' ? 2 : 1;
+  }
+
+  function randomWorldPoint(padding = 3) {
+    return {
+      x: padding + Math.random() * Math.max(1, WORLD.w - padding * 2),
+      y: padding + Math.random() * Math.max(1, WORLD.h - padding * 2)
+    };
+  }
+
+  function hasWeapon(id) {
+    return Boolean(state.player && state.player.weapons.some((weapon) => weapon.id === id));
+  }
+
+  function getEventWeight(id) {
+    const eventState = state.eventState;
+    if (!eventState || eventState.seen.includes(id)) return 0;
+    const background = state.settings.background;
+    switch (id) {
+      case 'slimeCloud':
+        return 20;
+      case 'sandstorm':
+        if (state.time < 60) return 0;
+        return background === 'desert' ? 25 : 1;
+      case 'abyssRift':
+        return state.time >= 180 ? 15 : 0;
+      case 'scavengerSupport':
+        return state.time >= 180 && hasWeapon('scavengerCrown') ? 10 : 0;
+      case 'scorchingSun':
+        return 20;
+      case 'bloodAltar':
+        return 20;
+      case 'bloodMoon':
+        if (state.time < 180) return 0;
+        return background === 'abyss' ? 25 : 5;
+      case 'meteorShower':
+        return background === 'none' ? 25 : 5;
+      case 'merchant':
+        return state.progress.currency >= 50 ? 30 : 0;
+      case 'windyDay':
+        return 15;
+      default:
+        return 0;
+    }
+  }
+
+  function startRandomEvent() {
+    const eventState = state.eventState;
+    if (!eventState || eventState.active) return false;
+    const candidates = EVENT_DEFS
+      .map((def) => ({ def, weight: getEventWeight(def.id) }))
+      .filter((entry) => entry.weight > 0);
+    if (candidates.length === 0) return false;
+    const total = candidates.reduce((sum, entry) => sum + entry.weight, 0);
+    let roll = Math.random() * total;
+    let picked = candidates[candidates.length - 1].def;
+    for (const entry of candidates) {
+      roll -= entry.weight;
+      if (roll <= 0) {
+        picked = entry.def;
+        break;
+      }
+    }
+    eventState.spawned += 1;
+    eventState.seen.push(picked.id);
+    startEvent(picked);
+    return true;
+  }
+
+  function startEvent(def) {
+    const eventState = state.eventState;
+    if (!eventState || eventState.active) return;
+    const active = {
+      id: def.id,
+      name: def.name,
+      desc: def.desc,
+      duration: def.duration,
+      timeLeft: def.duration,
+      data: {}
+    };
+    eventState.active = active;
+    eventState.sands = [];
+    eventState.rift = null;
+    eventState.merchant = null;
+    eventState.meteors = [];
+    eventState.wind = null;
+    eventState.sunTick = 0;
+
+    if (def.id === 'slimeCloud') {
+      active.data.spawnTimer = 0;
+    } else if (def.id === 'sandstorm') {
+      active.data.rewardApplied = false;
+      for (let i = 0; i < 2; i += 1) {
+        let point = null;
+        for (let attempt = 0; attempt < 30; attempt += 1) {
+          const candidate = randomWorldPoint(4);
+          if (state.player && dist2(candidate.x, candidate.y, state.player.x, state.player.y) < 16) continue;
+          if (eventState.sands.some((sand) => dist2(candidate.x, candidate.y, sand.x, sand.y) < 36)) continue;
+          point = candidate;
+          break;
+        }
+        point = point || randomWorldPoint(4);
+        eventState.sands.push({
+          x: point.x,
+          y: point.y,
+          r: 1,
+          maxR: 5,
+          vx: Math.cos(Math.random() * Math.PI * 2) * (0.4 + Math.random() * 0.6),
+          vy: Math.sin(Math.random() * Math.PI * 2) * (0.4 + Math.random() * 0.6)
+        });
+      }
+    } else if (def.id === 'abyssRift') {
+      spawnAbyssRift();
+    } else if (def.id === 'scavengerSupport') {
+      const baseAngle = Math.random() * Math.PI * 2;
+      for (let i = 0; i < 2; i += 1) {
+        const angle = baseAngle + i * Math.PI;
+        spawnScavengerMonkey({
+          x: clamp(state.player.x + Math.cos(angle) * 1.3, 1, WORLD.w - 1),
+          y: clamp(state.player.y + Math.sin(angle) * 1.3, 1, WORLD.h - 1)
+        });
+      }
+    } else if (def.id === 'bloodAltar') {
+      const point = {
+        x: WORLD.w / 2 + (Math.random() - 0.5) * 30,
+        y: WORLD.h / 2 + (Math.random() - 0.5) * 30
+      };
+      eventState.altar = {
+        x: clamp(point.x, 2, WORLD.w - 2),
+        y: clamp(point.y, 2, WORLD.h - 2),
+        r: 1.15,
+        progress: 0,
+        used: false
+      };
+    } else if (def.id === 'bloodMoon') {
+      // 仅靠事件状态驱动刷怪与掉落倍率。
+    } else if (def.id === 'meteorShower') {
+      active.data.spawnTimer = 0;
+    } else if (def.id === 'merchant') {
+      spawnMerchant();
+    } else if (def.id === 'windyDay') {
+      const angle = Math.random() * Math.PI * 2;
+      const magnitude = 0.6 + Math.random() * 0.5;
+      eventState.wind = {
+        vx: Math.cos(angle) * magnitude,
+        vy: Math.sin(angle) * magnitude,
+        angle,
+        magnitude
+      };
+    }
+
+    showRunNotice(`随机事件：${def.name}`, '#ffd27a', 3, true);
+  }
+
+  function finishEvent() {
+    const eventState = state.eventState;
+    if (!eventState || !eventState.active) return;
+    const active = eventState.active;
+    if (active.id === 'sandstorm' && !active.data.rewardApplied) {
+      active.data.rewardApplied = true;
+      if (state.player) {
+        state.player.moveSpeedMultiplier += 0.1;
+        showRunNotice('沙尘暴结束：本局移速 +10%', '#8fffc4', 3);
+      }
+    }
+    if (active.id === 'abyssRift' && eventState.rift && !eventState.rift.dead) {
+      eventState.rift.dead = true;
+      eventState.rift.hp = 0;
+    }
+    if (active.id === 'merchant') eventState.merchant = null;
+    if (active.id === 'meteorShower') eventState.meteors = [];
+    if (active.id === 'windyDay') eventState.wind = null;
+    if (active.id === 'sandstorm') eventState.sands = [];
+    if (active.id === 'abyssRift') eventState.rift = null;
+    eventState.active = null;
+    setHidden(ui.eventStatus, true);
+  }
+
+  function spawnAbyssRift() {
+    const player = state.player;
+    if (!player) return;
+    let point = null;
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      const candidate = randomWorldPoint(3);
+      if (dist2(candidate.x, candidate.y, player.x, player.y) >= 100) {
+        point = candidate;
+        break;
+      }
+    }
+    if (!point) point = randomWorldPoint(3);
+    const hp = state.difficulty === 'hard' ? 1000 : state.difficulty === 'extreme' ? 1200 : 800;
+    const rift = {
+      id: nextEntityId++,
+      type: 'eventRift',
+      name: '深渊裂隙',
+      x: point.x,
+      y: point.y,
+      r: 1.35,
+      baseR: 1.35,
+      hp,
+      maxHp: hp,
+      damage: 0,
+      baseDamage: 0,
+      speed: 0,
+      baseSpeed: 0,
+      speedMultiplier: 1,
+      isRift: true,
+      noLoot: true,
+      noKillExp: true,
+      dead: false,
+      hitFlash: 0,
+      contactRadius: 0
+    };
+    state.enemies.push(rift);
+    state.eventState.rift = rift;
+    state.eventState.active.data.spawnTimer = 0;
+    showRunNotice('深渊裂隙出现：击杀它可获得生命上限奖励', '#d8a8ff', 4);
+  }
+
+  function completeAbyssRift(rift) {
+    if (!rift || rift.dead) return;
+    rift.hp = 0;
+    rift.dead = true;
+    if (state.player) {
+      state.player.maxHp += 10;
+      state.player.hp = Math.min(state.player.maxHp, state.player.hp + 10);
+      addDamageNumber(state.player.x, state.player.y - 0.9, '生命上限 +10', '#8fffc4', 1.2);
+    }
+    showRunNotice('深渊裂隙已关闭：生命上限 +10', '#8fffc4', 4);
+    finishEvent();
+  }
+
+  function spawnMerchant() {
+    const player = state.player;
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 5 + Math.random() * 3;
+    const point = {
+      x: clamp((player ? player.x : WORLD.w / 2) + Math.cos(angle) * distance, 3, WORLD.w - 3),
+      y: clamp((player ? player.y : WORLD.h / 2) + Math.sin(angle) * distance, 3, WORLD.h - 3)
+    };
+    const offerPool = [
+      { id: 'heal', label: '回复10HP', cost: 10, kind: 'heal' },
+      { id: 'currencyHp', label: '+10币', cost: 0, kind: 'currencyHp', hpCost: 20 },
+      { id: 'currencyMaxHp', label: '+10币', cost: 0, kind: 'currencyMaxHp', maxHpCost: 10 },
+      { id: 'blessing', label: '祝福', cost: 10, kind: 'blessing' },
+      { id: 'proficiency', label: '武器熟练+100', cost: 10, kind: 'proficiency' },
+      { id: 'speed', label: '移速+10%', cost: 20, kind: 'speed' },
+      { id: 'slowSpawn', label: '刷怪间隔×1.1', cost: 10, kind: 'slowSpawn' },
+      { id: 'fastSpawn', label: '刷怪间隔×0.9', cost: 10, kind: 'fastSpawn' }
+    ];
+    for (let i = offerPool.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [offerPool[i], offerPool[j]] = [offerPool[j], offerPool[i]];
+    }
+    const offers = offerPool.slice(0, 3).map((offer, index) => {
+      const blessingId = offer.kind === 'blessing'
+        ? BLESSINGS[Math.floor(Math.random() * BLESSINGS.length)].id
+        : null;
+      return {
+        ...offer,
+        index,
+        x: point.x + (index - 1) * 1.8,
+        y: point.y + 1.8,
+        progress: 0,
+        sold: false,
+        blessingId,
+        label: blessingId ? `祝福:${getBlessingById(blessingId).name}` : offer.label
+      };
+    });
+    state.eventState.merchant = { x: point.x, y: point.y, r: 1.1, offers };
+    showRunNotice('商队出现：站在商品上 2 秒购买', '#ffd27a', 4);
+  }
+
+  function updateEventFlyers(dt) {
+    const eventState = state.eventState;
+    if (!eventState) return;
+    for (const flyer of eventState.flyers) {
+      if (flyer.dead) continue;
+      flyer.landTimer -= dt;
+      flyer.x += (flyer.vx || 0) * dt;
+      if (flyer.x < -0.5 || flyer.x > WORLD.w + 0.5) {
+        flyer.landTimer = Math.min(flyer.landTimer, 0.1);
+      }
+      if (flyer.landTimer <= 0) {
+        flyer.dead = true;
+        flyer.x = clamp(flyer.x, 1, WORLD.w - 1);
+        if (flyer.kind === 'wallet') {
+          eventState.wallets.push({
+            x: flyer.x,
+            y: flyer.y,
+            r: 0.34,
+            value: 2,
+            life: 35,
+            dead: false
+          });
+        } else {
+          spawnEnemy('slime', flyer.x, flyer.y, true);
+        }
+        addEffect({
+          kind: 'ring',
+          x: flyer.x,
+          y: flyer.y,
+          r: 0.6,
+          life: 0.3,
+          maxLife: 0.3,
+          color: flyer.kind === 'wallet' ? '#ffe08a' : '#a8f0b9'
+        });
+      }
+    }
+    eventState.flyers = eventState.flyers.filter((flyer) => !flyer.dead);
+  }
+
+  function updateEventWallets(dt) {
+    const eventState = state.eventState;
+    const player = state.player;
+    if (!eventState) return;
+    for (const wallet of eventState.wallets) {
+      if (wallet.dead) continue;
+      wallet.life -= dt;
+      if (wallet.life <= 0) {
+        wallet.dead = true;
+        continue;
+      }
+      if (player && dist2(player.x, player.y, wallet.x, wallet.y) <= (player.r + wallet.r) ** 2) {
+        state.progress.currency += wallet.value;
+        wallet.dead = true;
+        addDamageNumber(wallet.x, wallet.y - 0.5, `社区货币 +${wallet.value}`, '#ffe08a', 1);
+      }
+    }
+    eventState.wallets = eventState.wallets.filter((wallet) => !wallet.dead);
+  }
+
+  function updateSlimeCloud(dt) {
+    const active = getActiveEvent();
+    const eventState = state.eventState;
+    if (!active || active.id !== 'slimeCloud' || !eventState) return;
+    active.data.spawnTimer -= dt;
+    while (active.data.spawnTimer <= 0 && active.timeLeft > 0) {
+      active.data.spawnTimer += 2;
+      const viewScale = getViewScale();
+      const halfWidth = ui.width / (2 * viewScale);
+      const halfHeight = ui.height / (2 * viewScale);
+      for (let i = 0; i < 4; i += 1) {
+        const side = Math.random() < 0.5 ? -1 : 1;
+        const flyer = {
+          kind: Math.random() < 0.8 ? 'slime' : 'wallet',
+          x: clamp(state.camera.x + side * (halfWidth + 0.6), 1, WORLD.w - 1),
+          y: clamp(state.camera.y + (Math.random() - 0.5) * halfHeight * 2, 1, WORLD.h - 1),
+          vx: side === 1 ? -1 : 1,
+          r: 0.35,
+          landTimer: 2 + Math.random() * 18,
+          dead: false
+        };
+        eventState.flyers.push(flyer);
+      }
+    }
+  }
+
+  function updateSandstorm(dt) {
+    const active = getActiveEvent();
+    const eventState = state.eventState;
+    if (!active || active.id !== 'sandstorm' || !eventState || eventState.sands.length === 0) return;
+    const player = state.player;
+    const creations = [
+      ...(state.player && state.player.rabbits ? state.player.rabbits : []),
+      ...state.monkeys,
+      ...state.chimeras,
+      state.vulture,
+      state.undeadGuard
+    ].filter(Boolean);
+    for (const sand of eventState.sands) {
+      sand.r = Math.min(5, sand.r + dt * 0.2);
+      sand.x = clamp(sand.x + sand.vx * dt, sand.r, WORLD.w - sand.r);
+      sand.y = clamp(sand.y + sand.vy * dt, sand.r, WORLD.h - sand.r);
+      if (sand.x <= sand.r || sand.x >= WORLD.w - sand.r) sand.vx *= -1;
+      if (sand.y <= sand.r || sand.y >= WORLD.h - sand.r) sand.vy *= -1;
+      if (player && dist2(player.x, player.y, sand.x, sand.y) <= (sand.r + 0.5) ** 2) {
+        const dx = sand.x - player.x;
+        const dy = sand.y - player.y;
+        const distance = Math.hypot(dx, dy) || 1;
+        player.x = clamp(player.x + (dx / distance) * dt * 1.1, player.r, WORLD.w - player.r);
+        player.y = clamp(player.y + (dy / distance) * dt * 1.1, player.r, WORLD.h - player.r);
+      }
+      for (const enemy of state.enemies) {
+        if (enemy.dead || enemy.isRift) continue;
+        if (dist2(enemy.x, enemy.y, sand.x, sand.y) > (sand.r + enemy.r) ** 2) continue;
+        const dx = sand.x - enemy.x;
+        const dy = sand.y - enemy.y;
+        const distance = Math.hypot(dx, dy) || 1;
+        enemy.x = clamp(enemy.x + (dx / distance) * dt * 0.8, enemy.r, WORLD.w - enemy.r);
+        enemy.y = clamp(enemy.y + (dy / distance) * dt * 0.8, enemy.r, WORLD.h - enemy.r);
+      }
+      for (const creation of creations) {
+        if (creation.dead || creation.x === undefined) continue;
+        if (dist2(creation.x, creation.y, sand.x, sand.y) > (sand.r + (creation.r || 0.3)) ** 2) continue;
+        const dx = sand.x - creation.x;
+        const dy = sand.y - creation.y;
+        const distance = Math.hypot(dx, dy) || 1;
+        creation.x = clamp(creation.x + (dx / distance) * dt * 0.7, 0.3, WORLD.w - 0.3);
+        creation.y = clamp(creation.y + (dy / distance) * dt * 0.7, 0.3, WORLD.h - 0.3);
+      }
+    }
+  }
+
+  function updateAbyssRift(dt) {
+    const active = getActiveEvent();
+    const eventState = state.eventState;
+    if (!active || active.id !== 'abyssRift' || !eventState || !eventState.rift) return;
+    const rift = eventState.rift;
+    if (rift.dead) {
+      finishEvent();
+      return;
+    }
+    active.data.spawnTimer -= dt;
+    while (active.data.spawnTimer <= 0 && active.timeLeft > 0) {
+      active.data.spawnTimer += 1.2;
+      const elite = Math.random() < 0.04 && ALL_ELITE_ENEMY_IDS.length > 0;
+      const pool = elite ? ALL_ELITE_ENEMY_IDS : ALL_NORMAL_ENEMY_IDS;
+      for (let i = 0; i < 2; i += 1) {
+        const type = pool[Math.floor(Math.random() * pool.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 2;
+        const x = clamp(rift.x + Math.cos(angle) * distance, 1, WORLD.w - 1);
+        const y = clamp(rift.y + Math.sin(angle) * distance, 1, WORLD.h - 1);
+        spawnEnemy(type, x, y, true);
+      }
+    }
+  }
+
+  function updateBloodAltar(dt) {
+    const eventState = state.eventState;
+    if (!eventState || !eventState.altar) return;
+    if (state.time >= getLevelConfig().boss.time) return;
+    const altar = eventState.altar;
+    if (altar.used) return;
+    const player = state.player;
+    if (!player) return;
+    if (dist2(player.x, player.y, altar.x, altar.y) <= (altar.r + player.r) ** 2) {
+      altar.progress += dt;
+      if (altar.progress >= 5) {
+        altar.progress = 5;
+        altar.used = true;
+        state.eventBossHpMultiplier = Math.max(1.25, state.eventBossHpMultiplier);
+        showRunNotice('鲜血祭坛生效：BOSS 生命上限 +25%', '#ff9b8a', 4);
+        openBlessingSelect(3);
+      }
+    } else {
+      altar.progress = Math.max(0, altar.progress - dt * 1.5);
+    }
+  }
+
+  function purchaseMerchantOffer(offer) {
+    const player = state.player;
+    if (!player || offer.sold) return false;
+    const currency = state.progress.currency;
+    if (offer.kind !== 'currencyHp' && offer.kind !== 'currencyMaxHp' && currency < offer.cost) return false;
+    if (offer.kind === 'heal') {
+      if (player.hp >= player.maxHp) return false;
+      player.hp = Math.min(player.maxHp, player.hp + 10);
+      state.progress.currency -= offer.cost;
+    } else if (offer.kind === 'currencyHp') {
+      if (player.hp <= 20) return false;
+      player.hp -= 20;
+      state.progress.currency += 10;
+    } else if (offer.kind === 'currencyMaxHp') {
+      if (player.maxHp <= 20 || player.hp <= 10) return false;
+      player.maxHp -= 10;
+      player.hp = Math.min(player.hp, player.maxHp);
+      state.progress.currency += 10;
+    } else if (offer.kind === 'blessing') {
+      if (state.progress.currency < offer.cost) return false;
+      state.progress.currency -= offer.cost;
+      applyBlessing(offer.blessingId);
+    } else if (offer.kind === 'proficiency') {
+      if (state.progress.currency < offer.cost) return false;
+      state.progress.currency -= offer.cost;
+      gainAllWeaponProficiency(100);
+      showRunNotice('武器熟练度 +100', '#8fffc4', 3);
+    } else if (offer.kind === 'speed') {
+      if (state.progress.currency < offer.cost) return false;
+      state.progress.currency -= offer.cost;
+      player.moveSpeedMultiplier += 0.1;
+      showRunNotice('本局移速 +10%', '#8fffc4', 3);
+    } else if (offer.kind === 'slowSpawn') {
+      if (state.progress.currency < offer.cost) return false;
+      state.progress.currency -= offer.cost;
+      state.runSpawnIntervalMultiplier *= 1.1;
+      showRunNotice('本局刷怪间隔 ×1.1', '#8fffc4', 3);
+    } else if (offer.kind === 'fastSpawn') {
+      if (state.progress.currency < offer.cost) return false;
+      state.progress.currency -= offer.cost;
+      state.runSpawnIntervalMultiplier *= 0.9;
+      showRunNotice('本局刷怪间隔 ×0.9', '#ffd27a', 3);
+    }
+    offer.sold = true;
+    return true;
+  }
+
+  function updateMerchant(dt) {
+    const active = getActiveEvent();
+    const eventState = state.eventState;
+    if (!active || active.id !== 'merchant' || !eventState || !eventState.merchant) return;
+    const player = state.player;
+    if (!player) return;
+    const merchant = eventState.merchant;
+    for (const offer of merchant.offers) {
+      if (offer.sold) continue;
+      if (dist2(player.x, player.y, offer.x, offer.y) <= (0.65 + player.r) ** 2) {
+        offer.progress += dt;
+        if (offer.progress >= 2) {
+          if (purchaseMerchantOffer(offer)) {
+            addDamageNumber(offer.x, offer.y - 0.7, '已购买', '#ffe08a', 1);
+          } else {
+            offer.progress = 0;
+          }
+        }
+      } else {
+        offer.progress = Math.max(0, offer.progress - dt * 2);
+      }
+    }
+    if (merchant.offers.every((offer) => offer.sold)) finishEvent();
+  }
+
+  function updateMeteorShower(dt) {
+    const active = getActiveEvent();
+    const eventState = state.eventState;
+    if (!active || active.id !== 'meteorShower' || !eventState) return;
+    active.data.spawnTimer -= dt;
+    while (active.data.spawnTimer <= 0 && active.timeLeft > 0) {
+      active.data.spawnTimer += 0.5;
+      for (let i = 0; i < 2; i += 1) {
+        eventState.meteors.push({
+          x: 2 + Math.random() * (WORLD.w - 4),
+          y: 2 + Math.random() * (WORLD.h - 4),
+          r: 1.2 + Math.random() * 1.2,
+          delay: 2,
+          impacted: false,
+          dead: false,
+          life: 0.3
+        });
+      }
+    }
+    for (const meteor of eventState.meteors) {
+      if (meteor.dead) continue;
+      meteor.delay -= dt;
+      if (meteor.delay <= 0 && !meteor.impacted) {
+        meteor.impacted = true;
+        for (const enemy of state.enemies) {
+          if (enemy.dead || enemy.isRift) continue;
+          if (dist2(enemy.x, enemy.y, meteor.x, meteor.y) <= (meteor.r + enemy.r) ** 2) {
+            damageEnemy(enemy, 40, 'physical', true, 'eventMeteor');
+          }
+        }
+        if (state.player && dist2(state.player.x, state.player.y, meteor.x, meteor.y) <= (meteor.r + state.player.r) ** 2) {
+          damagePlayer(5, 'true', true);
+        }
+        forEachPlayerSideUnitInRadius(meteor.x, meteor.y, meteor.r, (kind, ref) => {
+          if (kind === 'player') return;
+          damagePlayerSideUnit(kind, ref, 5, 'true');
+        });
+        addEffect({
+          kind: 'ring',
+          x: meteor.x,
+          y: meteor.y,
+          r: meteor.r,
+          life: 0.35,
+          maxLife: 0.35,
+          color: '#ffb36b'
+        });
+      }
+      if (meteor.impacted) {
+        meteor.life -= dt;
+        if (meteor.life <= 0) meteor.dead = true;
+      }
+    }
+    eventState.meteors = eventState.meteors.filter((meteor) => !meteor.dead);
+  }
+
+  function updateEventSystem(dt) {
+    const eventState = state.eventState;
+    if (!eventState) return;
+    updateEventFlyers(dt);
+    updateEventWallets(dt);
+    updateBloodAltar(dt);
+    if (state.mode !== 'playing') return;
+    const active = eventState.active;
+    if (active) {
+      active.timeLeft -= dt;
+      if (active.id === 'slimeCloud') updateSlimeCloud(dt);
+      if (active.id === 'sandstorm') updateSandstorm(dt);
+      if (active.id === 'abyssRift') updateAbyssRift(dt);
+      if (active.id === 'merchant') updateMerchant(dt);
+      if (active.id === 'meteorShower') updateMeteorShower(dt);
+      if (active.id === 'scorchingSun') {
+        active.data.tick = (active.data.tick || 0) + dt;
+        while (active.data.tick >= 1) {
+          active.data.tick -= 1;
+          for (const enemy of state.enemies) {
+            if (enemy.dead || enemy.isRift) continue;
+            damageEnemy(enemy, 2, 'energy', false, 'eventSun', { dot: true });
+          }
+        }
+      }
+      if (state.mode !== 'playing') return;
+      if (active.timeLeft <= 0) finishEvent();
+    }
+    if (!state.eventState || state.mode !== 'playing') return;
+    const bossTime = getLevelConfig().boss.time;
+    if (state.time >= bossTime) {
+      if (state.eventState.altar) state.eventState.altar = null;
+      if (state.eventState.active) finishEvent();
+      return;
+    }
+    if (state.eventState.active) return;
+    if (state.eventState.checks >= EVENT_CHECK_COUNT) return;
+    if (state.time < state.eventState.nextCheck) return;
+    state.eventState.checks += 1;
+    state.eventState.nextCheck += EVENT_CHECK_INTERVAL;
+    const checkNumber = state.eventState.checks;
+    const probability = clamp(
+      0.1 + 0.5 * (checkNumber / EVENT_CHECK_COUNT) - 0.15 * state.eventState.spawned,
+      0,
+      1
+    );
+    if (Math.random() < probability) startRandomEvent();
+  }
+
   function update(dt) {
     if (state.mode !== 'playing') return;
 
     state.time += dt;
     state.frameId += 1;
+
+    updateEventSystem(dt);
+    if (state.mode !== 'playing') return;
 
     updatePlayer(dt);
     updatePorcelainDisc(dt);
@@ -16554,6 +17667,99 @@ const WEAPON_CODEX_TEXT = {
   // HUD
   // ============================================================
 
+  function getWeaponSwitchCooldownDuration(weapon) {
+    switch (weapon.id) {
+      case 'arcane':
+      case 'poisonBow':
+      case 'experienceScroll':
+      case 'gravityBook':
+      case 'focusGauntlet':
+        return 1;
+      case 'flameCart':
+        return 2;
+      case 'immortalSword':
+      case 'fruitStaff':
+        return 3;
+      default:
+        return 0;
+    }
+  }
+
+  function getWeaponActiveCooldownDuration(weapon) {
+    switch (weapon.id) {
+      case 'rabbit':
+        return 16;
+      case 'piranha':
+        return 1;
+      case 'iceBurst':
+        return 30;
+      case 'shadowSpear':
+        return weapon.level >= 2 ? 16 : 20;
+      case 'banana':
+        return 15;
+      case 'evilEntangle':
+        return weapon.level >= 1 ? 25 : 30;
+      case 'forestBoots':
+        return 25;
+      case 'bloodKnife':
+        return 10;
+      case 'cheatCode':
+        return 20;
+      case 'colorCandy':
+        return 20;
+      case 'stickyGrenade':
+        return 40;
+      case 'balloonPump':
+        return 30;
+      case 'starStaff':
+        return weapon.level >= 1 ? 25 : 30;
+      case 'bloodGlory':
+        return 15;
+      case 'scavengerCrown':
+        return 30;
+      case 'outlawShotgun':
+        return 10;
+      case 'baseballBat':
+        return weapon.level >= 2 ? 5 : 6;
+      case 'chimera':
+        return 8;
+      case 'corruptedMushroom':
+        return 6;
+      case 'oscillationSafe':
+        return 25;
+      case 'waterShuriken':
+        return 20;
+      case 'shardPlate':
+        return weapon.level >= 2 ? 12 : 15;
+      case 'aromaTornado':
+        return weapon.level >= 1 ? 25 : 30;
+      case 'iceWhisper':
+      case 'frostCannon':
+        return 0.5;
+      default:
+        return 0;
+    }
+  }
+
+  function getWeaponSkillCooldownInfo(weapon) {
+    if (!weapon || !weapon.activeUnlocked || weapon.noActive || weapon.activeUnlockLevel >= 99) {
+      return { ratio: 1, remaining: 0 };
+    }
+    const switchDuration = getWeaponSwitchCooldownDuration(weapon);
+    if (switchDuration > 0) {
+      const remaining = weapon.id === 'flameCart'
+        ? Math.max(0, weapon.cartSwitchCooldown || 0)
+        : Math.max(0, weapon.switchCooldown || 0);
+      return { ratio: 1 - clamp(remaining / switchDuration, 0, 1), remaining };
+    }
+    const duration = getWeaponActiveCooldownDuration(weapon);
+    if (duration > 0) {
+      const remaining = Math.max(0, weapon.activeCooldown || 0);
+      return { ratio: 1 - clamp(remaining / duration, 0, 1), remaining };
+    }
+    return { ratio: 1, remaining: 0 };
+  }
+
   function updateHud() {
     if (state.mode === 'menu' || !state.player) return;
     const player = state.player;
@@ -16579,6 +17785,37 @@ const WEAPON_CODEX_TEXT = {
       ui.ruinStatus.textContent = `遗迹共鸣 ${state.activeRuin.progress.toFixed(1)} / ${RUIN_HOLD_TIME}s`;
     } else {
       setHidden(ui.ruinStatus, true);
+    }
+    const activeEvent = getActiveEvent();
+    const persistentAltar = !activeEvent && state.eventState && state.eventState.altar;
+    if (activeEvent || persistentAltar) {
+      setHidden(ui.eventStatus, false);
+      if (activeEvent) {
+        ui.eventStatusName.textContent = activeEvent.name;
+        ui.eventStatusDesc.textContent = activeEvent.desc;
+      } else {
+        ui.eventStatusName.textContent = '鲜血祭坛';
+        ui.eventStatusDesc.textContent = '地图中央 | 站立 5 秒，增加 BOSS 生命上限换取祝福。';
+      }
+      let distanceText = '';
+      const eventTarget = activeEvent
+        ? activeEvent.id === 'bloodAltar'
+          ? state.eventState.altar
+          : activeEvent.id === 'merchant'
+            ? state.eventState.merchant
+            : activeEvent.id === 'abyssRift'
+              ? state.eventState.rift
+              : null
+        : state.eventState.altar;
+      if (eventTarget && player) {
+        const distance = Math.hypot(eventTarget.x - player.x, eventTarget.y - player.y);
+        distanceText = ` · ${Math.ceil(distance)}m`;
+      }
+      ui.eventStatusTimer.textContent = activeEvent
+        ? `${Math.max(0, Math.ceil(activeEvent.timeLeft))}s${distanceText}`
+        : `至BOSS${distanceText}`;
+    } else {
+      setHidden(ui.eventStatus, true);
     }
     if (state.noticeTimer > 0) {
       setHidden(ui.runToast, false);
@@ -16622,97 +17859,8 @@ const WEAPON_CODEX_TEXT = {
     for (let i = 0; i < ui.weaponCards.length; i += 1) {
       const card = ui.weaponCards[i];
       const weapon = player.weapons[i];
-      let ratio = 1 - clamp(weapon.timer / weapon.cooldown, 0, 1);
-      if (weapon.id === 'springTrap') {
-        ratio = weapon.placeTimer > 0 ? 1 - clamp(weapon.placeTimer / 1, 0, 1) : 1;
-      } else if (weapon.id === 'spikeMine') {
-        if (weapon.level >= 2) {
-          ratio = weapon.spareMines > 0
-            ? 1
-            : 1 - clamp(weapon.autoMineTimer / 1.6, 0, 1);
-        } else {
-          const duration = weapon.level >= 1 ? 1.6 : 2;
-          ratio = weapon.prepTimer > 0
-            ? 1 - clamp(weapon.prepTimer / duration, 0, 1)
-            : 1;
-        }
-      } else if (weapon.id === 'lightningRod' && weapon.building) {
-        ratio = 1 - clamp(weapon.buildTimer / 2, 0, 1);
-      } else if (weapon.id === 'poisonSacBook') {
-        const duration = weapon.level >= 2 ? 1.5 : 2;
-        ratio = weapon.channelTimer > 0
-          ? 1 - clamp(weapon.channelTimer / duration, 0, 1)
-          : 1;
-      } else if (weapon.id === 'necroBook') {
-        ratio = weapon.channelTimer > 0
-          ? 1 - clamp(weapon.channelTimer / 1, 0, 1)
-          : 1;
-      } else if (weapon.id === 'launcherBox') {
-        ratio = weapon.building
-          ? 1 - clamp(weapon.buildTimer / 1.5, 0, 1)
-          : 1;
-      } else if (weapon.id === 'deathDice') {
-        ratio = 1 - clamp(weapon.timer / (weapon.level >= 3 ? 1.5 : 2), 0, 1);
-      } else if (weapon.id === 'stickyGrenade') {
-        ratio = 1 - clamp(weapon.timer / (weapon.level >= 2 ? 1.4 : 1.6), 0, 1);
-      } else if (weapon.id === 'colorBalloon') {
-        ratio = weapon.balloonCharging
-          ? clamp(weapon.balloonHoldTimer / 3, 0, 1)
-          : 0;
-      } else if (weapon.id === 'frostCannon') {
-        ratio = weapon.frostCharging
-          ? clamp(weapon.frostNuclei / frostNucleiCap(weapon.level), 0, 1)
-          : 1 - clamp(weapon.activeCooldown / 0.5, 0, 1);
-      } else if (weapon.id === 'outlawShotgun') {
-        ratio = weapon.outlawPierceReady
-          ? 1
-          : 1 - clamp(weapon.timer / 1.2, 0, 1);
-      } else if (weapon.id === 'balloonPump') {
-        if (weapon.flightTimer > 0) {
-          ratio = 1 - clamp(weapon.flightTimer / 3, 0, 1);
-        } else if (hasPlayerWeapon('colorBalloon')) {
-          ratio = 1 - clamp(weapon.autoPuffTimer / 2, 0, 1);
-        } else {
-          ratio = 1 - clamp(weapon.timer / 0.3, 0, 1);
-        }
-      } else if (weapon.id === 'starStaff') {
-        ratio = 1 - clamp(weapon.timer / (weapon.level >= 2 ? 1 : 1.2), 0, 1);
-      } else if (weapon.id === 'energyTowerBox') {
-        ratio = weapon.building ? 1 - clamp(weapon.buildTimer / 3, 0, 1) : 1;
-      } else if (weapon.id === 'bloodGlory') {
-        if (weapon.activeTimer > 0) {
-          ratio = 1 - clamp(weapon.activeTimer / 5, 0, 1);
-        } else {
-          ratio = 1 - clamp(weapon.activeCooldown / 15, 0, 1);
-        }
-      } else if (weapon.id === 'fleshPillar') {
-        ratio = 1 - clamp(weapon.timer / (weapon.level >= 3 ? 1 : 1.2), 0, 1);
-      } else if (weapon.id === 'undertaker') {
-        ratio = weapon.channelTimer > 0
-          ? 1 - clamp(weapon.channelTimer / (2 + weapon.returnCount), 0, 1)
-          : 1 - clamp(weapon.timer, 0, 1);
-      } else if (weapon.id === 'chimera') {
-        ratio = 1 - clamp(weapon.activeCooldown / 8, 0, 1);
-      } else if (weapon.id === 'corruptedMushroom') {
-        ratio = 1 - clamp(weapon.activeCooldown / 6, 0, 1);
-      } else if (weapon.id === 'oscillationSafe') {
-        ratio = 1 - clamp(weapon.activeCooldown / 25, 0, 1);
-      } else if (weapon.id === 'waterShuriken') {
-        ratio = weapon.giantTimer > 0
-          ? 1 - clamp(weapon.giantTimer / 3, 0, 1)
-          : 1 - clamp(weapon.activeCooldown / 20, 0, 1);
-      } else if (weapon.id === 'shardPlate') {
-        ratio = weapon.activeCooldown > 0
-          ? 1 - clamp(weapon.activeCooldown / (weapon.level >= 2 ? 12 : 15), 0, 1)
-          : 1;
-      } else if (weapon.id === 'aromaTornado') {
-        ratio = weapon.activeCooldown > 0
-          ? 1 - clamp(weapon.activeCooldown / (weapon.level >= 1 ? 25 : 30), 0, 1)
-          : 1;
-      } else if (weapon.id === 'symbioticVulture') {
-        ratio = 1;
-      }
-      card.fill.style.width = `${ratio * 100}%`;
+      const skillCooldown = getWeaponSkillCooldownInfo(weapon);
+      card.fill.style.width = `${skillCooldown.ratio * 100}%`;
       card.damage.textContent = `伤害 ${Math.round(state.damageByWeapon[weapon.id] || 0)}`;
       card.proficiency.textContent = `熟练 ${formatNumber(getWeaponProficiency(weapon.id))}/1200`;
 
@@ -16779,6 +17927,11 @@ const WEAPON_CODEX_TEXT = {
           card.state.textContent = `弹丸数 ${10 + medals}`;
           card.state.className = 'weapon-state ready';
         }
+      } else if (weapon.id === 'baseballBat') {
+        card.state.textContent = weapon.activeCooldown > 0
+          ? `冷却 ${Math.ceil(weapon.activeCooldown)}s`
+          : '击飞就绪';
+        card.state.className = weapon.activeCooldown > 0 ? 'weapon-state cooling' : 'weapon-state ready';
       } else if (weapon.noActive) {
         if (weapon.id === 'deathDice') {
           card.state.textContent = player.diceShield
@@ -16787,6 +17940,9 @@ const WEAPON_CODEX_TEXT = {
               ? `骰子 ${weapon.lastRoll}`
               : '等待投掷';
           card.state.className = player.diceShield ? 'weapon-state ready' : 'weapon-state';
+        } else if (weapon.id === 'mudRoller') {
+          card.state.textContent = '弹射';
+          card.state.className = 'weapon-state';
         } else {
           card.state.textContent = '无主动';
           card.state.className = 'weapon-state';
@@ -17285,7 +18441,7 @@ const WEAPON_CODEX_TEXT = {
         chip.textContent = `晚宴面具 移速+${maskBonus.toFixed(2)}`;
         chip.className = alive < 40 ? 'relic-chip ready' : 'relic-chip';
       } else if (id === 'memorialCoat') {
-        chip.textContent = `纪念风衣 耐力增强`;
+        chip.textContent = `纪念风衣 体力秒回`;
         chip.className = 'relic-chip ready';
       }
     });
@@ -17305,6 +18461,344 @@ const WEAPON_CODEX_TEXT = {
   // ============================================================
   // 渲染
   // ============================================================
+
+  function drawEventWorld(ctx) {
+    const eventState = state.eventState;
+    if (!eventState) return;
+    const time = performance.now() / 1000;
+
+    for (const sand of eventState.sands) {
+      const gradient = ctx.createRadialGradient(sand.x, sand.y, 0, sand.x, sand.y, sand.r);
+      gradient.addColorStop(0, 'rgba(190, 155, 95, 0.24)');
+      gradient.addColorStop(0.65, 'rgba(160, 125, 80, 0.14)');
+      gradient.addColorStop(1, 'rgba(120, 90, 55, 0)');
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(sand.x, sand.y, sand.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(235, 195, 140, 0.28)';
+      ctx.lineWidth = 0.08;
+      ctx.beginPath();
+      ctx.arc(sand.x, sand.y, sand.r * 0.92, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    for (const wallet of eventState.wallets) {
+      if (wallet.dead) continue;
+      ctx.save();
+      ctx.translate(wallet.x, wallet.y);
+      ctx.fillStyle = 'rgba(255, 210, 105, 0.2)';
+      ctx.beginPath();
+      ctx.arc(0, 0, wallet.r + 0.18 + Math.sin(time * 5) * 0.05, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffd86b';
+      ctx.strokeStyle = '#fff0b0';
+      ctx.lineWidth = 0.04;
+      ctx.beginPath();
+      ctx.rect(-wallet.r, -wallet.r * 0.7, wallet.r * 2, wallet.r * 1.4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#6b4a16';
+      ctx.font = 'bold 0.34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('$', 0, 0.02);
+      ctx.restore();
+    }
+
+    for (const flyer of eventState.flyers) {
+      if (flyer.dead) continue;
+      ctx.save();
+      ctx.translate(flyer.x, flyer.y);
+      ctx.strokeStyle = 'rgba(255, 226, 170, 0.65)';
+      ctx.lineWidth = 0.03;
+      ctx.beginPath();
+      ctx.moveTo(0, -0.2);
+      ctx.lineTo(0, -0.62);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(120, 200, 255, 0.32)';
+      ctx.strokeStyle = 'rgba(190, 235, 255, 0.55)';
+      ctx.lineWidth = 0.035;
+      ctx.beginPath();
+      ctx.ellipse(0, -0.92, 0.3, 0.38, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(235, 250, 255, 0.42)';
+      ctx.beginPath();
+      ctx.ellipse(-0.08, -1.02, 0.08, 0.12, -0.45, 0, Math.PI * 2);
+      ctx.fill();
+      if (flyer.kind === 'wallet') {
+        ctx.fillStyle = '#ffd86b';
+        ctx.strokeStyle = '#fff0b0';
+        ctx.lineWidth = 0.04;
+        ctx.beginPath();
+        ctx.rect(-0.25, -0.18, 0.5, 0.36);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#6b4a16';
+        ctx.font = 'bold 0.34px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('$', 0, 0.02);
+      } else {
+        ctx.fillStyle = '#a8f0b9';
+        ctx.beginPath();
+        ctx.arc(0, 0, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.beginPath();
+        ctx.arc(-0.08, -0.08, 0.09, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    if (eventState.rift && !eventState.rift.dead) {
+      const rift = eventState.rift;
+      ctx.save();
+      ctx.translate(rift.x, rift.y);
+      const pulse = 1 + Math.sin(time * 4) * 0.06;
+      ctx.strokeStyle = 'rgba(207, 132, 255, 0.85)';
+      ctx.lineWidth = 0.12;
+      ctx.beginPath();
+      ctx.arc(0, 0, rift.r * pulse, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(26, 4, 35, 0.9)';
+      ctx.beginPath();
+      ctx.arc(0, 0, rift.r * 0.82, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 155, 240, 0.7)';
+      ctx.lineWidth = 0.08;
+      ctx.beginPath();
+      ctx.moveTo(-rift.r * 0.55, 0);
+      ctx.lineTo(rift.r * 0.45, -rift.r * 0.5);
+      ctx.lineTo(0, 0);
+      ctx.lineTo(rift.r * 0.45, rift.r * 0.5);
+      ctx.stroke();
+      const barWidth = 2.6;
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+      ctx.fillRect(-barWidth / 2, -rift.r - 0.5, barWidth, 0.16);
+      ctx.fillStyle = '#d89aff';
+      ctx.fillRect(-barWidth / 2, -rift.r - 0.5, barWidth * clamp(rift.hp / rift.maxHp, 0, 1), 0.16);
+      ctx.fillStyle = '#f1dcff';
+      ctx.font = '0.24px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('深渊裂隙', 0, -rift.r - 0.65);
+      ctx.restore();
+    }
+
+    if (eventState.altar) {
+      const altar = eventState.altar;
+      ctx.save();
+      ctx.translate(altar.x, altar.y);
+      ctx.fillStyle = 'rgba(80, 15, 24, 0.8)';
+      ctx.strokeStyle = '#ff8b8b';
+      ctx.lineWidth = 0.09;
+      ctx.beginPath();
+      ctx.arc(0, 0, altar.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 210, 130, 0.8)';
+      ctx.lineWidth = 0.06;
+      ctx.beginPath();
+      ctx.arc(0, 0, altar.r * 0.58, 0, Math.PI * 2);
+      ctx.stroke();
+      if (altar.progress > 0) {
+        ctx.strokeStyle = '#ffe08a';
+        ctx.lineWidth = 0.12;
+        ctx.beginPath();
+        ctx.arc(0, 0, altar.r * 0.8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (altar.progress / 5));
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#ffd6c8';
+      ctx.font = '0.24px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('鲜血祭坛', 0, -altar.r - 0.35);
+      ctx.restore();
+    }
+
+    if (eventState.merchant) {
+      const merchant = eventState.merchant;
+      ctx.save();
+      ctx.translate(merchant.x, merchant.y);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+      ctx.beginPath();
+      ctx.ellipse(0, 0.72, 1.15, 0.32, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#5b3b22';
+      ctx.strokeStyle = '#2d1b10';
+      ctx.lineWidth = 0.05;
+      ctx.beginPath();
+      ctx.rect(-0.95, 0.02, 1.9, 0.6);
+      ctx.fill();
+      ctx.stroke();
+
+      for (const wheelX of [-0.58, 0.58]) {
+        ctx.fillStyle = '#25170f';
+        ctx.strokeStyle = '#c79a55';
+        ctx.lineWidth = 0.05;
+        ctx.beginPath();
+        ctx.arc(wheelX, 0.72, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#c79a55';
+        ctx.beginPath();
+        ctx.arc(wheelX, 0.72, 0.08, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.strokeStyle = '#a97a44';
+      ctx.lineWidth = 0.06;
+      ctx.beginPath();
+      ctx.moveTo(-0.82, 0);
+      ctx.lineTo(-0.82, -1.0);
+      ctx.moveTo(0.82, 0);
+      ctx.lineTo(0.82, -1.0);
+      ctx.stroke();
+
+      ctx.fillStyle = '#a63d32';
+      ctx.strokeStyle = '#5d211a';
+      ctx.lineWidth = 0.06;
+      ctx.beginPath();
+      ctx.moveTo(-1.15, -0.95);
+      ctx.lineTo(0, -1.45);
+      ctx.lineTo(1.15, -0.95);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#e8c27a';
+      ctx.fillRect(-1.05, -0.98, 2.1, 0.12);
+
+      ctx.fillStyle = '#3f5b72';
+      ctx.strokeStyle = '#203241';
+      ctx.lineWidth = 0.04;
+      ctx.beginPath();
+      ctx.ellipse(0, -0.28, 0.3, 0.45, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#e0b07f';
+      ctx.strokeStyle = '#8e6544';
+      ctx.lineWidth = 0.03;
+      ctx.beginPath();
+      ctx.arc(0, -0.62, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#7d4b2b';
+      ctx.beginPath();
+      ctx.ellipse(0, -0.78, 0.32, 0.1, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#3a2a20';
+      ctx.beginPath();
+      ctx.arc(-0.07, -0.62, 0.025, 0, Math.PI * 2);
+      ctx.arc(0.07, -0.62, 0.025, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffe4b0';
+      ctx.font = '0.24px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('商队', 0, -1.7);
+      for (const offer of merchant.offers) {
+        ctx.save();
+        ctx.translate(offer.x - merchant.x, offer.y - merchant.y);
+        ctx.fillStyle = offer.sold ? 'rgba(80, 80, 80, 0.6)' : 'rgba(48, 40, 25, 0.9)';
+        ctx.strokeStyle = offer.sold ? '#666' : '#ffd27a';
+        ctx.lineWidth = 0.04;
+        ctx.beginPath();
+        ctx.arc(0, 0, 0.45, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        if (offer.progress > 0 && !offer.sold) {
+          ctx.strokeStyle = '#8fffc4';
+          ctx.lineWidth = 0.06;
+          ctx.beginPath();
+          ctx.arc(0, 0, 0.55, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (offer.progress / 2));
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#ffe8bf';
+        ctx.font = '0.26px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(offer.label, 0, -0.66);
+        ctx.fillStyle = '#ffd27a';
+        ctx.font = '0.22px sans-serif';
+        ctx.fillText(
+          offer.kind === 'currencyHp' ? '20 HP' : offer.kind === 'currencyMaxHp' ? '10 生命上限' : `${offer.cost} 币`,
+          0,
+          -0.44
+        );
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    for (const meteor of eventState.meteors) {
+      if (meteor.dead) continue;
+      ctx.save();
+      ctx.translate(meteor.x, meteor.y);
+      if (meteor.impacted) {
+        ctx.strokeStyle = 'rgba(255, 170, 95, 0.75)';
+        ctx.lineWidth = 0.1;
+        ctx.beginPath();
+        ctx.arc(0, 0, meteor.r * (1.08 - meteor.life), 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = `rgba(255, 155, 80, ${0.08 + clamp(1 - meteor.delay / 2, 0, 1) * 0.2})`;
+        ctx.strokeStyle = `rgba(255, 190, 120, ${0.35 + clamp(1 - meteor.delay / 2, 0, 1) * 0.55})`;
+        ctx.lineWidth = 0.06;
+        ctx.beginPath();
+        ctx.arc(0, 0, meteor.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255, 230, 190, 0.6)';
+        ctx.beginPath();
+        ctx.arc(0, 0, meteor.r * 0.35, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function drawEventScreenEffects(ctx, width, height) {
+    const active = getActiveEvent();
+    if (!active) return;
+    if (active.id === 'sandstorm') {
+      ctx.fillStyle = 'rgba(32, 22, 12, 0.32)';
+      ctx.fillRect(0, 0, width, height);
+      const time = performance.now() / 1000;
+      ctx.strokeStyle = 'rgba(230, 190, 130, 0.15)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 9; i += 1) {
+        const y = ((i * 73 + time * 40) % (height + 80)) - 40;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y + 18);
+        ctx.stroke();
+      }
+    } else if (active.id === 'bloodMoon') {
+      ctx.fillStyle = 'rgba(110, 0, 20, 0.2)';
+      ctx.fillRect(0, 0, width, height);
+    } else if (active.id === 'scorchingSun') {
+      ctx.fillStyle = 'rgba(255, 130, 30, 0.08)';
+      ctx.fillRect(0, 0, width, height);
+    } else if (active.id === 'windyDay' && state.eventState.wind) {
+      const time = performance.now() / 1000;
+      const wind = state.eventState.wind;
+      const len = 22 + wind.magnitude * 28;
+      ctx.strokeStyle = 'rgba(220, 240, 255, 0.22)';
+      ctx.lineWidth = 1.4;
+      for (let i = 0; i < 16; i += 1) {
+        const x = ((i * 131 + time * wind.vx * 80) % (width + 160)) - 80;
+        const y = ((i * 79 + time * wind.vy * 80) % (height + 120)) - 60;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + wind.vx / wind.magnitude * len, y + wind.vy / wind.magnitude * len);
+        ctx.stroke();
+      }
+    }
+  }
 
   function render() {
     const ctx = ui.ctx;
@@ -17342,6 +18836,7 @@ const WEAPON_CODEX_TEXT = {
     drawGrid(ctx);
     drawBoundary(ctx);
     drawRuins(ctx);
+    drawEventWorld(ctx);
     drawMushroomClusters(ctx);
     drawMushroomForests(ctx);
     drawTraps(ctx);
@@ -17365,6 +18860,7 @@ const WEAPON_CODEX_TEXT = {
     drawCart(ctx);
     drawPineappleSlices(ctx);
     drawEnemies(ctx);
+    drawBaseballLaunches(ctx);
     drawPorcelainDisc(ctx);
     drawBulletScreenTargetMarker(ctx);
     drawForestRoots(ctx);
@@ -17391,6 +18887,8 @@ const WEAPON_CODEX_TEXT = {
     drawMenuDemoMarker(ctx);
 
     ctx.restore();
+
+    drawEventScreenEffects(ctx, width, height);
 
     if (state.player && state.player.blindTimer > 0) {
       const screenScale = getViewScale();
@@ -20336,7 +21834,7 @@ const WEAPON_CODEX_TEXT = {
   function drawEnemies(ctx) {
     drawPerfectOrbTrails(ctx);
     for (const enemy of state.enemies) {
-      if (enemy.dead) continue;
+      if (enemy.dead || enemy.isRift) continue;
 
       ctx.save();
       ctx.translate(enemy.x, enemy.y);
@@ -21046,6 +22544,26 @@ const WEAPON_CODEX_TEXT = {
     ctx.restore();
   }
 
+  function drawBaseballLaunches(ctx) {
+    for (const enemy of state.enemies) {
+      if (enemy.dead || !enemy.baseballLaunch) continue;
+      const flight = enemy.baseballLaunch;
+      const alpha = 1 - clamp(flight.elapsed / flight.duration, 0, 1);
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 207, 120, ${0.16 + alpha * 0.45})`;
+      ctx.lineWidth = enemy.r * 0.55;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(
+        enemy.x - flight.dirX * (enemy.r + 1.6),
+        enemy.y - flight.dirY * (enemy.r + 1.6)
+      );
+      ctx.lineTo(enemy.x, enemy.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
   function drawEnemyHealthBar(ctx, enemy) {
     if (enemy.hp >= enemy.maxHp) return;
     const width = 0.9;
@@ -21654,6 +23172,99 @@ const WEAPON_CODEX_TEXT = {
           ctx.lineWidth = 0.03;
           ctx.stroke();
         }
+      } else if (projectile.kind === 'mudRoller') {
+        const angle = Math.atan2(projectile.vy, projectile.vx);
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        const perpX = -sin;
+        const perpY = cos;
+        const trailLength = projectile.r * (3.2 + projectile.r * 1.5);
+        const headHalf = projectile.r * 0.92;
+        const tailHalf = projectile.r * 0.2;
+        const tailX = projectile.x - cos * trailLength;
+        const tailY = projectile.y - sin * trailLength;
+        const trailGradient = ctx.createLinearGradient(tailX, tailY, projectile.x, projectile.y);
+        trailGradient.addColorStop(0, 'rgba(106, 70, 40, 0)');
+        trailGradient.addColorStop(0.35, 'rgba(126, 87, 52, 0.18)');
+        trailGradient.addColorStop(1, 'rgba(168, 115, 70, 0.62)');
+        ctx.fillStyle = trailGradient;
+        ctx.beginPath();
+        ctx.moveTo(tailX + perpX * tailHalf, tailY + perpY * tailHalf);
+        ctx.lineTo(projectile.x + perpX * headHalf, projectile.y + perpY * headHalf);
+        ctx.lineTo(projectile.x - perpX * headHalf, projectile.y - perpY * headHalf);
+        ctx.lineTo(tailX - perpX * tailHalf, tailY - perpY * tailHalf);
+        ctx.closePath();
+        ctx.fill();
+
+        const ballGradient = ctx.createRadialGradient(
+          projectile.x - projectile.r * 0.35,
+          projectile.y - projectile.r * 0.38,
+          projectile.r * 0.08,
+          projectile.x,
+          projectile.y,
+          projectile.r
+        );
+        ballGradient.addColorStop(0, '#c99763');
+        ballGradient.addColorStop(0.55, '#96613a');
+        ballGradient.addColorStop(1, '#5b3a22');
+        ctx.beginPath();
+        ctx.arc(projectile.x, projectile.y, projectile.r, 0, Math.PI * 2);
+        ctx.fillStyle = ballGradient;
+        ctx.fill();
+        ctx.strokeStyle = '#d3a36c';
+        ctx.lineWidth = Math.max(0.025, projectile.r * 0.07);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(projectile.x, projectile.y);
+        ctx.rotate(projectile.spin || 0);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let i = 0; i <= 34; i += 1) {
+          const t = i / 34;
+          const spiralAngle = t * Math.PI * 2.2;
+          const spiralRadius = projectile.r * (0.12 + t * 0.58);
+          const px = Math.cos(spiralAngle) * spiralRadius;
+          const py = Math.sin(spiralAngle) * spiralRadius;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = 'rgba(57, 35, 20, 0.74)';
+        ctx.lineWidth = Math.max(0.035, projectile.r * 0.12);
+        ctx.stroke();
+        ctx.beginPath();
+        for (let i = 0; i <= 20; i += 1) {
+          const t = i / 20;
+          const spiralAngle = t * Math.PI * 1.7 + Math.PI;
+          const spiralRadius = projectile.r * (0.08 + t * 0.42);
+          const px = Math.cos(spiralAngle) * spiralRadius;
+          const py = Math.sin(spiralAngle) * spiralRadius;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = 'rgba(213, 162, 107, 0.48)';
+        ctx.lineWidth = Math.max(0.025, projectile.r * 0.075);
+        ctx.stroke();
+        for (let i = 0; i < 3; i += 1) {
+          const speckAngle = i * 2.1;
+          const speckRadius = projectile.r * (0.3 + i * 0.12);
+          ctx.beginPath();
+          ctx.arc(
+            Math.cos(speckAngle) * speckRadius,
+            Math.sin(speckAngle) * speckRadius,
+            projectile.r * 0.075,
+            0,
+            Math.PI * 2
+          );
+          ctx.fillStyle = 'rgba(49, 31, 18, 0.8)';
+          ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(projectile.x + projectile.r * 0.3, projectile.y + projectile.r * 0.28, projectile.r * 0.1, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(53, 33, 19, 0.8)';
+        ctx.fill();
       } else if (projectile.kind === 'outlawPellet') {
         const angle = Math.atan2(projectile.vy, projectile.vx);
         const color = projectile.doubleDamage ? '#fff2b0' : '#ffd27a';
@@ -21787,6 +23398,23 @@ const WEAPON_CODEX_TEXT = {
       },
       spawn(typeId, x, y) {
         return spawnEnemy(typeId, x, y);
+      },
+      event(eventId) {
+        const def = EVENT_DEFS.find((entry) => entry.id === eventId);
+        if (!def || !state.eventState || state.eventState.active) return null;
+        state.eventState.seen.push(def.id);
+        state.eventState.spawned += 1;
+        startEvent(def);
+        updateHud();
+        return state.eventState.active;
+      },
+      endEvent() {
+        finishEvent();
+        updateHud();
+      },
+      blessingSelect() {
+        openBlessingSelect(3);
+        return state.eventState ? state.eventState.blessingChoices.slice() : [];
       },
       hit(typeId, amount, type = 'physical', isTrue = false, options = {}) {
         const enemy = state.enemies.find((item) => item.type === typeId && !item.dead);
