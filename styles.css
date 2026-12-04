@@ -2845,7 +2845,19 @@ body {
   white-space: nowrap;
 }
 
-#hud.touch-mode .weapon-damage,
+#hud.touch-mode .weapon-card .weapon-damage {
+  display: block;
+  margin-top: 3px;
+  padding-right: 29px;
+  color: #ffd98c;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 #hud.touch-mode .weapon-proficiency {
   display: none;
 }

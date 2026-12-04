@@ -37,6 +37,7 @@
     colorBalloon: '#ff9ec7',
     balloonPump: '#ffd1dc',
     starStaff: '#fff0b0',
+    iceFireTome: '#9bdcff',
     energyTowerBox: '#8dffbc',
     symbioticVulture: '#d8c4a0',
     bloodGlory: '#ff7b8a',
@@ -53,7 +54,8 @@
     oscillationSafe: '#ffd27a',
     waterShuriken: '#8fe8ff',
     shardPlate: '#f4ead8',
-    aromaTornado: '#d8e88a'
+    aromaTornado: '#d8e88a',
+    doubleDrama: '#d9b8ff'
   };
 
   function markup(id, variant) {
@@ -570,6 +572,18 @@
         line(28, 32, 36, 32, '#fff0b0', 1.6);
         dot(32, 55, 2, '#fff0b0');
         break;
+      case 'iceFireTome':
+        poly([[13, 16], [50, 16], [50, 50], [13, 50]], '#8fdcff', false, 2.3);
+        line(31.5, 16, 31.5, 50, '#f2f8ff', 1.6);
+        line(13, 23, 50, 23, '#c6ecff', 1.2);
+        for (let i = 0; i < 3; i += 1) {
+          const angle = i * Math.PI / 3;
+          line(21 - Math.cos(angle) * 5, 36 - Math.sin(angle) * 5, 21 + Math.cos(angle) * 5, 36 + Math.sin(angle) * 5, '#8fdcff', 1.2);
+        }
+        dot(21, 36, 1.4, '#e5f8ff');
+        poly([[41, 29], [45, 35], [40, 43], [36, 36]], '#ffba72', true, 1.2);
+        dot(40, 38, 1.4, '#ffe2ad');
+        break;
       case 'energyTowerBox':
         poly([[21, 50], [27, 22], [37, 22], [43, 50]], accent, false, 2.3);
         line(32, 22, 32, 12, accent, 2);
@@ -782,6 +796,17 @@
         poly([[44, 16], [51, 20], [47, 28]], '#f4ead8', true, 1.2);
         poly([[45, 44], [52, 41], [50, 51]], '#f4ead8', true, 1.2);
         poly([[13, 21], [18, 16], [20, 25]], '#f4ead8', true, 1.2);
+        break;
+      case 'doubleDrama':
+        poly([[32, 11], [49, 19], [54, 35], [44, 51], [32, 46], [20, 51], [10, 35], [15, 19]], accent, false, 2.4);
+        line(32, 11, 32, 47, '#fff1dc', 1.7);
+        dot(23, 30, 3.2, '#ffe9b8');
+        line(40, 26, 46, 32, '#ff9ab8', 2.3);
+        line(46, 26, 40, 32, '#ff9ab8', 2.3);
+        line(20, 40, 27, 43, '#d9b8ff', 1.7);
+        line(37, 43, 45, 40, '#ff9ab8', 1.7);
+        line(32, 47, 32, 54, '#d9b8ff', 1.3);
+        dot(32, 55, 1.6, '#f4e7ff');
         break;
       case 'aromaTornado':
         ctx.beginPath();

@@ -260,6 +260,11 @@
       activeUnlockLevel: 0,
     },
     {
+      id: 'iceFireTome',
+      name: '冰火禁书',
+      activeUnlockLevel: 0,
+    },
+    {
       id: 'energyTowerBox',
       name: '能量塔工具箱',
       activeUnlockLevel: 0,
@@ -343,6 +348,11 @@
       activeUnlockLevel: 0,
     },
     {
+      id: 'doubleDrama',
+      name: '双面戏剧',
+      activeUnlockLevel: 0,
+    },
+    {
       id: 'aromaTornado',
       name: '香味龙卷',
       activeUnlockLevel: 0,
@@ -352,14 +362,14 @@
   const COMMUNITY_WEAPON_IDS = [
     'poisonSacBook', 'iceSpikeGun', 'deathDice', 'launcherBox', 'necroBook',
     'durianBox', 'stickyGrenade', 'colorBalloon', 'balloonPump',
-    'starStaff', 'energyTowerBox', 'symbioticVulture', 'bloodGlory',
+    'starStaff', 'iceFireTome', 'energyTowerBox', 'symbioticVulture', 'bloodGlory',
     'scavengerCrown', 'spiderTowerBox', 'frostCannon', 'outlawShotgun',
     'mudRoller', 'baseballBat'
   ];
   const SMELTING_WEAPON_IDS = [
     'fleshPillar', 'undertaker', 'chimera',
     'corruptedMushroom', 'oscillationSafe', 'waterShuriken',
-    'shardPlate', 'aromaTornado'
+    'shardPlate', 'aromaTornado', 'doubleDrama'
   ];
   const COMMUNITY_WEAPON_PRICE = 160;
   const COMMUNITY_RELIC_IDS = [
@@ -375,7 +385,7 @@
     'blueprintGauzeShield', 'blueprintWondrousVineRock',
     'blueprintWitheredNucleus', 'blueprintFertileNucleus',
     'blueprintCorruptedMushroom', 'blueprintOscillationSafe', 'blueprintWaterShuriken',
-    'blueprintShardPlate', 'blueprintAromaTornado',
+    'blueprintShardPlate', 'blueprintAromaTornado', 'blueprintDoubleDrama',
     'blueprintLv999Cassette', 'blueprintBanquetMask', 'blueprintMemorialCoat'
   ];
   const BLUEPRINT_PRICE = 50;
@@ -526,6 +536,16 @@
         { id: 'lifeWater', count: 20 },
         { id: 'gyroscope', count: 1 }
       ]
+    },
+    {
+      type: 'weapon',
+      targetId: 'doubleDrama',
+      blueprintId: 'blueprintDoubleDrama',
+      materials: [
+        { id: 'curseTalisman', count: 1 },
+        { id: 'geneCell', count: 80 },
+        { id: 'mask', count: 1 }
+      ]
     }
   ];
   const DURIAN_TARGET_MODES = ['nearest', 'random', 'farthest', 'highest'];
@@ -555,7 +575,7 @@
     shadowSpear: { category: '进阶', tags: ['穿透', '冲刺'], damage: ['物理','能量', '尖刺'], detail: '自动发射高穿透的幻影矛；主动技能短距离无敌冲刺；1级增加射弹速度和射程；2级加快技能冷却时间；3级使攻击到的敌人下一次受到伤害提高。' },
     banana: { category: '进阶', tags: ['追踪', '体力'], damage: ['物理'], detail: '投掷追踪回旋镖，击中敌人恢复体力；主动技能立即回复体力；1级缩短攻击间隔；2级提高获取战利品概率；3级提高伤害。' },
     fruitStaff: { category: '老手', tags: ['成长', '爆发'], damage: ['物理', '爆炸'], detail: '生长模式积攒营养和加速，结果模式散落果实并爆炸；主动键切换模式，营养越高爆发越强；1级初始获取大量营养，并减少结果模式的营养消耗；2级提高营养储存上限；3级在营养较低时立刻获取营养。' },
-    focusGauntlet: { category: '老手', tags: ['单体', '专注'], damage: ['物理'], detail: '近身单体持续攻击，逐渐提高伤害；范围内敌人越多，单次伤害上限越低；1级可切换远距模式，获得更大的射程；2级攻击敌人附加 50% 减速，持续 0.4 秒；3级提高最高单次伤害上限，缩短增伤间隔。' },
+    focusGauntlet: { category: '老手', tags: ['单体', '专注'], damage: ['物理'], detail: '近身单体持续攻击，逐渐提高伤害；范围内敌人越多，单次伤害上限越低；1级可切换远距模式，获得更大的射程；2级攻击敌人附加 40% 减速，持续 0.4 秒；3级提高最高单次伤害上限，缩短增伤间隔。' },
     iceWhisper: { category: '老手', tags: ['吟唱', '减速', '易伤'], damage: ['冰'], detail: '静止吟唱后释放环形冰波，造成易伤、减速；1级加快吟唱；2级施加短暂冻结；3级增加范围和伤害。' },
     evilEntangle: { category: '老手', tags: ['诅咒', '真伤'], damage: ['能量','真实','持续'], detail: '每隔一段时间诅咒目标，使其按当前移速持续受到真实伤害；主动技能对一定范围内所有目标施加诅咒；1级加快技能冷却；2级增加诅咒的基础伤害；3级减少自动攻击的冷却，降低被诅咒目标的接触伤害。' },
     iceStandoff: { category: '老手', tags: ['吟唱', '锁定', '加速', '冰冻'], damage: ['冰','真实'], detail: '短暂吟唱后持续攻击范围内最高血量敌人，同时提高自身移速，范围内敌方越多伤害越低；每次造成伤害会冰冻目标0.2秒，精英减半。1级使得造成的最低伤害有下限；2级对高生命值敌人伤害提高；3级降低吟唱时间，提高持续时间。' },
@@ -573,7 +593,8 @@
     stickyGrenade: { category: '社区', tags: ['投掷', '范围', '延迟'], damage: ['物理', '爆炸'], detail: '向近处随机敌人投掷粘性手雷，一段时间后范围爆炸；1级使得手雷吸引范围内敌方；2级获得主动技能，可让范围内敌人全部粘雷；3级增加伤害和爆炸半径。' },
     colorBalloon: { category: '社区', tags: ['蓄力', '追踪', '爆炸'], damage: ['物理', '爆炸'], detail: '按住主动蓄气后松开，放出追踪气球，遇到敌人造成爆炸伤害并击退；蓄满会原地爆炸并自伤；1级提高气球的移速和击退距离；2级爆炸后带有眩晕效果；3级增加伤害和爆炸半径。' },
     balloonPump: { category: '社区', tags: ['组合', '升空', '自动化'], damage: ['物理', '爆炸'], detail: '单独携带时持续扇形喷气击退敌人；与彩色气球同带时自动吹气球，主动技能升空后大爆炸；1级加快气球吹气速度，增加喷气的距离和伤害；2级爆炸附带多属性真伤，增加喷气距离和角度；3级气球二次爆炸，技能的伤害和击退增加，喷气伤害增加。' },
-    starStaff: { category: '社区', tags: ['分裂', '追踪', '弹幕'], damage: ['物理'], detail: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动向五个方向各发射三枚星星弹；1级缩短技能冷却，增加星星弹伤害；2级星星弹会在第 4 秒自动分裂，提高攻速；3级让碎片开始追踪。' },
+    iceFireTome: { category: '社区', tags: ['必中', '标记', '能量线'], damage: ['冰', '能量'], detail: '入场为冰模式；自动攻击命中8米内最近/最远敌人并附加冰/火标记，两个不同敌人同时带标记时形成冰火能量线；主动切换模式；标记目标死亡会断开连线，重新挂上后恢复；1级增加能量线的伤害；2级自动攻击附带眩晕；3级增加自动攻击的伤害。' },
+    starStaff: { category: '社区', tags: ['分裂', '追踪', '弹幕'], damage: ['物理'], detail: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动技能向五个旋转着的方向各发射三枚星星弹；1级缩短技能冷却，增加星星弹伤害；2级星星弹会在第 4 秒自动分裂，提高攻速；3级让碎片开始追踪。' },
     energyTowerBox: { category: '社区', tags: ['建造', '线阱', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，最多 3 座，达到上限后再次建造会移除最早的一座；玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；1级提高伤害；2级塔会发射穿透光束；3级让线上敌人减速 25%。' },
     symbioticVulture: { category: '社区', tags: ['召唤', '斩杀', '恢复'], damage: ['物理'], detail: '召唤共生秃鹫，锁定玩家 5 米内血量最低的敌人高速追击并持续撕咬；目标已损失生命越多伤害越高，击杀有概率为玩家回血；1级提高移速；2级提高伤害；3级增强回血效果。' },
     bloodGlory: { category: '社区', tags: ['反击', '全方位', '尖刺'], damage: ['能量', '尖刺'], detail: '每当你损失生命值，向周围 12 个方向发射细长光芒，对敌人造成能量尖刺伤害，每束独立结算；主动技能持续烧血 5 秒。1级增加光束的范围和伤害；2级使技能结束后回血，3级低血量时提高自然恢复。' },
@@ -590,6 +611,7 @@
     oscillationSafe: { category: '熔炼', tags: ['随机', '弹射', '大奖'], damage: ['物理', '爆炸'], detail: '四位密码槽每秒随机变化，匹配内置密码时开启并获得大量遗迹银币；自动投掷会弹射的铜币，主动技能投出大量铜币；1级提高铜币速度；2级提高铜币伤害和弹射次数；3级使铜币弹射多次后爆炸。' },
     waterShuriken: { category: '熔炼', tags: ['追踪', '易伤', '成长'], damage: ['冰', '尖刺'], detail: '自动向移动方向发射追踪飞水手里剑，数量随时间增长；主动技能召唤巨大手里剑，停止手里剑自动攻击并让移速×2；1级提高手里剑伤害；2级提高初始数量；3级手里剑附加易伤。' },
     shardPlate: { category: '熔炼', tags: ['弹幕', '恢复'], damage: ['物理', '尖刺'], detail: '每秒向5.5米内随机敌人投掷瓷盘，命中或到期后裂成瓷片；主动技能消耗背包中的回味回血并短暂加速；1级增加分裂瓷片的数量；2级增强技能恢复量和减少冷却；3级瓷盘附带眩晕。' },
+    doubleDrama: { category: '熔炼', tags: ['传送', '爆炸', '距离'], damage: ['能量', '爆炸'], detail: '放置无生命值、无仇恨的面具傀儡，最长存在60秒；再次使用主动在当前位置引爆能量爆炸并传送回傀儡。爆炸半径和伤害随玩家与傀儡的距离提高；1级降低冷却；2级在傀儡存在时提高奔跑速度，3级强化爆炸伤害和半径。' },
     aromaTornado: { category: '熔炼', tags: ['弹幕', '弹射', '漩涡'], damage: ['能量'], detail: '每秒发射撞墙反弹的香味龙卷；每40秒获得1个回味；主动技能在6米内最高血量敌人处生成吸引敌人的香味漩涡；1级降低技能冷却；2级提高龙卷的速度和穿透；3级增加技能的持续时间、半径、伤害。' }
   };
 // 所有武器图鉴描述文本
@@ -627,16 +649,16 @@ const WEAPON_CODEX_TEXT = {
   "springTrap": {
     "passive": "携带弹簧鞋，移动速度+20%。",
     "auto": "无。",
-    "active": "静止1秒布置一个边长1米的弹簧陷阱。弹簧陷阱会弹飞踩到的敌人，0.6秒弹飞时间内击退1.6米，精英0.3秒弹飞时间内击退0.8米，并在落地时对非精英敌人造成20物理伤害，对精英敌人造成30物理伤害。陷阱攻击冷却0.6秒。陷阱能触发3次。场上最多同时存在4个弹簧陷阱，否则会解除最开始放置的弹簧陷阱。",
+    "active": "静止1秒布置一个边长1米的弹簧陷阱。弹簧陷阱触发时会弹飞范围内的所有敌人，0.6秒弹飞时间内击退1.6米，精英0.3秒弹飞时间内击退0.8米；对非精英造成24物理伤害，精英造成48物理伤害。陷阱攻击冷却0.6秒。每次触发只消耗1次使用次数，陷阱能触发3次。场上最多同时存在4个弹簧陷阱，否则会解除最开始放置的弹簧陷阱。",
     "levels": [
       "陷阱可触发次数+1，陷阱可放置的最大上限+1",
-      "击退距离×1.25。对非精英敌人伤害增加至30，对精英敌人伤害增加至45.",
+      "击退距离×1.25。对非精英敌人伤害增加至36，对精英敌人伤害增加至72.",
       "陷阱的边长增至1.2米。造成伤害时附加永久的减速25%效果。"
     ]
   },
   "piranha": {
     "passive": "无。",
-    "auto": "锁定10米内当前血量最高的敌方单位，使其移速降低25%，并且每0.5秒受到(22+2×咬痕层数)点物理伤害，直到目标死亡会重新锁定。锁定目标期间，该目标每次受到食人鱼的伤害后，叠加一层咬痕，单个目标最多叠加10层，切换锁定目标会失去所有咬痕。目标离开6米范围解除锁定并使食人鱼重新锁定目标。",
+    "auto": "锁定10米内当前血量最高的敌方单位，使其移速降低25%，并且每0.5秒受到(22+2×咬痕层数)点物理伤害，直到目标死亡会重新锁定。锁定目标期间，该目标每次受到食人鱼的伤害后，叠加一层咬痕，单个目标最多叠加10层，切换锁定目标会失去所有咬痕。目标离开10米范围解除锁定并使食人鱼重新锁定目标。",
     "active": "重新选择当前10米内当前血量最高的敌方单位，如果锁定的已经是10米内血量最高的敌方单位，则锁定10米内随机的目标，如果没有其他可选目标，技能无效果。技能冷却1秒。",
     "levels": [
       "伤害公式变为(30+2×咬痕层数)",
@@ -677,7 +699,7 @@ const WEAPON_CODEX_TEXT = {
   "spikeMine": {
     "passive": "无。",
     "auto": "无。",
-    "active": "静止2秒原地布置一个尖刺地雷陷阱（陷阱），有150尖刺值，敌人碰到时，造成等同于其剩余HP的物理尖刺真实伤害，并扣除等量尖刺值；若尖刺地雷的尖刺值低于该敌人剩余HP，则造成等同于剩余尖刺值的物理尖刺真实伤害，同时尖刺地雷消失。尖刺地雷消失时，造成范围3米的48-24物理爆炸伤害，该伤害随距离线性递减。场上最多存在3颗尖刺地雷，否则最早放置的会消失。",
+    "active": "静止2秒原地布置一个尖刺地雷陷阱（陷阱），有150尖刺值，敌人碰到时，若尖刺地雷的尖刺值高于该敌剩余HP，则造成等同于其剩余HP的物理尖刺真实伤害，并扣除等量尖刺值；反之，造成等同于剩余尖刺值的物理尖刺真实伤害，同时尖刺地雷消失。尖刺地雷消失时，造成范围3米的48-24物理爆炸伤害，该伤害随距离线性递减。场上最多存在3颗尖刺地雷，否则最早放置的会消失。",
     "levels": [
       "放置地雷的时间缩短至1.6秒，尖刺值提高至200",
       "改为静止时自动开始计时，静止1.6秒准备一颗备用地雷；移动只会暂停计时，不会清空进度。原来的主动释放改为：当有备用地雷时，立刻消耗一颗，原地布置一颗地雷。最多储存2颗备用地雷。",
@@ -696,7 +718,7 @@ const WEAPON_CODEX_TEXT = {
   },
   "experienceScroll": {
     "passive": "每0.5秒产生一个小经验球环绕在自身周围，最多储存12个。",
-    "auto": "当有敌人距离自己1.8米以内时，消耗小经验球以高速命中1.8米内的随机目标，造成12点能量伤害。该攻击没有攻击间隔。",
+    "auto": "当有敌人距离自己1.8米以内时，快速消耗小经验球以高速命中1.8米内的随机目标，造成12点能量伤害。",
     "active": "可切换为成长模式，其他武器获得熟练度×2，但自身移速降低20%。切换冷却1秒。",
     "levels": [
       "小经验球产生的冷却变为0.4秒，伤害提高至15。",
@@ -746,7 +768,7 @@ const WEAPON_CODEX_TEXT = {
   },
   "shadowSpear": {
     "passive": "无。",
-    "auto": "每0.7秒朝距离玩家最近的敌人发射幻影矛，穿透6，对敌人造成27点能量尖刺伤害。",
+    "auto": "每0.7秒朝10米内距离玩家最近的敌人发射幻影矛，穿透6，对敌人造成27点能量尖刺伤害。",
     "active": "朝操控方向在0.2秒内移动4米，期间不受任何伤害，对沿途的敌人造成99点物理尖刺伤害。冷却20秒。",
     "levels": [
       "幻影矛的射弹速度提高25%。",
@@ -825,11 +847,11 @@ const WEAPON_CODEX_TEXT = {
     ]
   },
   "deathKnife": {
-    "passive": "每0.5秒累积12点殒命值，上限200点。",
+    "passive": "每0.5秒累积18点殒命值，上限200点。",
     "auto": "无。",
     "active": "当殒命值≥80时可释放，消耗所有殒命值，对6米内最近的敌方立刻造成等同于殒命值的能量伤害。若该伤害击杀敌方，立即获得60殒命值，并恢复1HP。没有目标则技能不会触发任何事件。",
     "levels": [
-      "每0.5秒获得的殒命值提高到16。玩家入场和复活立刻获得60殒命值。",
+      "每0.5秒获得的殒命值提高到24。玩家入场和复活立刻获得60殒命值。",
       "殒命值达到200时，移速提高20%，且下一次殒命刀的攻击造成2倍伤害。",
       "斩杀精英敌人额外恢复40殒命值和2HP。"
     ]
@@ -954,10 +976,20 @@ const WEAPON_CODEX_TEXT = {
       "彩色气球爆炸后会在0.3秒后产生一个原伤害25%的等范围爆炸（能再次触发熟练2效果和击退）。技能的爆炸伤害提高至120-60，击退距离提高至2.4米。或自动攻击的伤害提高至19。"
     ]
   },
+  "iceFireTome": {
+    "passive": "入场时进入冰模式。若同时存在冰标记和火标记，且不在同一个敌人上，两个标记之间形成冰火能量线；线每0.5秒对除两个标记目标外的线上敌人造成6点能量伤害和6点冰系伤害。",
+    "auto": "冰模式：每秒立即命中8米内最近敌人，造成32点冰系伤害，并为最新命中的敌人附加冰标记。火模式：每秒立即命中最远敌人，造成32点能量伤害，并为最新命中的敌人附加火标记。",
+    "active": "在冰模式和火模式之间切换，冷却1秒；切换不重置自动攻击计时。",
+    "levels": [
+      "能量线的能量和冰系伤害各提高至8点。",
+      "自动攻击命中的敌人眩晕0.4秒，精英减半。",
+      "自动攻击伤害提高至41点。"
+    ]
+  },
   "starStaff": {
     "passive": "无。",
     "auto": "每1.2秒朝距离玩家最近的敌方发射一枚旋转星星弹，命中造成24点物理伤害，并向5个彼此相隔72°的方向分裂5枚星星碎片，碎片造成10点物理伤害。碎片不能命中被该星星弹命中的目标；星星弹未命中不会分裂。",
-    "active": "朝固定5个方向各发射3枚星星弹，方向彼此相隔72°，同一方向的3枚沿飞行方向错开0.5米，冷却30秒。",
+    "active": "朝5个方向各发射3枚星星弹，方向彼此相隔72°；同一方向的3连发逐发顺时针偏转24°，因此一次技能共覆盖15个间隔24°的方向，3枚沿各自方向依次错开0.5米。冷却30秒。",
     "levels": [
       "星星弹伤害提高至30，主动冷却缩短至25秒。",
       "自动攻击冷却缩短至1秒；星星弹在射出的第3.3秒自动分裂，即使没有命中也会分裂。",
@@ -1102,6 +1134,16 @@ const WEAPON_CODEX_TEXT = {
       "瓷片数量提高至7-9枚。",
       "主动冷却降低至12秒，恢复量提高至5HP。",
       "瓷盘命中非精英敌人时眩晕0.7秒；瓷片穿透提高至3。"
+    ]
+  },
+  "doubleDrama": {
+    "passive": "无。",
+    "auto": "无。",
+    "active": "原地放置一个无生命值、无仇恨的面具傀儡，最长存在60秒；放置本身不进入冷却。傀儡存在时再次使用主动，在玩家当前位置引爆能量爆炸，然后传送到傀儡位置，并进入30秒冷却。爆炸半径为(2+0.1×玩家与傀儡距离)，对敌方的最高伤害为(40+2×距离)点能量爆炸伤害，最低伤害为最高伤害的一半。",
+    "levels": [
+      "主动冷却降低至25秒。",
+      "傀儡存在时，玩家的奔跑速度+0.3。",
+      "爆炸半径改为(3+0.1×距离)，最高伤害改为(75+2×距离)。"
     ]
   },
   "aromaTornado": {
@@ -1313,7 +1355,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'oscillationSpirit',
       name: '振荡灵体',
       hp: 5,
-      desc: '+5HP；每 10 秒获得一层护盾，受到有效伤害时抵御该伤害的一半。'
+      desc: '+5HP；每 7 秒获得一层护盾，受到有效伤害时抵御该伤害的一半。'
     },
     {
       id: 'ironCarapace',
@@ -1337,7 +1379,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'relicJewelry',
       name: '遗器珠宝',
       hp: 5,
-      desc: '+5HP；每次击杀敌方后，所有携带的武器有 10% 概率获得 1 点熟练度。'
+      desc: '+5HP；每次击杀敌方后，所有携带的武器有 25% 概率获得 1 点熟练度。'
     },
     {
       id: 'corruptedShell',
@@ -2237,7 +2279,7 @@ const WEAPON_CODEX_TEXT = {
     slimeSmall: '史莱姆球的分裂产物，不继续分裂。',
     frozen: '远程投掷冰弹一次；免疫冰系伤害，极难下额外免疫减速。',
     poison: '远程投掷毒弹一次；免疫毒系伤害，极难下免疫所有持续伤害（包括真实持续伤害）。',
-    ghost: '非真实伤害减半；不触发陷阱，但会受到陷阱爆炸等非接触效果。',
+    ghost: '非真实伤害减半；不触发陷阱，但会受到陷阱爆炸等非接触效果；只以玩家为移动目标，不会被音乐炸弹、发射器、避雷针等造物吸引。',
     shieldDog: '单次受到的伤害有上限，真伤可以避免机制。',
     shieldSheep: '固定减伤较高，真伤无视该减伤。',
     vine: '精英；5m 内持续减速玩家，极难下每秒回复生命。',
@@ -2268,7 +2310,7 @@ const WEAPON_CODEX_TEXT = {
     dramaPot: '周期性治疗自身周围生命值未满的敌方，不治疗自己；会显示鸡腿回血粒子。',
     pineappleBread: '死亡后留下1秒爆炸预警，对周围玩家及其造物造成范围伤害。',
     flameBottle: '首次降至半血时破碎并加速，原地留下持续火圈，为范围内玩家及其造物施加着火。',
-    jumpingFish: '不移动，每0.8秒朝玩家冲刺一次，冲刺距离为普通1.3米、困难1.4米、极难1.6米；每次冲刺对同一目标只结算一次接触伤害。冰系易伤、能量减伤。',
+    jumpingFish: '不移动，每0.8秒朝玩家冲刺一次，无视减速和嘲讽，冲刺距离为普通1.3米、困难1.4米、极难1.6米；每次冲刺对同一目标只结算一次接触伤害。冰系易伤、能量减伤。',
     frozenPlatter: '受到伤害时掉落冻肉，玩家踩到会被减速；能量易伤、冰系减伤。',
     candleDinner: '精英；定期召唤烈焰酒瓶、蹦跳红烧鱼或冻肉拼盘；极难下受伤会缩短召唤冷却。',
     tomatoSoup: '受到伤害时在周围撒下热汤汁，玩家及其造物接触会受到伤害并消耗汤汁。',
@@ -2429,6 +2471,15 @@ const WEAPON_CODEX_TEXT = {
       craftType: 'weapon',
       targetId: 'aromaTornado',
       desc: '制造台材料：与香醇×60、生命水×20、陀螺仪×1 一起制造香味龙卷。购买上限 1 张，无法出售。'
+    },
+    blueprintDoubleDrama: {
+      name: '双面戏剧蓝图',
+      value: 0,
+      price: BLUEPRINT_PRICE,
+      blueprint: true,
+      craftType: 'weapon',
+      targetId: 'doubleDrama',
+      desc: '制造台材料：与咒符×1、幻造细胞×80、面具×1 一起制造双面戏剧。购买上限 1 张，无法出售。'
     },
     blueprintLv999Cassette: {
       name: 'Lv999卡带蓝图',
@@ -2859,6 +2910,10 @@ const WEAPON_CODEX_TEXT = {
     dinnerHazards: [],
     burns: [],
     porcelainDisc: null,
+    dramaPuppet: null,
+    elementMarks: { ice: null, fire: null },
+    elementLinkTimer: 0.5,
+    elementLinkPair: '',
     pineappleSlices: [],
     aromaVortex: null,
     frameId: 0,
@@ -2971,6 +3026,55 @@ const WEAPON_CODEX_TEXT = {
   let tutorialTargetElement = null;
   let tutorialCompleteTimer = null;
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-05',
+      title: '新增社区武器冰火禁书',
+      status: '已加入',
+      problem: '现有武器缺少敌人之间的冰火标记连线和冰火模式切换。',
+      fix: '新增冰火禁书：冰/火模式各自自动攻击最近/最远敌人并挂标记；两个不同目标同时带标记时形成能量线，持续伤害线上去除标记目标的敌人；主动切换模式；自动攻击附带0.3秒冰块碎裂/火焰消散特效。'
+    },
+    {
+      date: '2026-12-05',
+      title: '新增熔炼武器双面戏剧',
+      status: '已加入',
+      problem: '现有武器缺少“放置回锚、主动引爆、距离转伤害”的能量爆炸交互。',
+      fix: '新增双面戏剧：放置无生命值无仇恨的面具傀儡，再次释放时在玩家位置引爆能量爆炸并传送回傀儡；爆炸范围和伤害随距离提高，引爆后进入冷却。'
+    },
+    {
+      date: '2026-12-05',
+      title: '鲜血飞刀射弹重做',
+      status: '已调整',
+      problem: '鲜血飞刀的射弹只有红色圆球，和飞刀武器名称及高速环形弹幕不匹配。',
+      fix: '重做为沿飞行方向的血色飞刀：弧形刀身、金属高光、护手、刀柄和血珠，并加入短血痕拖尾；强化状态拖尾更长更深。命中判定不变。'
+    },
+    {
+      date: '2026-12-05',
+      title: '星星法杖主动旋转',
+      status: '已调整',
+      problem: '星星法杖主动技能每个方向的3连发共用同一个方向，覆盖范围有限。',
+      fix: '主动技能的五向各发射3枚星星弹，同一方向的3连发逐发顺时针偏转24°，使一轮技能覆盖15个间隔24°的方向；自动攻击、分裂与碎片追踪不受影响。'
+    },
+    {
+      date: '2026-12-04',
+      title: '幽灵只追玩家',
+      status: '已调整',
+      problem: '第一关幽灵不触发陷阱，却会被音乐炸弹、发射器、避雷针等造物吸引，追击行为没有实际意义。',
+      fix: '幽灵不再把这些玩家造物作为移动目标，始终朝玩家移动；仍保留不触发陷阱和受到陷阱爆炸伤害的规则。'
+    },
+    {
+      date: '2026-12-04',
+      title: '弹簧陷阱群体弹飞',
+      status: '已调整',
+      problem: '弹簧陷阱一次触发只会弹飞第一个踩中的敌人，面对怪群时触发次数消耗过快。',
+      fix: '一次触发改为弹飞陷阱范围内的所有敌人，每个敌人分别落地受伤，但仍只消耗1次使用次数。'
+    },
+    {
+      date: '2026-12-04',
+      title: '手机武器卡显示伤害',
+      status: '已调整',
+      problem: '手机武器卡隐藏了累计伤害，加入后还可能与圣物标签重叠。',
+      fix: '手机武器卡恢复显示本局累计伤害，并继续隐藏熟练度；圣物标签按武器卡实际高度自动上移，竖屏和横屏都保持间距。'
+    },
     {
       date: '2026-12-03',
       title: '低敌人数刷怪加速',
@@ -6520,6 +6624,10 @@ const WEAPON_CODEX_TEXT = {
     state.dinnerHazards = [];
     state.burns = [];
     state.porcelainDisc = null;
+    state.dramaPuppet = null;
+    state.elementMarks = { ice: null, fire: null };
+    state.elementLinkTimer = 0.5;
+    state.elementLinkPair = '';
     state.pineappleSlices = [];
     state.aromaVortex = null;
     state.frameId = 0;
@@ -6637,6 +6745,10 @@ const WEAPON_CODEX_TEXT = {
     state.dinnerHazards = [];
     state.burns = [];
     state.porcelainDisc = null;
+    state.dramaPuppet = null;
+    state.elementMarks = { ice: null, fire: null };
+    state.elementLinkTimer = 0.5;
+    state.elementLinkPair = '';
     state.pineappleSlices = [];
     state.aromaVortex = null;
     state.frameId = 0;
@@ -7310,6 +7422,7 @@ const WEAPON_CODEX_TEXT = {
           timer: 0,
           activeTimer: 0,
           activeCooldown: 0,
+          elementMode: 'ice',
           monkeySpawnTimer: 0,
           monkeyFrenzyTimer: 0,
           monkeyInitialized: false,
@@ -7496,9 +7609,11 @@ const WEAPON_CODEX_TEXT = {
     const frostChargeSpeed = player.weapons.some((weapon) => (
       weapon.id === 'frostCannon' && weapon.level >= 2 && weapon.frostCharging
     ));
+    const dramaWeapon = getPlayerWeapon('doubleDrama');
+    const dramaRunBonus = running && state.dramaPuppet && dramaWeapon && dramaWeapon.level >= 2 ? 0.3 : 0;
     const baseSpeed = (
       running
-        ? player.runSpeed
+        ? player.runSpeed + dramaRunBonus
         : PLAYER.walkSpeed + player.goldenShellStacks * 0.01
     ) + (player.hasBanquetMask ? Math.floor(getAliveEnemyCount() / 10) * 0.03 : 0);
     const speed = baseSpeed
@@ -7775,7 +7890,7 @@ const WEAPON_CODEX_TEXT = {
       player.oscillationTimer -= dt;
       if (player.oscillationTimer <= 0) {
         player.oscillationShield = true;
-        player.oscillationTimer = 10;
+        player.oscillationTimer = 7;
         addDamageNumber(player.x, player.y - 0.8, '灵体护盾', '#9fd8ff');
       }
     }
@@ -8458,6 +8573,9 @@ const WEAPON_CODEX_TEXT = {
         case 'starStaff':
           updateStarStaffWeapon(weapon, dt);
           break;
+        case 'iceFireTome':
+          updateIceFireTomeWeapon(weapon, dt);
+          break;
         case 'energyTowerBox':
           updateEnergyTowerWeapon(weapon, dt);
           break;
@@ -8496,6 +8614,9 @@ const WEAPON_CODEX_TEXT = {
           break;
         case 'aromaTornado':
           updateAromaTornadoWeapon(weapon, dt);
+          break;
+        case 'doubleDrama':
+          weapon.activeCooldown = Math.max(0, weapon.activeCooldown - dt);
           break;
         default:
           break;
@@ -8728,6 +8849,12 @@ const WEAPON_CODEX_TEXT = {
         break;
       case 'starStaff':
         activateStarStaff(weapon);
+        break;
+      case 'iceFireTome':
+        activateIceFireTome(weapon);
+        break;
+      case 'doubleDrama':
+        activateDoubleDrama(weapon);
         break;
       case 'energyTowerBox':
         startEnergyTowerBuild(weapon);
@@ -9270,8 +9397,8 @@ const WEAPON_CODEX_TEXT = {
       size: weapon.level >= 3 ? 1.2 : 1,
       triggers: 3 + (weapon.level >= 1 ? 1 : 0),
       cooldown: 0,
-      normalDamage: weapon.level >= 2 ? 30 : 20,
-      eliteDamage: weapon.level >= 2 ? 45 : 30,
+      normalDamage: weapon.level >= 2 ? 48 : 24,
+      eliteDamage: weapon.level >= 2 ? 72 : 36,
       knockback: weapon.level >= 2 ? 2.0 : 1.6,
       slowOnHit: weapon.level >= 3,
       dead: false
@@ -10341,7 +10468,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function updateDeathKnifeWeapon(weapon, dt) {
-    weapon.deathValue = Math.min(200, weapon.deathValue + (weapon.level >= 1 ? 16 : 12) * (dt / 0.5));
+    weapon.deathValue = Math.min(200, weapon.deathValue + (weapon.level >= 1 ? 24 : 18) * (dt / 0.5));
     const player = state.player;
     if (weapon.level >= 2 && weapon.deathValue >= 200) {
       player.deathSpeedBonus = 0.2;
@@ -11734,6 +11861,178 @@ const WEAPON_CODEX_TEXT = {
   // 社区武器：星星法杖 / 能量塔工具箱 / 共生秃鹫 / 血耀
   // ============================================================
 
+  const STAR_STAFF_SHOT_ROTATION = Math.PI * 24 / 180;
+
+  function activateIceFireTome(weapon) {
+    if (!weapon || weapon.activeCooldown > 0) return;
+    weapon.elementMode = weapon.elementMode === 'fire' ? 'ice' : 'fire';
+    weapon.activeCooldown = 1;
+    addDamageNumber(
+      state.player.x,
+      state.player.y - 0.85,
+      weapon.elementMode === 'fire' ? '火模式' : '冰模式',
+      weapon.elementMode === 'fire' ? '#ffba72' : '#8fdcff'
+    );
+  }
+
+  function updateIceFireTomeWeapon(weapon, dt) {
+    weapon.activeCooldown = Math.max(0, weapon.activeCooldown - dt);
+    weapon.timer -= dt;
+    if (weapon.timer > 0) return;
+
+    const player = state.player;
+    const fireMode = weapon.elementMode === 'fire';
+    const target = fireMode
+      ? farthestEnemy(player.x, player.y, 8)
+      : nearestEnemy(player.x, player.y, 8);
+
+    if (!target) {
+      weapon.timer = 0.1;
+      return;
+    }
+
+    const damage = weapon.level >= 3 ? 41 : 32;
+    addEffect({
+      kind: fireMode ? 'flameFade' : 'iceShatter',
+      x: target.x,
+      y: target.y,
+      r: (target.r || 0.4) + 0.42,
+      life: 0.3,
+      maxLife: 0.3,
+      seed: Math.random() * Math.PI * 2
+    });
+    damageEnemy(target, damage, fireMode ? 'energy' : 'ice', false, 'iceFireTome');
+    if (!target.dead) {
+      state.elementMarks[fireMode ? 'fire' : 'ice'] = target.id;
+      if (weapon.level >= 2) applyEnemyStun(target, 0.4);
+    }
+    weapon.timer = 1;
+  }
+
+  function getElementMarkedEnemy(kind) {
+    const id = state.elementMarks[kind];
+    if (id === null || id === undefined) return null;
+    const enemy = state.enemies.find((item) => item.id === id && !item.dead);
+    return enemy || null;
+  }
+
+  function updateElementLink(dt) {
+    const ice = getElementMarkedEnemy('ice');
+    const fire = getElementMarkedEnemy('fire');
+    if (!ice) state.elementMarks.ice = null;
+    if (!fire) state.elementMarks.fire = null;
+
+    if (!ice || !fire || ice === fire) {
+      state.elementLinkTimer = 0.5;
+      state.elementLinkPair = '';
+      return;
+    }
+
+    const key = `${ice.id}:${fire.id}`;
+    if (state.elementLinkPair !== key) {
+      state.elementLinkPair = key;
+      state.elementLinkTimer = 0.5;
+    }
+
+    state.elementLinkTimer -= dt;
+    if (state.elementLinkTimer > 0) return;
+    state.elementLinkTimer += 0.5;
+
+    const weapon = getPlayerWeapon('iceFireTome');
+    if (!weapon) return;
+    const lineDamage = weapon.level >= 1 ? 8 : 6;
+    const halfWidth = 0.25;
+
+    for (const enemy of state.enemies) {
+      if (!isEnemyTargetable(enemy) || enemy === ice || enemy === fire) continue;
+      if (distanceToSegment(enemy.x, enemy.y, ice.x, ice.y, fire.x, fire.y) > enemy.r + halfWidth) continue;
+      damageEnemy(enemy, lineDamage, 'energy', false, 'iceFireTome', { dot: true });
+      if (!enemy.dead) {
+        damageEnemy(enemy, lineDamage, 'ice', false, 'iceFireTome', { dot: true });
+      }
+    }
+  }
+
+  function activateDoubleDrama(weapon) {
+    const player = state.player;
+    if (!player) return;
+
+    const puppet = state.dramaPuppet;
+    if (!puppet) {
+      if (weapon.activeCooldown > 0) return;
+      state.dramaPuppet = {
+        x: player.x,
+        y: player.y,
+        timer: 60
+      };
+      addEffect({
+        kind: 'ring',
+        x: player.x,
+        y: player.y,
+        r: 0.9,
+        life: 0.35,
+        maxLife: 0.35,
+        color: '#c7a6ff'
+      });
+      addDamageNumber(player.x, player.y - 0.85, '面具傀儡', '#d9c4ff');
+      return;
+    }
+
+    const distance = Math.hypot(player.x - puppet.x, player.y - puppet.y);
+    const radius = (weapon.level >= 3 ? 3 : 2) + 0.1 * distance;
+    const maxDamage = (weapon.level >= 3 ? 75 : 40) + 2 * distance;
+    const minDamage = maxDamage * 0.5;
+    const explosionX = player.x;
+    const explosionY = player.y;
+
+    for (const enemy of state.enemies) {
+      if (enemy.dead) continue;
+      const enemyDistance = Math.hypot(enemy.x - explosionX, enemy.y - explosionY);
+      if (enemyDistance > radius) continue;
+      const falloff = radius > 0 ? clamp(enemyDistance / radius, 0, 1) : 0;
+      const damage = maxDamage - (maxDamage - minDamage) * falloff;
+      damageEnemy(enemy, damage, 'energy', false, 'doubleDrama', { explosion: true });
+    }
+
+    state.dramaPuppet = null;
+    // 爆炸结算完成后立刻进入冷却，传送和视觉表现不延迟冷却。
+    weapon.activeCooldown = weapon.level >= 1 ? 25 : 30;
+    player.x = clamp(puppet.x, player.r, WORLD.w - player.r);
+    player.y = clamp(puppet.y, player.r, WORLD.h - player.r);
+    state.camera.x = player.x;
+    state.camera.y = player.y;
+    updateCamera();
+    state.shake = Math.max(state.shake, 0.32);
+
+    addEffect({
+      kind: 'ring',
+      x: explosionX,
+      y: explosionY,
+      r: radius,
+      life: 0.4,
+      maxLife: 0.4,
+      color: '#d7b8ff'
+    });
+    addEffect({
+      kind: 'ring',
+      x: player.x,
+      y: player.y,
+      r: 1.1,
+      life: 0.3,
+      maxLife: 0.3,
+      color: '#ff9ab8'
+    });
+    addDamageNumber(explosionX, explosionY - 0.9, '双面戏剧', '#e4ccff');
+  }
+
+  function updateDramaPuppet(dt) {
+    if (!state.dramaPuppet) return;
+    state.dramaPuppet.timer -= dt;
+    if (state.dramaPuppet.timer <= 0) {
+      state.dramaPuppet = null;
+    }
+  }
+
   function starStaffDamage(level) {
     return level >= 1 ? 30 : 24;
   }
@@ -11776,8 +12075,10 @@ const WEAPON_CODEX_TEXT = {
     if (weapon.activeCooldown > 0) return;
     const player = state.player;
     for (let direction = 0; direction < 5; direction += 1) {
-      const angle = direction * (Math.PI * 2 / 5);
+      const baseAngle = direction * (Math.PI * 2 / 5);
       for (let index = 0; index < 3; index += 1) {
+        // 同一方向的3连发逐发顺时针偏转24°，把五向覆盖扩展成15个方向。
+        const angle = baseAngle + index * STAR_STAFF_SHOT_ROTATION;
         spawnStarProjectile(
           player.x + Math.cos(angle) * index * 0.5,
           player.y + Math.sin(angle) * index * 0.5,
@@ -11801,7 +12102,7 @@ const WEAPON_CODEX_TEXT = {
         vx: Math.cos(angle) * 3,
         vy: Math.sin(angle) * 3,
         speed: 3,
-        life: 3,
+        life: 4,
         r: 0.07,
         damage: 10,
         level: projectile.level,
@@ -13771,20 +14072,24 @@ const WEAPON_CODEX_TEXT = {
       trap.cooldown = Math.max(0, trap.cooldown - dt);
       if (trap.cooldown > 0) continue;
 
+      const trappedEnemies = [];
+      const half = trap.size / 2;
       for (const enemy of state.enemies) {
         if (enemy.dead || enemy.bounce || enemy.immuneTraps || enemy.immuneKnockback) continue;
-        const half = trap.size / 2;
         if (
           Math.abs(enemy.x - trap.x) <= half + enemy.r &&
           Math.abs(enemy.y - trap.y) <= half + enemy.r
         ) {
-          startEnemyBounce(enemy, trap);
-          trap.triggers -= 1;
-          trap.cooldown = 0.6;
-          if (trap.triggers <= 0) trap.dead = true;
-          break;
+          trappedEnemies.push(enemy);
         }
       }
+      if (trappedEnemies.length === 0) continue;
+
+      // 一次触发弹飞陷阱范围内的全部敌人，但只消耗一次使用次数。
+      for (const enemy of trappedEnemies) startEnemyBounce(enemy, trap);
+      trap.triggers -= 1;
+      trap.cooldown = 0.6;
+      if (trap.triggers <= 0) trap.dead = true;
     }
 
     state.traps = state.traps.filter((trap) => !trap.dead);
@@ -13882,7 +14187,8 @@ const WEAPON_CODEX_TEXT = {
     };
     let bestDistance = dist2(enemy.x, enemy.y, player.x, player.y);
 
-    if (enemy.isBoss) return target;
+    // 幽灵不触发陷阱，也不会把玩家造物当作移动目标，始终只追玩家。
+    if (enemy.isBoss || enemy.type === 'ghost') return target;
 
     for (const clone of state.clones) {
       if (clone.dead) continue;
@@ -15923,6 +16229,21 @@ const WEAPON_CODEX_TEXT = {
     return best;
   }
 
+  function farthestEnemy(x, y, maxDistance) {
+    let best = null;
+    let bestDistance = -1;
+    const maxDistanceSq = maxDistance * maxDistance;
+
+    for (const enemy of state.enemies) {
+      if (!isEnemyTargetable(enemy)) continue;
+      const distance = dist2(x, y, enemy.x, enemy.y);
+      if (distance > maxDistanceSq || distance <= bestDistance) continue;
+      bestDistance = distance;
+      best = enemy;
+    }
+    return best;
+  }
+
   function nearestEnemyExcluding(x, y, maxDistance, excludedId) {
     let best = null;
     let bestDistance = maxDistance * maxDistance;
@@ -16550,7 +16871,7 @@ const WEAPON_CODEX_TEXT = {
     gainAllWeaponProficiency(proficiency);
     if (player.hasRelicJewelry) {
       for (const weapon of player.weapons) {
-        if (Math.random() < 0.1) addWeaponProficiency(weapon, 1);
+        if (Math.random() < 0.25) addWeaponProficiency(weapon, 1);
       }
     }
     addPlayerExperience(getEnemyKillExperience(enemy));
@@ -18114,6 +18435,7 @@ const WEAPON_CODEX_TEXT = {
     updateProficiencyTimer(dt);
     updateRelicEffects(dt);
     updateWeapons(dt);
+    updateDramaPuppet(dt);
     updateAromaVortex(dt);
     updateMushroomClusters(dt);
     updateMushroomForests(dt);
@@ -18122,6 +18444,7 @@ const WEAPON_CODEX_TEXT = {
     updateSpiderWebs(dt);
     updateForestRoots(dt);
     updateEnemies(dt);
+    updateElementLink(dt);
     updateDeathKnifeExecutions(dt);
     updateIceSpikeFields(dt);
     updateClones(dt);
@@ -18286,6 +18609,10 @@ const WEAPON_CODEX_TEXT = {
         return weapon.level >= 2 ? 12 : 15;
       case 'aromaTornado':
         return weapon.level >= 1 ? 25 : 30;
+      case 'doubleDrama':
+        return weapon.level >= 1 ? 25 : 30;
+      case 'iceFireTome':
+        return 1;
       case 'iceWhisper':
       case 'frostCannon':
         return 0.5;
@@ -18712,6 +19039,11 @@ const WEAPON_CODEX_TEXT = {
           card.state.textContent = '喷气';
           card.state.className = 'weapon-state ready';
         }
+      } else if (weapon.id === 'iceFireTome') {
+        card.state.textContent = weapon.activeCooldown > 0
+          ? `冷却 ${Math.ceil(weapon.activeCooldown)}s`
+          : (weapon.elementMode === 'fire' ? '火模式' : '冰模式');
+        card.state.className = weapon.activeCooldown > 0 ? 'weapon-state cooling' : 'weapon-state ready';
       } else if (weapon.id === 'starStaff') {
         card.state.textContent = weapon.activeCooldown > 0
           ? `冷却 ${Math.ceil(weapon.activeCooldown)}s`
@@ -18819,6 +19151,17 @@ const WEAPON_CODEX_TEXT = {
         } else {
           card.state.textContent = '缺少回味';
           card.state.className = 'weapon-state cooling';
+        }
+      } else if (weapon.id === 'doubleDrama') {
+        if (state.dramaPuppet) {
+          card.state.textContent = `傀儡生命 ${Math.ceil(state.dramaPuppet.timer)}s`;
+          card.state.className = 'weapon-state ready';
+        } else if (weapon.activeCooldown > 0) {
+          card.state.textContent = `冷却 ${Math.ceil(weapon.activeCooldown)}s`;
+          card.state.className = 'weapon-state cooling';
+        } else {
+          card.state.textContent = '傀儡就绪';
+          card.state.className = 'weapon-state ready';
         }
       } else if (weapon.id === 'aromaTornado') {
         const aftertaste = getInventoryItemCount('aftertaste');
@@ -19393,6 +19736,7 @@ const WEAPON_CODEX_TEXT = {
     drawMushroomClusters(ctx);
     drawMushroomForests(ctx);
     drawTraps(ctx);
+    drawDramaPuppet(ctx);
     drawMines(ctx);
     drawRods(ctx);
     drawGravityFields(ctx);
@@ -19412,7 +19756,9 @@ const WEAPON_CODEX_TEXT = {
     drawBombs(ctx);
     drawCart(ctx);
     drawPineappleSlices(ctx);
+    drawElementLink(ctx);
     drawEnemies(ctx);
+    drawElementMarks(ctx);
     drawBaseballLaunches(ctx);
     drawPorcelainDisc(ctx);
     drawBulletScreenTargetMarker(ctx);
@@ -21095,6 +21441,73 @@ const WEAPON_CODEX_TEXT = {
         ctx.strokeStyle = '#a9eaff';
         ctx.lineWidth = 0.12;
         ctx.stroke();
+      } else if (effect.kind === 'iceShatter') {
+        const progress = 1 - alpha;
+        const radius = effect.r * (0.55 + progress * 1.15);
+        ctx.translate(effect.x, effect.y);
+
+        ctx.fillStyle = `rgba(215, 248, 255, ${0.26 * alpha})`;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.62, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(155, 231, 255, ${0.82 * alpha})`;
+        ctx.lineWidth = 0.045;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius * 0.7, 0, Math.PI * 2);
+        ctx.stroke();
+
+        for (let i = 0; i < 9; i += 1) {
+          const angle = (i / 9) * Math.PI * 2 + (effect.seed || 0);
+          const distance = radius * (0.38 + progress * 0.9);
+          const size = 0.16 * (1 - progress * 0.35);
+          const cos = Math.cos(angle);
+          const sin = Math.sin(angle);
+          const px = -sin;
+          const py = cos;
+          const x = cos * distance;
+          const y = sin * distance;
+          ctx.beginPath();
+          ctx.moveTo(x + cos * size, y + sin * size);
+          ctx.lineTo(x + px * size * 0.42, y + py * size * 0.42);
+          ctx.lineTo(x - px * size * 0.42, y - py * size * 0.42);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(196, 243, 255, ${0.75 * alpha})`;
+          ctx.fill();
+          ctx.strokeStyle = `rgba(245, 253, 255, ${0.55 * alpha})`;
+          ctx.lineWidth = 0.012;
+          ctx.stroke();
+        }
+      } else if (effect.kind === 'flameFade') {
+        const progress = 1 - alpha;
+        ctx.translate(effect.x, effect.y);
+
+        ctx.fillStyle = `rgba(255, 145, 74, ${0.12 * alpha})`;
+        ctx.beginPath();
+        ctx.arc(0, 0, effect.r * (0.55 + progress * 0.7), 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = `rgba(255, 186, 100, ${0.62 * alpha})`;
+        ctx.lineWidth = 0.045;
+        ctx.beginPath();
+        ctx.arc(0, 0, effect.r * (0.55 + progress * 0.7), 0, Math.PI * 2);
+        ctx.stroke();
+
+        for (let i = 0; i < 7; i += 1) {
+          const angle = (i / 7) * Math.PI * 2 + (effect.seed || 0);
+          const distance = effect.r * (0.18 + progress * 0.8) * (0.65 + (i % 3) * 0.18);
+          const x = Math.cos(angle) * distance;
+          const y = Math.sin(angle) * distance - progress * 0.35;
+          const size = 0.1 * (1 - progress * 0.45);
+          ctx.fillStyle = i % 2 === 0
+            ? `rgba(255, 191, 104, ${0.72 * alpha})`
+            : `rgba(255, 96, 72, ${0.58 * alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(x, y - size * 1.8);
+          ctx.quadraticCurveTo(x + size, y, x, y + size * 1.4);
+          ctx.quadraticCurveTo(x - size, y, x, y - size * 1.8);
+          ctx.fill();
+        }
       } else if (effect.kind === 'semicircle') {
         ctx.beginPath();
         ctx.arc(effect.x, effect.y, effect.r, effect.angle - Math.PI / 2, effect.angle + Math.PI / 2);
@@ -21174,6 +21587,86 @@ const WEAPON_CODEX_TEXT = {
       }
       ctx.restore();
     }
+  }
+
+  function drawDramaPuppet(ctx) {
+    const puppet = state.dramaPuppet;
+    if (!puppet) return;
+    const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 320);
+    const bob = Math.sin(performance.now() / 500) * 0.04;
+
+    ctx.save();
+    ctx.translate(puppet.x, puppet.y + bob);
+
+    ctx.beginPath();
+    ctx.arc(0, 0, 0.72, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(180, 140, 255, ${0.1 + pulse * 0.08})`;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(0, 0, 0.58, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(28, 18, 48, 0.9)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(213, 184, 255, 0.7)';
+    ctx.lineWidth = 0.025;
+    ctx.stroke();
+
+    // 左半张笑脸。
+    ctx.beginPath();
+    ctx.moveTo(-0.02, -0.4);
+    ctx.quadraticCurveTo(-0.48, -0.3, -0.5, 0.05);
+    ctx.quadraticCurveTo(-0.42, 0.42, -0.02, 0.46);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(230, 183, 255, 0.9)';
+    ctx.fill();
+
+    // 右半张怒脸。
+    ctx.beginPath();
+    ctx.moveTo(0.02, -0.4);
+    ctx.quadraticCurveTo(0.48, -0.3, 0.5, 0.05);
+    ctx.quadraticCurveTo(0.42, 0.42, 0.02, 0.46);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(255, 154, 184, 0.9)';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, -0.42);
+    ctx.lineTo(0, 0.48);
+    ctx.strokeStyle = 'rgba(50, 20, 60, 0.8)';
+    ctx.lineWidth = 0.025;
+    ctx.stroke();
+
+    // 笑眼与怒眼。
+    ctx.beginPath();
+    ctx.arc(-0.24, -0.08, 0.09, 0, Math.PI * 2);
+    ctx.fillStyle = '#2b133d';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(0.13, -0.16);
+    ctx.lineTo(0.3, -0.08);
+    ctx.moveTo(0.13, -0.08);
+    ctx.lineTo(0.3, -0.16);
+    ctx.strokeStyle = '#2b133d';
+    ctx.lineWidth = 0.04;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(-0.25, 0.18);
+    ctx.quadraticCurveTo(-0.12, 0.32, 0.02, 0.2);
+    ctx.moveTo(0.12, 0.2);
+    ctx.quadraticCurveTo(0.26, 0.2, 0.31, 0.32);
+    ctx.strokeStyle = '#3a1531';
+    ctx.lineWidth = 0.035;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0.48);
+    ctx.lineTo(0, 0.7);
+    ctx.strokeStyle = 'rgba(205, 175, 255, 0.65)';
+    ctx.lineWidth = 0.025;
+    ctx.stroke();
+
+    ctx.restore();
   }
 
   function drawTraps(ctx) {
@@ -22384,6 +22877,81 @@ const WEAPON_CODEX_TEXT = {
 
 
 
+  function drawElementLink(ctx) {
+    const ice = getElementMarkedEnemy('ice');
+    const fire = getElementMarkedEnemy('fire');
+    if (!ice || !fire || ice === fire) return;
+
+    const pulse = 0.5 + 0.5 * Math.sin(performance.now() / 260);
+    ctx.save();
+    ctx.lineCap = 'round';
+
+    ctx.beginPath();
+    ctx.moveTo(ice.x, ice.y);
+    ctx.lineTo(fire.x, fire.y);
+    ctx.strokeStyle = `rgba(255, 92, 86, ${0.38 + pulse * 0.18})`;
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(ice.x, ice.y);
+    ctx.lineTo(fire.x, fire.y);
+    ctx.strokeStyle = `rgba(105, 205, 255, ${0.7 + pulse * 0.25})`;
+    ctx.lineWidth = 0.2;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(ice.x, ice.y);
+    ctx.lineTo(fire.x, fire.y);
+    ctx.strokeStyle = `rgba(225, 250, 255, ${0.18 + pulse * 0.18})`;
+    ctx.lineWidth = 0.06;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawElementMarks(ctx) {
+    const drawMark = (enemy, kind) => {
+      if (!enemy) return;
+      const isIce = kind === 'ice';
+      const color = isIce ? '#8fdcff' : '#ffba72';
+      const x = enemy.x;
+      const y = enemy.y - enemy.r - 0.42;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = 'rgba(12, 12, 24, 0.72)';
+      ctx.beginPath();
+      ctx.arc(0, 0, 0.24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 0.035;
+      ctx.stroke();
+
+      if (isIce) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 0.035;
+        for (let i = 0; i < 3; i += 1) {
+          const angle = i * Math.PI / 3;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(angle) * -0.14, Math.sin(angle) * -0.14);
+          ctx.lineTo(Math.cos(angle) * 0.14, Math.sin(angle) * 0.14);
+          ctx.stroke();
+        }
+      } else {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -0.16);
+        ctx.quadraticCurveTo(0.16, -0.02, 0, 0.16);
+        ctx.quadraticCurveTo(-0.16, -0.02, 0, -0.16);
+        ctx.fill();
+      }
+      ctx.restore();
+    };
+
+    drawMark(getElementMarkedEnemy('ice'), 'ice');
+    drawMark(getElementMarkedEnemy('fire'), 'fire');
+  }
+
   function drawEnemies(ctx) {
     drawPerfectOrbTrails(ctx);
     for (const enemy of state.enemies) {
@@ -23459,19 +24027,92 @@ const WEAPON_CODEX_TEXT = {
         ctx.arc(projectile.x, projectile.y, 0.08, 0, Math.PI * 2);
         ctx.fill();
       } else if (projectile.kind === 'bloodKnife') {
-        if (projectile.trail) {
-          const angle = Math.atan2(projectile.vy, projectile.vx);
-          ctx.strokeStyle = 'rgba(255, 68, 102, 0.5)';
-          ctx.lineWidth = 0.1;
-          ctx.beginPath();
-          ctx.moveTo(projectile.x - Math.cos(angle) * 0.5, projectile.y - Math.sin(angle) * 0.5);
-          ctx.lineTo(projectile.x, projectile.y);
-          ctx.stroke();
-        }
-        ctx.fillStyle = '#ff7a92';
+        const angle = Math.atan2(projectile.vy, projectile.vx);
+        ctx.save();
+        ctx.translate(projectile.x, projectile.y);
+        ctx.rotate(angle);
+
+        // 拖尾：普通状态是一道短血痕，强化状态延长并加深。
+        const trailLength = projectile.trail ? 0.9 : 0.46;
+        const trailEnd = -0.34;
+        const trailGradient = ctx.createLinearGradient(-trailLength, 0, trailEnd, 0);
+        trailGradient.addColorStop(0, 'rgba(126, 0, 30, 0)');
+        trailGradient.addColorStop(0.55, 'rgba(190, 18, 54, 0.26)');
+        trailGradient.addColorStop(1, projectile.trail ? 'rgba(255, 70, 102, 0.58)' : 'rgba(255, 84, 112, 0.38)');
         ctx.beginPath();
-        ctx.arc(projectile.x, projectile.y, 0.08, 0, Math.PI * 2);
+        ctx.moveTo(-trailLength, 0);
+        ctx.lineTo(trailEnd, projectile.trail ? 0.11 : 0.075);
+        ctx.lineTo(trailEnd, projectile.trail ? -0.11 : -0.075);
+        ctx.closePath();
+        ctx.fillStyle = trailGradient;
         ctx.fill();
+
+        // 血雾光晕，让高速飞行时更容易辨认。
+        const glow = ctx.createRadialGradient(0.04, 0, 0.02, 0.04, 0, 0.44);
+        glow.addColorStop(0, 'rgba(255, 82, 112, 0.32)');
+        glow.addColorStop(1, 'rgba(126, 0, 30, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0.04, 0, 0.44, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 刀身：前端尖、后缘带弧度，整体沿飞行方向。
+        const bladeGradient = ctx.createLinearGradient(-0.04, 0, 0.52, 0);
+        bladeGradient.addColorStop(0, '#8f102e');
+        bladeGradient.addColorStop(0.42, '#e22a52');
+        bladeGradient.addColorStop(1, '#ff9aab');
+        ctx.beginPath();
+        ctx.moveTo(0.52, 0);
+        ctx.lineTo(-0.045, -0.055);
+        ctx.lineTo(-0.045, 0.075);
+        ctx.quadraticCurveTo(0.2, 0.19, 0.52, 0);
+        ctx.closePath();
+        ctx.fillStyle = bladeGradient;
+        ctx.fill();
+        ctx.strokeStyle = '#ffd0d8';
+        ctx.lineWidth = 0.022;
+        ctx.stroke();
+
+        // 刀刃高光。
+        ctx.beginPath();
+        ctx.moveTo(0.02, 0.052);
+        ctx.quadraticCurveTo(0.22, 0.105, 0.46, 0.008);
+        ctx.strokeStyle = 'rgba(255, 244, 232, 0.78)';
+        ctx.lineWidth = 0.016;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0.02, -0.035);
+        ctx.lineTo(0.36, -0.012);
+        ctx.strokeStyle = 'rgba(80, 0, 18, 0.65)';
+        ctx.lineWidth = 0.018;
+        ctx.stroke();
+
+        // 刀柄与护手。
+        ctx.fillStyle = '#360a18';
+        ctx.fillRect(-0.34, -0.045, 0.29, 0.09);
+        ctx.strokeStyle = '#a8455a';
+        ctx.lineWidth = 0.016;
+        ctx.strokeRect(-0.34, -0.045, 0.29, 0.09);
+        ctx.fillStyle = '#d8a06c';
+        ctx.fillRect(-0.075, -0.16, 0.04, 0.32);
+        ctx.strokeStyle = '#7a4a28';
+        ctx.lineWidth = 0.012;
+        ctx.strokeRect(-0.075, -0.16, 0.04, 0.32);
+        ctx.beginPath();
+        ctx.arc(-0.365, 0, 0.05, 0, Math.PI * 2);
+        ctx.fillStyle = '#7d2138';
+        ctx.fill();
+        ctx.strokeStyle = '#ffb0bd';
+        ctx.lineWidth = 0.015;
+        ctx.stroke();
+
+        // 刀根处的一滴血珠。
+        ctx.beginPath();
+        ctx.arc(0.03, 0.16, 0.038, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 54, 88, 0.9)';
+        ctx.fill();
+
+        ctx.restore();
       } else if (projectile.kind === 'iceSpikeOrb') {
         ctx.beginPath();
         ctx.arc(projectile.x, projectile.y, projectile.r, 0, Math.PI * 2);
