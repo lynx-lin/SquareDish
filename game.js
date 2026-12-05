@@ -595,13 +595,13 @@
     balloonPump: { category: '社区', tags: ['组合', '升空', '自动化'], damage: ['物理', '爆炸'], detail: '单独携带时持续扇形喷气击退敌人；与彩色气球同带时自动吹气球，主动技能升空后大爆炸；1级加快气球吹气速度，增加喷气的距离和伤害；2级爆炸附带多属性真伤，增加喷气距离和角度；3级气球二次爆炸，技能的伤害和击退增加，喷气伤害增加。' },
     iceFireTome: { category: '社区', tags: ['必中', '标记', '能量线'], damage: ['冰', '能量'], detail: '入场为冰模式；自动攻击命中10米内最近/最远敌人并附加冰/火标记，两个不同敌人同时带标记时形成冰火能量线；主动切换模式；标记目标死亡会断开连线，重新挂上后恢复；1级增加能量线的伤害；2级自动攻击附带眩晕；3级增加自动攻击的伤害。' },
     starStaff: { category: '社区', tags: ['分裂', '追踪', '弹幕'], damage: ['物理'], detail: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动技能向五个旋转着的方向各发射三枚星星弹；1级缩短技能冷却，增加星星弹伤害；2级星星弹会在第 4 秒自动分裂，提高攻速；3级让碎片开始追踪。' },
-    energyTowerBox: { category: '社区', tags: ['建造', '能量线', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，最多 3 座，达到上限后再次建造会移除最早的一座；玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；1级提高伤害；2级塔会发射穿透光束；3级让线上敌人减速 25%。' },
+    energyTowerBox: { category: '社区', tags: ['建造', '能量线', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，最多 3 座，达到上限后再次建造会移除最早的一座；玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；1级提高伤害；2级塔会发射穿透光束；3级让线上敌人减速 25%，能量线连接范围和光束索敌范围提高到8米。' },
     symbioticVulture: { category: '社区', tags: ['召唤', '斩杀', '恢复'], damage: ['物理'], detail: '召唤共生秃鹫，锁定玩家 5 米内血量最低的敌人高速追击并持续撕咬；目标已损失生命越多伤害越高，击杀有概率为玩家回血；1级提高移速；2级提高伤害；3级增强回血效果。' },
     bloodGlory: { category: '社区', tags: ['反击', '全方位', '尖刺'], damage: ['能量', '尖刺'], detail: '每当你损失生命值，向周围 12 个方向发射细长光芒，对敌人造成能量尖刺伤害，每束独立结算；主动技能持续烧血 5 秒。1级增加光束的范围和伤害；2级使技能结束后回血，3级低血量时提高自然恢复。' },
     scavengerCrown: { category: '社区', tags: ['召唤', '成长', '协同'], damage: ['毒', '物理', '尖刺', '爆炸'], detail: '入场或每过一段时间召唤拾荒猴，会自动投掷竹矛或竹制雷管；玩家靠近后开始跟随；1级降低拾荒猴刷新时间；2级降低拾荒猴攻击间隔；3级获得主动技能，短时间提高跟随使拾荒猴的攻速。' },
     spiderTowerBox: { category: '社区', tags: ['建造', '支援', '成长'], damage: ['毒'], detail: '在地图正中心建造蜘蛛塔，建成后主动发送信号切换喷丝、狙杀或蜕壳模式；蜕壳积累新生强化后续攻击；1级减少建造时间；2级再次减少建造时间；3级初始获得1点新生。' },
     frostCannon: { category: '社区', tags: ['蓄力', '贯穿', '冰冻'], damage: ['冰', '能量'], detail: '按住蓄力积攒凝结核，松开后向移动方向释放贯穿寒霜光线；凝结核越多，光线越宽、越远、伤害越高；1级光线造成冰冻；2级提高凝结核上限，蓄力时提高移速；3级额外附加能量伤害。' },
-    outlawShotgun: { category: '社区', tags: ['成长', '散弹', '穿透'], damage: ['物理'], detail: '朝最近的敌人发射扇形散弹；本局每50击杀获得增加1颗弹丸；1级增加子弹伤害；2级概率暴击；3级增加炸弹伤害，获得主动技能，让下一轮散弹穿透提升至5。' },
+    outlawShotgun: { category: '社区', tags: ['成长', '散弹', '穿透'], damage: ['物理'], detail: '朝最近的敌人发射扇形散弹；本局每50击杀获得增加1颗弹丸；1级增加子弹伤害；2级概率暴击，随击杀数提高暴击率；3级增加散弹伤害，获得主动技能，让下一轮散弹穿透提升至5。' },
     mudRoller: { category: '社区', tags: ['弹射', '分裂', '爆炸'], damage: ['物理', '爆炸'], detail: '向最近敌人释放缓慢泥滚球，命中后范围爆炸，并向速度方向两侧分裂出更小的泥滚球；1级缩短攻击间隔；2级提高初始爆炸伤害；3级提高初始爆炸半径。' },
     baseballBat: { category: '社区', tags: ['击退', '贯穿', '防御'], damage: ['物理'], detail: '主动技能将1.2米内最近的非精英敌人高速击飞，使其撞伤沿途敌人并落地重击；对精英只造成伤害；技能冷却期间受到的伤害降低20%；1级增加范围；2级缩短冷却，未命中时额外缩短冷却；3级提高碰撞和落地伤害。' },
     fleshPillar: { category: '熔炼', tags: ['近战', '爆发', '群爆'], damage: ['物理', '冰', '毒', '爆炸'], detail: '6米内敌人死亡时积攒血肉原料；挥棒造成物理/冰/毒三段伤害，主动技能消耗血肉原料发射会爆炸的血肉弹；1级在入场时获得少量血肉原料；2级增加血肉弹的爆炸半径；3级降低自动攻击的冷却，提高血肉弹的伤害。' },
@@ -667,7 +667,7 @@ const WEAPON_CODEX_TEXT = {
     ]
   },
   "immortalSword": {
-    "passive": "当1.6米内无敌人时自动开始蓄力，累积4秒后变为蓄力状态。蓄力状态下当1.6米内有敌人出现时，对该敌人方向释放一道无限穿透、无限距离的高速剑气，对沿途的敌人造成67点物理真实伤害。",
+    "passive": "当1.6米内无敌人时自动开始蓄力，累积4秒后变为蓄力状态。蓄力状态下当1.6米内有敌人出现时，对该敌人方向释放一道无限穿透、无限距离的高速剑气，对沿途的敌人造成73点物理真实伤害。",
     "auto": "每0.4秒对1.6米内最近的敌方造成23点物理尖刺伤害，并附加减速30%，持续0.5秒。",
     "active": "熟练1解锁",
     "levels": [
@@ -919,7 +919,7 @@ const WEAPON_CODEX_TEXT = {
   "launcherBox": {
     "passive": "无。",
     "auto": "无。",
-    "active": "停止仅玩家自身的攻击并静止1.5秒，原地建造一个发射器（陷阱）。发射器血量30，每0.8秒向6米内最近的敌方方向发射穿透4的弓箭，造成10点物理尖刺伤害。最多同时存在4个发射器，否则最早建的发射器消失。熟练3级时优先瞄准6米内最近的精英。",
+    "active": "静止1.5秒，原地建造一个发射器（陷阱）。发射器血量30，每0.8秒向6米内最近的敌方方向发射穿透4的弓箭，造成10点物理尖刺伤害。最多同时存在4个发射器，否则最早建的发射器消失。熟练3级时优先瞄准6米内最近的精英。",
     "levels": [
       "发射器上限+1；发射器命中的敌人附加12%易伤，持续5秒。",
       "新建的发射器生命值提高至40，穿透提高至5。",
@@ -1003,7 +1003,7 @@ const WEAPON_CODEX_TEXT = {
     "levels": [
       "能量线伤害提高至18。",
       "能量塔每1.5秒朝7.2米内的随机敌方发射穿透5、伤害8的高速光束。",
-      "被能量线伤害的敌方减速25%，离开能量线后立即解除。"
+      "被能量线伤害的敌方减速25%，离开能量线后立即解除；能量线连接范围与绿色光束索敌范围提高至8米。"
     ]
   },
   "symbioticVulture": {
@@ -2066,9 +2066,9 @@ const WEAPON_CODEX_TEXT = {
       totalLength: 1.8,
       flatReduction: 1,
       stats: {
-        normal: { hp: 260, damage: 4, speed: 1.8, flatReduction: 1 },
-        hard: { hp: 360, damage: 4, speed: 1.9, flatReduction: 2 },
-        extreme: { hp: [400, 500], damage: 5, speed: 2.1, flatReduction: 3 }
+        normal: { hp: 260, damage: 4, speed: 1.7, flatReduction: 1 },
+        hard: { hp: 320, damage: 4, speed: 1.7, flatReduction: 2 },
+        extreme: { hp: [360, 420], damage: 5, speed: 1.9, flatReduction: 3 }
       }
     },
     waterElement: {
@@ -2079,9 +2079,9 @@ const WEAPON_CODEX_TEXT = {
       immunePoison: true,
       immuneSpike: true,
       stats: {
-        normal: { hp: 300, damage: 1, speed: 1.4 },
-        hard: { hp: 400, damage: 2, speed: 1.5 },
-        extreme: { hp: [480, 520], damage: 2, speed: 1.6 }
+        normal: { hp: 240, damage: 1, speed: 1.4 },
+        hard: { hp: 340, damage: 2, speed: 1.5 },
+        extreme: { hp: [420, 500], damage: 2, speed: 1.6 }
       }
     },
     perfectOrb: {
@@ -2120,7 +2120,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 1800, damage: 4, speed: 1.8 },
         hard: { hp: 2200, damage: 5, speed: 2 },
-        extreme: { hp: [2300, 2600], damage: 5, speed: 2.2 }
+        extreme: { hp: [2300, 2600], damage: 5, speed: 2.1 }
       }
     },
     geneBoss: {
@@ -3029,6 +3029,34 @@ const WEAPON_CODEX_TEXT = {
   const CHANGE_HISTORY = [
     {
       date: '2026-12-05',
+      title: '提高能量塔三级作用范围',
+      status: '已调整',
+      problem: '能量塔工具箱三级只有减速强化，作用范围仍为7.2米。',
+      fix: '三级时能量线连接范围和绿色光束索敌范围提高至8米；0到2级仍为7.2米。'
+    },
+    {
+      date: '2026-12-05',
+      title: '修复菜单演示污染新存档',
+      status: '已修复',
+      problem: '菜单 AI 演示会临时解锁演示武器，并在启动演示时触发引导存档，导致新存档被写入演示武器和解锁状态。',
+      fix: '开始菜单演示时增加“正在启动演示”保护，演示期间不执行新手提示和存档写入；演示结束后恢复真实武器与解锁状态。'
+    },
+    {
+      date: '2026-12-05',
+      title: '调整选择武器引导触发时机',
+      status: '已调整',
+      problem: '选择武器的提示过早出现，选完新手武器时没有对应的武器选择引导。',
+      fix: '选择武器提示改为解锁第 4 把武器后才显示；如果玩家已经点过“选择 3 件”或打开过武器选择，则不再显示。'
+    },
+    {
+      date: '2026-12-05',
+      title: '修复新手复盘引导跳步与卡步',
+      status: '已修复',
+      problem: '打开背包时引导会立即跳到制造台；关闭背包又会直接结束全部复盘引导，导致下一步不出现。',
+      fix: '背包步骤改为关闭背包后再完成；制造台步骤增加“先打开背包”的兜底提示，打开制造台时才进入制造台说明，关闭制造台后才完成。'
+    },
+    {
+      date: '2026-12-05',
       title: '补充新手武器卡操作提示',
       status: '已补充',
       problem: '新手教程没有说明武器卡可以点击，也没有说明主动效果包含技能、模式、索敌、吟唱、建造和蓄力等不同操作。',
@@ -3178,6 +3206,7 @@ const WEAPON_CODEX_TEXT = {
   const expandedCodexWeapons = new Set();
   let shopTab = 'weapons';
   let menuDemo = null;
+  let startingMenuDemo = false;
   let joystickPointerId = null;
   const touchWeaponPointers = new Map();
 
@@ -3404,7 +3433,9 @@ const WEAPON_CODEX_TEXT = {
       },
       postRunDismissed: false,
       completeNoticeShown: false,
-      weaponCardsShown: false
+      weaponCardsShown: false,
+      weaponSelectShown: false,
+      weaponSelectClicked: false
     };
   }
 
@@ -3420,6 +3451,8 @@ const WEAPON_CODEX_TEXT = {
         tutorial.postRunDismissed = true;
         tutorial.completeNoticeShown = true;
         tutorial.weaponCardsShown = true;
+        tutorial.weaponSelectShown = true;
+        tutorial.weaponSelectClicked = true;
       }
       return tutorial;
     }
@@ -3432,6 +3465,8 @@ const WEAPON_CODEX_TEXT = {
       || (tutorial.introDismissed && tutorial.firstRunCompleted && tutorial.postRunDismissed);
     tutorial.weaponCardsShown = Boolean(rawTutorial.weaponCardsShown)
       || (tutorial.introDismissed && tutorial.firstRunCompleted);
+    tutorial.weaponSelectShown = Boolean(rawTutorial.weaponSelectShown);
+    tutorial.weaponSelectClicked = Boolean(rawTutorial.weaponSelectClicked);
     if (rawTutorial.intro && typeof rawTutorial.intro === 'object') {
       for (const step of TUTORIAL_INTRO_STEPS) {
         tutorial.intro[step] = Boolean(rawTutorial.intro[step]);
@@ -3737,6 +3772,12 @@ const WEAPON_CODEX_TEXT = {
         text: '构筑已经就绪。进入对局后先保命并积攒熟练度；主动技能使用 1 / 2 / 3 或点击武器卡。',
         action: '开始游戏'
       },
+      weaponSelect: {
+        target: 'weapon-select-btn',
+        title: '选择武器',
+        text: '已经获得第 4 把武器。点击“选择 3 件”可以重新配置出战武器，并选择当前已解锁的熟练等级。',
+        action: '选择 3 件'
+      },
       records: {
         target: 'records-btn',
         title: '游戏记录',
@@ -3752,7 +3793,7 @@ const WEAPON_CODEX_TEXT = {
       inventory: {
         target: 'inventory-btn',
         title: '背包 / 商店',
-        text: '背包里可以出售战利品、查看社区货币，并在商店购买武器和圣物。',
+        text: '背包里可以出售战利品、查看社区货币，并在商店购买武器和圣物。看完后关闭背包即可继续下一步。',
         action: '打开背包'
       },
       crafting: {
@@ -3768,19 +3809,38 @@ const WEAPON_CODEX_TEXT = {
   function getTutorialPresentation(step) {
     const info = getTutorialStepInfo(step);
     if (!info) return null;
-    if (step === 'crafting' && !ui.crafting.classList.contains('hidden')) {
+    if (step === 'crafting') {
+      if (!ui.crafting.classList.contains('hidden')) {
+        return {
+          ...info,
+          target: 'crafting-close',
+          title: '制造台',
+          text: '左侧选择配方，右侧查看材料。制造会消耗蓝图和材料；完成后回到背包即可。',
+          action: '返回背包'
+        };
+      }
+      if (!ui.inventory.classList.contains('hidden')) {
+        return {
+          ...info,
+          target: 'crafting-open',
+          title: '制造台',
+          text: '背包右上角可以打开制造台。制造台会消耗蓝图和材料，合成熔炼武器与圣物。',
+          action: '打开制造台'
+        };
+      }
       return {
         ...info,
-        target: 'crafting-close',
-        title: '制造台',
-        text: '左侧选择配方，右侧查看材料。制造会消耗蓝图和材料；完成后回到背包即可。',
-        action: '返回背包'
+        target: 'inventory-btn',
+        title: '背包 / 制造台',
+        text: '先打开背包，再点击右上角“制造台”查看配方。也可以直接跳过这一步。',
+        action: '打开背包'
       };
     }
     return info;
   }
 
   function getCurrentTutorialStep() {
+    if (startingMenuDemo) return null;
     if (state.mode !== 'menu' || !state.progress || !state.progress.starterSelected) return null;
     const tutorial = getTutorialData();
     if (!tutorial) return null;
@@ -3794,6 +3854,13 @@ const WEAPON_CODEX_TEXT = {
       for (const step of TUTORIAL_POST_STEPS) {
         if (!tutorial.postRun[step]) return step;
       }
+    }
+    if (
+      !tutorial.weaponSelectShown
+      && !tutorial.weaponSelectClicked
+      && getUnlockedWeaponCount() >= 4
+    ) {
+      return 'weaponSelect';
     }
     return null;
   }
@@ -3932,6 +3999,12 @@ const WEAPON_CODEX_TEXT = {
   function completeTutorialStep(step) {
     const tutorial = getTutorialData();
     if (!tutorial || !step) return;
+    if (step === 'weaponSelect') {
+      tutorial.weaponSelectShown = true;
+      saveActiveSlot();
+      syncTutorialTip();
+      return;
+    }
     if (TUTORIAL_INTRO_STEPS.includes(step)) {
       tutorial.intro[step] = true;
       if (step === 'start' || TUTORIAL_INTRO_STEPS.every((item) => tutorial.intro[item])) {
@@ -4027,13 +4100,21 @@ const WEAPON_CODEX_TEXT = {
       hideWeaponCardTutorialTip();
       return;
     }
+    if (step === 'weaponSelect') {
+      openWeaponSelect();
+      return;
+    }
     if (step === 'demo') {
       toggleMenuDemoView();
       return;
     }
     if (step === 'crafting') {
       if (ui.crafting.classList.contains('hidden')) {
-        showCrafting();
+        if (ui.inventory.classList.contains('hidden')) {
+          showInventory();
+        } else {
+          showCrafting();
+        }
       } else {
         hideCrafting();
       }
@@ -4804,18 +4885,16 @@ const WEAPON_CODEX_TEXT = {
     renderInventory();
     setHidden(ui.crafting, true);
     setHidden(ui.inventory, false);
-    if (getCurrentTutorialStep() === 'inventory') {
-      completeTutorialStep('inventory');
-    } else {
-      syncTutorialTip();
-    }
+    syncTutorialTip();
   }
 
   function hideInventory() {
     setHidden(ui.inventory, true);
     setHidden(ui.crafting, true);
-    if (getCurrentTutorialStep() === 'inventory' || getCurrentTutorialStep() === 'crafting') {
-      finishPostRunTutorial();
+    const step = getCurrentTutorialStep();
+    if (step === 'inventory') {
+      completeTutorialStep('inventory');
+      return;
     }
     maybeOpenStarterSelection();
     syncTutorialTip();
@@ -4826,7 +4905,11 @@ const WEAPON_CODEX_TEXT = {
     renderCrafting();
     setHidden(ui.inventory, true);
     setHidden(ui.crafting, false);
-    syncTutorialTip();
+    if (getCurrentTutorialStep() === 'inventory') {
+      completeTutorialStep('inventory');
+    } else {
+      syncTutorialTip();
+    }
   }
 
   function hideCrafting() {
@@ -5180,6 +5263,10 @@ const WEAPON_CODEX_TEXT = {
 
   function isWeaponUnlocked(id) {
     return state.progress.unlockedWeapons[id] !== false;
+  }
+
+  function getUnlockedWeaponCount() {
+    return WEAPONS.reduce((count, weapon) => count + (isWeaponUnlocked(weapon.id) ? 1 : 0), 0);
   }
 
   function getSelectableWeapons() {
@@ -5924,6 +6011,12 @@ const WEAPON_CODEX_TEXT = {
       maybeOpenStarterSelection();
       return;
     }
+    const tutorial = getTutorialData();
+    if (tutorial) {
+      tutorial.weaponSelectClicked = true;
+      tutorial.weaponSelectShown = true;
+      saveActiveSlot();
+    }
     syncTutorialTip();
     weaponDraft = state.loadout.filter((id) => isWeaponUnlocked(id)).slice(0, 3);
     weaponLevelDraft = { ...state.weaponLevels };
@@ -6665,7 +6758,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function showFirstRunWeaponCardTutorial() {
-    if (menuDemo) return;
+    if (menuDemo || startingMenuDemo) return;
     const tutorial = getTutorialData();
     if (!tutorial || tutorial.weaponCardsShown) return;
     tutorial.weaponCardsShown = true;
@@ -6966,6 +7059,7 @@ const WEAPON_CODEX_TEXT = {
   function startMenuDemo() {
     const starterWasVisible = !ui.starterSelect.classList.contains('hidden');
     stopMenuDemo();
+    startingMenuDemo = true;
 
     const demoIds = pickMenuDemoWeapons();
     const saved = {
@@ -6995,6 +7089,7 @@ const WEAPON_CODEX_TEXT = {
     state.progress.weaponProficiency = saved.weaponProficiency;
     state.progress.unlockedWeapons = saved.unlockedWeapons;
     state.progress.unlockedRelics = saved.unlockedRelics;
+    startingMenuDemo = false;
 
     state.mode = 'menu';
     state.ruins = [];
@@ -12247,6 +12342,10 @@ const WEAPON_CODEX_TEXT = {
     showBuildComplete();
   }
 
+  function getEnergyTowerRange(level) {
+    return level >= 3 ? 8 : 7.2;
+  }
+
   function updateEnergyTowers(dt) {
     const player = state.player;
     if (!player) return;
@@ -12254,7 +12353,8 @@ const WEAPON_CODEX_TEXT = {
 
     for (const tower of state.energyTowers) {
       if (tower.dead) continue;
-      const lineActive = dist2(player.x, player.y, tower.x, tower.y) <= 7.2 * 7.2;
+      const range = getEnergyTowerRange(tower.level);
+      const lineActive = dist2(player.x, player.y, tower.x, tower.y) <= range * range;
       if (lineActive) {
         for (const enemy of state.enemies) {
           if (!isEnemyTargetable(enemy)) continue;
@@ -12284,7 +12384,7 @@ const WEAPON_CODEX_TEXT = {
         if (tower.beamTimer <= 0) {
           const targets = state.enemies.filter((enemy) => (
             isEnemyTargetable(enemy) &&
-            dist2(enemy.x, enemy.y, tower.x, tower.y) <= 7.2 * 7.2
+            dist2(enemy.x, enemy.y, tower.x, tower.y) <= range * range
           ));
           if (targets.length === 0) {
             tower.beamTimer = 0.2;
@@ -14140,7 +14240,7 @@ const WEAPON_CODEX_TEXT = {
       vy: Math.sin(angle) * 14,
       life: 2,
       r: 0.2,
-      damage:67,
+      damage:73,
       pierce: Infinity,
       hitIds: new Set(),
       knockback: weapon.level >= 3 ? 1 : 0,
@@ -21044,7 +21144,8 @@ const WEAPON_CODEX_TEXT = {
     const player = state.player;
     for (const tower of state.energyTowers) {
       if (tower.dead) continue;
-      const active = player && dist2(player.x, player.y, tower.x, tower.y) <= 7.2 * 7.2;
+      const range = getEnergyTowerRange(tower.level);
+      const active = player && dist2(player.x, player.y, tower.x, tower.y) <= range * range;
       if (active) {
         ctx.strokeStyle = 'rgba(85, 190, 255, 0.18)';
         ctx.lineWidth = 0.6;
