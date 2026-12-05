@@ -386,7 +386,8 @@
     'blueprintWitheredNucleus', 'blueprintFertileNucleus',
     'blueprintCorruptedMushroom', 'blueprintOscillationSafe', 'blueprintWaterShuriken',
     'blueprintShardPlate', 'blueprintAromaTornado', 'blueprintDoubleDrama',
-    'blueprintLv999Cassette', 'blueprintBanquetMask', 'blueprintMemorialCoat'
+    'blueprintLv999Cassette', 'blueprintBanquetMask', 'blueprintMemorialCoat',
+    'blueprintEngineeringGuide'
   ];
   const BLUEPRINT_PRICE = 50;
   // 制造材料
@@ -485,6 +486,15 @@
         { id: 'lifeWater', count: 30 },
         { id: 'aftertaste', count: 50 },
         { id: 'souvenir', count: 2 }
+      ]
+    },
+    {
+      type: 'relic',
+      targetId: 'engineeringGuide',
+      blueprintId: 'blueprintEngineeringGuide',
+      materials: [
+        { id: 'gyroscope', count: 1 },
+        { id: 'hardIron', count: 25 }
       ]
     },
     {
@@ -919,7 +929,7 @@ const WEAPON_CODEX_TEXT = {
   "launcherBox": {
     "passive": "无。",
     "auto": "无。",
-    "active": "静止1.5秒，原地建造一个发射器（陷阱）。发射器血量30，每0.8秒向6米内最近的敌方方向发射穿透4的弓箭，造成10点物理尖刺伤害。最多同时存在4个发射器，否则最早建的发射器消失。熟练3级时优先瞄准6米内最近的精英。",
+    "active": "静止1.5秒，原地建造一个发射器（陷阱）。发射器血量30，每0.8秒向8米内最近的敌方方向发射穿透4的弓箭，造成10点物理尖刺伤害。最多同时存在4个发射器，否则最早建的发射器消失。熟练3级时优先瞄准6米内最近的精英。",
     "levels": [
       "发射器上限+1；发射器命中的敌人附加12%易伤，持续5秒。",
       "新建的发射器生命值提高至40，穿透提高至5。",
@@ -1585,6 +1595,12 @@ const WEAPON_CODEX_TEXT = {
       name: '纪念风衣',
       hp: 8,
       desc: '+8HP；最大体力 -10；体力恢复不再有 1 秒冷却。'
+    },
+    {
+      id: 'engineeringGuide',
+      name: '工程指南',
+      hp: 8,
+      desc: '+8HP；同时携带发射器工具箱、避雷针工具箱、能量塔工具箱时，三者的建造时间减半，建造上限 +1。'
     }
   ];
 // 未解锁时介绍圣物来源
@@ -1630,6 +1646,7 @@ const WEAPON_CODEX_TEXT = {
     lv999Cassette: '制造台合成（需Lv999卡带蓝图与材料）',
     banquetMask: '制造台合成（需晚宴面具蓝图与材料）',
     memorialCoat: '制造台合成（需纪念风衣蓝图与材料）',
+    engineeringGuide: '制造台合成（需工程指南蓝图与材料）',
     falseSerpent: '社区商店购买（160 社区货币）',
     calmNightLight: '社区商店购买（160 社区货币）',
     ritualCandle: '社区商店购买（160 社区货币）',
@@ -2507,6 +2524,15 @@ const WEAPON_CODEX_TEXT = {
       craftType: 'relic',
       targetId: 'memorialCoat',
       desc: '制造台材料：与生命水×30、回味×50、纪念×2 一起制造纪念风衣。购买上限 1 张，无法出售。'
+    },
+    blueprintEngineeringGuide: {
+      name: '工程指南蓝图',
+      value: 0,
+      price: BLUEPRINT_PRICE,
+      blueprint: true,
+      craftType: 'relic',
+      targetId: 'engineeringGuide',
+      desc: '制造台材料：与陀螺仪×1、硬铁×25 一起制造工程指南。购买上限 1 张，无法出售。'
     }
   };
 // 战利品掉率
@@ -3027,6 +3053,27 @@ const WEAPON_CODEX_TEXT = {
   let tutorialCompleteTimer = null;
   let weaponCardTutorialTimer = null;
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-05',
+      title: '避雷针HUD显示建造数量',
+      status: '已补充',
+      problem: '避雷针工具箱HUD只显示总生命值，没有显示当前数量和建造上限。',
+      fix: 'HUD改为显示“当前数量/建造上限”，已有避雷针时追加总生命值。'
+    },
+    {
+      date: '2026-12-05',
+      title: '新增制造圣物工程指南',
+      status: '已加入',
+      problem: '缺少强化建造类武器组合的制造圣物。',
+      fix: '新增工程指南：+8HP；同时携带发射器工具箱、避雷针工具箱、能量塔工具箱时，三者建造时间减半、建造上限+1。'
+    },
+    {
+      date: '2026-12-05',
+      title: '延后新手引导完成提示',
+      status: '已调整',
+      problem: '复盘引导结束后就弹出“新手引导完成”，早于第 4 把武器后的选择武器引导。',
+      fix: '完成提示现在等待选择武器引导结束；跳过该引导或在武器选择界面关闭后才会弹出。'
+    },
     {
       date: '2026-12-05',
       title: '提高能量塔三级作用范围',
@@ -4003,6 +4050,7 @@ const WEAPON_CODEX_TEXT = {
       tutorial.weaponSelectShown = true;
       saveActiveSlot();
       syncTutorialTip();
+      maybeShowTutorialCompleteNotice();
       return;
     }
     if (TUTORIAL_INTRO_STEPS.includes(step)) {
@@ -4037,6 +4085,7 @@ const WEAPON_CODEX_TEXT = {
       && tutorial.introDismissed
       && tutorial.firstRunCompleted
       && tutorial.postRunDismissed
+      && (tutorial.weaponSelectShown || tutorial.weaponSelectClicked)
     );
   }
 
@@ -5419,6 +5468,22 @@ const WEAPON_CODEX_TEXT = {
     return Boolean(getPlayerWeapon(id));
   }
 
+  function hasEngineeringGuideBuildBonus() {
+    const player = state.player;
+    if (!player || !player.hasEngineeringGuide) return false;
+    return ['launcherBox', 'lightningRod', 'energyTowerBox'].every((id) => (
+      player.weapons.some((weapon) => weapon.id === id)
+    ));
+  }
+
+  function getEngineeringBuildTime(baseTime) {
+    return hasEngineeringGuideBuildBonus() ? baseTime * 0.5 : baseTime;
+  }
+
+  function getEngineeringBuildCapBonus() {
+    return hasEngineeringGuideBuildBonus() ? 1 : 0;
+  }
+
   function getRelicById(id) {
     return RELICS.find((relic) => relic.id === id) || null;
   }
@@ -6031,6 +6096,7 @@ const WEAPON_CODEX_TEXT = {
       document.activeElement.blur();
     }
     syncTutorialTip();
+    maybeShowTutorialCompleteNotice();
   }
 
   function getDraftLevel(id) {
@@ -7503,6 +7569,7 @@ const WEAPON_CODEX_TEXT = {
       hasLv999Cassette: hasRelic('lv999Cassette'),
       hasBanquetMask: hasRelic('banquetMask'),
       hasMemorialCoat: hasRelic('memorialCoat'),
+      hasEngineeringGuide: hasRelic('engineeringGuide'),
       isMoving: false,
       contactFlat,
       damageCap,
@@ -8874,7 +8941,7 @@ const WEAPON_CODEX_TEXT = {
         if (!weapon.building) {
           beginStationaryAction();
           weapon.building = true;
-          weapon.buildTimer = 2;
+          weapon.buildTimer = getEngineeringBuildTime(2);
         }
         break;
       case 'iceBurst':
@@ -8978,7 +9045,7 @@ const WEAPON_CODEX_TEXT = {
         if (weapon.channelTimer <= 0 && !weapon.building) {
           beginStationaryAction();
           weapon.building = true;
-          weapon.buildTimer = 1.5;
+          weapon.buildTimer = getEngineeringBuildTime(1.5);
         }
         break;
       case 'necroBook':
@@ -9948,7 +10015,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function placeLightningRod(weapon) {
-    const maxRods = 3 + (weapon.level >= 1 ? 1 : 0);
+    const maxRods = 3 + (weapon.level >= 1 ? 1 : 0) + getEngineeringBuildCapBonus();
     if (state.rods.length >= maxRods) state.rods.shift();
     const min = weapon.level >= 2 ? 1 : 1;
     const max = weapon.level >= 2 ? 2.4 : 3.2;
@@ -11266,7 +11333,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function placeLauncher(weapon) {
-    const maxLaunchers = 4 + (weapon.level >= 1 ? 1 : 0);
+    const maxLaunchers = 4 + (weapon.level >= 1 ? 1 : 0) + getEngineeringBuildCapBonus();
     if (state.launchers.length >= maxLaunchers) state.launchers.shift();
     const hp = weapon.level >= 2 ? 40 : 30;
     state.launchers.push({
@@ -11286,7 +11353,7 @@ const WEAPON_CODEX_TEXT = {
   function findLauncherTarget(launcher) {
     if (launcher.level >= 3) {
       let elite = null;
-      let bestDistance = 6 * 6;
+      let bestDistance = 8 * 8;
       for (const enemy of state.enemies) {
         if (!isEnemyTargetable(enemy) || !enemy.isElite) continue;
         const distance = dist2(launcher.x, launcher.y, enemy.x, enemy.y);
@@ -11297,7 +11364,7 @@ const WEAPON_CODEX_TEXT = {
       }
       if (elite) return elite;
     }
-    return nearestEnemy(launcher.x, launcher.y, 6);
+    return nearestEnemy(launcher.x, launcher.y, 8);
   }
 
   function updateLaunchers(dt) {
@@ -11333,9 +11400,9 @@ const WEAPON_CODEX_TEXT = {
         kind: 'launcherArrow',
         x: launcher.x,
         y: launcher.y,
-        vx: Math.cos(angle) * 4,
-        vy: Math.sin(angle) * 4,
-        life: 3,
+        vx: Math.cos(angle) * 6,
+        vy: Math.sin(angle) * 6,
+        life: 2,
         r: 0.1,
         damage: 10,
         pierce: launcher.level >= 2 ? 5 : 4,
@@ -12320,13 +12387,14 @@ const WEAPON_CODEX_TEXT = {
     if (weapon.building) return;
     beginStationaryAction();
     weapon.building = true;
-    weapon.buildTimer = 3;
+    weapon.buildTimer = getEngineeringBuildTime(3);
     addDamageNumber(state.player.x, state.player.y - 0.8, '建造能量塔', '#7bd5ff');
   }
 
   function placeEnergyTower(weapon) {
     const player = state.player;
-    if (state.energyTowers.length >= 3) {
+    const maxTowers = 3 + getEngineeringBuildCapBonus();
+    if (state.energyTowers.length >= maxTowers) {
       const oldest = state.energyTowers.shift();
     }
     state.energyTowers.push({
@@ -19072,11 +19140,10 @@ const WEAPON_CODEX_TEXT = {
         card.state.className = weapon.growthMode ? 'weapon-state ready' : 'weapon-state';
       } else if (weapon.id === 'lightningRod') {
         const totalRodHp = state.rods.reduce((sum, rod) => sum + Math.max(0, rod.hp || 0), 0);
+        const maxRods = 3 + (weapon.level >= 1 ? 1 : 0) + getEngineeringBuildCapBonus();
         card.state.textContent = weapon.building
           ? `建造 ${Math.ceil(weapon.buildTimer)}s`
-          : state.rods.length > 0
-            ? `避雷针 ${totalRodHp}HP`
-            : '等待建造';
+          : `${state.rods.length}/${maxRods}${state.rods.length > 0 ? ` · ${totalRodHp}HP` : ''}`;
         card.state.className = weapon.building ? 'weapon-state cooling' : 'weapon-state ready';
       } else if (weapon.id === 'iceBurst') {
         if (weapon.activeShots > 0) {
@@ -19175,7 +19242,7 @@ const WEAPON_CODEX_TEXT = {
         card.state.textContent = weapon.level >= 2 ? labels[weapon.spikeMode] : '自动';
         card.state.className = 'weapon-state ready';
       } else if (weapon.id === 'launcherBox') {
-        const maxLaunchers = weapon.level >= 1 ? 5 : 4;
+        const maxLaunchers = (weapon.level >= 1 ? 5 : 4) + getEngineeringBuildCapBonus();
         const totalHp = state.launchers.reduce((sum, launcher) => sum + Math.max(0, launcher.hp), 0);
         card.state.textContent = weapon.building
           ? `建造 ${Math.ceil(weapon.buildTimer)}s`
@@ -19232,9 +19299,10 @@ const WEAPON_CODEX_TEXT = {
           : '星雨就绪';
         card.state.className = weapon.activeCooldown > 0 ? 'weapon-state cooling' : 'weapon-state ready';
       } else if (weapon.id === 'energyTowerBox') {
+        const maxTowers = 3 + getEngineeringBuildCapBonus();
         card.state.textContent = weapon.building
           ? `建造 ${Math.ceil(weapon.buildTimer)}s`
-          : `能量塔 ${state.energyTowers.length}/3`;
+          : `能量塔 ${state.energyTowers.length}/${maxTowers}`;
         card.state.className = weapon.building ? 'weapon-state cooling' : 'weapon-state ready';
       } else if (weapon.id === 'forestBoots') {
         card.state.textContent = weapon.activeCooldown > 0
@@ -19521,6 +19589,11 @@ const WEAPON_CODEX_TEXT = {
       } else if (id === 'memorialCoat') {
         chip.textContent = `纪念风衣 体力秒回`;
         chip.className = 'relic-chip ready';
+      } else if (id === 'engineeringGuide') {
+        chip.textContent = hasEngineeringGuideBuildBonus()
+          ? '工程指南 建造加速'
+          : '工程指南 未组合';
+        chip.className = hasEngineeringGuideBuildBonus() ? 'relic-chip ready' : 'relic-chip';
       }
     });
   }

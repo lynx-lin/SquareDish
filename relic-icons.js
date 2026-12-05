@@ -64,7 +64,8 @@
     guestInvite: '#ffd166',
     lv999Cassette: '#6fc8ff',
     banquetMask: '#ffd166',
-    memorialCoat: '#b98a5a'
+    memorialCoat: '#b98a5a',
+    engineeringGuide: '#d8c08a'
   };
   const urlCache = new Map();
 
@@ -743,6 +744,22 @@
         line(40, 32, 32, 26, '#d8b07a', 1.2);
         dot(27, 38, 1.2, '#d8b07a');
         dot(37, 42, 1.2, '#d8b07a');
+        break;
+      case 'engineeringGuide':
+        poly([[13, 15], [51, 15], [51, 51], [13, 51]], accent, false, 2.2);
+        line(32, 15, 32, 51, '#fff0bf', 1.5);
+        line(18, 22, 28, 22, '#fff0bf', 1.5);
+        line(18, 28, 28, 28, '#fff0bf', 1.1);
+        circle(23, 38, 6, '#ffe3a1', false, 1.3);
+        for (let i = 0; i < 6; i += 1) {
+          const angle = i * Math.PI / 3;
+          line(23 + Math.cos(angle) * 6, 38 + Math.sin(angle) * 6, 23 + Math.cos(angle) * 8, 38 + Math.sin(angle) * 8, '#ffe3a1', 1);
+        }
+        dot(23, 38, 1.5, '#fff4d0');
+        line(37, 21, 46, 21, '#fff0bf', 1.4);
+        line(37, 28, 46, 28, '#fff0bf', 1.1);
+        line(37, 39, 47, 30, '#ffcf7a', 1.6);
+        line(39, 41, 49, 32, '#ffcf7a', 1.1);
         break;
       default:
         circle(32, 32, 13, accent, false, 2.5);
