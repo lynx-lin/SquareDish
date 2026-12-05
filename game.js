@@ -568,8 +568,8 @@
     spikeMine: { category: '进阶', tags: ['陷阱', '尖刺', '爆炸'], damage: ['物理', '尖刺', '真实', '爆炸'], detail: '静止布置地雷；踩中后根据剩余尖刺值造成真伤并在消失时爆炸；1级缩短放置时间并提高尖刺值；2级获得备用雷与主动放置能力；3级提高尖刺值并在爆炸时造成眩晕。' },
     gravityBook: { category: '进阶', tags: ['区域', '减速', '聚怪'], damage: ['能量', '真实'], detail: '自动在最高血量敌方的位置布置重力场，造成能量真伤并减速；1级可切换高速模式，加快攻击速度，在随机敌人处布置重力场；2级能吸引非精英敌方；3级扩大范围、提高伤害。' },
     experienceScroll: { category: '进阶', tags: ['增益', '蓄能', '防身'], damage: ['能量'], detail: '自动生成可存储的经验球，经验球攻击近身的敌人；可切换为成长模式，其他武器熟练度获取 ×2，自身移速 -20%；1级增加经验球的生产速度和伤害；2级存储上限提高，经验球击杀敌方立刻返还1个经验球；3级把溢出的熟练度转化为护盾。' },
-    lightningRod: { category: '进阶', tags: ['建造', '落雷'], damage: ['能量'], detail: '静止建造避雷针，自动落雷伤害周围敌人；1级提高放置上限；2级加快落雷速度并提高伤害；3级增加攻击半径，并在落雷时提高范围内玩家的移速。' },
-    iceBurst: { category: '进阶', tags: ['爆炸', '减速'], damage: ['冰', '爆炸'], detail: '向六个固定方向投掷冰球，爆炸造成冰伤并减速；1级降低攻击间隔；2解锁五连投掷；3级增加范围、伤害，1.5秒后自动爆炸。' },
+    lightningRod: { category: '进阶', tags: ['建造', '落雷', '阵地'], damage: ['能量'], detail: '静止建造避雷针，自动落雷伤害周围敌人；1级提高放置上限；2级加快落雷速度并提高伤害；3级增加攻击半径，并在落雷时提高范围内玩家的移速。' },
+    iceBurst: { category: '进阶', tags: ['爆炸', '减速', '全方位'], damage: ['冰', '爆炸'], detail: '向六个固定方向投掷冰球，爆炸造成冰伤并减速；1级降低攻击间隔；2解锁五连投掷；3级增加范围、伤害，1.5秒后自动爆炸。' },
     bareHand: { category: '进阶', tags: ['格挡', '反伤', '乱射'], damage: ['物理', '真实'], detail: '每隔一段时间获得白刃，白刃格挡一次接触攻击并反伤；可主动消耗白刃发射大量飞刀；1级加快白刃获取速度；2级增加小刀伤害和数量；3级可以储存两把白刃。' },
     flameCart: { category: '进阶', tags: ['召唤', '冲撞', '环绕'], damage: ['能量', '持续'], detail: '召唤火焰车向玩家移动方向前方冲锋，造成碰撞与持续燃烧；1级可切换绕圈模式；2级提高碰撞伤害；3级在伤害到敌人时概率眩晕。' },
     shadowSpear: { category: '进阶', tags: ['穿透', '冲刺'], damage: ['物理','能量', '尖刺'], detail: '自动发射高穿透的幻影矛；主动技能短距离无敌冲刺；1级增加射弹速度和射程；2级加快技能冷却时间；3级使攻击到的敌人下一次受到伤害提高。' },
@@ -587,26 +587,26 @@
     poisonSacBook: { category: '社区', tags: ['召唤', '自爆', '传播'], damage: ['毒', '爆炸', '持续'], detail: '静止吟唱召唤毒胞，毒胞追敌自爆并传播胞毒；被感染的敌人死亡后会变成新的毒胞；1级使感染的敌人受到持续伤害；2级加快吟唱、加快毒胞移速；3级一次召唤2个毒胞。' },
     iceSpikeGun: { category: '社区', tags: ['地面','高频','距离伤害'], damage: ['冰', '物理', '尖刺'], detail: '冰球减速并留下冰刺地，敌人在其中移动会随距离高频受伤；1级使冰球有伤害；2级可切换随机/最远/最近/最高血索敌；3级提高冰刺地的半径和持续时间。' },
     deathDice: { category: '社区', tags: ['随机', '骰子', '防御'], damage: ['物理', '能量', '真实'], detail: '每隔一段时间投骰子，触发重击、骰盾、弹幕、全屏真伤或连锁重投；1级把无效果的骰面换成回血；2级不会掷出当前无效的点数；3级加快攻速。' },
-    launcherBox: { category: '社区', tags: ['建造', '穿透', '阵地', '易伤'], damage: ['物理', '尖刺'], detail: '静止建造发射器，自动向近处敌人发射穿透箭；发射器有生命值并可被敌人攻击；1级增加发射器的建造上限，命中敌人附加易伤；2级提高发射器的生命值和穿透；3级优先瞄准精英并对其额外造成伤害。' },
+    launcherBox: { category: '社区', tags: ['建造', '阵地', '易伤'], damage: ['物理', '尖刺'], detail: '静止建造发射器，自动向近处敌人发射穿透箭；发射器有生命值并可被敌人攻击；1级增加发射器的建造上限，命中敌人附加易伤；2级提高发射器的生命值和穿透；3级优先瞄准精英并对其额外造成伤害。' },
     necroBook: { category: '社区', tags: ['召唤', '护卫', '格挡'], damage: ['能量'], detail: '击杀积攒魂魄并加速；吟唱召唤跟随玩家的亡灵护卫，护卫近战并替玩家承担远程伤害；1级在入场时召唤护卫，并使得溢出魂魄恢复护卫HP；2级提高魂魄上限和伤害；3级可以远程攻击。' },
     durianBox: { category: '社区', tags: ['叠层', '光环', '易伤'], damage: ['物理', '毒', '持续'], detail: '投掷榴莲酥叠加气味并放大敌人；2层起释放毒气场；1级提高伤害和放大倍数；2级附加易伤，并可主动切换随机/最远/最近/最高血索敌；3级增加毒系持续伤害和毒气场半径。' },
     stickyGrenade: { category: '社区', tags: ['投掷', '范围', '延迟'], damage: ['物理', '爆炸'], detail: '向近处随机敌人投掷粘性手雷，一段时间后范围爆炸；1级使得手雷吸引范围内敌方；2级获得主动技能，可让范围内敌人全部粘雷；3级增加伤害和爆炸半径。' },
     colorBalloon: { category: '社区', tags: ['蓄力', '追踪', '爆炸'], damage: ['物理', '爆炸'], detail: '按住主动蓄气后松开，放出追踪气球，遇到敌人造成爆炸伤害并击退；蓄满会原地爆炸并自伤；1级提高气球的移速和击退距离；2级爆炸后带有眩晕效果；3级增加伤害和爆炸半径。' },
     balloonPump: { category: '社区', tags: ['组合', '升空', '自动化'], damage: ['物理', '爆炸'], detail: '单独携带时持续扇形喷气击退敌人；与彩色气球同带时自动吹气球，主动技能升空后大爆炸；1级加快气球吹气速度，增加喷气的距离和伤害；2级爆炸附带多属性真伤，增加喷气距离和角度；3级气球二次爆炸，技能的伤害和击退增加，喷气伤害增加。' },
-    iceFireTome: { category: '社区', tags: ['必中', '标记', '能量线'], damage: ['冰', '能量'], detail: '入场为冰模式；自动攻击命中8米内最近/最远敌人并附加冰/火标记，两个不同敌人同时带标记时形成冰火能量线；主动切换模式；标记目标死亡会断开连线，重新挂上后恢复；1级增加能量线的伤害；2级自动攻击附带眩晕；3级增加自动攻击的伤害。' },
+    iceFireTome: { category: '社区', tags: ['必中', '标记', '能量线'], damage: ['冰', '能量'], detail: '入场为冰模式；自动攻击命中10米内最近/最远敌人并附加冰/火标记，两个不同敌人同时带标记时形成冰火能量线；主动切换模式；标记目标死亡会断开连线，重新挂上后恢复；1级增加能量线的伤害；2级自动攻击附带眩晕；3级增加自动攻击的伤害。' },
     starStaff: { category: '社区', tags: ['分裂', '追踪', '弹幕'], damage: ['物理'], detail: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动技能向五个旋转着的方向各发射三枚星星弹；1级缩短技能冷却，增加星星弹伤害；2级星星弹会在第 4 秒自动分裂，提高攻速；3级让碎片开始追踪。' },
-    energyTowerBox: { category: '社区', tags: ['建造', '线阱', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，最多 3 座，达到上限后再次建造会移除最早的一座；玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；1级提高伤害；2级塔会发射穿透光束；3级让线上敌人减速 25%。' },
+    energyTowerBox: { category: '社区', tags: ['建造', '能量线', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，最多 3 座，达到上限后再次建造会移除最早的一座；玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；1级提高伤害；2级塔会发射穿透光束；3级让线上敌人减速 25%。' },
     symbioticVulture: { category: '社区', tags: ['召唤', '斩杀', '恢复'], damage: ['物理'], detail: '召唤共生秃鹫，锁定玩家 5 米内血量最低的敌人高速追击并持续撕咬；目标已损失生命越多伤害越高，击杀有概率为玩家回血；1级提高移速；2级提高伤害；3级增强回血效果。' },
     bloodGlory: { category: '社区', tags: ['反击', '全方位', '尖刺'], damage: ['能量', '尖刺'], detail: '每当你损失生命值，向周围 12 个方向发射细长光芒，对敌人造成能量尖刺伤害，每束独立结算；主动技能持续烧血 5 秒。1级增加光束的范围和伤害；2级使技能结束后回血，3级低血量时提高自然恢复。' },
-    scavengerCrown: { category: '社区', tags: ['召唤', '成长', '投掷'], damage: ['毒', '物理', '尖刺', '爆炸'], detail: '入场或每过一段时间召唤拾荒猴，会自动投掷竹矛或竹制雷管；玩家靠近后开始跟随；1级降低拾荒猴刷新时间；2级降低拾荒猴攻击间隔；3级获得主动技能，短时间提高跟随使拾荒猴的攻速。' },
+    scavengerCrown: { category: '社区', tags: ['召唤', '成长', '协同'], damage: ['毒', '物理', '尖刺', '爆炸'], detail: '入场或每过一段时间召唤拾荒猴，会自动投掷竹矛或竹制雷管；玩家靠近后开始跟随；1级降低拾荒猴刷新时间；2级降低拾荒猴攻击间隔；3级获得主动技能，短时间提高跟随使拾荒猴的攻速。' },
     spiderTowerBox: { category: '社区', tags: ['建造', '支援', '成长'], damage: ['毒'], detail: '在地图正中心建造蜘蛛塔，建成后主动发送信号切换喷丝、狙杀或蜕壳模式；蜕壳积累新生强化后续攻击；1级减少建造时间；2级再次减少建造时间；3级初始获得1点新生。' },
     frostCannon: { category: '社区', tags: ['蓄力', '贯穿', '冰冻'], damage: ['冰', '能量'], detail: '按住蓄力积攒凝结核，松开后向移动方向释放贯穿寒霜光线；凝结核越多，光线越宽、越远、伤害越高；1级光线造成冰冻；2级提高凝结核上限，蓄力时提高移速；3级额外附加能量伤害。' },
     outlawShotgun: { category: '社区', tags: ['成长', '散弹', '穿透'], damage: ['物理'], detail: '朝最近的敌人发射扇形散弹；本局每50击杀获得增加1颗弹丸；1级增加子弹伤害；2级概率暴击；3级增加炸弹伤害，获得主动技能，让下一轮散弹穿透提升至5。' },
     mudRoller: { category: '社区', tags: ['弹射', '分裂', '爆炸'], damage: ['物理', '爆炸'], detail: '向最近敌人释放缓慢泥滚球，命中后范围爆炸，并向速度方向两侧分裂出更小的泥滚球；1级缩短攻击间隔；2级提高初始爆炸伤害；3级提高初始爆炸半径。' },
     baseballBat: { category: '社区', tags: ['击退', '贯穿', '防御'], damage: ['物理'], detail: '主动技能将1.2米内最近的非精英敌人高速击飞，使其撞伤沿途敌人并落地重击；对精英只造成伤害；技能冷却期间受到的伤害降低20%；1级增加范围；2级缩短冷却，未命中时额外缩短冷却；3级提高碰撞和落地伤害。' },
-    fleshPillar: { category: '熔炼', tags: ['近战', '三重伤害', '爆发', '群爆'], damage: ['物理', '冰', '毒', '爆炸'], detail: '6米内敌人死亡时积攒血肉原料；挥棒造成物理/冰/毒三段伤害，主动技能消耗血肉原料发射会爆炸的血肉弹；1级在入场时获得少量血肉原料；2级增加血肉弹的爆炸半径；3级降低自动攻击的冷却，提高血肉弹的伤害。' },
+    fleshPillar: { category: '熔炼', tags: ['近战', '爆发', '群爆'], damage: ['物理', '冰', '毒', '爆炸'], detail: '6米内敌人死亡时积攒血肉原料；挥棒造成物理/冰/毒三段伤害，主动技能消耗血肉原料发射会爆炸的血肉弹；1级在入场时获得少量血肉原料；2级增加血肉弹的爆炸半径；3级降低自动攻击的冷却，提高血肉弹的伤害。' },
     undertaker: { category: '熔炼', tags: ['复活', '穿透', '自伤'], damage: ['能量', '真实'], detail: '每 4.8 秒失去 1HP；每秒发射缓慢、高穿透的灵魂球造成能量真实伤害；主动静止吟唱建造墓碑，受致命伤时传送到墓碑复活；1级增加灵魂球的伤害；2级增加复活时的HP；3级增加生命恢复和灵魂球伤害。' },
-    chimera: { category: '熔炼', tags: ['召唤', '协同'], damage: ['能量', '尖刺'], detail: '每存在一只幻造兽，玩家生命上限 -5；主动召唤幻造兽，幻造兽跟随玩家并自动发射高穿透幻造尖刺，每次射击后向随机方向跳跃；1级增加幻造兽生命值；2级增加幻造兽造成的伤害；3级加快幻造兽的攻速。' },
+    chimera: { category: '熔炼', tags: ['召唤', '协同', '格挡'], damage: ['能量', '尖刺'], detail: '每存在一只幻造兽，玩家生命上限 -5；主动召唤幻造兽，幻造兽跟随玩家并自动发射高穿透幻造尖刺，每次射击后向随机方向跳跃；1级增加幻造兽生命值；2级增加幻造兽造成的伤害；3级加快幻造兽的攻速。' },
     corruptedMushroom: { category: '熔炼', tags: ['成长', '陷阱', '减速'], damage: ['毒'], detail: '地图上生成菌群，停留收集获得菌丝之力；主动放置腐化蘑菇林，持续减速并每秒造成随菌丝之力提高的毒系伤害；1级提高地图上菌群数量，并增加腐化蘑菇林的持续时间；2级缩短收集时长；3级增加腐化蘑菇林范围，初始获得菌丝之力。' },
     oscillationSafe: { category: '熔炼', tags: ['随机', '弹射', '大奖'], damage: ['物理', '爆炸'], detail: '四位密码槽每秒随机变化，匹配内置密码时开启并获得大量遗迹银币；自动投掷会弹射的铜币，主动技能投出大量铜币；1级提高铜币速度；2级提高铜币伤害和弹射次数；3级使铜币弹射多次后爆炸。' },
     waterShuriken: { category: '熔炼', tags: ['追踪', '易伤', '成长'], damage: ['冰', '尖刺'], detail: '自动向移动方向发射追踪飞水手里剑，数量随时间增长；主动技能召唤巨大手里剑，停止手里剑自动攻击并让移速×2；1级提高手里剑伤害；2级提高初始数量；3级手里剑附加易伤。' },
@@ -749,7 +749,7 @@ const WEAPON_CODEX_TEXT = {
   "bareHand": {
     "passive": "每7秒获得一个白刃，最多持有1个。持有白刃时，当受到敌人的接触伤害，消耗一个白刃，免疫此次伤害并以被免疫伤害的500%作为物理真实伤害返回攻击者（若该次伤害为0则返回0，不消耗）。",
     "auto": "无。",
-    "active": "当持有白刃时可释放，消耗一个白刃，并且每0.1秒朝随机方向发射5支穿透为2的小刀，小刀每次造成12点物理伤害，持续0.8秒，持续期间不可再次释放此技能。",
+    "active": "当持有白刃时可释放，消耗一个白刃，并且每0.1秒朝随机方向发射7支穿透为2的小刀，小刀每次造成12点物理伤害，持续0.8秒，持续期间不可再次释放此技能。",
     "levels": [
       "获得白刃的冷却-1秒。",
       "主动技能的小刀的伤害变为15点，持续时间+0.2秒。",
@@ -818,12 +818,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "evilEntangle": {
     "passive": "无。",
-    "auto": "每1.2秒立即诅咒5米内的随机未被诅咒的目标。带有诅咒的敌方目标每秒受到（当前实际移速×10）的能量真实持续伤害，持续时间无限。",
+    "auto": "每1.6秒立即诅咒5米内的随机未被诅咒的目标。带有诅咒的敌方目标每秒受到（当前实际移速×10）的能量真实持续伤害，持续时间无限。",
     "active": "立刻对6米内的所有敌方目标施加诅咒，冷却时间30秒。",
     "levels": [
       "主动技能的冷却降低至25秒。",
       "被诅咒的目标改为每秒受到（6+移速×10）的能量真实持续伤害。",
-      "自动攻击的冷却降低为1秒。被诅咒的敌方对玩家造成的接触伤害-1。"
+      "自动攻击的冷却降低为1.3秒。被诅咒的敌方对玩家造成的接触伤害-1。"
     ]
   },
   "iceStandoff": {
@@ -977,13 +977,13 @@ const WEAPON_CODEX_TEXT = {
     ]
   },
   "iceFireTome": {
-    "passive": "入场时进入冰模式。若同时存在冰标记和火标记，且不在同一个敌人上，两个标记之间形成冰火能量线；线每0.5秒对除两个标记目标外的线上敌人造成6点能量伤害和6点冰系伤害。",
-    "auto": "冰模式：每秒立即命中8米内最近敌人，造成32点冰系伤害，并为最新命中的敌人附加冰标记。火模式：每秒立即命中最远敌人，造成32点能量伤害，并为最新命中的敌人附加火标记。",
+    "passive": "入场时进入冰模式。若同时存在冰标记和火标记，且不在同一个敌人上，两个标记之间形成冰火能量线；线每0.5秒对除两个标记目标外的线上敌人造成8点能量伤害和8点冰系伤害。",
+    "auto": "冰模式：每秒立即命中10米内最近敌人，造成32点冰系伤害，并为最新命中的敌人附加冰标记。火模式：每秒立即命中最远敌人，造成24点能量伤害，并为最新命中的敌人附加火标记。",
     "active": "在冰模式和火模式之间切换，冷却1秒；切换不重置自动攻击计时。",
     "levels": [
-      "能量线的能量和冰系伤害各提高至8点。",
+      "能量线的能量和冰系伤害各提高至10点。",
       "自动攻击命中的敌人眩晕0.4秒，精英减半。",
-      "自动攻击伤害提高至41点。"
+      "自动攻击伤害提高至32点。"
     ]
   },
   "starStaff": {
@@ -1139,11 +1139,11 @@ const WEAPON_CODEX_TEXT = {
   "doubleDrama": {
     "passive": "无。",
     "auto": "无。",
-    "active": "原地放置一个无生命值、无仇恨的面具傀儡，最长存在60秒；放置本身不进入冷却。傀儡存在时再次使用主动，在玩家当前位置引爆能量爆炸，然后传送到傀儡位置，并进入30秒冷却。爆炸半径为(2+0.1×玩家与傀儡距离)，对敌方的最高伤害为(40+2×距离)点能量爆炸伤害，最低伤害为最高伤害的一半。",
+    "active": "原地放置一个无生命值、无仇恨的面具傀儡，最长存在60秒；放置本身不进入冷却。傀儡存在时再次使用主动，在玩家当前位置引爆能量爆炸，然后传送到傀儡位置，并进入30秒冷却。爆炸半径为(2+0.1×玩家与傀儡距离)，对敌方的最高伤害为(30+3×距离)点能量爆炸伤害，最低伤害为最高伤害的一半。",
     "levels": [
       "主动冷却降低至25秒。",
       "傀儡存在时，玩家的奔跑速度+0.3。",
-      "爆炸半径改为(3+0.1×距离)，最高伤害改为(75+2×距离)。"
+      "爆炸半径改为(3+0.1×距离)，最高伤害改为(70+2×距离)。"
     ]
   },
   "aromaTornado": {
@@ -1825,7 +1825,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 40, damage: 3, speed: 1.4 },
         hard: { hp: 60, damage: 4, speed: 1.6 },
-        extreme: { hp: [80, 100], damage: 4, speed: 1.8 }
+        extreme: { hp: [70, 120], damage: 4, speed: 1.8 }
       }
     },
     shieldDog: {
@@ -1858,7 +1858,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 500, damage: 4, speed: 0.6 },
         hard: { hp: 660, damage: 5, speed: 0.7 },
-        extreme: { hp: [800, 960], damage: 5, speed: 0.7, regen: 10 }
+        extreme: { hp: [720, 1120], damage: 5, speed: 0.7, regen: 10 }
       }
     },
     poisonLizard: {
@@ -1869,7 +1869,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 40, damage: 4, speed: 2.1 },
         hard: { hp: 60, damage: 5, speed: 2.3 },
-        extreme: { hp: [80, 110], damage: 5, speed: 2.5 }
+        extreme: { hp: [80, 120], damage: 5, speed: 2.5 }
       }
     },
     dreamRock: {
@@ -1916,7 +1916,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 60, damage: 4, speed: 1.8 },
         hard: { hp: 75, damage: 5, speed: 2.1 },
-        extreme: { hp: [85, 110], damage: 6, speed: 2.3, knockbackResist: 0 }
+        extreme: { hp: [80, 140], damage: 6, speed: 2.3, knockbackResist: 0 }
       }
     },
     witheredVine: {
@@ -1924,9 +1924,9 @@ const WEAPON_CODEX_TEXT = {
       color: '#8a7651',
       radius: 0.4,
       stats: {
-        normal: { hp: 50, damage: 2, speed: 0.6 },
-        hard: { hp: 60, damage: 2, speed: 0.6 },
-        extreme: { hp: [75, 85], damage: 3, speed: 0.6 }
+        normal: { hp: 50, damage: 2, speed: 0.7 },
+        hard: { hp: 60, damage: 2, speed: 0.7 },
+        extreme: { hp: [70, 95], damage: 3, speed: 0.7 }
       }
     },
     fawnBeast: {
@@ -1936,8 +1936,8 @@ const WEAPON_CODEX_TEXT = {
       orbit: true,
       iceVulnerable: 1.5,
       stats: {
-        normal: { hp: 100, damage: 0, speed: 3, auraHeal: 3 },
-        hard: { hp: 130, damage: 0, speed: 3.5, auraHeal: 4 },
+        normal: { hp: 110, damage: 0, speed: 3, auraHeal: 3 },
+        hard: { hp: 140, damage: 0, speed: 3.5, auraHeal: 4 },
         extreme: { hp: [160, 200], damage: 0, speed: 4, auraHeal: 4 }
       }
     },
@@ -1995,7 +1995,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 400, damage: 5, speed: 1.3 },
         hard: { hp: 480, damage: 5, speed: 1.4 },
-        extreme: { hp: [540, 585], damage: 6, speed: 1.6 }
+        extreme: { hp: [560, 620], damage: 6, speed: 1.6 }
       }
     },
     deathCoffin: {
@@ -2022,7 +2022,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 60, damage: 3, speed: 0.8 },
         hard: { hp: 75, damage: 4, speed: 0.8 },
-        extreme: { hp: [90, 120], damage: 4, speed: 0.8 }
+        extreme: { hp: [90, 120], damage: 4, speed: 0.9 }
       }
     },
     earthCrossbow: {
@@ -2053,9 +2053,9 @@ const WEAPON_CODEX_TEXT = {
       immunePhysical: true,
       energyVulnerable: 1.5,
       stats: {
-        normal: { hp: 80, damage: 4, speed: 0.6 },
-        hard: { hp: 95, damage: 4, speed: 0.7 },
-        extreme: { hp: [110, 130], damage: 5, speed: 0.8 }
+        normal: { hp: 80, damage: 4, speed: 0.7 },
+        hard: { hp: 95, damage: 4, speed: 0.9 },
+        extreme: { hp: [110, 130], damage: 5, speed: 1.1 }
       }
     },
     ironWorm: {
@@ -2066,9 +2066,9 @@ const WEAPON_CODEX_TEXT = {
       totalLength: 1.8,
       flatReduction: 1,
       stats: {
-        normal: { hp: 300, damage: 4, speed: 1.8, flatReduction: 1 },
-        hard: { hp: 400, damage: 4, speed: 1.9, flatReduction: 2 },
-        extreme: { hp: [480, 550], damage: 5, speed: 2.1, flatReduction: 3 }
+        normal: { hp: 260, damage: 4, speed: 1.8, flatReduction: 1 },
+        hard: { hp: 360, damage: 4, speed: 1.9, flatReduction: 2 },
+        extreme: { hp: [400, 500], damage: 5, speed: 2.1, flatReduction: 3 }
       }
     },
     waterElement: {
@@ -2191,9 +2191,9 @@ const WEAPON_CODEX_TEXT = {
       iceVulnerable: 1.5,
       energyReduction: 0.75,
       stats: {
-        normal: { hp: 100, damage: 3, speed: 0, jumpDashDistance: 1.3 },
-        hard: { hp: 130, damage: 4, speed: 0, jumpDashDistance: 1.4 },
-        extreme: { hp: [160, 180], damage: 4, speed: 0, jumpDashDistance: 1.6 }
+        normal: { hp: 90, damage: 3, speed: 0, jumpDashDistance: 1.3 },
+        hard: { hp: 110, damage: 4, speed: 0, jumpDashDistance: 1.4 },
+        extreme: { hp: [120, 150], damage: 4, speed: 0, jumpDashDistance: 1.6 }
       }
     },
     frozenPlatter: {
@@ -2214,7 +2214,7 @@ const WEAPON_CODEX_TEXT = {
       radius: 0.6,
       isElite: true,
       summoner: {
-        interval: 6,
+        interval: 5,
         range: 2,
         types: ['flameBottle', 'jumpingFish', 'frozenPlatter']
       },
@@ -2231,8 +2231,8 @@ const WEAPON_CODEX_TEXT = {
       splash: { radius: 3.5 },
       stats: {
         normal: { hp: 220, damage: 3, speed: 0.8, splashCount: 3 },
-        hard: { hp: 320, damage: 4, speed: 0.9, splashCount: 4 },
-        extreme: { hp: [400, 480], damage: 4, speed: 1, splashCount: 5 }
+        hard: { hp: 280, damage: 4, speed: 0.9, splashCount: 4 },
+        extreme: { hp: [360, 440], damage: 4, speed: 1, splashCount: 5 }
       }
     },
     layerCake: {
@@ -3025,7 +3025,22 @@ const WEAPON_CODEX_TEXT = {
   let tutorialStepKey = null;
   let tutorialTargetElement = null;
   let tutorialCompleteTimer = null;
+  let weaponCardTutorialTimer = null;
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-05',
+      title: '补充新手武器卡操作提示',
+      status: '已补充',
+      problem: '新手教程没有说明武器卡可以点击，也没有说明主动效果包含技能、模式、索敌、吟唱、建造和蓄力等不同操作。',
+      fix: '首次进入对局时显示一次武器卡操作提示：点击卡牌或按 1 / 2 / 3 释放主动效果，并说明不同武器会触发不同操作。'
+    },
+    {
+      date: '2026-12-05',
+      title: '优化伤害数字颜色与傀儡消散提示',
+      status: '已优化',
+      problem: '能量伤害数字与冰系伤害颜色过于接近；双面戏剧傀儡自然消失时缺少反馈。',
+      fix: '能量伤害数字改为红色；双面戏剧傀儡自然消散时显示“傀儡消散~”提示。'
+    },
     {
       date: '2026-12-05',
       title: '新增社区武器冰火禁书',
@@ -3388,7 +3403,8 @@ const WEAPON_CODEX_TEXT = {
         crafting: false
       },
       postRunDismissed: false,
-      completeNoticeShown: false
+      completeNoticeShown: false,
+      weaponCardsShown: false
     };
   }
 
@@ -3403,6 +3419,7 @@ const WEAPON_CODEX_TEXT = {
         tutorial.postRunPending = false;
         tutorial.postRunDismissed = true;
         tutorial.completeNoticeShown = true;
+        tutorial.weaponCardsShown = true;
       }
       return tutorial;
     }
@@ -3413,6 +3430,8 @@ const WEAPON_CODEX_TEXT = {
     tutorial.postRunDismissed = Boolean(rawTutorial.postRunDismissed);
     tutorial.completeNoticeShown = Boolean(rawTutorial.completeNoticeShown)
       || (tutorial.introDismissed && tutorial.firstRunCompleted && tutorial.postRunDismissed);
+    tutorial.weaponCardsShown = Boolean(rawTutorial.weaponCardsShown)
+      || (tutorial.introDismissed && tutorial.firstRunCompleted);
     if (rawTutorial.intro && typeof rawTutorial.intro === 'object') {
       for (const step of TUTORIAL_INTRO_STEPS) {
         tutorial.intro[step] = Boolean(rawTutorial.intro[step]);
@@ -3830,12 +3849,54 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function hideTutorialTip() {
+    if (weaponCardTutorialTimer) {
+      clearTimeout(weaponCardTutorialTimer);
+      weaponCardTutorialTimer = null;
+    }
     clearTutorialTarget();
     tutorialStepKey = null;
     setHidden(ui.tutorialCoach, true);
   }
 
+  function showWeaponCardTutorialTip() {
+    const target = ui.weaponBar;
+    if (!target) return;
+    if (weaponCardTutorialTimer) clearTimeout(weaponCardTutorialTimer);
+    tutorialStepKey = 'weaponCardsTip';
+    ui.tutorialCoachKicker.textContent = '新手引导';
+    ui.tutorialCoachTitle.textContent = '武器卡';
+    ui.tutorialCoachText.textContent = '武器卡不只能看：触屏点击底部卡牌，或按 1 / 2 / 3 可释放主动效果。不同武器会触发技能、切换模式、切换索敌、吟唱、建造或蓄力。点击“知道了”关闭。';
+    ui.tutorialCoachAction.textContent = '知道了';
+    setHidden(ui.tutorialCoachSkip, false);
+    setHidden(ui.tutorialCoach, false);
+    target.classList.add('tutorial-target');
+    tutorialTargetElement = target;
+    positionTutorialTip(target);
+    weaponCardTutorialTimer = setTimeout(() => {
+      hideWeaponCardTutorialTip();
+    }, 10000);
+  }
+
+  function hideWeaponCardTutorialTip() {
+    if (weaponCardTutorialTimer) {
+      clearTimeout(weaponCardTutorialTimer);
+      weaponCardTutorialTimer = null;
+    }
+    if (tutorialStepKey === 'weaponCardsTip') tutorialStepKey = null;
+    clearTutorialTarget();
+    setHidden(ui.tutorialCoach, true);
+  }
+
   function syncTutorialTip() {
+    if (tutorialStepKey === 'weaponCardsTip') {
+      const target = ui.weaponBar;
+      if (!target) return;
+      clearTutorialTarget();
+      target.classList.add('tutorial-target');
+      tutorialTargetElement = target;
+      positionTutorialTip(target);
+      return;
+    }
     clearTutorialTarget();
     const step = getCurrentTutorialStep();
     if (!step) {
@@ -3944,6 +4005,10 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function skipTutorialStep() {
+    if (tutorialStepKey === 'weaponCardsTip') {
+      hideWeaponCardTutorialTip();
+      return;
+    }
     const step = getCurrentTutorialStep();
     if (!step || step === 'starter') return;
     if (step === 'start') {
@@ -3958,6 +4023,10 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function runTutorialAction(step) {
+    if (step === 'weaponCardsTip') {
+      hideWeaponCardTutorialTip();
+      return;
+    }
     if (step === 'demo') {
       toggleMenuDemoView();
       return;
@@ -6595,6 +6664,15 @@ const WEAPON_CODEX_TEXT = {
     updateHud();
   }
 
+  function showFirstRunWeaponCardTutorial() {
+    if (menuDemo) return;
+    const tutorial = getTutorialData();
+    if (!tutorial || tutorial.weaponCardsShown) return;
+    tutorial.weaponCardsShown = true;
+    saveActiveSlot();
+    showWeaponCardTutorialTip();
+  }
+
   function beginRun() {
     hideTutorialTip();
     hideTutorialCompleteNotice();
@@ -6707,6 +6785,7 @@ const WEAPON_CODEX_TEXT = {
     ui.resultTitle.className = '';
     layoutTouchRelicBar();
 
+    showFirstRunWeaponCardTutorial();
     lastFrame = performance.now();
     updateHud();
   }
@@ -6730,6 +6809,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function showMenu() {
+    if (tutorialStepKey === 'weaponCardsTip') hideWeaponCardTutorialTip();
     stopMenuDemo();
     saveActiveSlot();
     state.rebindingAction = null;
@@ -7165,6 +7245,7 @@ const WEAPON_CODEX_TEXT = {
   function endRun(victory) {
     if (menuDemo) return;
     if (state.mode !== 'playing') return;
+    if (tutorialStepKey === 'weaponCardsTip') hideWeaponCardTutorialTip();
     if (!victory && trySoulWoodArmorRevive()) return;
     state.mode = victory ? 'victory' : 'defeat';
     if (window.GameAudio) {
@@ -8625,6 +8706,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function activateWeapon(index) {
+    if (tutorialStepKey === 'weaponCardsTip') hideWeaponCardTutorialTip();
     const player = state.player;
     if (!player || state.mode !== 'playing') return;
     const weapon = player.weapons[index];
@@ -9923,7 +10005,7 @@ const WEAPON_CODEX_TEXT = {
     weapon.knifeTimer -= dt;
     while (weapon.knifeTimer <= 0) {
       weapon.knifeTimer += 0.1;
-      for (let i = 0; i < 5; i += 1) {
+      for (let i = 0; i < 7; i += 1) {
         const angle = Math.random() * Math.PI * 2;
         state.projectiles.push({
           kind: 'knife',
@@ -10280,7 +10362,7 @@ const WEAPON_CODEX_TEXT = {
       return;
     }
     curseEnemy(candidates[Math.floor(Math.random() * candidates.length)], weapon);
-    weapon.timer = weapon.level >= 3 ? 1 : 1.2;
+    weapon.timer = weapon.level >= 3 ? 1.3 : 1.6;
   }
 
   function updateIceStandoffWeapon(weapon, dt) {
@@ -11883,15 +11965,15 @@ const WEAPON_CODEX_TEXT = {
     const player = state.player;
     const fireMode = weapon.elementMode === 'fire';
     const target = fireMode
-      ? farthestEnemy(player.x, player.y, 8)
-      : nearestEnemy(player.x, player.y, 8);
+      ? farthestEnemy(player.x, player.y, 10)
+      : nearestEnemy(player.x, player.y, 10);
 
     if (!target) {
       weapon.timer = 0.1;
       return;
     }
 
-    const damage = weapon.level >= 3 ? 41 : 32;
+    const damage = weapon.level >= 3 ? 32 : 24;
     addEffect({
       kind: fireMode ? 'flameFade' : 'iceShatter',
       x: target.x,
@@ -11940,7 +12022,7 @@ const WEAPON_CODEX_TEXT = {
 
     const weapon = getPlayerWeapon('iceFireTome');
     if (!weapon) return;
-    const lineDamage = weapon.level >= 1 ? 8 : 6;
+    const lineDamage = weapon.level >= 1 ? 10 : 8;
     const halfWidth = 0.25;
 
     for (const enemy of state.enemies) {
@@ -11980,7 +12062,7 @@ const WEAPON_CODEX_TEXT = {
 
     const distance = Math.hypot(player.x - puppet.x, player.y - puppet.y);
     const radius = (weapon.level >= 3 ? 3 : 2) + 0.1 * distance;
-    const maxDamage = (weapon.level >= 3 ? 75 : 40) + 2 * distance;
+    const maxDamage = (weapon.level >= 3 ? 70 : 30) + 3 * distance;
     const minDamage = maxDamage * 0.5;
     const explosionX = player.x;
     const explosionY = player.y;
@@ -11995,7 +12077,6 @@ const WEAPON_CODEX_TEXT = {
     }
 
     state.dramaPuppet = null;
-    // 爆炸结算完成后立刻进入冷却，传送和视觉表现不延迟冷却。
     weapon.activeCooldown = weapon.level >= 1 ? 25 : 30;
     player.x = clamp(puppet.x, player.r, WORLD.w - player.r);
     player.y = clamp(puppet.y, player.r, WORLD.h - player.r);
@@ -12030,6 +12111,7 @@ const WEAPON_CODEX_TEXT = {
     state.dramaPuppet.timer -= dt;
     if (state.dramaPuppet.timer <= 0) {
       state.dramaPuppet = null;
+      showRunNotice('傀儡消散~', '#c7a6ff', 1.5);
     }
   }
 
@@ -16512,7 +16594,7 @@ const WEAPON_CODEX_TEXT = {
     const color = effectiveType === 'poison'
       ? '#c38bff'
       : effectiveType === 'energy'
-        ? '#7bd5ff'
+        ? '#ff6b7a'
         : effectiveType === 'ice'
           ? '#9be7ff'
           : isTrue
