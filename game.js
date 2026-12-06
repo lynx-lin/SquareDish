@@ -2282,6 +2282,36 @@ const WEAPON_CODEX_TEXT = {
         hard: { hp: 2900, damage: 20, speed: 0 },
         extreme: { hp: 3600, damage: 20, speed: 0 }
       }
+    },
+    activationFactor: {
+      name: '活化因子',
+      color: '#ef7fae',
+      radius: 0.48,
+      poisonVulnerable: 2,
+      iceReduction: 0.25,
+      stats: {
+        normal: {
+          hp: 400,
+          damage: 3,
+          speed: 1,
+          projectileDamage: 4,
+          healAmount: 20
+        },
+        hard: {
+          hp: 550,
+          damage: 4,
+          speed: 1.1,
+          projectileDamage: 5,
+          healAmount: 30
+        },
+        extreme: {
+          hp: [630, 800],
+          damage: 4,
+          speed: 1.2,
+          projectileDamage: 6,
+          healAmount: 40
+        }
+      }
     }
   };
 
@@ -2293,7 +2323,8 @@ const WEAPON_CODEX_TEXT = {
     'earthGuardian', 'earthCrossbow', 'elementShifter', 'undergroundGhost',
     'ironWorm', 'waterElement', 'perfectOrb', 'lostTreasure', 'gluttonWorm', 'geneBoss',
     'absurdPlate', 'dramaPot', 'pineappleBread', 'flameBottle', 'jumpingFish',
-    'frozenPlatter', 'candleDinner', 'tomatoSoup', 'layerCake', 'dinnerHost'
+    'frozenPlatter', 'candleDinner', 'tomatoSoup', 'layerCake', 'dinnerHost',
+    'activationFactor'
   ];
 // 敌方描述
   const ENEMY_CODEX_NOTES = {
@@ -2337,7 +2368,8 @@ const WEAPON_CODEX_TEXT = {
     candleDinner: '精英；定期召唤烈焰酒瓶、蹦跳红烧鱼或冻肉拼盘；极难下受伤会缩短召唤冷却。',
     tomatoSoup: '受到伤害时在周围撒下热汤汁，玩家及其造物接触会受到伤害并消耗汤汁。',
     layerCake: '精英；血量越低体型越小、速度越快；极难下造成接触伤害会回复生命。',
-    dinnerHost: 'BOSS；远离玩家时传送，周期性使用大乱炖、热情点燃或酣醉时刻。'
+    dinnerHost: 'BOSS；远离玩家时传送，周期性使用大乱炖、热情点燃或酣醉时刻。',
+    activationFactor: '随机事件“活化潭”的敌人；毒系伤害×2、冰系伤害-25%；每1.8秒停止0.6秒后发射无限穿透、会治疗敌人的精神箭，可被嘲讽。'
   };
 // 战利品价格设置、背包道具
   const LOOT_ITEMS = {
@@ -2370,6 +2402,7 @@ const WEAPON_CODEX_TEXT = {
     mellow: { name: '香醇', value: 2 },
     souvenir: { name: '纪念', value: 5 },
     mask: { name: '面具', value: 10 },
+    activator: { name: '活化剂', value: 2 },
     omniscience: {
       name: '全知体验',
       value: 0,
@@ -2581,7 +2614,8 @@ const WEAPON_CODEX_TEXT = {
     candleDinner: [{ id: 'souvenir', chance: 0.5 }],
     tomatoSoup: [{ id: 'aftertaste', chance: 0.2 }],
     layerCake: [{ id: 'souvenir', chance: 0.5 }],
-    dinnerHost: [{ id: 'mask', chance: 1 }]
+    dinnerHost: [{ id: 'mask', chance: 1 }],
+    activationFactor: [{ id: 'activator', chance: 0.5 }]
   };
 // 敌方出场时间
   const LEVELS = {
@@ -2681,6 +2715,8 @@ const WEAPON_CODEX_TEXT = {
 
   const EVENT_CHECK_INTERVAL = 30;
   const EVENT_CHECK_COUNT = 20;
+  const ACTIVATION_POOL_SPAWN_INTERVAL = 0.8;
+  const ACTIVATION_POOL_SPAWN_DISTANCE = 13.5;
   const EVENT_DEFS = [
     { id: 'slimeCloud', name: '史莱姆云', desc: '气球史莱姆和钱包从屏幕边缘飘来。', duration: 20 },
     { id: 'sandstorm', name: '沙尘暴', desc: '沙尘牵引并减速，结束后移速提高。', duration: 20 },
@@ -2691,7 +2727,8 @@ const WEAPON_CODEX_TEXT = {
     { id: 'bloodMoon', name: '血月', desc: '刷怪加快，战利品概率提高。', duration: 20 },
     { id: 'meteorShower', name: '流星雨', desc: '陨石随机落下，伤害敌我双方。', duration: 20 },
     { id: 'merchant', name: '商队', desc: '站在商品上 2 秒，用资源购买临时强化。', duration: 30 },
-    { id: 'windyDay', name: '大风天', desc: '强风持续推动玩家。', duration: 20 }
+    { id: 'windyDay', name: '大风天', desc: '强风持续推动玩家。', duration: 20 },
+    { id: 'activationPool', name: '活化潭', desc: '活化因子不断出现，生命自然恢复大幅提高，体力恢复速度翻倍。', duration: 20 }
   ];
   const BLESSINGS = [
     { id: 'vitality', name: '生命祝福', desc: '生命上限 +5，并回复 5 点生命。' },
@@ -3066,6 +3103,13 @@ const WEAPON_CODEX_TEXT = {
   const CHANGE_HISTORY = [
     {
       date: '2026-12-07',
+      title: '新增活化潭事件、活化因子与活化剂',
+      status: '已加入',
+      problem: '随机事件缺少持续生成敌人的高压事件，也没有与深渊主题强关联的新敌人。',
+      fix: '新增活化潭：3分钟后避开前6次判定出现，深渊主题权重25，持续20秒并每0.8秒在13.5米外生成活化因子，期间生命自然恢复×10、体力恢复×2；新增粉红色活化因子，毒系易伤、冰系减伤，每1.8秒停止0.6秒后发射与BOSS完全一致的精神箭；新增50%掉落、价值2币的活化剂。'
+    },
+    {
+      date: '2026-12-07',
       title: '固定武器卡状态提示语义色',
       status: '已修正',
       problem: '局内 HUD 跟随主题后，武器卡状态文字被统一覆盖为主题强调色，灰色、绿色和橙色不再能直接区分状态。',
@@ -3392,6 +3436,7 @@ const WEAPON_CODEX_TEXT = {
       energyVulnerable: type.energyVulnerable || 1,
       damageVulnerable: type.damageVulnerable || 1,
       physicalVulnerable: type.physicalVulnerable || 1,
+      poisonVulnerable: type.poisonVulnerable || 1,
       iceReduction: type.iceReduction || 0,
       healAlly: stats.healAlly || 0,
       splashCount: stats.splashCount || 0,
@@ -8025,7 +8070,10 @@ const WEAPON_CODEX_TEXT = {
     } else {
       player.staminaDelay = Math.max(0, player.staminaDelay - dt);
       if (player.staminaDelay === 0 && !isSunEventActive()) {
-        player.stamina = Math.min(player.staminaMax, player.stamina + player.staminaRegen * dt);
+        player.stamina = Math.min(
+          player.staminaMax,
+          player.stamina + player.staminaRegen * getEventStaminaRegenMultiplier() * dt
+        );
       }
     }
 
@@ -8085,7 +8133,11 @@ const WEAPON_CODEX_TEXT = {
       const bloodGloryRegen = player.weapons.some(
         (weapon) => weapon.id === 'bloodGlory' && weapon.level >= 3
       ) && player.hp < 30 ? 0.2 : 0;
-      player.hp = Math.min(player.maxHp, player.hp + (player.regen + dishBonus + undertakerRegen + bloodGloryRegen) * dt);
+      const naturalRegen = player.regen * getEventHealthRegenMultiplier();
+      player.hp = Math.min(
+        player.maxHp,
+        player.hp + (naturalRegen + dishBonus + undertakerRegen + bloodGloryRegen) * dt
+      );
     }
 
     if (player.poisonTicks > 0) {
@@ -10794,6 +10846,7 @@ const WEAPON_CODEX_TEXT = {
       damage *= 0.1;
     }
     if (enemy.damageVulnerable > 1) damage *= enemy.damageVulnerable;
+    if (effectiveType === 'poison') damage *= enemy.poisonVulnerable || 1;
     if (effectiveType === 'ice') damage *= enemy.iceVulnerable || 1;
     if (effectiveType === 'energy') damage *= enemy.energyVulnerable || 1;
 
@@ -15117,6 +15170,7 @@ const WEAPON_CODEX_TEXT = {
       energyVulnerable: stats.energyVulnerable,
       damageVulnerable: stats.damageVulnerable,
       physicalVulnerable: stats.physicalVulnerable,
+      poisonVulnerable: stats.poisonVulnerable,
       iceReduction: stats.iceReduction,
       healAlly: stats.healAlly,
       splashCount: stats.splashCount,
@@ -15162,6 +15216,8 @@ const WEAPON_CODEX_TEXT = {
       bossSkillTimer: type.isBoss ? (type.bossSkillInterval || 5) : 0,
       bossSkillInterval: type.bossSkillInterval || 5,
       bossSkillIndex: 0,
+      factorShotTimer: typeId === 'activationFactor' ? 1.2 : 0,
+      factorStopTimer: 0,
       cloneId: null,
       stunTimer: 0,
       color: type.color,
@@ -15619,7 +15675,56 @@ const WEAPON_CODEX_TEXT = {
     return false;
   }
 
+  function fireActivationFactorArrow(enemy, target) {
+    if (!enemy || !target) return;
+    const angle = Math.atan2(target.y - enemy.y, target.x - enemy.x);
+    state.enemyProjectiles.push({
+      kind: 'geneArrow',
+      x: enemy.x,
+      y: enemy.y,
+      vx: Math.cos(angle) * 4,
+      vy: Math.sin(angle) * 4,
+      life: 5,
+      r: 0.1,
+      damage: enemy.projectileDamage || enemy.damage,
+      healAmount: enemy.healAmount || 0,
+      sourceId: enemy.id,
+      hitIds: new Set(),
+      targetType: target.type,
+      targetId: target.type === 'player' ? null : (target.ref ? target.ref.id : null),
+      dead: false
+    });
+    addEffect({
+      kind: 'ring',
+      x: enemy.x,
+      y: enemy.y,
+      r: 0.75,
+      life: 0.3,
+      maxLife: 0.3,
+      color: '#d4a0ff'
+    });
+    addDamageNumber(enemy.x, enemy.y - 0.65, '精神箭', '#d4a0ff');
+  }
+
   function updateEnemySpecialMovement(enemy, dt, player, target, distance) {
+    if (enemy.type === 'activationFactor') {
+      if (enemy.factorStopTimer > 0) {
+        enemy.factorStopTimer -= dt;
+        if (enemy.factorStopTimer <= 0) {
+          const fireTarget = selectEnemyTarget(enemy);
+          fireActivationFactorArrow(enemy, fireTarget);
+          enemy.factorShotTimer = 1.2;
+        }
+        return true;
+      }
+      enemy.factorShotTimer -= dt;
+      if (enemy.factorShotTimer <= 0) {
+        enemy.factorStopTimer = 0.6;
+        return true;
+      }
+      return false;
+    }
+
     if (enemy.type === 'dinnerHost') {
       if (distance >= 8) {
         const point = randomRingPoint(player.x, player.y, 5, 5);
@@ -16791,6 +16896,7 @@ const WEAPON_CODEX_TEXT = {
 
     if (damage > 0 && !isTrue) {
       if (effectiveType === 'physical') damage *= enemy.physicalVulnerable || 1;
+      if (effectiveType === 'poison') damage *= enemy.poisonVulnerable || 1;
       if (effectiveType === 'ice') damage *= enemy.iceVulnerable || 1;
       if (effectiveType === 'energy') damage *= enemy.energyVulnerable || 1;
       if (!ignoreReduction) {
@@ -18147,6 +18253,16 @@ const WEAPON_CODEX_TEXT = {
     return Boolean(active && active.id === 'scorchingSun');
   }
 
+  function getEventStaminaRegenMultiplier() {
+    const active = getActiveEvent();
+    return active && active.id === 'activationPool' ? 2 : 1;
+  }
+
+  function getEventHealthRegenMultiplier() {
+    const active = getActiveEvent();
+    return active && active.id === 'activationPool' ? 10 : 1;
+  }
+
   function getEventPlayerSpeedMultiplier() {
     const active = getActiveEvent();
     if (active && active.id === 'sandstorm' && state.eventState.sands.length > 0) return 0.8;
@@ -18210,6 +18326,9 @@ const WEAPON_CODEX_TEXT = {
         return state.progress.currency >= 50 ? 30 : 0;
       case 'windyDay':
         return 15;
+      case 'activationPool':
+        if (state.time < 180 || eventState.checks <= 6) return 0;
+        return background === 'abyss' ? 25 : 10;
       default:
         return 0;
     }
@@ -18318,6 +18437,9 @@ const WEAPON_CODEX_TEXT = {
         angle,
         magnitude
       };
+    } else if (def.id === 'activationPool') {
+      active.data.spawnTimer = 0;
+      active.data.spawned = 0;
     }
 
     showRunNotice(`随机事件：${def.name}`, '#ffd27a', 3, true);
@@ -18524,6 +18646,55 @@ const WEAPON_CODEX_TEXT = {
         };
         eventState.flyers.push(flyer);
       }
+    }
+  }
+
+  function findActivationSpawnPoint(player) {
+    const minDistanceSq = ACTIVATION_POOL_SPAWN_DISTANCE ** 2;
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      const point = randomWorldPoint(2);
+      if (dist2(point.x, point.y, player.x, player.y) >= minDistanceSq) return point;
+    }
+    const corners = [
+      { x: 2, y: 2 },
+      { x: WORLD.w - 2, y: 2 },
+      { x: 2, y: WORLD.h - 2 },
+      { x: WORLD.w - 2, y: WORLD.h - 2 }
+    ];
+    let farthest = null;
+    let farthestDistance = 0;
+    for (const corner of corners) {
+      const distance = dist2(corner.x, corner.y, player.x, player.y);
+      if (distance >= minDistanceSq && distance > farthestDistance) {
+        farthest = corner;
+        farthestDistance = distance;
+      }
+    }
+    return farthest;
+  }
+
+  function updateActivationPool(dt) {
+    const active = getActiveEvent();
+    const player = state.player;
+    if (!active || active.id !== 'activationPool' || !player) return;
+    active.data.spawnTimer = (active.data.spawnTimer || 0) - dt;
+    while (active.data.spawnTimer <= 0 && active.timeLeft > 0) {
+      active.data.spawnTimer += ACTIVATION_POOL_SPAWN_INTERVAL;
+      if (state.enemies.length >= getSpawnCap()) continue;
+      const point = findActivationSpawnPoint(player);
+      if (!point) continue;
+      const enemy = spawnEnemy('activationFactor', point.x, point.y);
+      if (!enemy) continue;
+      active.data.spawned = (active.data.spawned || 0) + 1;
+      addEffect({
+        kind: 'ring',
+        x: point.x,
+        y: point.y,
+        r: 0.9,
+        life: 0.35,
+        maxLife: 0.35,
+        color: '#ff8fbd'
+      });
     }
   }
 
@@ -18762,6 +18933,7 @@ const WEAPON_CODEX_TEXT = {
       if (active.id === 'abyssRift') updateAbyssRift(dt);
       if (active.id === 'merchant') updateMerchant(dt);
       if (active.id === 'meteorShower') updateMeteorShower(dt);
+      if (active.id === 'activationPool') updateActivationPool(dt);
       if (active.id === 'scorchingSun') {
         active.data.tick = (active.data.tick || 0) + dt;
         while (active.data.tick >= 1) {
@@ -23916,6 +24088,39 @@ const WEAPON_CODEX_TEXT = {
         ctx.moveTo(0.18, -0.3);
         ctx.lineTo(0.3, -0.55);
         ctx.stroke();
+      } else if (enemy.type === 'activationFactor') {
+        const pulse = 1 + Math.sin(performance.now() / 260 + enemy.id) * 0.18;
+        ctx.beginPath();
+        ctx.arc(0, 0, enemy.r * pulse * 0.48, 0, Math.PI * 2);
+        ctx.fillStyle = '#7d2448';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 205, 226, 0.72)';
+        ctx.lineWidth = 0.028;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, enemy.r * pulse * 0.22, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffb6d2';
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 214, 231, 0.42)';
+        ctx.lineWidth = 0.025;
+        for (let i = 0; i < 5; i += 1) {
+          const angle = performance.now() / 900 + i * Math.PI * 0.4;
+          const orbit = enemy.r * (1.18 + Math.sin(performance.now() / 500 + i) * 0.08);
+          ctx.beginPath();
+          ctx.arc(Math.cos(angle) * orbit, Math.sin(angle) * orbit, 0.045, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        if (enemy.factorStopTimer > 0) {
+          const progress = 1 - clamp(enemy.factorStopTimer / 0.6, 0, 1);
+          ctx.beginPath();
+          ctx.arc(0, 0, enemy.r * 1.35, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
+          ctx.strokeStyle = 'rgba(255, 125, 174, 0.82)';
+          ctx.lineWidth = 0.035;
+          ctx.stroke();
+        }
       } else if (enemy.type === 'newbornWraith') {
         ctx.strokeStyle = 'rgba(220, 232, 255, 0.7)';
         ctx.lineWidth = 0.035;
