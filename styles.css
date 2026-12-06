@@ -646,11 +646,11 @@ button {
 }
 
 .weapon-state.ready {
-  color: var(--good);
+  color: #83e6a8;
 }
 
 .weapon-state.cooling {
-  color: var(--warn);
+  color: #ffad5c;
 }
 
 .cd-track {
@@ -1683,6 +1683,14 @@ kbd {
   color: var(--muted);
   font-size: 12px;
   letter-spacing: 0.14em;
+}
+
+body.touch-device .settings-keybind-section {
+  display: none;
+}
+
+body:not(.touch-device) .settings-touch-section {
+  display: none;
 }
 
 .keybind-list {
@@ -3190,5 +3198,681 @@ body {
 @media (pointer: coarse) {
   .touch-side-picker .background-option {
     min-height: 48px;
+  }
+}
+
+/* 主菜单主题：四种场景主题对应不同的菜单配色与格式。 */
+body.theme-industrial,
+#menu.theme-industrial {
+  --menu-accent: #a9c9df;
+  --menu-accent-2: #6e8ea3;
+  --menu-accent-soft: rgba(169, 201, 223, 0.18);
+  --menu-glow: rgba(169, 201, 223, 0.28);
+  --menu-bg: radial-gradient(circle at 72% 42%, rgba(91, 122, 138, 0.16), transparent 52%),
+    linear-gradient(90deg, rgba(8, 13, 17, 0.78), rgba(13, 20, 25, 0.56) 48%, rgba(15, 23, 28, 0.3));
+  --menu-panel-bg: radial-gradient(circle at 10% 0%, rgba(169, 201, 223, 0.1), transparent 36%),
+    linear-gradient(155deg, rgba(34, 45, 53, 0.95), rgba(14, 21, 26, 0.97));
+  --menu-panel-border: #718791;
+  --menu-panel-border-width: 1px;
+  --menu-panel-radius: 4px;
+  --menu-section-radius: 3px;
+  --menu-button-radius: 3px;
+  --menu-title-color: #eef5f8;
+  --menu-title-shadow: 0 0 18px rgba(169, 201, 223, 0.18);
+  --menu-muted: #a4b8c1;
+  --menu-section-bg: rgba(14, 24, 30, 0.62);
+  --menu-section-line: rgba(169, 201, 223, 0.18);
+  --menu-panel-shadow: 0 24px 70px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(220, 238, 245, 0.06);
+  --menu-primary-text: #0d161c;
+}
+
+body.theme-void,
+#menu.theme-void {
+  --menu-accent: #b79bff;
+  --menu-accent-2: #6be4ff;
+  --menu-accent-soft: rgba(183, 155, 255, 0.2);
+  --menu-glow: rgba(183, 155, 255, 0.45);
+  --menu-bg: radial-gradient(circle at 72% 40%, rgba(117, 83, 206, 0.2), transparent 52%),
+    radial-gradient(circle at 25% 88%, rgba(53, 190, 218, 0.12), transparent 48%),
+    linear-gradient(135deg, rgba(5, 5, 18, 0.9), rgba(13, 11, 35, 0.66));
+  --menu-panel-bg: radial-gradient(circle at 12% 0%, rgba(183, 155, 255, 0.18), transparent 38%),
+    radial-gradient(circle at 100% 100%, rgba(107, 228, 255, 0.09), transparent 48%),
+    linear-gradient(155deg, rgba(20, 17, 48, 0.96), rgba(8, 8, 24, 0.98));
+  --menu-panel-border: rgba(183, 155, 255, 0.42);
+  --menu-panel-border-width: 1px;
+  --menu-panel-radius: 26px;
+  --menu-section-radius: 18px;
+  --menu-button-radius: 999px;
+  --menu-title-color: #f0ecff;
+  --menu-title-shadow: 0 0 24px rgba(183, 155, 255, 0.35);
+  --menu-muted: #b9b2d4;
+  --menu-section-bg: rgba(21, 17, 52, 0.52);
+  --menu-section-line: rgba(183, 155, 255, 0.2);
+  --menu-panel-shadow: 0 24px 90px rgba(30, 16, 70, 0.6), 0 0 42px rgba(123, 92, 210, 0.16);
+  --menu-primary-text: #120c22;
+}
+
+body.theme-desert,
+#menu.theme-desert {
+  --menu-accent: #ffb65c;
+  --menu-accent-2: #c98743;
+  --menu-accent-soft: rgba(255, 182, 92, 0.18);
+  --menu-glow: rgba(255, 182, 92, 0.3);
+  --menu-bg: radial-gradient(circle at 74% 38%, rgba(196, 118, 48, 0.2), transparent 54%),
+    linear-gradient(90deg, rgba(24, 14, 8, 0.84), rgba(50, 29, 15, 0.58) 48%, rgba(73, 42, 21, 0.3));
+  --menu-panel-bg: radial-gradient(circle at 8% 0%, rgba(255, 182, 92, 0.14), transparent 38%),
+    linear-gradient(155deg, rgba(58, 36, 20, 0.96), rgba(28, 17, 10, 0.98));
+  --menu-panel-border: #b57a42;
+  --menu-panel-border-width: 2px;
+  --menu-panel-radius: 3px;
+  --menu-section-radius: 2px;
+  --menu-button-radius: 3px;
+  --menu-title-color: #ffe4bd;
+  --menu-title-shadow: 0 0 20px rgba(255, 182, 92, 0.22);
+  --menu-muted: #d0ad83;
+  --menu-section-bg: rgba(42, 25, 14, 0.66);
+  --menu-section-line: rgba(201, 135, 67, 0.3);
+  --menu-panel-shadow: 0 24px 70px rgba(0, 0, 0, 0.58), inset 0 2px 0 rgba(255, 182, 92, 0.25), inset 0 -2px 0 rgba(201, 135, 67, 0.18);
+  --menu-primary-text: #241207;
+}
+
+body.theme-abyss,
+#menu.theme-abyss {
+  --menu-accent: #ff6b75;
+  --menu-accent-2: #b5404d;
+  --menu-accent-soft: rgba(255, 107, 117, 0.18);
+  --menu-glow: rgba(255, 107, 117, 0.35);
+  --menu-bg: radial-gradient(circle at 72% 42%, rgba(142, 28, 46, 0.24), transparent 54%),
+    linear-gradient(90deg, rgba(14, 3, 7, 0.88), rgba(34, 6, 14, 0.66) 48%, rgba(50, 8, 18, 0.38));
+  --menu-panel-bg: radial-gradient(circle at 10% 0%, rgba(255, 107, 117, 0.15), transparent 38%),
+    linear-gradient(155deg, rgba(42, 10, 18, 0.97), rgba(17, 4, 9, 0.99));
+  --menu-panel-border: #8f2c38;
+  --menu-panel-border-width: 2px;
+  --menu-panel-radius: 20px;
+  --menu-section-radius: 12px;
+  --menu-button-radius: 10px;
+  --menu-title-color: #ffd9dc;
+  --menu-title-shadow: 0 0 26px rgba(255, 70, 86, 0.34), 0 0 60px rgba(143, 44, 56, 0.2);
+  --menu-muted: #c28d93;
+  --menu-section-bg: rgba(31, 7, 14, 0.68);
+  --menu-section-line: rgba(181, 64, 77, 0.28);
+  --menu-panel-shadow: 0 24px 80px rgba(0, 0, 0, 0.64), 0 0 36px rgba(143, 44, 56, 0.18), inset 0 0 0 1px rgba(255, 107, 117, 0.08);
+  --menu-primary-text: #21070b;
+}
+
+#menu.theme-industrial:not(.is-collapsed),
+#menu.theme-void:not(.is-collapsed),
+#menu.theme-desert:not(.is-collapsed),
+#menu.theme-abyss:not(.is-collapsed) {
+  background: var(--menu-bg);
+}
+
+#menu.theme-industrial .menu-panel,
+#menu.theme-void .menu-panel,
+#menu.theme-desert .menu-panel,
+#menu.theme-abyss .menu-panel {
+  position: relative;
+  border: var(--menu-panel-border-width) solid var(--menu-panel-border);
+  border-radius: var(--menu-panel-radius);
+  background: var(--menu-panel-bg);
+  box-shadow: var(--menu-panel-shadow);
+}
+
+#menu.theme-industrial .menu-panel::before,
+#menu.theme-void .menu-panel::before,
+#menu.theme-desert .menu-panel::before,
+#menu.theme-abyss .menu-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  height: 3px;
+  pointer-events: none;
+}
+
+#menu.theme-industrial .menu-panel::before {
+  background: linear-gradient(90deg, #50656f, #c4dbe5, #50656f);
+}
+
+#menu.theme-void .menu-panel::before {
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b79bff, #6be4ff, transparent);
+  box-shadow: 0 0 16px rgba(183, 155, 255, 0.65);
+}
+
+#menu.theme-desert .menu-panel::before {
+  height: 2px;
+  background: linear-gradient(90deg, #8b512a, #ffd08a, #8b512a);
+  box-shadow: 0 0 14px rgba(255, 182, 92, 0.24);
+}
+
+#menu.theme-abyss .menu-panel::before {
+  height: 6px;
+  background: repeating-linear-gradient(90deg, #9c3341 0 9px, transparent 9px 18px);
+  opacity: 0.72;
+}
+
+#menu[class*='theme-'] .game-title {
+  color: var(--menu-title-color);
+  text-shadow: var(--menu-title-shadow);
+  animation: none;
+}
+
+#menu.theme-industrial .game-title {
+  letter-spacing: 0.02em;
+}
+
+#menu.theme-void .game-title {
+  letter-spacing: 0.1em;
+}
+
+#menu.theme-desert .game-title {
+  letter-spacing: 0.05em;
+}
+
+#menu.theme-abyss .game-title {
+  letter-spacing: 0.07em;
+}
+
+#menu[class*='theme-'] .game-title,
+#menu[class*='theme-'] .eyebrow,
+#menu[class*='theme-'] .subtitle,
+#menu[class*='theme-'] .section-label,
+#menu[class*='theme-'] .loadout h2,
+#menu[class*='theme-'] .level-desc,
+#menu[class*='theme-'] .difficulty-desc,
+#menu[class*='theme-'] .fineprint {
+  transition: color 180ms ease, text-shadow 180ms ease;
+}
+
+#menu[class*='theme-'] .eyebrow,
+#menu[class*='theme-'] .section-label,
+#menu[class*='theme-'] .loadout h2 {
+  color: var(--menu-accent);
+}
+
+#menu[class*='theme-'] .subtitle,
+#menu[class*='theme-'] .level-desc,
+#menu[class*='theme-'] .difficulty-desc,
+#menu[class*='theme-'] .fineprint {
+  color: var(--menu-muted);
+}
+
+#menu[class*='theme-'] .profile-progress,
+#menu[class*='theme-'] .loadout section {
+  border-color: var(--menu-section-line);
+  border-radius: var(--menu-section-radius);
+  background: var(--menu-section-bg);
+}
+
+#menu[class*='theme-'] .profile-progress {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+}
+
+#menu[class*='theme-'] .exp-fill {
+  background: linear-gradient(90deg, var(--menu-accent-2), var(--menu-accent));
+}
+
+#menu[class*='theme-'] .loadout-list li {
+  border-bottom-color: var(--menu-section-line);
+}
+
+#menu[class*='theme-'] .loadout-list em {
+  color: var(--menu-accent);
+}
+
+#menu[class*='theme-'] .loadout-list span {
+  color: var(--menu-muted);
+}
+
+#menu[class*='theme-'] .level-option,
+#menu[class*='theme-'] .difficulty-option,
+#menu[class*='theme-'] .menu-actions button,
+#menu[class*='theme-'] .mini-button {
+  border-radius: var(--menu-button-radius);
+}
+
+#menu[class*='theme-'] .level-option,
+#menu[class*='theme-'] .difficulty-option {
+  border-color: var(--menu-section-line);
+  background: rgba(3, 8, 18, 0.3);
+}
+
+#menu[class*='theme-'] .level-option:hover,
+#menu[class*='theme-'] .difficulty-option:hover {
+  border-color: var(--menu-accent);
+}
+
+#menu[class*='theme-'] .level-option.is-active,
+#menu[class*='theme-'] .difficulty-option.is-active {
+  border-color: var(--menu-accent);
+  background: var(--menu-accent-soft);
+  color: var(--menu-title-color);
+  box-shadow: inset 0 0 0 1px var(--menu-accent-soft);
+}
+
+#menu[class*='theme-'] .level-option small,
+#menu[class*='theme-'] .difficulty-option small {
+  color: var(--menu-muted);
+}
+
+#menu[class*='theme-'] .menu-actions .primary {
+  border-color: var(--menu-accent);
+  background: linear-gradient(135deg, var(--menu-accent-2), var(--menu-accent));
+  color: var(--menu-primary-text);
+  box-shadow: 0 10px 26px var(--menu-accent-soft);
+}
+
+#menu[class*='theme-'] .menu-actions button:not(.primary),
+#menu[class*='theme-'] .mini-button {
+  border-color: var(--menu-section-line);
+  color: var(--menu-muted);
+}
+
+#menu[class*='theme-'] .menu-actions button:not(.primary):hover,
+#menu[class*='theme-'] .mini-button:hover {
+  border-color: var(--menu-accent);
+  color: var(--menu-title-color);
+}
+
+#menu[class*='theme-'] .menu-demo-toggle,
+#menu[class*='theme-'] .menu-demo-badge {
+  border-color: var(--menu-section-line);
+  background: rgba(4, 9, 18, 0.55);
+}
+
+#menu[class*='theme-'] .menu-demo-toggle:hover {
+  border-color: var(--menu-accent);
+}
+
+#menu[class*='theme-'] .menu-demo-toggle-icon,
+#menu[class*='theme-'] .menu-demo-label {
+  color: var(--menu-accent);
+}
+
+#menu[class*='theme-'] .menu-demo-dot {
+  background: var(--menu-accent);
+  box-shadow: 0 0 10px var(--menu-accent);
+}
+
+/* 主题选择器使用与菜单一致的四组色标。 */
+.background-option[data-background='industrial'] {
+  border-left: 3px solid #a9c9df;
+}
+
+.background-option[data-background='none'] {
+  border-left: 3px solid #b79bff;
+}
+
+.background-option[data-background='desert'] {
+  border-left: 3px solid #ffb65c;
+}
+
+.background-option[data-background='abyss'] {
+  border-left: 3px solid #ff6b75;
+}
+
+.background-option.is-active {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 18px rgba(123, 213, 255, 0.1);
+}
+
+/* 关卡与难度必须保留各自色相，不随主题压成单一颜色。 */
+#menu[class*='theme-'] .level-option:nth-child(1).is-active {
+  border-color: #7bd5ff;
+  background: linear-gradient(135deg, rgba(30, 111, 158, 0.55), rgba(39, 74, 150, 0.35));
+  color: #e8f8ff;
+}
+
+#menu[class*='theme-'] .level-option:nth-child(2).is-active {
+  border-color: #b79bff;
+  background: linear-gradient(135deg, rgba(73, 52, 118, 0.55), rgba(49, 34, 88, 0.38));
+  color: #f0eaff;
+}
+
+#menu[class*='theme-'] .level-option:nth-child(3).is-active {
+  border-color: #ffbf69;
+  background: linear-gradient(135deg, rgba(116, 72, 32, 0.55), rgba(66, 43, 24, 0.4));
+  color: #fff0d4;
+}
+
+#menu[class*='theme-'] .level-option:nth-child(4).is-active {
+  border-color: #ff7b89;
+  background: linear-gradient(135deg, rgba(118, 35, 48, 0.58), rgba(61, 25, 37, 0.42));
+  color: #ffe4e8;
+}
+
+#menu[class*='theme-'] .difficulty-option:nth-child(1).is-active {
+  border-color: #7bd5ff;
+  background: linear-gradient(135deg, rgba(30, 111, 158, 0.55), rgba(39, 74, 150, 0.35));
+  color: #e8f8ff;
+}
+
+#menu[class*='theme-'] .difficulty-option:nth-child(2).is-active {
+  border-color: #b79bff;
+  background: linear-gradient(135deg, rgba(73, 52, 118, 0.55), rgba(49, 34, 88, 0.38));
+  color: #f0eaff;
+}
+
+#menu[class*='theme-'] .difficulty-option:nth-child(3).is-active {
+  border-color: #ffbf69;
+  background: linear-gradient(135deg, rgba(116, 72, 32, 0.55), rgba(66, 43, 24, 0.4));
+  color: #fff0d4;
+}
+
+/* 武器/圣物/开局/解锁选择界面跟随主题。 */
+body[class*='theme-'] #weapon-select .panel,
+body[class*='theme-'] #relic-select .panel,
+body[class*='theme-'] #starter-select .panel,
+body[class*='theme-'] #level-unlock .panel {
+  border-color: var(--menu-panel-border);
+  border-radius: var(--menu-panel-radius);
+  background: var(--menu-panel-bg);
+  box-shadow: var(--menu-panel-shadow);
+}
+
+body[class*='theme-'] #weapon-select .eyebrow,
+body[class*='theme-'] #weapon-select h2,
+body[class*='theme-'] #relic-select .eyebrow,
+body[class*='theme-'] #relic-select h2,
+body[class*='theme-'] #starter-select .eyebrow,
+body[class*='theme-'] #starter-select h2,
+body[class*='theme-'] #level-unlock .eyebrow,
+body[class*='theme-'] #level-unlock h2 {
+  color: var(--menu-title-color);
+  text-shadow: var(--menu-title-shadow);
+}
+
+body[class*='theme-'] #weapon-select .subtitle,
+body[class*='theme-'] #weapon-select .weapon-select-hint,
+body[class*='theme-'] #relic-select .subtitle,
+body[class*='theme-'] #relic-select .weapon-select-hint,
+body[class*='theme-'] #starter-select .subtitle,
+body[class*='theme-'] #starter-select .weapon-select-hint,
+body[class*='theme-'] #level-unlock .subtitle,
+body[class*='theme-'] #level-unlock .weapon-select-hint {
+  color: var(--menu-muted);
+}
+
+body[class*='theme-'] #weapon-select .weapon-choice:not(.clear-silver):not(.clear-gold):not(.clear-prismatic),
+body[class*='theme-'] #relic-select .relic-choice,
+body[class*='theme-'] #starter-select .weapon-choice:not(.clear-silver):not(.clear-gold):not(.clear-prismatic),
+body[class*='theme-'] #level-unlock .weapon-choice:not(.clear-silver):not(.clear-gold):not(.clear-prismatic) {
+  border-color: var(--menu-section-line);
+  border-radius: var(--menu-section-radius);
+  background: var(--menu-section-bg);
+}
+
+body[class*='theme-'] #weapon-select .weapon-choice.is-selected,
+body[class*='theme-'] #starter-select .weapon-choice.is-selected,
+body[class*='theme-'] #level-unlock .weapon-choice.is-selected,
+body[class*='theme-'] #relic-select .relic-choice.is-selected {
+  background: var(--menu-accent-soft);
+}
+
+body[class*='theme-'] #weapon-select .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic),
+body[class*='theme-'] #starter-select .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic),
+body[class*='theme-'] #level-unlock .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic),
+body[class*='theme-'] #relic-select .relic-choice.is-selected {
+  border-color: var(--menu-accent);
+}
+
+body[class*='theme-'] #weapon-select .level-pill.is-active {
+  border-color: var(--menu-accent);
+  background: var(--menu-accent-soft);
+  color: var(--menu-title-color);
+}
+
+body[class*='theme-'] #weapon-select .primary,
+body[class*='theme-'] #relic-select .primary,
+body[class*='theme-'] #starter-select .primary,
+body[class*='theme-'] #level-unlock .primary {
+  border-color: var(--menu-accent);
+  background: linear-gradient(135deg, var(--menu-accent-2), var(--menu-accent));
+  color: var(--menu-primary-text);
+}
+
+/* 局内 HUD 也使用当前主题的强调色与面板色。 */
+body[class*='theme-'] #hud {
+  --accent: var(--menu-accent);
+  --accent-2: var(--menu-accent-2);
+  --line: var(--menu-section-line);
+}
+
+body[class*='theme-'] #hud .timer {
+  color: var(--menu-accent);
+  text-shadow: 0 0 18px var(--menu-glow);
+}
+
+body[class*='theme-'] #hud .difficulty-badge {
+  border-color: var(--menu-accent);
+  color: var(--menu-accent);
+}
+
+body[class*='theme-'] #hud .player-level,
+body[class*='theme-'] #hud .upgrade-ready {
+  color: var(--menu-accent);
+}
+
+body[class*='theme-'] #hud .exp-fill {
+  background: linear-gradient(90deg, var(--menu-accent-2), var(--menu-accent));
+}
+
+body[class*='theme-'] #hud .weapon-card {
+  background: var(--menu-section-bg);
+}
+
+body[class*='theme-'] #hud .weapon-key {
+  color: var(--menu-accent);
+  background: var(--menu-accent-soft);
+}
+
+body[class*='theme-'] #hud .relic-chip {
+  border-color: var(--menu-section-line);
+}
+
+body[class*='theme-'] #hud .hud-hint,
+body[class*='theme-'] #hud .exp-text {
+  color: var(--menu-muted);
+}
+
+/* 武器通关颜色条放到列表项左侧，避开图标和文字。 */
+.clear-silver {
+  --clear-color: #dce7f3;
+  --clear-glow: rgba(220, 231, 243, 0.3);
+  --clear-soft: rgba(220, 231, 243, 0.12);
+}
+
+.clear-gold {
+  --clear-color: #ffd166;
+  --clear-glow: rgba(255, 209, 102, 0.3);
+  --clear-soft: rgba(255, 209, 102, 0.13);
+}
+
+.clear-prismatic {
+  --clear-color: #ff9de2;
+  --clear-glow: rgba(255, 157, 226, 0.3);
+  --clear-soft: rgba(255, 157, 226, 0.12);
+  --prismatic-gradient: linear-gradient(
+    90deg,
+    #ff6b6b,
+    #ffd166,
+    #7bffb2,
+    #6bd5ff,
+    #c78bff,
+    #ff6b6b
+  );
+}
+
+.weapon-card.clear-silver,
+.weapon-card.clear-gold {
+  border-color: var(--clear-color);
+  box-shadow: 0 0 0 1px var(--clear-soft), 0 0 18px var(--clear-glow);
+}
+
+.weapon-card.clear-silver .weapon-name,
+.weapon-card.clear-gold .weapon-name {
+  color: var(--clear-color);
+}
+
+.weapon-card.clear-silver .weapon-icon,
+.weapon-card.clear-gold .weapon-icon,
+.weapon-choice.clear-silver .weapon-icon,
+.weapon-choice.clear-gold .weapon-icon,
+.codex-weapon-card.clear-silver .weapon-icon,
+.codex-weapon-card.clear-gold .weapon-icon,
+.loadout-list li.clear-silver .weapon-icon,
+.loadout-list li.clear-gold .weapon-icon {
+  filter: drop-shadow(0 0 5px var(--clear-glow));
+}
+
+.weapon-choice.clear-silver,
+.weapon-choice.clear-gold {
+  border-color: var(--clear-color);
+}
+
+.weapon-choice.clear-silver .weapon-choice-name,
+.weapon-choice.clear-gold .weapon-choice-name,
+.weapon-choice.clear-silver .weapon-choice-tag,
+.weapon-choice.clear-gold .weapon-choice-tag {
+  color: var(--clear-color);
+}
+
+.weapon-choice.clear-silver.is-selected,
+.weapon-choice.clear-gold.is-selected {
+  border-color: var(--clear-color);
+  box-shadow: 0 0 0 1px var(--clear-glow), 0 0 18px var(--clear-glow);
+}
+
+.codex-weapon-card.clear-silver,
+.codex-weapon-card.clear-gold,
+.codex-weapon-card.clear-silver.is-expanded,
+.codex-weapon-card.clear-gold.is-expanded {
+  border-color: var(--clear-color);
+}
+
+.codex-weapon-card.clear-silver .codex-weapon-title strong,
+.codex-weapon-card.clear-gold .codex-weapon-title strong {
+  color: var(--clear-color);
+}
+
+.loadout-list li.clear-silver,
+.loadout-list li.clear-gold,
+.loadout-list li.clear-prismatic {
+  position: relative;
+}
+
+.loadout-list li.clear-silver::before,
+.loadout-list li.clear-gold::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 0;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--clear-color);
+  pointer-events: none;
+}
+
+.loadout-list li.clear-silver .loadout-weapon-head strong,
+.loadout-list li.clear-gold .loadout-weapon-head strong {
+  color: var(--clear-color);
+}
+
+.weapon-card.clear-prismatic,
+.weapon-choice.clear-prismatic,
+.codex-weapon-card.clear-prismatic {
+  position: relative;
+}
+
+.weapon-card.clear-prismatic,
+.weapon-choice.clear-prismatic,
+.codex-weapon-card.clear-prismatic {
+  border-color: transparent;
+}
+
+.weapon-card.clear-prismatic .weapon-name,
+.weapon-choice.clear-prismatic .weapon-choice-name > span,
+.codex-weapon-card.clear-prismatic .codex-weapon-title strong,
+.loadout-list li.clear-prismatic .loadout-weapon-head strong {
+  background-image: var(--prismatic-gradient);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: clear-prismatic-text 4s linear infinite;
+}
+
+.weapon-card.clear-prismatic::after,
+.weapon-choice.clear-prismatic::after,
+.codex-weapon-card.clear-prismatic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--prismatic-gradient);
+  background-size: 300% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: clear-prismatic-border 5s linear infinite;
+}
+
+.loadout-list li.clear-prismatic::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 0;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--prismatic-gradient);
+  background-size: 300% 100%;
+  pointer-events: none;
+  animation: clear-prismatic-border 5s linear infinite;
+}
+
+.clear-prismatic .weapon-icon {
+  animation: clear-prismatic-icon 5s linear infinite;
+}
+
+@keyframes clear-prismatic-text {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+
+@keyframes clear-prismatic-border {
+  from { background-position: 0% 50%; }
+  to { background-position: 300% 50%; }
+}
+
+@keyframes clear-prismatic-icon {
+  from { filter: hue-rotate(0deg) drop-shadow(0 0 5px #ff9de2); }
+  to { filter: hue-rotate(360deg) drop-shadow(0 0 5px #7bffb2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weapon-card.clear-prismatic .weapon-name,
+  .weapon-choice.clear-prismatic .weapon-choice-name > span,
+  .codex-weapon-card.clear-prismatic .codex-weapon-title strong,
+  .loadout-list li.clear-prismatic .loadout-weapon-head strong,
+  .weapon-card.clear-prismatic::after,
+  .weapon-choice.clear-prismatic::after,
+  .codex-weapon-card.clear-prismatic::after,
+  .loadout-list li.clear-prismatic::before {
+    animation: none;
+  }
+
+  .clear-prismatic .weapon-icon {
+    animation: none;
+    filter: drop-shadow(0 0 5px #ff9de2);
   }
 }

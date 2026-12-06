@@ -48,6 +48,11 @@
 
   const DIFFICULTY_ORDER = ['normal', 'hard', 'extreme'];
   const DIFFICULTY_SPAWN_CAPS = { normal: 60, hard: 80, extreme: 100 };
+  const WEAPON_CLEAR_TIERS = {
+    normal: { rank: 1, label: '银', className: 'clear-silver' },
+    hard: { rank: 2, label: '金', className: 'clear-gold' },
+    extreme: { rank: 3, label: '炫彩', className: 'clear-prismatic' }
+  };
 
   const DIFFICULTIES = {
     normal: {
@@ -483,7 +488,7 @@
       targetId: 'memorialCoat',
       blueprintId: 'blueprintMemorialCoat',
       materials: [
-        { id: 'lifeWater', count: 30 },
+        { id: 'lifeWater', count: 40 },
         { id: 'aftertaste', count: 50 },
         { id: 'souvenir', count: 2 }
       ]
@@ -570,7 +575,7 @@
     arcane: { category: '新手', tags: ['追踪', '真伤'], damage: ['能量', '真实'], detail: '向随机方向发射法球，随后自动追踪目标；1级增加伤害和射弹速度；2级可切专注模式获得穿透和弹速；3级命中可短暂眩晕。' },
     poisonBow: { category: '新手', tags: ['自动', '远程', '中毒'], damage: ['物理', '尖刺', '毒','持续'], detail: '自动射击最近敌人；造成物理尖刺伤害并附加毒系持续伤害。1级强化持续伤害并解锁对单的强毒模式；2级加快射速并每4发射出一次强化箭；3级对已中毒目标追加毒真伤。' },
     rabbit: { category: '新手', tags: ['召唤', '冲刺'], damage: ['物理'], detail: '召唤兔子朝最近的敌人冲刺攻击，主动技能小型爆发；1级增加一只锁最高血量敌方的兔子但降低伤害；2级冲刺更远、伤害增加；3级主动技能持续更久。' },
-    springTrap: { category: '新手', tags: ['陷阱', '控制', '减速'], damage: ['物理'], detail: '被动移速+20%；静止1秒布置弹簧陷阱，踩中的敌人被弹飞并在落地时受伤；1级提升触发次数、放置上限；2级提升击退距离和伤害；3级附加永久减速。' },
+    springTrap: { category: '新手', tags: ['陷阱', '控制', '减速'], damage: ['物理'], detail: '被动移速+20%；静止0.8秒布置弹簧陷阱，踩中的敌人被弹飞并在落地时受伤；1级提升触发次数、放置上限；2级提升击退距离和伤害；3级附加永久减速。' },
     piranha: { category: '新手', tags: ['锁定', '持续', '减速'], damage: ['物理'], detail: '锁定近处最高血量敌人并持续减速；周期性撕咬，咬痕会提高后续伤害；1级提高基础伤害；2级缩短攻击间隔；3级主动技能额外的咬痕，并加强减速效果。' },
     immortalSword: { category: '新手', tags: ['近战', '蓄力', '剑气'], damage: ['物理'], detail: '近身周期斩击；脱战后蓄力，敌人靠近时释放无限穿透剑气；1级切换静养模式回血；2级缩短蓄力时间，增加伤害；3级增强击退，进一步提升伤害。' },
     musicBomb: { category: '新手', tags: ['召唤', '嘲讽', '爆炸'], damage: ['物理', '爆炸'], detail: '定时获得音乐炸弹，最多存储2颗，场上最多同时存在4颗；放置后吸引敌人并播放音乐，被摧毁时爆炸；1级加快炸弹获取速度；2解锁第二种音乐并提高场上上限至5颗；3级能存储3颗，在入场时获得2颗。' },
@@ -659,7 +664,7 @@ const WEAPON_CODEX_TEXT = {
   "springTrap": {
     "passive": "携带弹簧鞋，移动速度+20%。",
     "auto": "无。",
-    "active": "静止1秒布置一个边长1米的弹簧陷阱。弹簧陷阱触发时会弹飞范围内的所有敌人，0.6秒弹飞时间内击退1.6米，精英0.3秒弹飞时间内击退0.8米；对非精英造成24物理伤害，精英造成48物理伤害。陷阱攻击冷却0.6秒。每次触发只消耗1次使用次数，陷阱能触发3次。场上最多同时存在4个弹簧陷阱，否则会解除最开始放置的弹簧陷阱。",
+    "active": "静止0.8秒布置一个边长1米的弹簧陷阱。弹簧陷阱触发时会弹飞范围内的所有敌人，0.6秒弹飞时间内击退1.6米，精英0.3秒弹飞时间内击退0.8米；对非精英造成24物理伤害，精英造成48物理伤害。陷阱攻击冷却0.6秒。每次触发只消耗1次使用次数，陷阱能触发3次。场上最多同时存在4个弹簧陷阱，否则会解除最开始放置的弹簧陷阱。",
     "levels": [
       "陷阱可触发次数+1，陷阱可放置的最大上限+1",
       "击退距离×1.25。对非精英敌人伤害增加至36，对精英敌人伤害增加至72.",
@@ -899,7 +904,7 @@ const WEAPON_CODEX_TEXT = {
   "poisonSacBook": {
     "passive": "无。",
     "auto": "无。",
-    "active": "静止吟唱2秒，召唤一个毒胞（召唤物）。毒胞会缓慢朝最近的敌人靠近，一定距离存在敌人时预爆，再等待1秒后爆炸，对范围3.2米的所有敌人造成40到20的毒系爆炸伤害，该伤害随距离线性衰减，并附加胞毒状态。胞毒状态的敌人死亡后变成一个毒胞。",
+    "active": "静止吟唱2秒，召唤一个毒胞。毒胞会缓慢朝最近的敌人靠近，一定距离存在敌人时预爆，再等待1秒后爆炸，对范围3.2米的所有敌人造成40到20的毒系爆炸伤害，该伤害随距离线性衰减，并附加胞毒状态。胞毒状态的敌人死亡后变成一个毒胞。",
     "levels": [
       "胞毒状态下的敌人每秒受到2点毒系持续伤害。",
       "增加毒胞的移动速度50%，并使得吟唱只需要1.5秒。",
@@ -918,12 +923,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "deathDice": {
     "passive": "无",
-    "auto": "每2秒随机产生以下6种效果中的一种：1点：无效果；2点：对2米内生命值最高的敌方造成200点物理伤害，不存在敌方则无效果；3点：对自身造成2点真实伤害，可致死，然后获得一个免疫所有伤害的一次性护盾，该护盾最多只能存在一个；4点：向周围发射16发快速射弹，每发造成25物理伤害；5点：10米内所有敌方受到20点物理真实伤害；6点：0.2秒后补投2次，补投不会出现6点。",
+    "auto": "每2秒随机产生以下6种效果中的一种：1点：无效果；2点：对2米内生命值最高的敌方造成200点物理伤害，不存在敌方则无效果；3点：对自身造成2点真实伤害，可致死，然后获得一个免疫所有伤害的一次性护盾，该护盾最多只能存在一个；4点：向周围发射16发快速射弹，每发造成25物理伤害；5点：10米内所有敌方受到15点物理真实伤害；6点：再投2次，不会出现6点。",
     "active": "无。",
     "levels": [
       "1点的效果替换为恢复3点生命值。",
       "满生命值时不再投出1点。2米内没有敌方时不再投出2点。当持有护盾时不再投出3点。",
-      "攻击间隔缩短至1.5秒。"
+      "攻击间隔缩短至1.6秒。"
     ]
   },
   "launcherBox": {
@@ -962,14 +967,14 @@ const WEAPON_CODEX_TEXT = {
     "active": "熟练2解锁",
     "levels": [
       "自动攻击扔出的手雷粘上敌人的瞬间，吸引3米内所有的敌方离中心距离/3，对精英吸引距离减半。",
-      "自动攻击冷却缩短至1.4秒。获得主动技能，半径5米内的敌人全部附加上粘性手雷，冷却40秒。",
+      "自动攻击冷却缩短至1.4秒。获得主动技能，半径5米内的敌人全部附加上粘性手雷，冷却45秒。",
       "手雷伤害增加至60-30。"
     ]
   },
   "colorBalloon": {
     "passive": "无。",
     "auto": "无。",
-    "active": "按住2秒后进入可释放状态；在2.0–2.99秒之间松开则放出气球（召唤物），气球朝当前最近的敌方方向缓慢飞去（无敌人时朝玩家面朝方向飞行），0.1米内存在敌方单位时爆炸，造成范围(1.2+按压秒数)米的52-26点物理爆炸伤害，该伤害随着距离线性衰减，并造成1米的击退效果，击退对精英减半。按住不足2秒无效果；按满3秒则立刻以自身为中心爆炸，并对玩家造成5点自伤。",
+    "active": "按住2秒后进入可释放状态；在2.0–2.99秒之间松开则放出气球，气球朝当前最近的敌方方向缓慢飞去（无敌人时朝玩家面朝方向飞行），0.1米内存在敌方单位时爆炸，造成范围(1.2+按压秒数)米的52-26点物理爆炸伤害，该伤害随着距离线性衰减，并造成1米的击退效果，击退对精英减半。按住不足2秒无效果；按满3秒则立刻以自身为中心爆炸，并对玩家造成5点自伤。",
     "levels": [
       "气球移速提高50%。击退距离从0.8米增加至1米。",
       "气球爆炸先击退，再眩晕被击退的敌人0.8秒；精英眩晕时间减半。",
@@ -1047,12 +1052,12 @@ const WEAPON_CODEX_TEXT = {
     ]
   },
   "spiderTowerBox": {
-    "passive": "在地图正中心生成半径2米的高塔地基；玩家站在地基内会持续建造，离开不重置进度。累计建造60秒后成为蜘蛛塔，塔没有生命值，也不会被敌方锁定攻击。蜘蛛塔未收到信号时不处于任何模式。",
+    "passive": "在地图正中心生成半径2米的高塔地基；玩家站在地基内会持续建造，离开不重置进度。累计建造50秒后成为蜘蛛塔，塔没有生命值，也不会被敌方锁定攻击。蜘蛛塔未收到信号时不处于任何模式。",
     "auto": "无。",
     "active": "蜘蛛塔建成后，在塔18米内向塔发送信号。1秒内连按1/2/3次，在最后一次按键1秒后切换为喷丝/狙杀/蜕壳模式。喷丝模式每0.6秒攻击18米内随机敌人，造成(24+8×新生)毒系伤害并生成半径3米、持续6秒的蜘蛛网；网内敌人减速40%，每0.5秒受到(3+新生)毒系持续伤害，离开网后立即移除。狙杀模式每3秒对18米内生命值最高的敌人造成(240+80×新生)毒系伤害，并永久减速25%。蜕壳模式5秒后变回地基并增加1层新生；蜕壳等待期间仍可接收信号，用1/2次信号可取消蜕壳并切换喷丝/狙杀，3次信号会重新计时。",
     "levels": [
-      "蜘蛛塔的建造时间降低至50秒。",
-      "蜘蛛塔的建造时间降低至40秒。",
+      "蜘蛛塔的建造时间降低至42秒。",
+      "蜘蛛塔的建造时间降低至36秒。",
       "蜘蛛塔初始获得1层新生。"
     ]
   },
@@ -1179,11 +1184,11 @@ const WEAPON_CODEX_TEXT = {
   "baseballBat": {
     "passive": "主动技能冷却时，受到的伤害降低20%。",
     "auto": "无。",
-    "active": "使1.2米内最近的敌方单位以15米/秒的速度击退1秒（若目标与玩家完全重合则朝随机方向击飞），并撞击沿途的所有敌人，对碰到的敌方造成32点物理伤害并击退1.2米；目标落地后受到160点物理伤害。若目标是精英，则直接造成160点物理伤害，不造成击退。冷却6秒。即使没有击中敌人也会进入冷却。",
+    "active": "使1.2米内最近的敌方单位以15米/秒的速度击退1秒（若目标与玩家完全重合则朝随机方向击飞），并撞击沿途的所有敌人，对碰到的敌方造成45点物理伤害并击退1.2米；目标落地后受到160点物理伤害。若目标是精英，则直接造成160点物理伤害，不造成击退。冷却5秒。即使没有击中敌人也会进入冷却。",
     "levels": [
       "攻击范围提高至1.4米。",
-      "技能冷却降低至5秒；没有击中任何敌人时，技能冷却立刻缩短3秒。",
-      "目标落地伤害提高至188，沿途碰到的敌方受到的伤害提高至39。"
+      "技能冷却降低至4秒；没有击中任何敌人时，技能冷却立刻缩短2秒。",
+      "目标落地伤害提高至188，沿途碰到的敌方受到的伤害提高至54。"
     ]
   }
 };
@@ -1297,7 +1302,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'leapingScale',
       name: '跃动鳞片',
       hp: 5,
-      desc: '+5HP；每 6 秒恢复自身与召唤物 1HP。'
+      desc: '+5HP；每 6 秒恢复自身与所有造物 1HP。'
     },
     {
       id: 'nurtureStone',
@@ -1492,7 +1497,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'ritualCandle',
       name: '仪式蜡烛',
       hp: 4,
-      desc: '+4HP；BOSS 诞生时损失 12% 最大生命值。'
+      desc: '+4HP；BOSS 诞生时损失 20% 最大生命值。'
     },
     {
       id: 'wishingStar',
@@ -1570,7 +1575,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'witheredNucleus',
       name: '枯萎原核',
       hp: 8,
-      desc: '+8HP；接触到你的敌人每秒会受到 10 点能量真实伤害。'
+      desc: '+8HP；接触到你的敌人每秒会受到 20 点能量真实伤害。'
     },
     {
       id: 'fertileNucleus',
@@ -1594,13 +1599,13 @@ const WEAPON_CODEX_TEXT = {
       id: 'memorialCoat',
       name: '纪念风衣',
       hp: 8,
-      desc: '+8HP；最大体力 -10；体力恢复不再有 1 秒冷却。'
+      desc: '+8HP；最大体力 -20；体力恢复不再有 1 秒冷却。'
     },
     {
       id: 'engineeringGuide',
       name: '工程指南',
       hp: 8,
-      desc: '+8HP；同时携带发射器工具箱、避雷针工具箱、能量塔工具箱时，三者的建造时间减半，建造上限 +1。'
+      desc: '+8HP；同时携带发射器工具箱、避雷针工具箱、能量塔工具箱时，三者的建造时间减1/4，建造上限 +1。'
     }
   ];
 // 未解锁时介绍圣物来源
@@ -1932,8 +1937,8 @@ const WEAPON_CODEX_TEXT = {
       energyReduction: 0.25,
       stats: {
         normal: { hp: 60, damage: 4, speed: 1.8 },
-        hard: { hp: 75, damage: 5, speed: 2.1 },
-        extreme: { hp: [80, 140], damage: 6, speed: 2.3, knockbackResist: 0 }
+        hard: { hp: 75, damage: 5, speed: 2 },
+        extreme: { hp: [80, 140], damage: 6, speed: 2.1, knockbackResist: 0 }
       }
     },
     witheredVine: {
@@ -1966,7 +1971,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 100, damage: 3, speed: 0.8, regen: 5, deathHeal: 20 },
         hard: { hp: 125, damage: 4, speed: 0.8, regen: 6, deathHeal: 25 },
-        extreme: { hp: [150, 180], damage: 4, speed: 1, regen: 6, deathHeal: 30 }
+        extreme: { hp: [150, 180], damage: 4, speed: 1, regen: 8, deathHeal: 30 }
       }
     },
     fertileTurtle: {
@@ -1975,9 +1980,9 @@ const WEAPON_CODEX_TEXT = {
       radius: 0.4,
       iceVulnerable: 1.5,
       stats: {
-        normal: { hp: 160, damage: 2, speed: 0.4 },
-        hard: { hp: 190, damage: 2, speed: 0.4 },
-        extreme: { hp: [220, 250], damage: 3, speed: 0.5 }
+        normal: { hp: 200, damage: 2, speed: 0.4 },
+        hard: { hp: 260, damage: 2, speed: 0.4 },
+        extreme: { hp: [280, 350], damage: 3, speed: 0.5 }
       }
     },
     newbornWraith: {
@@ -1988,9 +1993,9 @@ const WEAPON_CODEX_TEXT = {
       physicalReduction: 0.5,
       contactRadius: 1.2,
       stats: {
-        normal: { hp: 320, damage: 4, speed: 0.8 },
-        hard: { hp: 380, damage: 5, speed: 0.9 },
-        extreme: { hp: [450, 500], damage: 6, speed: 0.9 }
+        normal: { hp: 320, damage: 4, speed: 0.9 },
+        hard: { hp: 380, damage: 5, speed: 1 },
+        extreme: { hp: [450, 500], damage: 6, speed: 1 }
       }
     },
     fungus: {
@@ -1999,9 +2004,9 @@ const WEAPON_CODEX_TEXT = {
       radius: 0.3,
       energyVulnerable: 1.5,
       stats: {
-        normal: { hp: 60, damage: 2, speed: 0.6 },
-        hard: { hp: 75, damage: 2, speed: 0.7 },
-        extreme: { hp: [90, 120], damage: 3, speed: 0.8 }
+        normal: { hp: 60, damage: 2, speed: 0.7 },
+        hard: { hp: 75, damage: 2, speed: 0.8 },
+        extreme: { hp: [90, 120], damage: 3, speed: 0.9 }
       }
     },
     gatekeeper: {
@@ -2072,7 +2077,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 80, damage: 4, speed: 0.7 },
         hard: { hp: 95, damage: 4, speed: 0.9 },
-        extreme: { hp: [110, 130], damage: 5, speed: 1.1 }
+        extreme: { hp: [110, 140], damage: 5, speed: 1.1 }
       }
     },
     ironWorm: {
@@ -2096,9 +2101,9 @@ const WEAPON_CODEX_TEXT = {
       immunePoison: true,
       immuneSpike: true,
       stats: {
-        normal: { hp: 240, damage: 1, speed: 1.4 },
-        hard: { hp: 340, damage: 2, speed: 1.5 },
-        extreme: { hp: [420, 500], damage: 2, speed: 1.6 }
+        normal: { hp: 220, damage: 1, speed: 1.2 },
+        hard: { hp: 320, damage: 2, speed: 1.4 },
+        extreme: { hp: [400, 480], damage: 2, speed: 1.5 }
       }
     },
     perfectOrb: {
@@ -2173,16 +2178,16 @@ const WEAPON_CODEX_TEXT = {
       radius: 0.56,
       healer: { interval: 2.5, range: 3 },
       stats: {
-        normal: { hp: 80, damage: 3, speed: 0.5, healAlly: 10 },
-        hard: { hp: 110, damage: 4, speed: 0.6, healAlly: 20 },
-        extreme: { hp: [140, 170], damage: 5, speed: 0.7, healAlly: 30 }
+        normal: { hp: 80, damage: 3, speed: 0.6, healAlly: 10 },
+        hard: { hp: 110, damage: 4, speed: 0.7, healAlly: 20 },
+        extreme: { hp: [140, 170], damage: 5, speed: 0.8, healAlly: 30 }
       }
     },
     pineappleBread: {
       name: '菠萝面包',
       color: '#e4b34d',
       radius: 0.48,
-      deathExplosion: { delay: 1, radius: 2.5 },
+      deathExplosion: { delay: 1, radius: 2.2 },
       stats: {
         normal: { hp: 100, damage: 2, speed: 1 },
         hard: { hp: 135, damage: 3, speed: 1.1 },
@@ -2193,10 +2198,10 @@ const WEAPON_CODEX_TEXT = {
       name: '烈焰酒瓶',
       color: '#8f2636',
       radius: 0.4,
-      flameBurst: { threshold: 0.5, radius: 2.5, duration: 3 },
+      flameBurst: { threshold: 0.5, radius: 2.2, duration: 3 },
       stats: {
         normal: { hp: 120, damage: 2, speed: 0.9 },
-        hard: { hp: 155, damage: 2, speed: 1 },
+        hard: { hp: 165, damage: 2, speed: 1 },
         extreme: { hp: [200, 240], damage: 2, speed: 1.2 }
       }
     },
@@ -2208,9 +2213,9 @@ const WEAPON_CODEX_TEXT = {
       iceVulnerable: 1.5,
       energyReduction: 0.75,
       stats: {
-        normal: { hp: 90, damage: 3, speed: 0, jumpDashDistance: 1.3 },
-        hard: { hp: 110, damage: 4, speed: 0, jumpDashDistance: 1.4 },
-        extreme: { hp: [120, 150], damage: 4, speed: 0, jumpDashDistance: 1.6 }
+        normal: { hp: 70, damage: 3, speed: 0, jumpDashDistance: 1.3 },
+        hard: { hp: 90, damage: 4, speed: 0, jumpDashDistance: 1.4 },
+        extreme: { hp: [110, 140], damage: 4, speed: 0, jumpDashDistance: 1.6 }
       }
     },
     frozenPlatter: {
@@ -2249,7 +2254,7 @@ const WEAPON_CODEX_TEXT = {
       stats: {
         normal: { hp: 220, damage: 3, speed: 0.8, splashCount: 3 },
         hard: { hp: 280, damage: 4, speed: 0.9, splashCount: 4 },
-        extreme: { hp: [360, 440], damage: 4, speed: 1, splashCount: 5 }
+        extreme: { hp: [360, 420], damage: 4, speed: 1, splashCount: 5 }
       }
     },
     layerCake: {
@@ -2296,17 +2301,17 @@ const WEAPON_CODEX_TEXT = {
     slimeSmall: '史莱姆球的分裂产物，不继续分裂。',
     frozen: '远程投掷冰弹一次；免疫冰系伤害，极难下额外免疫减速。',
     poison: '远程投掷毒弹一次；免疫毒系伤害，极难下免疫所有持续伤害（包括真实持续伤害）。',
-    ghost: '非真实伤害减半；不触发陷阱，但会受到陷阱爆炸等非接触效果；只以玩家为移动目标，不会被音乐炸弹、发射器、避雷针等造物吸引。',
-    shieldDog: '单次受到的伤害有上限，真伤可以避免机制。',
+    ghost: '非真实伤害减半；不触发陷阱，但会受到陷阱爆炸等非接触效果；只以玩家为移动目标，不会被陷阱类造物吸引。',
+    shieldDog: '单次受到的伤害有上限，真伤无视该机制。',
     shieldSheep: '固定减伤较高，真伤无视该减伤。',
     vine: '精英；5m 内持续减速玩家，极难下每秒回复生命。',
     poisonLizard: '高速接近玩家，接触会附加中毒。',
     dreamRock: '精英；保持距离一次发射5发低速弹，极难下受伤时治疗周围敌人。',
-    spellcaster: 'BOSS；无接触伤害，按弹幕、分身/控制等技能循环，极难下跳过部分技能。',
+    spellcaster: 'BOSS：按弹幕、咒术分身/牵制/自伤技能循环，极难下跳过自伤技能。',
     witheredRose: '接近后蓄力，蓄力3秒后死亡并对玩家造成真实伤害；即使玩家离开范围也会受伤，蓄力时被击杀会打断。',
     witheredKnight: '周期性自伤；因自伤死亡后以半血复活，复活后接触伤害提高且不再自伤。',
     witheredVine: '远离玩家时潜地不可瞄准，靠近后减速玩家并持续自伤；持续伤害仍可命中。',
-    fawnBeast: '绕着玩家移动并治疗附近受伤敌人，自身承受等量真伤；冰系易伤。',
+    fawnBeast: '绕着玩家移动并治疗附近受伤的非丰饶麒兽敌人，自身承受等量真伤；冰系易伤。',
     fertileRock: '持续回血，死亡时治疗附近其他敌人；冰系易伤。',
     fertileTurtle: '附近有单位死亡时叠加伤害和移速；冰系易伤。',
     newbornWraith: '精英；物理减伤，接触范围比看起来大，附近单位死亡/复活时回血加速。',
@@ -2320,12 +2325,12 @@ const WEAPON_CODEX_TEXT = {
     ironWorm: '生命值较高，三节共用生命，每节都有较高的固定减伤。',
     waterElement: '冰系易伤，受冰伤后大幅减速；免疫毒系和尖刺伤害。',
     perfectOrb: '精英；免疫爆炸和减速，从静止开始加速并惯性追踪玩家，速度越高伤害越高。受到击退速度会下降',
-    lostTreasure: '免疫能量且受到其他伤害大幅提高；每2秒朝玩家冲刺一次，死亡时治疗玩家并提供10点人物经验。',
+    lostTreasure: '免疫能量且受到其他伤害大幅提高；无视减速；每2秒朝玩家冲刺一次，死亡时治疗玩家并提供10点人物经验。',
     gluttonWorm: '精英；六节共用生命，接触玩家会施加黑暗和减速。',
     geneBoss: 'BOSS；每6秒记录下一次受到的基础属性伤害（物理/毒/冰/能量）并免疫该属性；每6秒会交替使用领域、精神箭和精神混乱。',
     absurdPlate: '随机以叉子或餐勺形态出现，接近后投掷一次；投出后变成空盘，仍会接触伤害。物理易伤，免疫毒系。',
     dramaPot: '周期性治疗自身周围生命值未满的敌方，不治疗自己；会显示鸡腿回血粒子。',
-    pineappleBread: '死亡后留下1秒爆炸预警，对周围玩家及其造物造成范围伤害。',
+    pineappleBread: '死亡后留下1秒爆炸预警，然后对周围玩家及其造物造成范围伤害。',
     flameBottle: '首次降至半血时破碎并加速，原地留下持续火圈，为范围内玩家及其造物施加着火。',
     jumpingFish: '不移动，每0.8秒朝玩家冲刺一次，无视减速和嘲讽，冲刺距离为普通1.3米、困难1.4米、极难1.6米；每次冲刺对同一目标只结算一次接触伤害。冰系易伤、能量减伤。',
     frozenPlatter: '受到伤害时掉落冻肉，玩家踩到会被减速；能量易伤、冰系减伤。',
@@ -2523,7 +2528,7 @@ const WEAPON_CODEX_TEXT = {
       blueprint: true,
       craftType: 'relic',
       targetId: 'memorialCoat',
-      desc: '制造台材料：与生命水×30、回味×50、纪念×2 一起制造纪念风衣。购买上限 1 张，无法出售。'
+      desc: '制造台材料：与生命水×40、回味×50、纪念×2 一起制造纪念风衣。购买上限 1 张，无法出售。'
     },
     blueprintEngineeringGuide: {
       name: '工程指南蓝图',
@@ -2562,7 +2567,7 @@ const WEAPON_CODEX_TEXT = {
     elementShifter: [{ id: 'geneCell', chance: 0.25 }],
     undergroundGhost: [{ id: 'oscillationWisp', chance: 0.2 }],
     ironWorm: [{ id: 'hardIron', chance: 0.2 }],
-    waterElement: [{ id: 'lifeWater', chance: 0.2 }],
+    waterElement: [{ id: 'lifeWater', chance: 0.25 }],
     perfectOrb: [{ id: 'gyroscope', chance: 0.5 }],
     lostTreasure: [{ id: 'silverCoin', chance: 0.5 }],
     gluttonWorm: [{ id: 'corruptedCarapace', chance: 0.5 }],
@@ -2718,11 +2723,17 @@ const WEAPON_CODEX_TEXT = {
     keys: { ...DEFAULT_KEYBINDS }
   };
   const BACKGROUND_OPTIONS = [
-    { id: 'industrial', name: '工厂', desc: '灰色网格' },
-    { id: 'none', name: '虚空', desc: '深色棋盘' },
-    { id: 'desert', name: '赤沙峡谷', desc: '跃动沙海' },
-    { id: 'abyss', name: '深渊巨兽', desc: '猩红齿环' }
+    { id: 'industrial', name: '工厂', desc: '钢灰工业 · 硬朗边框' },
+    { id: 'none', name: '虚空', desc: '深空霓虹 · 圆润光晕' },
+    { id: 'desert', name: '赤沙峡谷', desc: '暖沙赤金 · 直角边框' },
+    { id: 'abyss', name: '深渊巨兽', desc: '猩红深渊 · 锯齿装饰' }
   ];
+  const MENU_THEME_CLASSES = {
+    industrial: 'theme-industrial',
+    none: 'theme-void',
+    desert: 'theme-desert',
+    abyss: 'theme-abyss'
+  };
   const DESERT_FLOW = {
     stepInterval: 3,
     amplitude: 1.35,
@@ -3053,6 +3064,41 @@ const WEAPON_CODEX_TEXT = {
   let tutorialCompleteTimer = null;
   let weaponCardTutorialTimer = null;
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-07',
+      title: '固定武器卡状态提示语义色',
+      status: '已修正',
+      problem: '局内 HUD 跟随主题后，武器卡状态文字被统一覆盖为主题强调色，灰色、绿色和橙色不再能直接区分状态。',
+      fix: '取消主题对武器状态文字的覆盖；灰色表示无主动/不可用，绿色表示就绪，橙色表示冷却或蓄力中，其余 HUD 仍跟随主题。'
+    },
+    {
+      date: '2026-12-07',
+      title: '设置设备适配与赤沙灌木丛',
+      status: '已更新',
+      problem: '电脑端设置仍显示触屏板块，手机端仍显示改键板块；赤沙峡谷场景除了沙纹外过于空旷。',
+      fix: '按设备隐藏无关设置板块；在赤沙峡谷加入数株枯萎灌木丛，灌木在固定位置轻微晃动，不再跟随沙层跳动。'
+    },
+    {
+      date: '2026-12-06',
+      title: '主题样式覆盖选择界面与局内',
+      status: '已扩展',
+      problem: '主题只改变主菜单，武器/圣物选择和局内 HUD 仍是固定蓝色；主题的关卡/难度选中样式又覆盖了原本的颜色区分。',
+      fix: '主题样式扩展到武器/圣物/开局/解锁选择和局内 HUD；关卡 1–4 固定蓝/紫/橙/红，难度普通/困难/极难固定蓝/紫/橙；通关颜色条向列表左侧偏移，避开图标和文字。'
+    },
+    {
+      date: '2026-12-06',
+      title: '背景设置改为主题并驱动主菜单样式',
+      status: '已更新',
+      problem: '原设置只把背景当作场景纹理，主菜单始终使用同一套蓝黑配色。',
+      fix: '将用户可见的“背景”统一改为“主题”；工厂、虚空、赤沙峡谷、深渊巨兽分别为主菜单提供独立的配色、边框、圆角、按钮形状和装饰格式。'
+    },
+    {
+      date: '2026-12-06',
+      title: '新增武器通关难度颜色',
+      status: '已加入',
+      problem: '武器通关记录没有独立的永久外观标记，且不能依赖最多 50 局的游戏记录。',
+      fix: '在存档中按武器记录最高通关难度；普通/困难/极难分别显示银色/金色/炫彩，并应用到图鉴、武器选择、HUD 武器卡和主菜单出战武器。'
+    },
     {
       date: '2026-12-05',
       title: '避雷针HUD显示建造数量',
@@ -3536,6 +3582,7 @@ const WEAPON_CODEX_TEXT = {
       inventory: [],
       weaponLevels: {},
       weaponProficiency: Object.fromEntries(WEAPONS.map((weapon) => [weapon.id, 0])),
+      weaponClearTiers: {},
       unlockedWeapons: Object.fromEntries(WEAPONS.map((weapon) => [weapon.id, false])),
       starterSelected: false,
       starterWeaponIds: [],
@@ -3592,6 +3639,15 @@ const WEAPON_CODEX_TEXT = {
         0,
         PROFICIENCY_MAX
       );
+    }
+    profile.weaponClearTiers = {};
+    const rawClearTiers = raw.weaponClearTiers && typeof raw.weaponClearTiers === 'object'
+      ? raw.weaponClearTiers
+      : {};
+    for (const [id, tier] of Object.entries(rawClearTiers)) {
+      if (getWeaponById(id) && WEAPON_CLEAR_TIERS[tier]) {
+        profile.weaponClearTiers[id] = tier;
+      }
     }
     profile.unlockedWeapons = {
       ...base.unlockedWeapons,
@@ -3706,6 +3762,7 @@ const WEAPON_CODEX_TEXT = {
       clears: { ...profile.clears },
       inventory: Array.isArray(profile.inventory) ? profile.inventory.slice() : [],
       weaponProficiency: { ...(profile.weaponProficiency || {}) },
+      weaponClearTiers: { ...(profile.weaponClearTiers || {}) },
       unlockedWeapons: { ...(profile.unlockedWeapons || {}) },
       pendingWeaponUnlocks: Math.max(0, Math.floor(Number(profile.player.unlockPoints) || 0)),
       unlockTokens: createEmptyUnlockTokens(),
@@ -3727,6 +3784,7 @@ const WEAPON_CODEX_TEXT = {
       0
     );
     state.settings = normalizeProfile(profile, profile.slot).settings;
+    applyMenuTheme();
     state.loadout = profile.loadout.slice();
     state.weaponLevels = { ...profile.weaponLevels };
     for (const id of Object.keys(state.weaponLevels)) {
@@ -3761,6 +3819,7 @@ const WEAPON_CODEX_TEXT = {
     profile.clears = { ...state.progress.clears };
     profile.inventory = state.progress.inventory.slice();
     profile.weaponProficiency = { ...(state.progress.weaponProficiency || {}) };
+    profile.weaponClearTiers = { ...(state.progress.weaponClearTiers || {}) };
     profile.settings = cloneData(state.settings);
     profile.loadout = state.loadout.slice();
     profile.weaponLevels = { ...state.weaponLevels };
@@ -3798,7 +3857,7 @@ const WEAPON_CODEX_TEXT = {
       settings: {
         target: 'help-btn',
         title: '设置',
-        text: '这里可以改键位、切换背景、调整亮度和音量。先确认移动和主动技能按键。',
+        text: '这里可以改键位、切换主题、调整亮度和音量。主题会同时改变关卡场景和主菜单样式。',
         action: '打开设置'
       },
       guide: {
@@ -4209,6 +4268,22 @@ const WEAPON_CODEX_TEXT = {
     syncTutorialTip();
   }
 
+  function recordWeaponClearTiers(profile, weapons, difficulty) {
+    if (!profile) return;
+    const rank = getWeaponClearRank(difficulty);
+    if (rank <= 0) return;
+    const profileTiers = { ...(profile.weaponClearTiers || {}) };
+    const stateTiers = { ...(state.progress.weaponClearTiers || {}) };
+    for (const weapon of weapons || []) {
+      if (!weapon || !getWeaponById(weapon.id)) continue;
+      if (rank <= getWeaponClearRank(profileTiers[weapon.id])) continue;
+      profileTiers[weapon.id] = difficulty;
+      stateTiers[weapon.id] = difficulty;
+    }
+    profile.weaponClearTiers = profileTiers;
+    state.progress.weaponClearTiers = stateTiers;
+  }
+
   function recordRun(victory) {
     const profile = getActiveProfile();
     if (!profile) return;
@@ -4244,6 +4319,11 @@ const WEAPON_CODEX_TEXT = {
     if (victory) {
       profile.clears[`${state.levelId}:${state.difficulty}`] = true;
       state.progress.clears[`${state.levelId}:${state.difficulty}`] = true;
+      recordWeaponClearTiers(
+        profile,
+        state.player ? state.player.weapons : [],
+        state.difficulty
+      );
       grantFirstClearRelic();
     }
     saveActiveSlot();
@@ -4331,6 +4411,23 @@ const WEAPON_CODEX_TEXT = {
     if (ui.settingsHint) ui.settingsHint.textContent = `“${KEY_ACTION_LABELS[action]}”已改为 ${keyLabel(code)}。`;
   }
 
+  function applyMenuTheme() {
+    if (!ui.menu) return;
+    const theme = BACKGROUND_OPTIONS.some((option) => option.id === state.settings.background)
+      ? state.settings.background
+      : 'none';
+    const className = MENU_THEME_CLASSES[theme];
+    const themeClasses = Object.values(MENU_THEME_CLASSES);
+    if (document.body) {
+      themeClasses.forEach((value) => document.body.classList.remove(value));
+      document.body.classList.add(className);
+      document.body.dataset.theme = theme;
+    }
+    themeClasses.forEach((value) => ui.menu.classList.remove(value));
+    ui.menu.classList.add(className);
+    ui.menu.dataset.theme = theme;
+  }
+
   function renderBackgroundPicker() {
     if (!ui.backgroundPicker) return;
     ui.backgroundPicker.innerHTML = BACKGROUND_OPTIONS.map((option) => `
@@ -4342,6 +4439,7 @@ const WEAPON_CODEX_TEXT = {
     ui.backgroundPicker.querySelectorAll('.background-option').forEach((button) => {
       button.addEventListener('click', () => {
         state.settings.background = button.dataset.background;
+        applyMenuTheme();
         renderBackgroundPicker();
         saveActiveSlot();
       });
@@ -5138,8 +5236,10 @@ const WEAPON_CODEX_TEXT = {
       return value ? `<div class="codex-detail"><b>熟练${level}级：</b>${value}</div>` : '';
     }).join('');
     const expanded = expandedCodexWeapons.has(weapon.id);
+    const clearClass = getWeaponClearClass(weapon.id);
+    const clearTier = getWeaponClearTier(weapon.id);
     return `
-      <article class="codex-card codex-weapon-card${expanded ? ' is-expanded' : ''}" data-codex-weapon="${weapon.id}">
+      <article class="codex-card codex-weapon-card${expanded ? ' is-expanded' : ''}${clearClass ? ` ${clearClass}` : ''}" data-codex-weapon="${weapon.id}"${clearTier ? ` data-clear-tier="${clearTier}"` : ''}>
         <button class="codex-toggle" type="button" aria-expanded="${expanded}">
           <span class="codex-card-head"><span class="codex-weapon-title">${weaponIconMarkup(weapon.id, 'codex')}<strong>${weapon.name}</strong></span><span class="codex-id">${weapon.id}</span></span>
           <span class="codex-toggle-icon" aria-hidden="true">${expanded ? '▾' : '▸'}</span>
@@ -5318,6 +5418,21 @@ const WEAPON_CODEX_TEXT = {
     return WEAPONS.reduce((count, weapon) => count + (isWeaponUnlocked(weapon.id) ? 1 : 0), 0);
   }
 
+  function getWeaponClearTier(weaponId) {
+    const tiers = state.progress && state.progress.weaponClearTiers;
+    const tier = tiers && tiers[weaponId];
+    return WEAPON_CLEAR_TIERS[tier] ? tier : null;
+  }
+
+  function getWeaponClearRank(tier) {
+    return WEAPON_CLEAR_TIERS[tier] ? WEAPON_CLEAR_TIERS[tier].rank : 0;
+  }
+
+  function getWeaponClearClass(weaponId) {
+    const tier = getWeaponClearTier(weaponId);
+    return tier ? WEAPON_CLEAR_TIERS[tier].className : '';
+  }
+
   function getSelectableWeapons() {
     return WEAPONS.filter((weapon) => isWeaponUnlocked(weapon.id));
   }
@@ -5477,7 +5592,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function getEngineeringBuildTime(baseTime) {
-    return hasEngineeringGuideBuildBonus() ? baseTime * 0.5 : baseTime;
+    return hasEngineeringGuideBuildBonus() ? baseTime * 0.75 : baseTime;
   }
 
   function getEngineeringBuildCapBonus() {
@@ -5686,9 +5801,10 @@ const WEAPON_CODEX_TEXT = {
   function renderMenuLoadout() {
     const selected = getSelectedWeapons();
     ui.menuWeapons.innerHTML = selected.length > 0
-      ? selected.map((weapon) => (
-          `<li><div class="loadout-weapon-head">${weaponIconMarkup(weapon.id, 'menu')}<strong>${weapon.name}<em>Lv${getWeaponLevel(weapon.id)} · 熟练 ${formatNumber(getWeaponProficiency(weapon.id))}</em></strong></div><span>${getWeaponDetail(weapon)}</span></li>`
-        )).join('')
+      ? selected.map((weapon) => {
+          const clearClass = getWeaponClearClass(weapon.id);
+          return `<li${clearClass ? ` class="${clearClass}"` : ''}><div class="loadout-weapon-head">${weaponIconMarkup(weapon.id, 'menu')}<strong>${weapon.name}<em>Lv${getWeaponLevel(weapon.id)} · 熟练 ${formatNumber(getWeaponProficiency(weapon.id))}</em></strong></div><span>${getWeaponDetail(weapon)}</span></li>`;
+        }).join('')
       : '<li class="loadout-empty">尚未选择开局武器</li>';
     hydrateWeaponIcons(ui.menuWeapons);
     ui.weaponSelectBtn.textContent = state.progress.starterSelected
@@ -5981,6 +6097,8 @@ const WEAPON_CODEX_TEXT = {
       const card = document.createElement('div');
       card.className = 'weapon-card';
       card.dataset.weaponIndex = String(index);
+      const clearClass = getWeaponClearClass(weapon.id);
+      if (clearClass) card.classList.add(clearClass);
       if ((weapon.activeUnlockLevel || 0) > getWeaponLevel(weapon.id)) {
         card.classList.add('no-active');
       }
@@ -6132,9 +6250,11 @@ const WEAPON_CODEX_TEXT = {
       }).join('');
       const codexDetail = WEAPON_CODEX[weapon.id] && WEAPON_CODEX[weapon.id].detail;
       const description = unlocked ? (codexDetail || getWeaponDetail(weapon)) : lockedText;
+      const clearClass = getWeaponClearClass(weapon.id);
+      const clearTier = getWeaponClearTier(weapon.id);
 
       return `
-        <div class="weapon-choice${selected ? ' is-selected' : ''}${unlocked ? '' : ' is-locked'}" data-weapon-id="${weapon.id}" role="button" tabindex="0">
+        <div class="weapon-choice${selected ? ' is-selected' : ''}${unlocked ? '' : ' is-locked'}${clearClass ? ` ${clearClass}` : ''}" data-weapon-id="${weapon.id}"${clearTier ? ` data-clear-tier="${clearTier}"` : ''} role="button" tabindex="0">
           <span class="weapon-choice-tag">${unlocked ? (selected ? '已选' : '未选') : '未解锁'}</span>
           <span class="weapon-choice-name">${weaponIconMarkup(weapon.id, 'option')}<span>${weapon.name}</span></span>
           <span class="weapon-choice-desc">${description}</span>
@@ -6973,6 +7093,7 @@ const WEAPON_CODEX_TEXT = {
     saveActiveSlot();
     state.rebindingAction = null;
     state.mode = 'menu';
+    applyMenuTheme();
     if (window.GameAudio) {
       GameAudio.setPaused(false);
       GameAudio.setScene('menu');
@@ -7482,7 +7603,7 @@ const WEAPON_CODEX_TEXT = {
     const scarf = hasRelic('scarf');
     const hasFalseSerpent = hasRelic('falseSerpent');
     const staminaScale = hasFalseSerpent ? 2 : 1;
-    const staminaBonus = hasRelic('memorialCoat') ? -10 : 0;
+    const staminaBonus = hasRelic('memorialCoat') ? -20 : 0;
     const conversionRelic = hasRelic('iceCrystal')
       ? 'ice'
       : hasRelic('inkBall')
@@ -8116,7 +8237,7 @@ const WEAPON_CODEX_TEXT = {
         const contactDistance = player.r + enemy.r + 0.08;
         if (dist2(player.x, player.y, enemy.x, enemy.y) > contactDistance * contactDistance) continue;
         enemy.witheredNucleusCooldown = 1;
-        damageEnemy(enemy, 10, 'energy', true, 'witheredNucleus');
+        damageEnemy(enemy, 20, 'energy', true, 'witheredNucleus');
         addEffect({
           kind: 'ring',
           x: player.x,
@@ -8897,7 +9018,7 @@ const WEAPON_CODEX_TEXT = {
       case 'springTrap':
         if (weapon.placeTimer <= 0) {
           beginStationaryAction();
-          weapon.placeTimer = 1;
+          weapon.placeTimer = 0.8;
         }
         break;
       case 'piranha':
@@ -11212,7 +11333,7 @@ const WEAPON_CODEX_TEXT = {
     }
     weapon.timer -= dt;
     if (weapon.timer > 0) return;
-    weapon.timer = weapon.level >= 3 ? 1.5 : 2;
+    weapon.timer = weapon.level >= 3 ? 1.6 : 2;
     rollDeathDice(weapon);
   }
 
@@ -11271,7 +11392,7 @@ const WEAPON_CODEX_TEXT = {
       for (const enemy of state.enemies) {
         if (enemy.dead) continue;
         if (dist2(player.x, player.y, enemy.x, enemy.y) <= 100) {
-          damageEnemy(enemy, 20, 'physical', true, 'deathDice');
+          damageEnemy(enemy, 15, 'physical', true, 'deathDice');
         }
       }
       addEffect({
@@ -11739,7 +11860,7 @@ const WEAPON_CODEX_TEXT = {
     for (const target of targets) {
       throwStickyGrenade(target, weapon, false);
     }
-    weapon.activeCooldown = 40;
+    weapon.activeCooldown = 45;
   }
 
   function throwStickyGrenade(target, weapon, pull) {
@@ -12878,7 +12999,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function createSpiderTower(weapon) {
-    const buildTime = weapon.level >= 2 ? 40 : weapon.level >= 1 ? 50 : 60;
+    const buildTime = weapon.level >= 2 ? 36 : weapon.level >= 1 ? 42 : 50;
     state.spiderTower = {
       x: WORLD.w / 2,
       y: WORLD.h / 2,
@@ -14123,7 +14244,7 @@ const WEAPON_CODEX_TEXT = {
     const player = state.player;
     if (!player) return;
     const range = weapon.level >= 1 ? 1.4 : 1.2;
-    weapon.activeCooldown = weapon.level >= 2 ? 5 : 6;
+    weapon.activeCooldown = weapon.level >= 2 ? 4 : 5;
 
     let target = null;
     let bestDistance = range * range;
@@ -14138,7 +14259,7 @@ const WEAPON_CODEX_TEXT = {
 
     const facing = player.facing || { x: 0, y: 1 };
     if (!target) {
-      if (weapon.level >= 2) weapon.activeCooldown = Math.max(0, weapon.activeCooldown - 3);
+      if (weapon.level >= 2) weapon.activeCooldown = Math.max(0, weapon.activeCooldown - 2);
       addEffect({
         kind: 'semicircle',
         x: player.x,
@@ -14194,7 +14315,7 @@ const WEAPON_CODEX_TEXT = {
       dirY: Math.sin(angle),
       hitIds: new Set(),
       level: weapon.level,
-      damage: weapon.level >= 3 ? 39 : 32
+      damage: weapon.level >= 3 ? 54 : 45
     };
     addEffect({
       kind: 'semicircle',
@@ -14829,7 +14950,7 @@ const WEAPON_CODEX_TEXT = {
             y: boss.y,
             vx: Math.cos(angle) * 2,
             vy: Math.sin(angle) * 2,
-            life: 5,
+            life: 6,
             r: 0.1,
             damage: boss.projectileDamage,
             targetType: 'player',
@@ -14839,7 +14960,7 @@ const WEAPON_CODEX_TEXT = {
         }
       }
     } else if (skill === 2) {
-      applyPlayerSlow(0.8, 3);
+      applyPlayerSlow(0.6, 3);
     } else if (skill === 3) {
       boss.hp -= 30;
       if (boss.hp <= 0) {
@@ -15174,7 +15295,7 @@ const WEAPON_CODEX_TEXT = {
     state.enemies.push(enemy);
 
     if (enemy.isBoss && state.player && state.player.hasRitualCandle) {
-      const loss = enemy.maxHp * 0.12;
+      const loss = enemy.maxHp * 0.2;
       enemy.hp = Math.max(1, enemy.hp - loss);
       enemy.hitFlash = 0.08;
       addDamageNumber(enemy.x, enemy.y - 0.8, `仪式蜡烛 -${Math.round(loss)}`, '#ffb36b');
@@ -16760,9 +16881,9 @@ const WEAPON_CODEX_TEXT = {
     }
 
     const color = effectiveType === 'poison'
-      ? '#c38bff'
+      ? '#c794fe'
       : effectiveType === 'energy'
-        ? '#ff6b7a'
+        ? '#f2939c'
         : effectiveType === 'ice'
           ? '#9be7ff'
           : isTrue
@@ -17236,7 +17357,13 @@ const WEAPON_CODEX_TEXT = {
       const heal = fawn.auraHeal || 0;
       if (heal <= 0) continue;
       for (const ally of state.enemies) {
-        if (ally.dead || ally === fawn || ally.fungusDowned || ally.reviving) continue;
+        if (
+          ally.dead ||
+          ally === fawn ||
+          ally.type === 'fawnBeast' ||
+          ally.fungusDowned ||
+          ally.reviving
+        ) continue;
         if (dist2(fawn.x, fawn.y, ally.x, ally.y) > 9) continue;
         ally.hp = Math.min(ally.maxHp, ally.hp + heal);
       }
@@ -18232,7 +18359,7 @@ const WEAPON_CODEX_TEXT = {
       }
     }
     if (!point) point = randomWorldPoint(3);
-    const hp = state.difficulty === 'hard' ? 1000 : state.difficulty === 'extreme' ? 1200 : 800;
+    const hp = state.difficulty === 'hard' ? 500 : state.difficulty === 'extreme' ? 600 : 400;
     const rift = {
       id: nextEntityId++,
       type: 'eventRift',
@@ -18834,7 +18961,7 @@ const WEAPON_CODEX_TEXT = {
       case 'colorCandy':
         return 20;
       case 'stickyGrenade':
-        return 40;
+        return 45;
       case 'balloonPump':
         return 30;
       case 'starStaff':
@@ -18846,7 +18973,7 @@ const WEAPON_CODEX_TEXT = {
       case 'outlawShotgun':
         return 10;
       case 'baseballBat':
-        return weapon.level >= 2 ? 5 : 6;
+        return weapon.level >= 2 ? 4 : 5;
       case 'chimera':
         return 8;
       case 'corruptedMushroom':
@@ -19544,7 +19671,7 @@ const WEAPON_CODEX_TEXT = {
         chip.textContent = '宁静夜灯 刷怪减缓';
         chip.className = 'relic-chip ready';
       } else if (id === 'ritualCandle') {
-        chip.textContent = '仪式蜡烛 BOSS-12%';
+        chip.textContent = '仪式蜡烛 BOSS-20%';
         chip.className = 'relic-chip';
       } else if (id === 'wishingStar') {
         chip.textContent = `祈愿星星 ${Math.ceil(player.wishingStarTimer)}s`;
@@ -19876,7 +20003,7 @@ const WEAPON_CODEX_TEXT = {
         ctx.fillStyle = '#ffd27a';
         ctx.font = '0.22px sans-serif';
         ctx.fillText(
-          offer.kind === 'currencyHp' ? '20 HP' : offer.kind === 'currencyMaxHp' ? '10 生命上限' : `${offer.cost} 币`,
+          offer.kind === 'currencyHp' ? '-20 HP' : offer.kind === 'currencyMaxHp' ? '-10 生命上限' : `${offer.cost} 币`,
           0,
           -0.44
         );
@@ -20340,6 +20467,58 @@ const WEAPON_CODEX_TEXT = {
     ctx.restore();
   }
 
+  function drawWitheredBush(ctx, x, y, seed, time) {
+    const scale = 1 + seed * 0.62;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.sin(time * 1.15 + seed * Math.PI * 2) * 0.04);
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = 'rgba(38, 24, 13, 0.24)';
+    ctx.beginPath();
+    ctx.ellipse(0.08, 0.04, 0.7, 0.13, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const branchCount = 7 + Math.floor(seed * 5);
+    for (let i = 0; i < branchCount; i += 1) {
+      const spread = (i - (branchCount - 1) / 2) * 0.18;
+      const angle = -Math.PI / 2 + spread + (seed - 0.5) * 0.18;
+      const length = 0.56 + backgroundHash(seed * 91 + i * 7, 13.7) * 0.44;
+      const bend = (backgroundHash(seed * 37 + i * 11, 27.3) - 0.5) * 0.42;
+      const endX = Math.cos(angle) * length + bend * 0.35;
+      const endY = Math.sin(angle) * length;
+      const midX = Math.cos(angle) * length * 0.52 + bend;
+      const midY = Math.sin(angle) * length * 0.52;
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(midX, midY, endX, endY);
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(139, 96, 49, 0.82)' : 'rgba(167, 119, 62, 0.64)';
+      ctx.lineWidth = 0.052;
+      ctx.stroke();
+
+      const twigAngle = angle + (i % 2 === 0 ? 0.36 : -0.3);
+      ctx.beginPath();
+      ctx.moveTo(midX, midY);
+      ctx.lineTo(
+        midX + Math.cos(twigAngle) * length * 0.34,
+        midY + Math.sin(twigAngle) * length * 0.34
+      );
+      ctx.strokeStyle = 'rgba(185, 133, 70, 0.52)';
+      ctx.lineWidth = 0.03;
+      ctx.stroke();
+
+      if (i % 2 === 0) {
+        ctx.beginPath();
+        ctx.arc(endX, endY - 0.05, 0.055, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(178, 126, 66, 0.46)';
+        ctx.fill();
+      }
+    }
+
+    ctx.restore();
+  }
+
   function drawGrid(ctx) {
     const viewScale = getViewScale();
     const viewWidth = ui.width / viewScale;
@@ -20400,6 +20579,33 @@ const WEAPON_CODEX_TEXT = {
           );
           ctx.fillStyle = 'rgba(157, 109, 56, 0.26)';
           ctx.fill();
+        }
+      }
+
+      const desertTime = performance.now() / 1000;
+      const bushSpacing = 6.2;
+      const bushLeft = Math.max(0, Math.floor(left / bushSpacing) * bushSpacing);
+      const bushTop = Math.max(0, Math.floor(top / bushSpacing) * bushSpacing);
+      const bushBottom = bottom;
+      for (let x = bushLeft; x <= right; x += bushSpacing) {
+        for (let baseY = bushTop; baseY <= bushBottom; baseY += bushSpacing) {
+          const hash = backgroundHash(x + 17, baseY + 29);
+          if (hash < 0.3) continue;
+          const offsetX = (backgroundHash(x + 23, baseY + 11) - 0.5) * 4.4;
+          const offsetY = (backgroundHash(x + 41, baseY + 37) - 0.5) * 2.4;
+          const bushX = x + offsetX;
+          const bushY = baseY + offsetY;
+          drawWitheredBush(ctx, bushX, bushY, hash, desertTime);
+          if (hash > 0.62) {
+            const companionSeed = backgroundHash(x + 67, baseY + 53);
+            drawWitheredBush(
+              ctx,
+              bushX + 0.55 + companionSeed * 0.55,
+              bushY + 0.12,
+              companionSeed * 0.72,
+              desertTime
+            );
+          }
         }
       }
       return;
