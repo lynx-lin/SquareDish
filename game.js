@@ -8,6 +8,16 @@
   const FIXED_DT = 1 / 60;
   const WORLD = { w: 50, h: 50, margin: 0.4 };
   const SCALE = 30;
+  const DESKTOP_VIEW_SCALE = 34;
+  const DAMAGE_NUMBER_FONT = 0.52;
+  const DAMAGE_NUMBER_GROW_TIME = 0.16;
+  const ENEMY_AFTERIMAGE_TYPES = new Set([
+    'dreamRock',
+    'spellcaster',
+    'gatekeeper',
+    'geneBoss',
+    'activationFactor'
+  ]);
   const PROFICIENCY_MAX = 1200;
   const PROFICIENCY_LEVEL_THRESHOLDS = [300, 700, 1200];
   const MAX_PLAYER_LEVEL = 25;
@@ -824,9 +834,9 @@ const WEAPON_CODEX_TEXT = {
   "iceWhisper": {
     "passive": "无。",
     "auto": "无。",
-    "active": "静止吟唱1.2秒，然后发出一个扩散的环形波，最远6米，对所有敌方造成24-12点冰系伤害，该伤害随距离线性衰减，造成伤害之后减速25%易伤25%持续5秒，重复叠加只刷新持续时间，不能叠加效果。吟唱过程会被主动位移和敌方攻击打断。吟唱结束后才可以再次吟唱。冷却0.5秒。",
+    "active": "静止吟唱0.8秒，然后发出一个扩散的环形波，最远6米，对所有敌方造成24-12点冰系伤害，该伤害随距离线性衰减，造成伤害之后减速25%易伤25%持续5秒，重复叠加只刷新持续时间，不能叠加效果。吟唱过程会被主动位移和敌方攻击打断。吟唱结束后才可以再次吟唱。冷却1.2秒。",
     "levels": [
-      "吟唱只需1秒。",
+      "吟唱只需0.6秒。",
       "敌方受到环形波的伤害则冻结0.8秒，精英减半。",
       "范围扩大至7米，伤害增至32-16。"
     ]
@@ -844,11 +854,11 @@ const WEAPON_CODEX_TEXT = {
   "iceStandoff": {
     "passive": "无。",
     "auto": "无。",
-    "active": "静止1秒吟唱，之后每0.2秒对4米内此时生命值最高的敌人造成24点冰系真实伤害，并冰冻目标0.2秒（精英减半），自身移速提高20%，持续5秒。4米范围内每有一个敌方单位，该伤害-1，伤害最低为1。",
+    "active": "静止0.7秒吟唱，之后每0.2秒对4米内此时生命值最高的敌人造成24点冰系真实伤害，并冰冻目标0.2秒（精英减半），自身移速提高20%，持续5秒。4米范围内每有一个敌方单位，该伤害-1，伤害最低为1。",
     "levels": [
       "每次造成的伤害最低为16点。",
-      "对生命值大于100的单位造成伤害×1.2。",
-      "吟唱时间缩短至0.8秒，持续时间+1秒。"
+      "对生命值大于100的单位造成伤害×1.5。",
+      "吟唱时间缩短至0.5秒，持续时间+1秒。"
     ]
   },
   "colorCandy": {
@@ -1315,7 +1325,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'goldenShell',
       name: '金色空壳',
       hp: 5,
-      desc: '+5HP；4m 内敌人死亡时行走速度 +0.01，最多 25 层，复活清空。'
+      desc: '+5HP；4m 内敌人死亡时行走速度 +0.01，最多 20 层，复活清空。'
     },
     {
       id: 'otherShoreReef',
@@ -1333,7 +1343,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'underworldAxe',
       name: '冥界长斧',
       hp: 8,
-      desc: '+8HP；5m 内敌人死亡时，对 5m 内随机敌人造成 5 点真实伤害。'
+      desc: '+8HP；6m 内任意敌人死亡时，对 6m 内生命值最高敌人造成 10 点真实伤害。'
     },
     {
       id: 'soulWoodArmor',
@@ -1346,7 +1356,7 @@ const WEAPON_CODEX_TEXT = {
       name: '余孽果',
       hp: 8,
       regen: 0.1,
-      desc: '+8HP；敌人复活时立即对其造成 10 点真实伤害；自然恢复 +0.1/s。'
+      desc: '+8HP；敌人复活时立即对其造成 20 点真实伤害；自然恢复 +0.1/s。'
     },
     {
       id: 'spearSpirit',
@@ -1388,7 +1398,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'phantomOrb',
       name: '幻影球',
       hp: 8,
-      desc: '+8HP；移动撞到敌人时击退 2m、免疫该次接触伤害并造成当前移速 ×20 物理伤害，冷却 20 秒。'
+      desc: '+8HP；移动撞到敌人时击退 2m、免疫该次接触伤害并造成当前移速 ×20 的物理伤害，冷却 20 秒。'
     },
     {
       id: 'relicJewelry',
@@ -1436,7 +1446,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'heartburnLiquor',
       name: '烧心烈酒',
       hp: 5,
-      desc: '+5HP；移速 +25%。5 分钟后每秒有 5% 概率着火 2 秒，每 0.5 秒受到 1 点伤害。'
+      desc: '+5HP；移速 +20%。5 分钟后每秒有 5% 概率着火 2 秒，每 0.5 秒受到 1 点伤害。'
     },
     {
       id: 'fishboneKnife',
@@ -1915,9 +1925,9 @@ const WEAPON_CODEX_TEXT = {
       isBoss: true,
       keepDistance: 4,
       stats: {
-        normal: { hp: 1500, damage: 20, speed: 0.8, projectileDamage: 4 },
-        hard: { hp: 1800, damage: 20, speed: 1.0, projectileDamage: 5 },
-        extreme: { hp: 2200, damage: 20, speed: 1.2, projectileDamage: 5 }
+        normal: { hp: 1750, damage: 20, speed: 0.8, projectileDamage: 4 },
+        hard: { hp: 2000, damage: 20, speed: 1.0, projectileDamage: 5 },
+        extreme: { hp: 2350, damage: 20, speed: 1.2, projectileDamage: 5 }
       }
     },
     witheredRose: {
@@ -2153,9 +2163,9 @@ const WEAPON_CODEX_TEXT = {
       isBoss: true,
       keepDistance: 3.5,
       stats: {
-        normal: { hp: 1800, damage: 20, speed: 0.4, projectileDamage: 4, healAmount: 20, zoneDamage: 4 },
-        hard: { hp: 2250, damage: 20, speed: 0.4, projectileDamage: 5, healAmount: 30, zoneDamage: 6 },
-        extreme: { hp: 2700, damage: 20, speed: 0.4, projectileDamage: 6, healAmount: 40, zoneDamage: 7 }
+        normal: { hp: 1400, damage: 20, speed: 0.4, projectileDamage: 4, healAmount: 20, zoneDamage: 4 },
+        hard: { hp: 1750, damage: 20, speed: 0.4, projectileDamage: 5, healAmount: 30, zoneDamage: 6 },
+        extreme: { hp: 2100, damage: 20, speed: 0.4, projectileDamage: 6, healAmount: 40, zoneDamage: 7 }
       }
     },
     absurdPlate: {
@@ -2719,7 +2729,7 @@ const WEAPON_CODEX_TEXT = {
   const ACTIVATION_POOL_SPAWN_DISTANCE = 13.5;
   const EVENT_DEFS = [
     { id: 'slimeCloud', name: '史莱姆云', desc: '气球史莱姆和钱包从屏幕边缘飘来。', duration: 20 },
-    { id: 'sandstorm', name: '沙尘暴', desc: '沙尘牵引并减速，结束后移速提高。', duration: 20 },
+    { id: 'sandstorm', name: '沙尘暴', desc: '沙尘牵引并减速，结束后移速提高。', duration: 25 },
     { id: 'abyssRift', name: '深渊裂隙', desc: '击杀裂隙可获得生命上限奖励。', duration: 20 },
     { id: 'scavengerSupport', name: '拾荒猴支援', desc: '两只拾荒猴前来支援。', duration: 2 },
     { id: 'scorchingSun', name: '烈日', desc: '敌人燃烧，但刷怪加快且体力停止恢复。', duration: 20 },
@@ -2761,7 +2771,7 @@ const WEAPON_CODEX_TEXT = {
   };
   const BACKGROUND_OPTIONS = [
     { id: 'industrial', name: '工厂', desc: '钢灰工业 · 硬朗边框' },
-    { id: 'none', name: '虚空', desc: '深空霓虹 · 圆润光晕' },
+    { id: 'none', name: '虚空', desc: '深空星海 · 霓虹棋盘' },
     { id: 'desert', name: '赤沙峡谷', desc: '暖沙赤金 · 直角边框' },
     { id: 'abyss', name: '深渊巨兽', desc: '猩红深渊 · 锯齿装饰' }
   ];
@@ -2782,6 +2792,17 @@ const WEAPON_CODEX_TEXT = {
     { radius: 10, band: 0.8, teeth: 96, toothMin: 0.55, toothMax: 1.15, direction: -1, speed: 0.06, phase: 0 },
     { radius: 20, band: 0.9, teeth: 168, toothMin: 0.65, toothMax: 1.35, direction: 1, speed: 0.06, phase: 0.8 },
     { radius: 30, band: 1, teeth: 240, toothMin: 0.75, toothMax: 1.5, direction: -1, speed: 0.06, phase: 1.6 }
+  ];
+  const VOID_STAR_COUNT = 520;
+  const VOID_TWINKLE_COUNT = 64;
+  const VOID_DUST_COUNT = 80;
+  const VOID_STAR_COLORS = ['236, 243, 255', '183, 155, 255', '107, 228, 255'];
+  const VOID_NEBULA_DEFS = [
+    { x: 12, y: 12, r: 18, phase: 0, alpha: 0.2, rgb: '117, 83, 206' },
+    { x: 38, y: 14, r: 16, phase: 1.3, alpha: 0.16, rgb: '53, 190, 218' },
+    { x: 14, y: 38, r: 17, phase: 2.1, alpha: 0.16, rgb: '183, 155, 255' },
+    { x: 38, y: 38, r: 18, phase: 3.2, alpha: 0.14, rgb: '53, 190, 218' },
+    { x: 25, y: 25, r: 20, phase: 4.4, alpha: 0.18, rgb: '117, 83, 206' }
   ];
   const TOUCH_SIDE_OPTIONS = [
     { id: 'left', name: '摇杆在左', desc: '武器 HUD 在右' },
@@ -2995,6 +3016,9 @@ const WEAPON_CODEX_TEXT = {
     mines: [],
     rods: [],
     gravityFields: [],
+    enemyPulls: [],
+    enemyFragments: [],
+    enemyAfterimages: [],
     fruits: [],
     candies: [],
     patches: [],
@@ -3103,9 +3127,93 @@ const WEAPON_CODEX_TEXT = {
   const CHANGE_HISTORY = [
     {
       date: '2026-12-07',
+      title: '虚空主题背景升级为深空星海',
+      status: '已优化',
+      problem: '虚空主题在局内只有纯色底和单层蓝色网格，和另外三个主题相比过于单调。',
+      fix: '新增程序化虚空背景：深空渐变、5 团缓慢漂移的紫青星云、520 个静态星点、64 个闪烁星点、6 组星座连线、80 个漂浮尘埃、发光棋盘网格与暗角；全部使用确定性哈希生成并缓存 Path2D/渐变，不改变碰撞、数值和存档，FPS 与工厂主题持平。'
+    },
+    {
+      date: '2026-12-07',
+      title: '棒球棍音色与移动残影表现优化',
+      status: '已优化',
+      problem: '棒球棍冷却节拍偏低频、容易被其他音效淹没；残影只保留 0.3 秒且大小固定，拖尾不够明显。',
+      fix: '节拍改为高频、短促、快速衰减的清脆木棒敲击声，就绪音更响并带低频收尾；残影保留时间延长到 0.8 秒，随剩余时间从 100% 逐渐缩小到 25%，并在生命最后阶段淡出。'
+    },
+    {
+      date: '2026-12-07',
+      title: '圣物选择不再强制选满 3 件',
+      status: '已修复',
+      problem: '圣物选择要求选满 3 件才能确认，已解锁不足 3 件时还会强制全部携带，无法空手开始游戏。',
+      fix: '圣物改为 0–3 件均可确认并开始游戏；取消已解锁不足 3 件时“必须全部携带”的限制，确认空选择后菜单显示“未携带圣物”，选择结果会随存档保存。冰晶体与墨鱼丸的互斥和最多 3 件上限保持不变。'
+    },
+    {
+      date: '2026-12-07',
+      title: '活化因子限时离场与棒球棍音效调整',
+      status: '已调整',
+      problem: '活化因子在活化潭事件结束后会长期留在场上并继续射击；棒球棍在释放瞬间也会播放拍球声，不符合“只在冷却中按秒响”的节奏。',
+      fix: '活化因子诞生 30 秒后自动潜入泥潭离场：0.45 秒缩小、下沉、淡出并伴随泥浆扩散，离场不结算击杀、不掉落战利品，提前击杀仍按原 50% 掉落活化剂；棒球棍移除释放瞬间的拍球声，只在冷却期间每满 1 秒响一次，冷却归零那一响更响。'
+    },
+    {
+      date: '2026-12-07',
+      title: '强化战斗反馈：伤害数字、死亡碎片与移动残影',
+      status: '已优化',
+      problem: '伤害数字固定大小、敌人死亡瞬间消失、部分精英/BOSS 移动缺少速度感，战斗反馈偏平。',
+      fix: '伤害数字在 0.16 秒内由小弹到最终大小，单次伤害 >80/>160 时分别放大 1.45/1.95 倍并加深色描边；敌人死亡时按体型爆出 8–22 片本色碎片并在 0.22 秒内淡出；梦岩、咒术师、生死门卫、幻造基因、活化因子移动时每 0.1 秒生成持续 0.8 秒、逐渐缩小并淡出的残影。'
+    },
+    {
+      date: '2026-12-07',
+      title: '棒球棍加入斩击动画与冷却节拍',
+      status: '已加入',
+      problem: '棒球棍释放时只有静态半圆提示，冷却期间缺少持续反馈，手感与节奏感不足。',
+      fix: '每次释放（含未命中）播放 0.26 秒挥击弧光；只在冷却期间发声，每满 1 秒播放一次清脆短促的木棒敲击声，冷却归零时播放更响、更低沉的提示，最后一响与冷却结束同步。'
+    },
+    {
+      date: '2026-12-07',
+      title: '怪诞主理人传送加入缩小/放大动画',
+      status: '已优化',
+      problem: '怪诞主理人传送是瞬间换位，只有到达后的圆环提示，缺少消失和出现的过程。',
+      fix: '传送改为 0.18 秒原位置缩小消失、十字星收尾、0.22 秒新位置放大出现；动画期间暂停 BOSS 技能与接触伤害，持续伤害仍正常结算。'
+    },
+    {
+      date: '2026-12-07',
+      title: '平滑重力场与粘性手雷的吸引过程',
+      status: '已优化',
+      problem: '重力场和粘性手雷的吸引会在生成瞬间直接把敌人挪到新位置，缺少过渡，看起来像瞬移。',
+      fix: '新增统一的敌人牵引队列：生成时记录方向与总位移，在 0.18/0.16 秒内用 smoothstep 缓动分帧移动，期间敌人自身移动和其他效果仍然生效；精英免疫与减半规则不变。'
+    },
+    {
+      date: '2026-12-07',
+      title: '武器随机选择使用最高熟练等级',
+      status: '已调整',
+      problem: '“随机 3 件”还会随机武器熟练等级，无法稳定按当前最高可用等级配置。',
+      fix: '随机抽取 3 件武器后，每件直接使用当前已解锁的最高熟练等级；仍可手动调整后再确认。'
+    },
+    {
+      date: '2026-12-07',
+      title: '音乐升级为动态分层编曲',
+      status: '已更新',
+      problem: '原音乐只有 32 步、4 个和弦的短循环，菜单和战斗共用同一进行，缺少旋律与情绪变化。',
+      fix: '菜单/战斗/BOSS 改为多段落长循环，新增主旋律、琶音、鼓点过门和主题调式；BOSS、随机事件、低生命值会改变音乐层；加入压缩器和音乐炸弹兼容。'
+    },
+    {
+      date: '2026-12-07',
+      title: '修复破片瓷盘对多节敌人数量的误判',
+      status: '已修复',
+      problem: '多节蠕虫的每个节都是独立敌人条目，可能被当成多个投掷目标，导致同一只蠕虫吃到多枚瓷盘。',
+      fix: '投掷目标按 wormHeadId 去重，范围内 1/2/3/4+ 个实际敌人分别投掷 1/2/3/3 枚瓷盘。'
+    },
+    {
+      date: '2026-12-07',
+      title: '调整冥界长斧触发范围与目标',
+      status: '已调整',
+      problem: '冥界长斧只在 4m 内触发，随机选择目标且伤害偏低。',
+      fix: '触发范围与目标搜索范围改为 6m；敌人死亡后对范围内当前生命值最高的敌人造成 10 点真实伤害。'
+    },
+    {
+      date: '2026-12-07',
       title: '新增活化潭事件、活化因子与活化剂',
       status: '已加入',
-      problem: '随机事件缺少持续生成敌人的高压事件，也没有与深渊主题强关联的新敌人。',
+      problem: '随机事件缺少真正独特的事件，并且打算引入新敌人和新战利品。',
       fix: '新增活化潭：3分钟后避开前6次判定出现，深渊主题权重25，持续20秒并每0.8秒在13.5米外生成活化因子，期间生命自然恢复×10、体力恢复×2；新增粉红色活化因子，毒系易伤、冰系减伤，每1.8秒停止0.6秒后发射与BOSS完全一致的精神箭；新增50%掉落、价值2币的活化剂。'
     },
     {
@@ -3140,7 +3248,7 @@ const WEAPON_CODEX_TEXT = {
       date: '2026-12-06',
       title: '新增武器通关难度颜色',
       status: '已加入',
-      problem: '武器通关记录没有独立的永久外观标记，且不能依赖最多 50 局的游戏记录。',
+      problem: '武器通关记录没有独立的永久外观标记（奖章），且不能依赖最多 50 局的游戏记录。',
       fix: '在存档中按武器记录最高通关难度；普通/困难/极难分别显示银色/金色/炫彩，并应用到图鉴、武器选择、HUD 武器卡和主菜单出战武器。'
     },
     {
@@ -3168,7 +3276,7 @@ const WEAPON_CODEX_TEXT = {
       date: '2026-12-05',
       title: '提高能量塔三级作用范围',
       status: '已调整',
-      problem: '能量塔工具箱三级只有减速强化，作用范围仍为7.2米。',
+      problem: '能量塔的作用范围很尴尬，7.2米总是差一些。',
       fix: '三级时能量线连接范围和绿色光束索敌范围提高至8米；0到2级仍为7.2米。'
     },
     {
@@ -3759,16 +3867,10 @@ const WEAPON_CODEX_TEXT = {
     if (profile.starterSelected && profile.starterWeaponIds.length !== 3) {
       profile.starterWeaponIds = profile.loadout.slice();
     }
-    const validRelics = Array.isArray(raw.relicIds)
-      ? raw.relicIds.filter((id) => getRelicById(id) && profile.unlockedRelics.includes(id))
-      : [];
+    const rawRelicIds = Array.isArray(raw.relicIds) ? raw.relicIds : base.relicIds;
+    const validRelics = rawRelicIds.filter((id) => getRelicById(id) && profile.unlockedRelics.includes(id));
     const uniqueRelics = [...new Set(validRelics)].slice(0, 3);
-    const unlockedRelicOrder = RELICS.map((relic) => relic.id).filter((id) => profile.unlockedRelics.includes(id));
-    profile.relicIds = unlockedRelicOrder.length < 3
-      ? filterConflictingRelics(unlockedRelicOrder).slice(0, 3)
-      : (uniqueRelics.length > 0
-        ? filterConflictingRelics(uniqueRelics)
-        : filterConflictingRelics(base.relicIds.filter((id) => profile.unlockedRelics.includes(id))));
+    profile.relicIds = filterConflictingRelics(uniqueRelics);
     profile.levelId = LEVEL_ORDER.includes(Number(raw.levelId)) ? Number(raw.levelId) : 1;
     profile.difficulty = DIFFICULTY_ORDER.includes(raw.difficulty) ? raw.difficulty : 'normal';
     return profile;
@@ -4471,6 +4573,7 @@ const WEAPON_CODEX_TEXT = {
     themeClasses.forEach((value) => ui.menu.classList.remove(value));
     ui.menu.classList.add(className);
     ui.menu.dataset.theme = theme;
+    if (window.GameAudio) GameAudio.setTheme(theme);
   }
 
   function renderBackgroundPicker() {
@@ -5132,9 +5235,6 @@ const WEAPON_CODEX_TEXT = {
     if (!state.progress.unlockedRelics.includes(id)) {
       state.progress.unlockedRelics.push(id);
     }
-    if (state.progress.unlockedRelics.length <= 3) {
-      state.relicIds = filterConflictingRelics(state.progress.unlockedRelics).slice(0, 3);
-    }
     saveActiveSlot();
     renderInventory();
     renderMenuRelics();
@@ -5664,12 +5764,6 @@ const WEAPON_CODEX_TEXT = {
     return relicIdsHaveConflict(ids) ? ids.filter((id) => id !== 'inkBall') : ids.slice();
   }
 
-  function getRequiredRelicCount() {
-    const unlocked = getUnlockedRelics();
-    if (unlocked.length < 3) return filterConflictingRelics(unlocked.map((relic) => relic.id)).length;
-    return 3;
-  }
-
   function unlockRelic(id) {
     if (menuDemo) return false;
     const relic = getRelicById(id);
@@ -5684,22 +5778,13 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function getSelectedRelics() {
-    const unlockedRelics = getUnlockedRelics();
-    if (unlockedRelics.length < 3) {
-      const ids = filterConflictingRelics(unlockedRelics.map((relic) => relic.id));
-      return ids.map((id) => getRelicById(id)).filter(Boolean);
-    }
     const selected = filterConflictingRelics(
       state.relicIds.filter((id) => isRelicUnlocked(id))
     )
       .map((id) => getRelicById(id))
       .filter(Boolean)
       .slice(0, 3);
-    if (selected.length > 0) return selected;
-    return filterConflictingRelics(unlockedRelics.map((relic) => relic.id))
-      .slice(0, 3)
-      .map((id) => getRelicById(id))
-      .filter(Boolean);
+    return selected;
   }
 
   function renderMenuRelics() {
@@ -5710,7 +5795,7 @@ const WEAPON_CODEX_TEXT = {
         )).join('')
       : '<li class="loadout-empty">未携带圣物</li>';
     hydrateRelicIcons(ui.menuRelics);
-    ui.relicSelectBtn.textContent = `选择圣物（${selected.length}/${getRequiredRelicCount()}）`;
+    ui.relicSelectBtn.textContent = `选择圣物（${selected.length} 件）`;
     renderRelicBar();
   }
 
@@ -5727,15 +5812,9 @@ const WEAPON_CODEX_TEXT = {
   function openRelicSelect() {
     if (state.mode !== 'menu') return;
     syncTutorialTip();
-    const unlockedRelics = getUnlockedRelics();
-    const unlockedIds = unlockedRelics.map((relic) => relic.id);
-    const forcedAll = unlockedIds.length < 3 && !relicIdsHaveConflict(unlockedIds);
-    relicDraft = forcedAll
-      ? unlockedIds
-      : filterConflictingRelics(state.relicIds.filter((id) => isRelicUnlocked(id))).slice(0, 3);
-    if (relicDraft.length === 0 && unlockedIds.length > 0) {
-      relicDraft = filterConflictingRelics(unlockedIds).slice(0, 1);
-    }
+    relicDraft = filterConflictingRelics(
+      state.relicIds.filter((id) => isRelicUnlocked(id))
+    ).slice(0, 3);
     renderRelicSelect();
     setHidden(ui.relicSelect, false);
     syncTutorialTip();
@@ -5757,12 +5836,6 @@ const WEAPON_CODEX_TEXT = {
     const unlockedRelics = getUnlockedRelics();
     const unlockedIdsList = unlockedRelics.map((relic) => relic.id);
     const unlockedIds = new Set(unlockedIdsList);
-    const forcedAll = unlockedIdsList.length < 3 && !relicIdsHaveConflict(unlockedIdsList);
-    const required = forcedAll
-      ? unlockedIdsList.length
-      : (unlockedIdsList.length < 3
-        ? filterConflictingRelics(unlockedIdsList).length
-        : 3);
     ui.relicSelectGrid.innerHTML = RELICS.map((relic) => {
       const unlocked = unlockedIds.has(relic.id);
       const selected = unlocked && relicDraft.includes(relic.id);
@@ -5788,27 +5861,18 @@ const WEAPON_CODEX_TEXT = {
       });
     });
 
-    ui.relicSelectCount.textContent = `已选 ${relicDraft.length} / ${required}`;
-    ui.relicSelectCount.className = relicDraft.length === required ? 'subtitle compact' : 'subtitle compact warn';
-    ui.relicSelectHint.textContent = forcedAll
-      ? '已解锁圣物不足 3 件，必须全部携带；未解锁圣物可通过击杀指定敌人或首次通关获得。'
-      : (unlockedIdsList.length < 3
-        ? '已解锁圣物不足 3 件，但冰晶体与墨鱼丸互斥；请选择其中一件。'
-        : '最多选择 3 件；冰晶体与墨鱼丸不能同时装备；未解锁圣物可查看获取方式。');
+    ui.relicSelectCount.textContent = `已选 ${relicDraft.length} / 3`;
+    ui.relicSelectCount.className = 'subtitle compact';
+    ui.relicSelectConfirm.disabled = false;
+    ui.relicSelectHint.textContent = unlockedIdsList.length === 0
+      ? '当前没有已解锁圣物；可以直接开始游戏，未解锁圣物可通过击杀指定敌人或首次通关获得。'
+      : '最多选择 3 件，也可以不选圣物直接开始；冰晶体与墨鱼丸不能同时装备；未解锁圣物可查看获取方式。';
     ui.relicSelectHint.className = 'weapon-select-hint';
   }
 
   function toggleRelicDraft(id) {
     const relic = getRelicById(id);
     if (!relic || !isRelicUnlocked(id)) return;
-    const unlockedRelics = getUnlockedRelics();
-    const unlockedIds = unlockedRelics.map((item) => item.id);
-    const forcedAll = unlockedIds.length < 3 && !relicIdsHaveConflict(unlockedIds);
-    if (forcedAll && relicDraft.includes(id)) {
-      ui.relicSelectHint.textContent = '已解锁圣物不足 3 件，必须全部携带。';
-      ui.relicSelectHint.className = 'weapon-select-hint warn';
-      return;
-    }
     if (relicDraft.includes(id)) {
       relicDraft = relicDraft.filter((item) => item !== id);
     } else if (relicDraft.length >= 3) {
@@ -5829,16 +5893,8 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function confirmRelicSelect() {
-    const unlockedRelics = getUnlockedRelics();
-    const unlockedIds = unlockedRelics.map((relic) => relic.id);
-    const forcedAll = unlockedIds.length < 3 && !relicIdsHaveConflict(unlockedIds);
-    let chosen = forcedAll
-      ? unlockedIds
-      : filterConflictingRelics(relicDraft).slice(0, 3);
-    if (chosen.length === 0 && unlockedIds.length > 0) {
-      chosen = filterConflictingRelics(unlockedIds).slice(0, 1);
-    }
-    state.relicIds = chosen;
+    state.relicIds = filterConflictingRelics(relicDraft).slice(0, 3);
+    saveActiveSlot();
     renderMenuRelics();
     closeRelicSelect();
   }
@@ -6198,28 +6254,34 @@ const WEAPON_CODEX_TEXT = {
     return result;
   }
 
+  function resetWeaponDraft() {
+    weaponDraft = [];
+    weaponLevelDraft = {};
+    renderWeaponSelect();
+    ui.weaponSelectHint.textContent = '已清空当前武器选择，请重新选择 3 件武器。';
+    ui.weaponSelectHint.className = 'weapon-select-hint';
+  }
+
+  function resetRelicDraft() {
+    relicDraft = [];
+    renderRelicSelect();
+    ui.relicSelectHint.textContent = '已清空当前圣物选择，请重新选择。';
+    ui.relicSelectHint.className = 'weapon-select-hint';
+  }
+
   function randomizeWeaponDraft() {
     weaponDraft = shuffleArray(getSelectableWeapons().map((weapon) => weapon.id)).slice(0, 3);
     weaponLevelDraft = {};
     for (const id of weaponDraft) {
-      weaponLevelDraft[id] = randomInt(0, getWeaponMaxLevel(id));
+      weaponLevelDraft[id] = getWeaponMaxLevel(id);
     }
     renderWeaponSelect();
-    ui.weaponSelectHint.textContent = '已随机选择 3 件武器和当前可用熟练等级。';
+    ui.weaponSelectHint.textContent = '已随机选择 3 件武器和当前可用的最高熟练等级。';
     ui.weaponSelectHint.className = 'weapon-select-hint';
   }
 
   function randomizeRelicDraft() {
     const unlockedRelics = getUnlockedRelics();
-    const unlockedIds = unlockedRelics.map((relic) => relic.id);
-    const forcedAll = unlockedIds.length < 3 && !relicIdsHaveConflict(unlockedIds);
-    if (forcedAll) {
-      relicDraft = unlockedIds;
-      renderRelicSelect();
-      ui.relicSelectHint.textContent = '已解锁圣物不足 3 件，已自动全部携带。';
-      ui.relicSelectHint.className = 'weapon-select-hint';
-      return;
-    }
     const picks = [];
     for (const relic of shuffleArray(unlockedRelics)) {
       if (relic.id === 'iceCrystal' && picks.includes('inkBall')) continue;
@@ -6229,7 +6291,7 @@ const WEAPON_CODEX_TEXT = {
     }
     relicDraft = picks;
     renderRelicSelect();
-    ui.relicSelectHint.textContent = '已从已解锁圣物中随机选择。';
+    ui.relicSelectHint.textContent = '已从已解锁圣物中随机选择，也可以不选圣物直接开始。';
     ui.relicSelectHint.className = 'weapon-select-hint';
   }
 
@@ -6446,10 +6508,12 @@ const WEAPON_CODEX_TEXT = {
     });
     ui.menuDemoToggle.addEventListener('click', toggleMenuDemoView);
     $('weapon-select-btn').addEventListener('click', openWeaponSelect);
+    $('weapon-select-reset').addEventListener('click', resetWeaponDraft);
     $('weapon-random').addEventListener('click', randomizeWeaponDraft);
     $('weapon-select-confirm').addEventListener('click', confirmWeaponSelect);
     $('weapon-select-cancel').addEventListener('click', closeWeaponSelect);
     $('relic-select-btn').addEventListener('click', openRelicSelect);
+    $('relic-select-reset').addEventListener('click', resetRelicDraft);
     $('relic-random').addEventListener('click', randomizeRelicDraft);
     $('relic-select-confirm').addEventListener('click', confirmRelicSelect);
     $('relic-select-cancel').addEventListener('click', closeRelicSelect);
@@ -7004,6 +7068,9 @@ const WEAPON_CODEX_TEXT = {
     state.mode = 'playing';
     if (window.GameAudio && !menuDemo) {
       GameAudio.setPaused(false);
+      GameAudio.setBossActive(false);
+      GameAudio.setEventMusic(null);
+      GameAudio.setLowHp(false);
       GameAudio.setScene('battle');
     }
     state.time = 0;
@@ -7037,6 +7104,9 @@ const WEAPON_CODEX_TEXT = {
     state.mines = [];
     state.rods = [];
     state.gravityFields = [];
+    state.enemyPulls = [];
+    state.enemyFragments = [];
+    state.enemyAfterimages = [];
     state.fruits = [];
     state.candies = [];
     state.patches = [];
@@ -7141,6 +7211,9 @@ const WEAPON_CODEX_TEXT = {
     applyMenuTheme();
     if (window.GameAudio) {
       GameAudio.setPaused(false);
+      GameAudio.setBossActive(false);
+      GameAudio.setEventMusic(null);
+      GameAudio.setLowHp(false);
       GameAudio.setScene('menu');
     }
     state.player = null;
@@ -7161,6 +7234,9 @@ const WEAPON_CODEX_TEXT = {
     state.mines = [];
     state.rods = [];
     state.gravityFields = [];
+    state.enemyPulls = [];
+    state.enemyFragments = [];
+    state.enemyAfterimages = [];
     state.fruits = [];
     state.candies = [];
     state.patches = [];
@@ -7577,6 +7653,9 @@ const WEAPON_CODEX_TEXT = {
     state.mode = victory ? 'victory' : 'defeat';
     if (window.GameAudio) {
       GameAudio.setPaused(false);
+      GameAudio.setBossActive(false);
+      GameAudio.setEventMusic(null);
+      GameAudio.setLowHp(false);
       GameAudio.sfx(victory ? 'victory' : 'defeat');
       GameAudio.setScene('menu');
     }
@@ -7831,6 +7910,7 @@ const WEAPON_CODEX_TEXT = {
           timer: 0,
           activeTimer: 0,
           activeCooldown: 0,
+          batTickAccum: 0,
           elementMode: 'ice',
           monkeySpawnTimer: 0,
           monkeyFrenzyTimer: 0,
@@ -8042,7 +8122,7 @@ const WEAPON_CODEX_TEXT = {
       * (player.waterShurikenSpeedTimer > 0 ? 2 : 1)
       * (player.shardPlateSpeedTimer > 0 ? 1.2 : 1)
       * (player.vineRockTimer > 0 && !running ? 1.5 : 1)
-      * (player.hasHeartburnLiquor ? 1.25 : 1)
+      * (player.hasHeartburnLiquor ? 1.2 : 1)
       * (player.hasMagicCake && player.hp < player.maxHp * 0.5 ? 1.12 : 1)
       * (frostChargeSpeed ? 1.2 : 1)
       * getEventPlayerSpeedMultiplier();
@@ -9046,7 +9126,7 @@ const WEAPON_CODEX_TEXT = {
     if (!player || state.mode !== 'playing') return;
     const weapon = player.weapons[index];
     if (!weapon || !weapon.activeUnlocked) return;
-    if (window.GameAudio) GameAudio.weaponActive(weapon.id);
+    if (window.GameAudio && weapon.id !== 'baseballBat') GameAudio.weaponActive(weapon.id);
 
     switch (weapon.id) {
       case 'rabbit':
@@ -9163,7 +9243,7 @@ const WEAPON_CODEX_TEXT = {
       case 'iceWhisper':
         if (weapon.channelTimer <= 0 && weapon.activeCooldown <= 0) {
           beginStationaryAction();
-          weapon.channelTimer = weapon.level >= 1 ? 1 : 1.2;
+          weapon.channelTimer = weapon.level >= 1 ? 0.6 : 0.8;
           weapon.channelHp = state.player.hp;
         }
         break;
@@ -9181,7 +9261,7 @@ const WEAPON_CODEX_TEXT = {
       case 'iceStandoff':
         if (weapon.channelTimer <= 0 && weapon.standoffTimer <= 0) {
           beginStationaryAction();
-          weapon.channelTimer = weapon.level >= 3 ? 0.8 : 1;
+          weapon.channelTimer = weapon.level >= 3 ? 0.5 : 0.7;
           weapon.channelHp = state.player.hp;
         }
         break;
@@ -10097,16 +10177,7 @@ const WEAPON_CODEX_TEXT = {
     }
 
     if (weapon.level >= 2) {
-      for (const enemy of state.enemies) {
-        if (enemy.dead || enemy.isElite) continue;
-        const dx = x - enemy.x;
-        const dy = y - enemy.y;
-        const distance = Math.hypot(dx, dy);
-        if (distance <= radius && distance > 0.001) {
-          enemy.x += (dx / distance) * (distance / 4);
-          enemy.y += (dy / distance) * (distance / 4);
-        }
-      }
+      queueEnemyPull(x, y, radius, 0.25, 0.18, { skipElite: true });
     }
 
     addEffect({
@@ -10135,6 +10206,54 @@ const WEAPON_CODEX_TEXT = {
       }
     }
     state.gravityFields = state.gravityFields.filter((field) => !field.dead);
+  }
+
+  function queueEnemyPull(x, y, radius, strength, duration, options = {}) {
+    const skipElite = Boolean(options.skipElite);
+    const eliteFactor = options.eliteFactor === undefined ? 1 : options.eliteFactor;
+    for (const enemy of state.enemies) {
+      if (!isEnemyTargetable(enemy) || enemy.isBoss) continue;
+      if (skipElite && enemy.isElite) continue;
+      const dx = x - enemy.x;
+      const dy = y - enemy.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance > radius || distance < 0.001) continue;
+      const factor = strength * (enemy.isElite ? eliteFactor : 1);
+      if (factor <= 0) continue;
+      state.enemyPulls.push({
+        enemy,
+        dirX: dx / distance,
+        dirY: dy / distance,
+        total: distance * factor,
+        moved: 0,
+        elapsed: 0,
+        duration: Math.max(0.01, duration),
+        dead: false
+      });
+    }
+  }
+
+  function updateEnemyPulls(dt) {
+    if (state.enemyPulls.length === 0) return;
+    for (const pull of state.enemyPulls) {
+      if (pull.dead) continue;
+      if (pull.enemy.dead) {
+        pull.dead = true;
+        continue;
+      }
+      pull.elapsed += dt;
+      const progress = clamp(pull.elapsed / pull.duration, 0, 1);
+      const eased = progress * progress * (3 - 2 * progress);
+      const targetMoved = pull.total * eased;
+      const step = targetMoved - pull.moved;
+      pull.moved = targetMoved;
+      if (step > 0) {
+        pull.enemy.x = clamp(pull.enemy.x + pull.dirX * step, pull.enemy.r, WORLD.w - pull.enemy.r);
+        pull.enemy.y = clamp(pull.enemy.y + pull.dirY * step, pull.enemy.r, WORLD.h - pull.enemy.r);
+      }
+      if (progress >= 1) pull.dead = true;
+    }
+    state.enemyPulls = state.enemyPulls.filter((pull) => !pull.dead);
   }
 
   function updateExperienceScrollWeapon(weapon, dt) {
@@ -10668,7 +10787,7 @@ const WEAPON_CODEX_TEXT = {
       maxLife: radius / 4 + 0.1,
       dead: false
     });
-    weapon.activeCooldown = 0.5;
+    weapon.activeCooldown = 1.2;
     endStationaryAction();
   }
 
@@ -10731,7 +10850,7 @@ const WEAPON_CODEX_TEXT = {
       isEnemyTargetable(enemy) && dist2(player.x, player.y, enemy.x, enemy.y) <= 16
     )).length;
     let damage = Math.max(weapon.level >= 1 ? 16 : 1, 24 - count);
-    if (weapon.level >= 2 && target.hp > 100) damage *= 1.2;
+    if (weapon.level >= 2 && target.hp > 100) damage *= 1.5;
     damageEnemy(target, damage, 'ice', true, 'iceStandoff');
     if (!target.dead && !target.immuneIce) applyEnemyStun(target, 0.2);
     addEffect({
@@ -11933,16 +12052,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function pullEnemiesToward(x, y, radius) {
-    for (const enemy of state.enemies) {
-      if (enemy.dead || enemy.isBoss) continue;
-      const dx = x - enemy.x;
-      const dy = y - enemy.y;
-      const distance = Math.hypot(dx, dy);
-      if (distance > radius || distance < 0.001) continue;
-      const pull = distance * 0.33 * (enemy.isElite ? 0.5 : 1);
-      enemy.x += (dx / distance) * pull;
-      enemy.y += (dy / distance) * pull;
-    }
+    queueEnemyPull(x, y, radius, 0.33, 0.16, { eliteFactor: 0.5 });
   }
 
   function updateGrenades(dt) {
@@ -13854,13 +13964,19 @@ const WEAPON_CODEX_TEXT = {
     weapon.timer = 1;
 
     const candidates = [];
+    const seenTargets = new Set();
     for (const enemy of state.enemies) {
       if (!isEnemyTargetable(enemy)) continue;
       if (dist2(player.x, player.y, enemy.x, enemy.y) > 5.5 * 5.5) continue;
+      // 多节蠕虫的每个节都是独立敌人条目，但只应算作一个投掷目标。
+      const targetKey = enemy.wormHeadId || enemy.id;
+      if (seenTargets.has(targetKey)) continue;
+      seenTargets.add(targetKey);
       candidates.push(enemy);
     }
     if (candidates.length === 0) return;
-    for (const target of shuffleArray(candidates).slice(0, 3)) {
+    const targetCount = Math.min(3, candidates.length);
+    for (const target of shuffleArray(candidates).slice(0, targetCount)) {
       spawnShardPlate(weapon, target);
     }
   }
@@ -14289,7 +14405,36 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function updateBaseballBatWeapon(weapon, dt) {
-    weapon.activeCooldown = Math.max(0, weapon.activeCooldown - dt);
+    const before = weapon.activeCooldown;
+    if (before <= 0.000001) {
+      if (weapon.batTickAccum) weapon.batTickAccum = 0;
+      return;
+    }
+    weapon.activeCooldown = Math.max(0, before - dt);
+    if (weapon.activeCooldown <= 0.000001) {
+      weapon.activeCooldown = 0;
+      weapon.batTickAccum = 0;
+      if (window.GameAudio) GameAudio.baseballBatTick(true);
+      return;
+    }
+    weapon.batTickAccum = (weapon.batTickAccum || 0) + dt;
+    if (weapon.batTickAccum >= 1) {
+      weapon.batTickAccum -= 1;
+      if (window.GameAudio) GameAudio.baseballBatTick(false);
+    }
+  }
+
+  function addBaseballBatSlash(player, range, angle) {
+    addEffect({
+      kind: 'batSlash',
+      x: player.x,
+      y: player.y,
+      angle,
+      r: range + 0.9,
+      life: 0.26,
+      maxLife: 0.26,
+      color: '#ffd27a'
+    });
   }
 
   function activateBaseballBat(weapon) {
@@ -14298,6 +14443,7 @@ const WEAPON_CODEX_TEXT = {
     if (!player) return;
     const range = weapon.level >= 1 ? 1.4 : 1.2;
     weapon.activeCooldown = weapon.level >= 2 ? 4 : 5;
+    weapon.batTickAccum = 0;
 
     let target = null;
     let bestDistance = range * range;
@@ -14313,16 +14459,7 @@ const WEAPON_CODEX_TEXT = {
     const facing = player.facing || { x: 0, y: 1 };
     if (!target) {
       if (weapon.level >= 2) weapon.activeCooldown = Math.max(0, weapon.activeCooldown - 2);
-      addEffect({
-        kind: 'semicircle',
-        x: player.x,
-        y: player.y,
-        r: range + 0.5,
-        angle: Math.atan2(facing.y, facing.x),
-        life: 0.22,
-        maxLife: 0.22,
-        color: '#ffd27a'
-      });
+      addBaseballBatSlash(player, range, Math.atan2(facing.y, facing.x));
       addDamageNumber(player.x, player.y - 0.85, 'MISS', '#ff4d5e', 0.8);
       return;
     }
@@ -14331,6 +14468,7 @@ const WEAPON_CODEX_TEXT = {
     const angle = gap < 0.001
       ? Math.random() * Math.PI * 2
       : Math.atan2(target.y - player.y, target.x - player.x);
+    addBaseballBatSlash(player, range, angle);
 
     if (target.isElite) {
       const eliteDamage = weapon.level >= 3 ? 188 : 160;
@@ -14342,16 +14480,6 @@ const WEAPON_CODEX_TEXT = {
         r: 1.35,
         life: 0.28,
         maxLife: 0.28,
-        color: '#ffd27a'
-      });
-      addEffect({
-        kind: 'semicircle',
-        x: player.x,
-        y: player.y,
-        r: range + 0.5,
-        angle,
-        life: 0.22,
-        maxLife: 0.22,
         color: '#ffd27a'
       });
       state.shake = Math.max(state.shake, 0.2);
@@ -14370,16 +14498,6 @@ const WEAPON_CODEX_TEXT = {
       level: weapon.level,
       damage: weapon.level >= 3 ? 54 : 45
     };
-    addEffect({
-      kind: 'semicircle',
-      x: player.x,
-      y: player.y,
-      r: range + 0.5,
-      angle,
-      life: 0.22,
-      maxLife: 0.22,
-      color: '#ffd27a'
-    });
     addDamageNumber(target.x, target.y - target.r - 0.35, '击飞', '#ffd27a');
   }
 
@@ -15216,6 +15334,15 @@ const WEAPON_CODEX_TEXT = {
       bossSkillTimer: type.isBoss ? (type.bossSkillInterval || 5) : 0,
       bossSkillInterval: type.bossSkillInterval || 5,
       bossSkillIndex: 0,
+      visualScale: 1,
+      visualAlpha: 1,
+      visualOffsetY: 0,
+      age: 0,
+      leaving: false,
+      leaveTimer: 0,
+      leaveDuration: 0.45,
+      teleportPhase: null,
+      teleportTimer: 0,
       factorShotTimer: typeId === 'activationFactor' ? 1.2 : 0,
       factorStopTimer: 0,
       cloneId: null,
@@ -15502,6 +15629,7 @@ const WEAPON_CODEX_TEXT = {
     if (!state.bossSpawned && state.time >= level.boss.time) {
       state.bossSpawned = true;
       spawnEnemy(level.boss.id, undefined, undefined, true);
+      if (window.GameAudio) GameAudio.setBossActive(true);
     }
 
     for (const elite of level.elites) {
@@ -15726,21 +15854,6 @@ const WEAPON_CODEX_TEXT = {
     }
 
     if (enemy.type === 'dinnerHost') {
-      if (distance >= 8) {
-        const point = randomRingPoint(player.x, player.y, 5, 5);
-        enemy.x = point.x;
-        enemy.y = point.y;
-        addEffect({
-          kind: 'ring',
-          x: enemy.x,
-          y: enemy.y,
-          r: 1.1,
-          life: 0.35,
-          maxLife: 0.35,
-          color: '#ffb36b'
-        });
-        addDamageNumber(enemy.x, enemy.y - 1, '瞬移', '#ffb36b');
-      }
       return true;
     }
 
@@ -16174,6 +16287,57 @@ const WEAPON_CODEX_TEXT = {
     }
   }
 
+  function updateDinnerHostTeleport(enemy, dt, player) {
+    if (enemy.teleportPhase === 'out') {
+      enemy.teleportTimer -= dt;
+      enemy.visualScale = clamp(enemy.teleportTimer / 0.18, 0.08, 1);
+      if (enemy.teleportTimer > 0) return true;
+      addEffect({
+        kind: 'crossStar',
+        x: enemy.x,
+        y: enemy.y,
+        r: 1.1,
+        life: 0.22,
+        maxLife: 0.22,
+        color: '#ffd9a8'
+      });
+      const point = randomRingPoint(player.x, player.y, 5, 5);
+      enemy.x = point.x;
+      enemy.y = point.y;
+      addEffect({
+        kind: 'ring',
+        x: enemy.x,
+        y: enemy.y,
+        r: 1.1,
+        life: 0.35,
+        maxLife: 0.35,
+        color: '#ffb36b'
+      });
+      addDamageNumber(enemy.x, enemy.y - 1, '瞬移', '#ffb36b');
+      enemy.teleportPhase = 'in';
+      enemy.teleportTimer = 0.22;
+      enemy.visualScale = 0.08;
+      return true;
+    }
+
+    if (enemy.teleportPhase === 'in') {
+      enemy.teleportTimer -= dt;
+      enemy.visualScale = clamp(1 - enemy.teleportTimer / 0.22, 0.08, 1);
+      if (enemy.teleportTimer <= 0) {
+        enemy.teleportPhase = null;
+        enemy.teleportTimer = 0;
+        enemy.visualScale = 1;
+      }
+      return true;
+    }
+
+    if (Math.hypot(player.x - enemy.x, player.y - enemy.y) < 8) return false;
+    enemy.teleportPhase = 'out';
+    enemy.teleportTimer = 0.18;
+    enemy.visualScale = 1;
+    return true;
+  }
+
   function updateEnemies(dt) {
     const player = state.player;
     if (!player) return;
@@ -16190,6 +16354,19 @@ const WEAPON_CODEX_TEXT = {
       if (enemy.wormHeadId) {
         updateWormSegment(enemy, dt);
         continue;
+      }
+
+      if (enemy.leaving) {
+        updateEnemyLeave(enemy, dt);
+        continue;
+      }
+
+      if (enemy.type === 'activationFactor') {
+        enemy.age += dt;
+        if (enemy.age >= 30) {
+          startEnemyLeave(enemy);
+          continue;
+        }
       }
 
       enemy.contactCd = Math.max(0, enemy.contactCd - dt);
@@ -16300,6 +16477,8 @@ const WEAPON_CODEX_TEXT = {
         enemy.stunTimer = Math.max(0, enemy.stunTimer - dt);
         continue;
       }
+
+      if (enemy.type === 'dinnerHost' && updateDinnerHostTeleport(enemy, dt, player)) continue;
 
       const target = selectEnemyTarget(enemy);
       enemy.target = target;
@@ -16485,6 +16664,82 @@ const WEAPON_CODEX_TEXT = {
           }
         }
       }
+    }
+  }
+
+  function updateEnemyAfterimages(dt) {
+    if (state.enemyAfterimages.length > 0) {
+      for (const image of state.enemyAfterimages) image.life -= dt;
+      state.enemyAfterimages = state.enemyAfterimages.filter((image) => image.life > 0);
+    }
+    if (menuDemo) return;
+
+    for (const enemy of state.enemies) {
+      if (enemy.dead || enemy.leaving || !ENEMY_AFTERIMAGE_TYPES.has(enemy.type)) continue;
+      if (enemy.afterimageX === undefined) {
+        enemy.afterimageX = enemy.x;
+        enemy.afterimageY = enemy.y;
+        enemy.afterimageTimer = 0;
+        enemy.afterimageDistance = 0;
+      }
+      const dx = enemy.x - enemy.afterimageX;
+      const dy = enemy.y - enemy.afterimageY;
+      enemy.afterimageDistance += Math.hypot(dx, dy);
+      enemy.afterimageX = enemy.x;
+      enemy.afterimageY = enemy.y;
+      enemy.afterimageTimer += dt;
+      if (enemy.afterimageTimer < 0.1) continue;
+      enemy.afterimageTimer -= 0.1;
+      if (enemy.afterimageDistance < 0.03) continue;
+      enemy.afterimageDistance = 0;
+      if (state.enemyAfterimages.length > 240) state.enemyAfterimages.shift();
+      state.enemyAfterimages.push({
+        x: enemy.x,
+        y: enemy.y,
+        r: enemy.r,
+        color: enemy.color,
+        isBoss: Boolean(enemy.isBoss),
+        life: 0.8,
+        maxLife: 0.8
+      });
+    }
+  }
+
+  function startEnemyLeave(enemy) {
+    if (!enemy || enemy.dead || enemy.leaving) return;
+    enemy.leaving = true;
+    enemy.noLoot = true;
+    enemy.leaveTimer = enemy.leaveDuration;
+    enemy.visualScale = 1;
+    enemy.visualAlpha = 1;
+    enemy.visualOffsetY = 0;
+    addEffect({
+      kind: 'mudSink',
+      x: enemy.x,
+      y: enemy.y + enemy.r * 0.25,
+      r: enemy.r * 2.2,
+      life: enemy.leaveDuration,
+      maxLife: enemy.leaveDuration
+    });
+    addEffect({
+      kind: 'ring',
+      x: enemy.x,
+      y: enemy.y,
+      r: enemy.r * 1.6,
+      life: 0.35,
+      maxLife: 0.35,
+      color: '#a9714a'
+    });
+  }
+
+  function updateEnemyLeave(enemy, dt) {
+    enemy.leaveTimer -= dt;
+    const progress = clamp(1 - enemy.leaveTimer / enemy.leaveDuration, 0, 1);
+    enemy.visualScale = Math.max(0.05, 1 - progress * 0.95);
+    enemy.visualAlpha = clamp(1 - progress * 1.1, 0, 1);
+    enemy.visualOffsetY = progress * enemy.r * 0.8;
+    if (enemy.leaveTimer <= 0) {
+      enemy.dead = true;
     }
   }
 
@@ -16687,7 +16942,8 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function isEnemyTargetable(enemy) {
-    return Boolean(enemy) && !enemy.dead && !enemy.underground && !enemy.fungusDowned && !enemy.reviving;
+    return Boolean(enemy) && !enemy.dead && !enemy.leaving && !enemy.underground
+      && !enemy.fungusDowned && !enemy.reviving;
   }
 
   function nearestEnemy(x, y, maxDistance) {
@@ -16788,7 +17044,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function damageEnemy(enemy, amount, type, isTrue = false, sourceId = null, options = {}) {
-    if (!enemy || enemy.dead) return;
+    if (!enemy || enemy.dead || enemy.leaving) return;
     if (enemy.wormHeadId) {
       enemy.everDamaged = true;
       const head = state.enemies.find((item) => item.id === enemy.wormHeadId && !item.dead);
@@ -16807,7 +17063,7 @@ const WEAPON_CODEX_TEXT = {
       if (sourceId) {
         state.damageByWeapon[sourceId] = (state.damageByWeapon[sourceId] || 0) + riftDamage;
       }
-      addDamageNumber(enemy.x, enemy.y - 0.5, formatNumber(riftDamage), isTrue ? '#e5f9ff' : '#f2f7ff');
+      addDamageNumber(enemy.x, enemy.y - 0.5, formatNumber(riftDamage), isTrue ? '#e5f9ff' : '#f2f7ff', 0.6, { damage: riftDamage });
       if (enemy.hp <= 0) completeAbyssRift(enemy);
       return;
     }
@@ -16995,7 +17251,7 @@ const WEAPON_CODEX_TEXT = {
           : isTrue
             ? '#e5f9ff'
             : '#f2f7ff';
-    addDamageNumber(enemy.x, enemy.y - 0.5, formatNumber(recordedDamage), color);
+    addDamageNumber(enemy.x, enemy.y - 0.5, formatNumber(recordedDamage), color, 0.6, { damage: recordedDamage });
 
     if (enemy.extremeHealAllies) {
       for (const ally of state.enemies) {
@@ -17114,6 +17370,7 @@ const WEAPON_CODEX_TEXT = {
 
     enemy.dead = true;
     state.kills += 1;
+    spawnEnemyFragments(enemy);
     if (enemy.type === 'pineappleBread') {
       pushDinnerHazard({
         kind: 'pineappleBomb',
@@ -17131,7 +17388,10 @@ const WEAPON_CODEX_TEXT = {
     handleFleshPillarDeath(enemy);
 
     for (const segment of state.enemies) {
-      if (segment.wormHeadId === enemy.id) segment.dead = true;
+      if (segment.wormHeadId === enemy.id) {
+        segment.dead = true;
+        spawnEnemyFragments(segment, 4);
+      }
     }
 
     handleLootDrop(enemy);
@@ -17219,6 +17479,7 @@ const WEAPON_CODEX_TEXT = {
     if (!enemy || enemy.dead) return;
     enemy.dead = true;
     enemy.hp = 0;
+    spawnEnemyFragments(enemy);
     handleFleshPillarDeath(enemy);
     for (const segment of state.enemies) {
       if (segment.wormHeadId === enemy.id) segment.dead = true;
@@ -17236,6 +17497,47 @@ const WEAPON_CODEX_TEXT = {
     handleLostTreasureDeath(enemy);
     handleDeathCoffinRevive(enemy);
     notifyUnitDeath(enemy.x, enemy.y);
+  }
+
+  function spawnEnemyFragments(enemy, countOverride) {
+    if (!enemy || menuDemo) return;
+    const baseCount = Math.max(8, Math.round(8 + enemy.r * 12));
+    const count = Math.min(22, countOverride || (enemy.isBoss ? Math.round(baseCount * 1.5) : baseCount));
+    if (state.enemyFragments.length > 500) {
+      state.enemyFragments.splice(0, state.enemyFragments.length - 500);
+    }
+    for (let i = 0; i < count; i += 1) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 2.2 + Math.random() * 2.2;
+      const life = 0.2 + Math.random() * 0.06;
+      state.enemyFragments.push({
+        x: enemy.x,
+        y: enemy.y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.4,
+        size: 0.09 + Math.random() * 0.11,
+        color: enemy.color,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 16,
+        shape: i % 3,
+        life,
+        maxLife: life
+      });
+    }
+  }
+
+  function updateEnemyFragments(dt) {
+    if (state.enemyFragments.length === 0) return;
+    const drag = Math.max(0, 1 - 4 * dt);
+    for (const fragment of state.enemyFragments) {
+      fragment.life -= dt;
+      fragment.x += fragment.vx * dt;
+      fragment.y += fragment.vy * dt;
+      fragment.vx *= drag;
+      fragment.vy *= drag;
+      fragment.angle += fragment.spin * dt;
+    }
+    state.enemyFragments = state.enemyFragments.filter((fragment) => fragment.life > 0);
   }
 
   function notifyUnitDeath(x, y) {
@@ -17274,7 +17576,7 @@ const WEAPON_CODEX_TEXT = {
     notifyUnitRevive(enemy.x, enemy.y);
     const player = state.player;
     if (player && player.hasKarmaFruit) {
-      damageEnemy(enemy, 10, 'true', true, 'karmaFruit');
+      damageEnemy(enemy, 20, 'true', true, 'karmaFruit');
     }
   }
 
@@ -17359,24 +17661,25 @@ const WEAPON_CODEX_TEXT = {
     if (!player) return;
     const nearPlayer = dist2(player.x, player.y, enemy.x, enemy.y) <= 16;
 
-    if (player.hasGoldenShell && nearPlayer && player.goldenShellStacks < 25) {
+    if (player.hasGoldenShell && nearPlayer && player.goldenShellStacks < 20) {
       player.goldenShellStacks += 1;
     }
 
     if (nearPlayer) tryOtherShoreReef(enemy.x, enemy.y);
 
-    if (player.hasUnderworldAxe && nearPlayer) {
+    if (
+      player.hasUnderworldAxe &&
+      dist2(player.x, player.y, enemy.x, enemy.y) <= 36
+    ) {
       const candidates = state.enemies.filter((target) => (
-        isEnemyTargetable(target) && dist2(player.x, player.y, target.x, target.y) <= 25
+        isEnemyTargetable(target) && dist2(player.x, player.y, target.x, target.y) <= 36
       ));
       if (candidates.length > 0) {
-        damageEnemy(
-          candidates[Math.floor(Math.random() * candidates.length)],
-          5,
-          'true',
-          true,
-          'underworldAxe'
-        );
+        let target = candidates[0];
+        for (const candidate of candidates) {
+          if (candidate.hp > target.hp) target = candidate;
+        }
+        damageEnemy(target, 10, 'true', true, 'underworldAxe');
       }
     }
   }
@@ -18185,7 +18488,7 @@ const WEAPON_CODEX_TEXT = {
     ctx.restore();
   }
 
-  function addDamageNumber(x, y, text, color, life = 0.6) {
+  function addDamageNumber(x, y, text, color, life = 0.6, options = {}) {
     if (state.damageNumbers.length > 70) state.damageNumbers.shift();
     state.damageNumbers.push({
       x,
@@ -18193,7 +18496,8 @@ const WEAPON_CODEX_TEXT = {
       text,
       color,
       life,
-      maxLife: life
+      maxLife: life,
+      damage: Number.isFinite(options.damage) ? options.damage : null
     });
   }
 
@@ -18216,7 +18520,7 @@ const WEAPON_CODEX_TEXT = {
     if (TOUCH_DEVICE) {
       return Math.min(SCALE, ui.width / 18, ui.height / 13);
     }
-    return SCALE;
+    return DESKTOP_VIEW_SCALE;
   }
 
   function updateCamera() {
@@ -18308,27 +18612,27 @@ const WEAPON_CODEX_TEXT = {
         return 20;
       case 'sandstorm':
         if (state.time < 60) return 0;
-        return background === 'desert' ? 25 : 1;
+        return background === 'desert' ? 25 : 3;
       case 'abyssRift':
         return state.time >= 180 ? 15 : 0;
       case 'scavengerSupport':
         return state.time >= 180 && hasWeapon('scavengerCrown') ? 10 : 0;
       case 'scorchingSun':
-        return 20;
+        return 15;
       case 'bloodAltar':
         return 20;
       case 'bloodMoon':
         if (state.time < 180) return 0;
-        return background === 'abyss' ? 25 : 5;
+        return background === 'abyss' ? 25 : 3;
       case 'meteorShower':
-        return background === 'none' ? 25 : 5;
+        return background === 'none' ? 25 : 3;
       case 'merchant':
-        return state.progress.currency >= 50 ? 30 : 0;
+        return state.progress.currency >= 50 ? 25 : 0;
       case 'windyDay':
         return 15;
       case 'activationPool':
         if (state.time < 180 || eventState.checks <= 6) return 0;
-        return background === 'abyss' ? 25 : 10;
+        return background === 'abyss' ? 25 : 5;
       default:
         return 0;
     }
@@ -18442,6 +18746,7 @@ const WEAPON_CODEX_TEXT = {
       active.data.spawned = 0;
     }
 
+    if (window.GameAudio) GameAudio.setEventMusic(def.id);
     showRunNotice(`随机事件：${def.name}`, '#ffd27a', 3, true);
   }
 
@@ -18466,6 +18771,7 @@ const WEAPON_CODEX_TEXT = {
     if (active.id === 'sandstorm') eventState.sands = [];
     if (active.id === 'abyssRift') eventState.rift = null;
     eventState.active = null;
+    if (window.GameAudio) GameAudio.setEventMusic(null);
     setHidden(ui.eventStatus, true);
   }
 
@@ -19001,6 +19307,8 @@ const WEAPON_CODEX_TEXT = {
     updateMines();
     updateRods(dt);
     updateGravityFields(dt);
+    updateEnemyPulls(dt);
+    updateEnemyAfterimages(dt);
     updateFruits(dt);
     updateCandies(dt);
     updatePatches(dt);
@@ -19019,6 +19327,7 @@ const WEAPON_CODEX_TEXT = {
     updateBulletScreenEffects(dt);
     updateDamageNumbers(dt);
     updateDanmaku(dt);
+    updateEnemyFragments(dt);
     updateEffects(dt);
     updateCamera();
 
@@ -19163,6 +19472,7 @@ const WEAPON_CODEX_TEXT = {
       case 'iceFireTome':
         return 1;
       case 'iceWhisper':
+        return 1.2
       case 'frostCannon':
         return 0.5;
       default:
@@ -19192,6 +19502,9 @@ const WEAPON_CODEX_TEXT = {
   function updateHud() {
     if (state.mode === 'menu' || !state.player) return;
     const player = state.player;
+    if (window.GameAudio) {
+      GameAudio.setLowHp(player.hp > 0 && player.hp / player.maxHp < 0.3);
+    }
 
     ui.hpFill.style.width = `${clamp(player.hp / player.maxHp, 0, 1) * 100}%`;
     ui.hpText.textContent = `${Math.ceil(player.hp)}/${player.maxHp}${player.goldenHp > 0 ? ` +${player.goldenHp}金` : ''}${player.experienceShield > 0 ? ` +${Math.ceil(player.experienceShield)}盾` : ''}`;
@@ -19774,7 +20087,7 @@ const WEAPON_CODEX_TEXT = {
           chip.className = 'relic-chip ready';
         }
       } else if (id === 'goldenShell') {
-        chip.textContent = `金色空壳 ${player.goldenShellStacks}/25`;
+        chip.textContent = `金色空壳 ${player.goldenShellStacks}/20`;
         chip.className = player.goldenShellStacks > 0 ? 'relic-chip ready' : 'relic-chip';
       } else if (id === 'otherShoreReef') {
         chip.textContent = `彼岸礁石 金血${player.goldenHp}/10`;
@@ -20266,7 +20579,7 @@ const WEAPON_CODEX_TEXT = {
     }
 
     const backgroundFills = {
-      none: '#070b14',
+      none: '#05060f',
       desert: '#2a2118',
       industrial: '#8f969d',
       abyss: '#2a0409'
@@ -20312,6 +20625,7 @@ const WEAPON_CODEX_TEXT = {
     drawPineappleSlices(ctx);
     drawElementLink(ctx);
     drawEnemies(ctx);
+    drawEnemyFragments(ctx);
     drawElementMarks(ctx);
     drawBaseballLaunches(ctx);
     drawPorcelainDisc(ctx);
@@ -20384,6 +20698,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   let abyssRenderCache = null;
+  let voidRenderCache = null;
 
   function polarPoint(angle, radius) {
     return {
@@ -20639,6 +20954,235 @@ const WEAPON_CODEX_TEXT = {
     ctx.restore();
   }
 
+  function buildVoidRenderCache() {
+    const ctx = ui.ctx;
+    const starPaths = [new Path2D(), new Path2D(), new Path2D()];
+    for (let i = 0; i < VOID_STAR_COUNT; i += 1) {
+      const x = backgroundHash(i * 3.17 + 2.1, i * 1.31 + 7.4) * WORLD.w;
+      const y = backgroundHash(i * 1.73 + 11.2, i * 2.71 + 4.9) * WORLD.h;
+      const radius = 0.022 + backgroundHash(i * 0.91 + 5.3, i * 1.19 + 9.7) * 0.07;
+      const pick = backgroundHash(i * 2.03 + 17.2, i * 3.31 + 6.6);
+      const group = pick < 0.62 ? 0 : (pick < 0.84 ? 1 : 2);
+      starPaths[group].moveTo(x + radius, y);
+      starPaths[group].arc(x, y, radius, 0, Math.PI * 2);
+    }
+
+    const twinklers = [];
+    for (let i = 0; i < VOID_TWINKLE_COUNT; i += 1) {
+      const pick = backgroundHash(i * 1.49 + 4.2, i * 2.83 + 12.7);
+      twinklers.push({
+        x: backgroundHash(i * 4.11 + 9.3, i * 0.71 + 3.7) * WORLD.w,
+        y: backgroundHash(i * 0.67 + 21.4, i * 3.73 + 8.1) * WORLD.h,
+        r: 0.04 + backgroundHash(i * 1.27 + 6.3, i * 2.17 + 15.9) * 0.05,
+        colorIndex: pick < 0.62 ? 0 : (pick < 0.84 ? 1 : 2),
+        phase: backgroundHash(i * 2.71 + 3.3, i * 1.37 + 7.7) * Math.PI * 2,
+        speed: 0.6 + backgroundHash(i * 1.93 + 8.1, i * 0.79 + 19.3),
+        baseAlpha: 0.3 + backgroundHash(i * 3.13 + 5.7, i * 1.91 + 2.9) * 0.35
+      });
+    }
+
+    const constellations = [];
+    const anchors = [[9, 38], [40, 42], [33, 10], [16, 17], [24, 25], [36, 21]];
+    for (let c = 0; c < anchors.length; c += 1) {
+      const anchor = anchors[c];
+      const lines = new Path2D();
+      const dots = new Path2D();
+      let prevX = null;
+      let prevY = null;
+      for (let i = 0; i < 5; i += 1) {
+        const angle = backgroundHash(c * 5.1 + i * 1.7, 4.3) * Math.PI * 2;
+        const distance = 0.8 + backgroundHash(c * 3.7 + i * 2.1, 8.9) * 3.2;
+        const x = clamp(anchor[0] + Math.cos(angle) * distance, 1, WORLD.w - 1);
+        const y = clamp(anchor[1] + Math.sin(angle) * distance, 1, WORLD.h - 1);
+        dots.moveTo(x + 0.035, y);
+        dots.arc(x, y, 0.035, 0, Math.PI * 2);
+        if (prevX !== null) {
+          lines.moveTo(prevX, prevY);
+          lines.lineTo(x, y);
+        }
+        prevX = x;
+        prevY = y;
+      }
+      constellations.push({ lines, dots });
+    }
+
+    const dust = [];
+    for (let i = 0; i < VOID_DUST_COUNT; i += 1) {
+      dust.push({
+        x: backgroundHash(i * 0.83 + 7.1, i * 1.57 + 11.3) * WORLD.w,
+        y: backgroundHash(i * 2.23 + 15.7, i * 0.61 + 5.9) * WORLD.h,
+        r: 0.015 + backgroundHash(i * 1.13 + 2.9, i * 2.47 + 18.1) * 0.025,
+        phase: backgroundHash(i * 3.73 + 6.1, i * 1.29 + 9.3) * Math.PI * 2,
+        speed: 0.12 + backgroundHash(i * 0.71 + 13.3, i * 2.09 + 4.1) * 0.2,
+        amplitude: 0.25 + backgroundHash(i * 1.87 + 3.9, i * 0.93 + 17.7) * 0.5,
+        alpha: 0.05 + backgroundHash(i * 2.39 + 8.7, i * 1.41 + 1.3) * 0.07
+      });
+    }
+
+    const baseGradient = ctx.createLinearGradient(0, 0, WORLD.w, WORLD.h);
+    baseGradient.addColorStop(0, '#05040d');
+    baseGradient.addColorStop(0.5, '#0a0a22');
+    baseGradient.addColorStop(1, '#051420');
+
+    const bandGradient = ctx.createLinearGradient(0, 34, WORLD.w, 16);
+    bandGradient.addColorStop(0, 'rgba(90, 64, 170, 0)');
+    bandGradient.addColorStop(0.35, 'rgba(96, 76, 190, 0.08)');
+    bandGradient.addColorStop(0.62, 'rgba(53, 140, 180, 0.07)');
+    bandGradient.addColorStop(1, 'rgba(53, 140, 180, 0)');
+
+    const nebulae = VOID_NEBULA_DEFS.map((def) => {
+      const gradient = ctx.createRadialGradient(def.x, def.y, 0, def.x, def.y, def.r);
+      gradient.addColorStop(0, `rgba(${def.rgb}, ${def.alpha})`);
+      gradient.addColorStop(0.45, `rgba(${def.rgb}, ${def.alpha * 0.42})`);
+      gradient.addColorStop(1, `rgba(${def.rgb}, 0)`);
+      return { ...def, gradient };
+    });
+
+    const vignetteGradient = ctx.createRadialGradient(25, 25, 12, 25, 25, 36);
+    vignetteGradient.addColorStop(0, 'rgba(3, 4, 12, 0)');
+    vignetteGradient.addColorStop(0.55, 'rgba(3, 4, 12, 0)');
+    vignetteGradient.addColorStop(1, 'rgba(3, 4, 12, 0.38)');
+
+    return {
+      starPaths,
+      twinklers,
+      constellations,
+      dust,
+      nebulae,
+      baseGradient,
+      bandGradient,
+      vignetteGradient
+    };
+  }
+
+  function ensureVoidRenderCache() {
+    if (!voidRenderCache) voidRenderCache = buildVoidRenderCache();
+    return voidRenderCache;
+  }
+
+  function drawVoidBackground(ctx, left, right, top, bottom) {
+    const cache = ensureVoidRenderCache();
+    const time = performance.now() / 1000;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, WORLD.w, WORLD.h);
+    ctx.clip();
+
+    ctx.fillStyle = cache.baseGradient;
+    ctx.fillRect(0, 0, WORLD.w, WORLD.h);
+    ctx.fillStyle = cache.bandGradient;
+    ctx.fillRect(0, 0, WORLD.w, WORLD.h);
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const nebula of cache.nebulae) {
+      const driftX = Math.sin(time * 0.05 + nebula.phase) * 0.8;
+      const driftY = Math.cos(time * 0.04 + nebula.phase) * 0.5;
+      ctx.save();
+      ctx.translate(driftX, driftY);
+      ctx.globalAlpha = 0.8 + Math.sin(time * 0.12 + nebula.phase) * 0.2;
+      ctx.fillStyle = nebula.gradient;
+      ctx.fillRect(
+        nebula.x - nebula.r,
+        nebula.y - nebula.r,
+        nebula.r * 2,
+        nebula.r * 2
+      );
+      ctx.restore();
+    }
+    ctx.restore();
+
+    for (const constellation of cache.constellations) {
+      ctx.globalAlpha = 0.9;
+      ctx.strokeStyle = 'rgba(148, 178, 255, 0.1)';
+      ctx.lineWidth = 0.035;
+      ctx.stroke(constellation.lines);
+      ctx.fillStyle = 'rgba(210, 225, 255, 0.38)';
+      ctx.fill(constellation.dots);
+    }
+
+    for (let group = 0; group < cache.starPaths.length; group += 1) {
+      ctx.globalAlpha = group === 0 ? 0.55 : (group === 1 ? 0.42 : 0.36);
+      ctx.fillStyle = `rgba(${VOID_STAR_COLORS[group]}, 1)`;
+      ctx.fill(cache.starPaths[group]);
+    }
+
+    for (const star of cache.twinklers) {
+      const flicker = 0.5 + 0.5 * Math.sin(time * star.speed + star.phase);
+      const alpha = star.baseAlpha * (0.35 + 0.65 * flicker);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = `rgba(${VOID_STAR_COLORS[star.colorIndex]}, 1)`;
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+      ctx.fill();
+      if (star.r > 0.07) {
+        ctx.globalAlpha = alpha * 0.16;
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.r * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (const mote of cache.dust) {
+      const x = mote.x + Math.sin(time * mote.speed + mote.phase) * mote.amplitude;
+      const y = mote.y + Math.cos(time * mote.speed * 0.8 + mote.phase) * mote.amplitude * 0.6;
+      if (x < left - 1 || x > right + 1 || y < top - 1 || y > bottom + 1) continue;
+      ctx.globalAlpha = mote.alpha;
+      ctx.fillStyle = 'rgba(150, 200, 255, 1)';
+      ctx.beginPath();
+      ctx.arc(x, y, mote.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = cache.vignetteGradient;
+    ctx.fillRect(0, 0, WORLD.w, WORLD.h);
+
+    ctx.strokeStyle = 'rgba(104, 142, 235, 0.16)';
+    ctx.lineWidth = 1 / getViewScale();
+    for (let x = left; x <= right; x += 2) {
+      ctx.beginPath();
+      ctx.moveTo(x, top);
+      ctx.lineTo(x, bottom);
+      ctx.stroke();
+    }
+    for (let y = top; y <= bottom; y += 2) {
+      ctx.beginPath();
+      ctx.moveTo(left, y);
+      ctx.lineTo(right, y);
+      ctx.stroke();
+    }
+
+    const nodeLeft = Math.ceil(left / 4) * 4;
+    const nodeTop = Math.ceil(top / 4) * 4;
+    ctx.fillStyle = 'rgba(107, 228, 255, 0.3)';
+    for (let x = nodeLeft; x <= right; x += 4) {
+      for (let y = nodeTop; y <= bottom; y += 4) {
+        ctx.beginPath();
+        ctx.arc(x, y, 0.045, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.strokeStyle = 'rgba(183, 155, 255, 0.32)';
+    ctx.lineWidth = 0.022;
+    const accentLeft = Math.ceil(left / 10) * 10;
+    const accentTop = Math.ceil(top / 10) * 10;
+    for (let x = accentLeft; x <= right; x += 10) {
+      for (let y = accentTop; y <= bottom; y += 10) {
+        ctx.beginPath();
+        ctx.moveTo(x - 0.1, y);
+        ctx.lineTo(x + 0.1, y);
+        ctx.moveTo(x, y - 0.1);
+        ctx.lineTo(x, y + 0.1);
+        ctx.stroke();
+      }
+    }
+
+    ctx.restore();
+  }
+
   function drawWitheredBush(ctx, x, y, seed, time) {
     const scale = 1 + seed * 0.62;
     ctx.save();
@@ -20822,23 +21366,19 @@ const WEAPON_CODEX_TEXT = {
       return;
     }
 
-    ctx.strokeStyle = 'rgba(118, 164, 255, 0.4)';
-    ctx.lineWidth = 1 / getViewScale();
-    for (let x = left; x <= right; x += 2) {
-      ctx.beginPath();
-      ctx.moveTo(x, top);
-      ctx.lineTo(x, bottom);
-      ctx.stroke();
-    }
-    for (let y = top; y <= bottom; y += 2) {
-      ctx.beginPath();
-      ctx.moveTo(left, y);
-      ctx.lineTo(right, y);
-      ctx.stroke();
-    }
+    drawVoidBackground(ctx, left, right, top, bottom);
   }
 
   function drawBoundary(ctx) {
+    if (state.settings.background === 'none') {
+      ctx.strokeStyle = 'rgba(151, 132, 255, 0.62)';
+      ctx.lineWidth = 0.16;
+      ctx.strokeRect(0, 0, WORLD.w, WORLD.h);
+      ctx.strokeStyle = 'rgba(107, 228, 255, 0.18)';
+      ctx.lineWidth = 0.045;
+      ctx.strokeRect(0.1, 0.1, WORLD.w - 0.2, WORLD.h - 0.2);
+      return;
+    }
     ctx.strokeStyle = state.settings.background === 'abyss'
       ? 'rgba(219, 158, 137, 0.58)'
       : 'rgba(72, 113, 180, 0.7)';
@@ -22140,6 +22680,87 @@ const WEAPON_CODEX_TEXT = {
           ctx.moveTo(x, y - size * 1.8);
           ctx.quadraticCurveTo(x + size, y, x, y + size * 1.4);
           ctx.quadraticCurveTo(x - size, y, x, y - size * 1.8);
+          ctx.fill();
+        }
+      } else if (effect.kind === 'batSlash') {
+        const progress = 1 - alpha;
+        const maxSweep = 2.2;
+        const lead = effect.angle - maxSweep / 2 + progress * maxSweep;
+        const from = lead - 1.35;
+        const to = lead;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = effect.color;
+        ctx.globalAlpha = alpha * 0.32;
+        ctx.lineWidth = 0.55 * (1 - progress * 0.75);
+        ctx.beginPath();
+        ctx.arc(effect.x, effect.y, effect.r, from, to);
+        ctx.stroke();
+        ctx.globalAlpha = alpha * 0.9;
+        ctx.lineWidth = 0.24 * (1 - progress * 0.7);
+        ctx.strokeStyle = '#ffe3a8';
+        ctx.beginPath();
+        ctx.arc(effect.x, effect.y, effect.r, from, to);
+        ctx.stroke();
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = 0.09 * (1 - progress * 0.55);
+        ctx.strokeStyle = '#fff7e2';
+        ctx.beginPath();
+        ctx.arc(effect.x, effect.y, effect.r * 0.985, from, to);
+        ctx.stroke();
+        ctx.fillStyle = `rgba(255, 250, 232, ${alpha * 0.9})`;
+        ctx.beginPath();
+        ctx.arc(
+          effect.x + Math.cos(lead) * effect.r,
+          effect.y + Math.sin(lead) * effect.r,
+          0.09 * (1 - progress * 0.5),
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+      } else if (effect.kind === 'crossStar') {
+        const progress = 1 - alpha;
+        const radius = effect.r * (0.2 + progress * 0.8);
+        const thin = 0.13 * (1 - progress);
+        ctx.save();
+        ctx.translate(effect.x, effect.y);
+        ctx.fillStyle = effect.color;
+        for (let i = 0; i < 2; i += 1) {
+          ctx.rotate(i === 0 ? 0 : Math.PI / 2);
+          ctx.beginPath();
+          ctx.moveTo(-radius, 0);
+          ctx.lineTo(0, -thin);
+          ctx.lineTo(radius, 0);
+          ctx.lineTo(0, thin);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, 0.12 * (1 - progress * 0.5), 0, Math.PI * 2);
+        ctx.fillStyle = '#fff4dc';
+        ctx.fill();
+        ctx.restore();
+      } else if (effect.kind === 'mudSink') {
+        const progress = 1 - alpha;
+        const radius = effect.r * (0.55 + progress * 0.5);
+        ctx.fillStyle = `rgba(74, 44, 26, ${0.4 * alpha})`;
+        ctx.beginPath();
+        ctx.ellipse(effect.x, effect.y, radius, radius * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = `rgba(168, 112, 72, ${0.55 * alpha})`;
+        ctx.lineWidth = 0.05;
+        ctx.stroke();
+        ctx.fillStyle = `rgba(196, 148, 104, ${0.6 * alpha})`;
+        for (let i = 0; i < 4; i += 1) {
+          const angle = (i / 4) * Math.PI * 2 + 0.6;
+          const distance = radius * (0.35 + progress * 0.4);
+          ctx.beginPath();
+          ctx.arc(
+            effect.x + Math.cos(angle) * distance,
+            effect.y + Math.sin(angle) * distance * 0.55,
+            0.04 * (1 - progress),
+            0,
+            Math.PI * 2
+          );
           ctx.fill();
         }
       } else if (effect.kind === 'semicircle') {
@@ -23586,13 +24207,71 @@ const WEAPON_CODEX_TEXT = {
     drawMark(getElementMarkedEnemy('fire'), 'fire');
   }
 
+  function drawEnemyAfterimages(ctx) {
+    for (const image of state.enemyAfterimages) {
+      const lifeRatio = clamp(image.life / image.maxLife, 0, 1);
+      const radius = image.r * (0.25 + 0.75 * lifeRatio);
+      const fade = clamp(lifeRatio / 0.3, 0, 1);
+      ctx.globalAlpha = fade * 0.34;
+      ctx.fillStyle = image.color;
+      ctx.beginPath();
+      ctx.arc(image.x, image.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = fade * 0.55;
+      ctx.strokeStyle = image.color;
+      ctx.lineWidth = image.isBoss ? 0.05 : 0.028;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  function drawEnemyFragments(ctx) {
+    for (const fragment of state.enemyFragments) {
+      const alpha = clamp(fragment.life / fragment.maxLife, 0, 1);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(fragment.x, fragment.y);
+      ctx.rotate(fragment.angle);
+      const size = fragment.size;
+      ctx.beginPath();
+      if (fragment.shape === 0) {
+        ctx.rect(-size / 2, -size / 2, size, size);
+      } else if (fragment.shape === 1) {
+        ctx.moveTo(0, -size);
+        ctx.lineTo(size * 0.9, size * 0.7);
+        ctx.lineTo(-size * 0.9, size * 0.7);
+        ctx.closePath();
+      } else {
+        ctx.moveTo(-size, 0);
+        ctx.lineTo(0, -size);
+        ctx.lineTo(size, 0);
+        ctx.lineTo(0, size);
+        ctx.closePath();
+      }
+      ctx.fillStyle = fragment.color;
+      ctx.fill();
+      ctx.lineWidth = 0.022;
+      ctx.strokeStyle = 'rgba(6, 10, 18, 0.5)';
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
   function drawEnemies(ctx) {
+    drawEnemyAfterimages(ctx);
     drawPerfectOrbTrails(ctx);
     for (const enemy of state.enemies) {
       if (enemy.dead || enemy.isRift) continue;
 
       ctx.save();
       ctx.translate(enemy.x, enemy.y);
+      if (enemy.visualOffsetY) ctx.translate(0, enemy.visualOffsetY);
+      const visualScale = enemy.visualScale || 1;
+      if (visualScale !== 1) ctx.scale(visualScale, visualScale);
+      if (enemy.visualAlpha !== undefined && enemy.visualAlpha < 1) {
+        ctx.globalAlpha = enemy.visualAlpha;
+      }
 
       if (enemy.wormHeadId) {
         const previous = state.enemies.find((item) => (
@@ -24293,7 +24972,7 @@ const WEAPON_CODEX_TEXT = {
       }
 
       ctx.restore();
-      if (!enemy.wormHeadId) drawEnemyHealthBar(ctx, enemy);
+      if (!enemy.wormHeadId && !enemy.leaving) drawEnemyHealthBar(ctx, enemy);
     }
   }
 
@@ -25229,18 +25908,48 @@ const WEAPON_CODEX_TEXT = {
     }
   }
 
+  function damageNumberScale(damage) {
+    if (!Number.isFinite(damage)) return 1;
+    if (damage > 160) return 1.95;
+    if (damage > 80) return 1.45;
+    return 1;
+  }
+
+  function easeOutBack(t, strength) {
+    const c1 = strength;
+    const c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+
   function drawDamageNumbers(ctx) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.font = '0.52px "Segoe UI", "Microsoft YaHei", sans-serif';
 
     for (const number of state.damageNumbers) {
-      const alpha = clamp(number.life / number.maxLife, 0, 1);
-      ctx.globalAlpha = alpha;
+      const isDamage = number.damage !== null && number.damage !== undefined;
+      if (!isDamage) {
+        ctx.globalAlpha = clamp(number.life / number.maxLife, 0, 1);
+        ctx.font = `${DAMAGE_NUMBER_FONT}px "Segoe UI", "Microsoft YaHei", sans-serif`;
+        ctx.fillStyle = number.color;
+        ctx.fillText(number.text, number.x, number.y);
+        continue;
+      }
+
+      const mult = damageNumberScale(number.damage);
+      const age = clamp(number.maxLife - number.life, 0, number.maxLife);
+      const growProgress = clamp(age / DAMAGE_NUMBER_GROW_TIME, 0, 1);
+      const eased = easeOutBack(growProgress, mult > 1.9 ? 2 : mult > 1 ? 1.7 : 1.2);
+      const size = DAMAGE_NUMBER_FONT * mult * (0.45 + 0.55 * eased);
+      ctx.globalAlpha = clamp(number.life / (number.maxLife * 0.45), 0, 1);
+      ctx.font = `${size.toFixed(3)}px "Segoe UI", "Microsoft YaHei", sans-serif`;
+      ctx.lineWidth = size * (mult > 1 ? 0.18 : 0.1);
+      ctx.strokeStyle = 'rgba(6, 10, 18, 0.8)';
+      ctx.strokeText(number.text, number.x, number.y);
       ctx.fillStyle = number.color;
       ctx.fillText(number.text, number.x, number.y);
     }
 
+    ctx.lineWidth = 1;
     ctx.globalAlpha = 1;
   }
 

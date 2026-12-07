@@ -9,6 +9,10 @@
       setVolume() {},
       setScene() {},
       setPaused() {},
+      setTheme() {},
+      setBossActive() {},
+      setEventMusic() {},
+      setLowHp() {},
       setBombMusic() {},
       sfx() {},
       explosion() {},
@@ -23,29 +27,187 @@
 
   const MUSIC_LEVEL = 0.3;
   const SFX_LEVEL = 0.72;
-  const TRACKS = {
-    menu: {
-      bpm: 74,
-      steps: 32,
-      chords: [
-        [50, 53, 57],
-        [46, 50, 53],
-        [53, 57, 60],
-        [48, 52, 55]
-      ],
-      roots: [38, 34, 41, 36]
+  const MUSIC_LAYER_NAMES = ['pad', 'bass', 'arp', 'lead', 'perc', 'tension'];
+  const MUSIC_THEMES = {
+    industrial: {
+      scale: [0, 2, 3, 5, 7, 8, 10],
+      padWave: 'triangle',
+      bassWave: 'triangle',
+      arpWave: 'square',
+      leadWave: 'square',
+      detune: 0.004
     },
-    battle: {
-      bpm: 124,
-      steps: 32,
-      chords: [
-        [50, 53, 57],
-        [46, 50, 53],
-        [53, 57, 60],
-        [48, 52, 55]
-      ],
-      roots: [38, 34, 41, 36]
+    none: {
+      scale: [0, 2, 3, 5, 7, 9, 10],
+      padWave: 'sine',
+      bassWave: 'triangle',
+      arpWave: 'sine',
+      leadWave: 'triangle',
+      detune: 0.012
+    },
+    desert: {
+      scale: [0, 1, 4, 5, 7, 8, 10],
+      padWave: 'triangle',
+      bassWave: 'triangle',
+      arpWave: 'triangle',
+      leadWave: 'triangle',
+      detune: 0.003
+    },
+    abyss: {
+      scale: [0, 1, 3, 5, 6, 8, 10],
+      padWave: 'sawtooth',
+      bassWave: 'sawtooth',
+      arpWave: 'square',
+      leadWave: 'square',
+      detune: 0.018
     }
+  };
+
+  function prepareMusicTrack(track) {
+    let startBar = 0;
+    for (const section of track.sections) {
+      section.startBar = startBar;
+      startBar += section.chords.length;
+    }
+    track.totalBars = startBar;
+    return track;
+  }
+
+  const MUSIC_TRACKS = {
+    menu: prepareMusicTrack({
+      bpm: 72,
+      stepsPerBar: 8,
+      sections: [
+        {
+          id: 'A',
+          chords: [
+            [50, 53, 57], [46, 50, 53], [48, 52, 55], [45, 48, 52],
+            [50, 53, 57], [53, 57, 60], [46, 50, 53], [48, 52, 55]
+          ],
+          roots: [38, 34, 36, 33, 38, 41, 34, 36]
+        },
+        {
+          id: 'B',
+          chords: [
+            [53, 57, 60], [48, 52, 55], [50, 53, 57], [46, 50, 53],
+            [45, 48, 52], [50, 53, 57], [53, 57, 60], [48, 52, 55]
+          ],
+          roots: [41, 36, 38, 34, 33, 38, 41, 36]
+        },
+        {
+          id: 'C',
+          chords: [
+            [46, 50, 53], [48, 52, 55], [50, 53, 57], [53, 57, 60],
+            [50, 53, 57], [46, 50, 53], [48, 52, 55], [53, 57, 60]
+          ],
+          roots: [34, 36, 38, 41, 38, 34, 36, 41]
+        },
+        {
+          id: 'D',
+          chords: [
+            [48, 52, 55], [46, 50, 53], [50, 53, 57], [45, 48, 52],
+            [48, 52, 55], [50, 53, 57], [53, 57, 60], [46, 50, 53]
+          ],
+          roots: [36, 34, 38, 33, 36, 38, 41, 34]
+        }
+      ],
+      melody: [
+        [0, null, 2, null, 4, null, 3, null],
+        [2, null, 4, null, 5, null, 4, null],
+        [4, null, 3, null, 2, null, 0, null],
+        [2, null, 0, null, 3, null, 2, null],
+        [5, null, 4, null, 2, null, 0, null],
+        [3, null, 2, null, 4, null, 5, null],
+        [4, null, 2, null, 0, null, 2, null],
+        [3, null, 5, null, 4, null, 2, null]
+      ]
+    }),
+    battle: prepareMusicTrack({
+      bpm: 124,
+      stepsPerBar: 8,
+      sections: [
+        {
+          id: 'intro',
+          chords: [
+            [50, 53, 57], [46, 50, 53], [48, 52, 55], [45, 48, 52]
+          ],
+          roots: [38, 34, 36, 33]
+        },
+        {
+          id: 'A',
+          chords: [
+            [50, 53, 57], [46, 50, 53], [48, 52, 55], [45, 48, 52],
+            [50, 53, 57], [53, 57, 60], [46, 50, 53], [48, 52, 55]
+          ],
+          roots: [38, 34, 36, 33, 38, 41, 34, 36]
+        },
+        {
+          id: 'B',
+          chords: [
+            [53, 57, 60], [48, 52, 55], [50, 53, 57], [46, 50, 53],
+            [45, 48, 52], [50, 53, 57], [53, 57, 60], [48, 52, 55]
+          ],
+          roots: [41, 36, 38, 34, 33, 38, 41, 36]
+        },
+        {
+          id: 'C',
+          chords: [
+            [46, 50, 53], [43, 46, 50], [45, 48, 52], [50, 53, 57],
+            [48, 52, 55], [46, 50, 53], [43, 46, 50], [45, 48, 52]
+          ],
+          roots: [34, 31, 33, 38, 36, 34, 31, 33]
+        },
+        {
+          id: 'break',
+          chords: [
+            [45, 48, 52], [46, 50, 53], [48, 52, 55], [50, 53, 57]
+          ],
+          roots: [33, 34, 36, 38]
+        }
+      ],
+      melody: [
+        [0, null, 2, 4, null, 3, 2, null],
+        [4, null, 3, 2, null, 0, 2, null],
+        [2, 4, null, 3, 5, null, 4, null],
+        [4, null, 2, 0, null, 2, 3, null],
+        [5, null, 4, 2, null, 0, 2, null],
+        [3, 2, null, 4, 5, null, 4, null],
+        [2, null, 0, 2, 4, null, 3, null],
+        [5, 4, null, 2, 3, 2, 0, null]
+      ]
+    }),
+    boss: prepareMusicTrack({
+      bpm: 132,
+      stepsPerBar: 8,
+      sections: [
+        {
+          id: 'bossA',
+          chords: [
+            [45, 48, 52], [46, 50, 53], [41, 45, 48], [43, 47, 50],
+            [45, 48, 52], [46, 50, 53], [48, 52, 55], [45, 48, 52]
+          ],
+          roots: [33, 34, 29, 31, 33, 34, 36, 33]
+        },
+        {
+          id: 'bossB',
+          chords: [
+            [43, 47, 50], [45, 48, 52], [41, 45, 48], [46, 50, 53],
+            [43, 47, 50], [41, 45, 48], [45, 48, 52], [43, 47, 50]
+          ],
+          roots: [31, 33, 29, 34, 31, 29, 33, 31]
+        }
+      ],
+      melody: [
+        [0, 2, null, 4, 3, null, 2, null],
+        [4, null, 3, 5, null, 4, 2, null],
+        [2, 4, null, 3, 2, null, 0, null],
+        [3, null, 4, 2, 5, null, 3, null],
+        [0, null, 3, 4, null, 5, 4, null],
+        [5, 4, null, 2, 3, null, 2, null],
+        [4, null, 3, 2, 0, null, 2, null],
+        [2, 3, 4, null, 5, 4, 2, null]
+      ]
+    })
   };
   const BOMB_TRACKS = {
     A: {
@@ -75,6 +237,8 @@
   let ctx = null;
   let master = null;
   let musicBus = null;
+  let musicCompressor = null;
+  let musicLayers = null;
   let sfxBus = null;
   let bombBus = null;
   let bombTrackA = null;
@@ -88,6 +252,13 @@
   let paused = false;
   let step = 0;
   let nextNoteTime = 0;
+  let sceneStartTime = 0;
+  let musicTheme = 'industrial';
+  let bossActive = false;
+  let eventMusic = null;
+  let lowHp = false;
+  let intensity = 0.4;
+  let lastLayerTargets = {};
   let bombStep = 0;
   let bombNextTime = 0;
   let bombPlaying = false;
@@ -114,6 +285,87 @@
     return true;
   }
 
+  function getThemePalette() {
+    return MUSIC_THEMES[musicTheme] || MUSIC_THEMES.industrial;
+  }
+
+  function degreeToMidi(root, degree, scale) {
+    const length = scale.length;
+    const octave = Math.floor(degree / length);
+    const index = ((degree % length) + length) % length;
+    return root + scale[index] + octave * 12;
+  }
+
+  function getCurrentTrack() {
+    if (activeScene === 'battle' && bossActive) return MUSIC_TRACKS.boss;
+    return MUSIC_TRACKS[activeScene] || null;
+  }
+
+  function getSectionAtBar(track, bar) {
+    const loopBar = ((bar % track.totalBars) + track.totalBars) % track.totalBars;
+    let section = track.sections[0];
+    for (const candidate of track.sections) {
+      if (loopBar >= candidate.startBar) section = candidate;
+      else break;
+    }
+    return {
+      section,
+      localBar: loopBar - section.startBar,
+      loopBar
+    };
+  }
+
+  function getLayerTargets() {
+    const menu = activeScene === 'menu';
+    const battle = activeScene === 'battle';
+    const t = clamp(intensity, 0, 1);
+    if (!menu && !battle) {
+      return { pad: 0, bass: 0, arp: 0, lead: 0, perc: 0, tension: 0 };
+    }
+    if (menu) {
+      return {
+        pad: 0.9,
+        bass: 0.95,
+        arp: 0.75,
+        lead: 0.45,
+        perc: 0.12,
+        tension: 0
+      };
+    }
+    return {
+      pad: 0.85,
+      bass: 0.95,
+      arp: 0.7 + 0.3 * t,
+      lead: t > 0.38 ? 0.4 + 0.25 * t : 0,
+      perc: 0.7 + 0.3 * t,
+      tension: lowHp ? 0.25 : 0
+    };
+  }
+
+  function applyMusicLayerTargets(now) {
+    if (!ctx || !musicLayers) return;
+    const targets = getLayerTargets();
+    for (const layerName of MUSIC_LAYER_NAMES) {
+      const target = targets[layerName] || 0;
+      if (Math.abs((lastLayerTargets[layerName] || 0) - target) < 0.004) continue;
+      lastLayerTargets[layerName] = target;
+      musicLayers[layerName].gain.setTargetAtTime(target, now, 0.18);
+    }
+  }
+
+  function updateMusicIntensity(now) {
+    if (activeScene !== 'battle') {
+      intensity = activeScene === 'menu' ? 0.34 : 0;
+      return;
+    }
+    let target = 0.55 + Math.min(0.16, Math.max(0, now - sceneStartTime) / 420 * 0.16);
+    if (bossActive) target += 0.24;
+    if (eventMusic) target += 0.08;
+    if (lowHp) target += 0.08;
+    target = clamp(target, 0, 1);
+    intensity += (target - intensity) * 0.12;
+  }
+
   function ensureContext() {
     if (ctx) return true;
     try {
@@ -121,15 +373,29 @@
       master = ctx.createGain();
       master.gain.value = volume;
       master.connect(ctx.destination);
+      musicCompressor = ctx.createDynamicsCompressor();
+      musicCompressor.threshold.value = -18;
+      musicCompressor.knee.value = 12;
+      musicCompressor.ratio.value = 4;
+      musicCompressor.attack.value = 0.003;
+      musicCompressor.release.value = 0.25;
+      musicCompressor.connect(master);
       musicBus = ctx.createGain();
       musicBus.gain.value = 0;
-      musicBus.connect(master);
+      musicBus.connect(musicCompressor);
+      musicLayers = {};
+      for (const layerName of MUSIC_LAYER_NAMES) {
+        const layer = ctx.createGain();
+        layer.gain.value = 0;
+        layer.connect(musicBus);
+        musicLayers[layerName] = layer;
+      }
       sfxBus = ctx.createGain();
       sfxBus.gain.value = SFX_LEVEL;
       sfxBus.connect(master);
       bombBus = ctx.createGain();
       bombBus.gain.value = 0;
-      bombBus.connect(master);
+      bombBus.connect(musicCompressor);
       bombTrackA = ctx.createGain();
       bombTrackA.gain.value = 0;
       bombTrackA.connect(bombBus);
@@ -146,6 +412,8 @@
       ctx = null;
       master = null;
       musicBus = null;
+      musicCompressor = null;
+      musicLayers = null;
       sfxBus = null;
       bombBus = null;
       bombTrackA = null;
@@ -228,7 +496,10 @@
     musicBus.gain.cancelScheduledValues(now);
     musicBus.gain.setTargetAtTime(musicTarget(), now, 0.06);
     applyBombBusTarget();
-    if (!paused) nextNoteTime = now + 0.05;
+    if (!paused) {
+      nextNoteTime = now + 0.05;
+      applyMusicLayerTargets(now);
+    }
   }
 
   function startScene(name) {
@@ -236,7 +507,12 @@
     activeScene = name;
     step = 0;
     nextNoteTime = ctx.currentTime + 0.08;
+    sceneStartTime = ctx.currentTime;
+    intensity = name === 'menu' ? 0.34 : 0.55;
     if (name !== 'battle') {
+      bossActive = false;
+      eventMusic = null;
+      lowHp = false;
       bombPlaying = false;
       bombDuck = 0;
       bombTargetA = 0;
@@ -247,6 +523,8 @@
     const now = ctx.currentTime;
     musicBus.gain.cancelScheduledValues(now);
     musicBus.gain.setTargetAtTime(0, now, 0.06);
+    lastLayerTargets = {};
+    applyMusicLayerTargets(now);
     applyBombBusTarget();
     if (fadeTimer) {
       window.clearTimeout(fadeTimer);
@@ -274,47 +552,128 @@
 
   function scheduleMusic() {
     if (!ctx || !unlocked || paused || !activeScene) return;
-    const track = TRACKS[activeScene];
+    const track = getCurrentTrack();
     if (!track) return;
+    updateMusicIntensity(ctx.currentTime);
+    applyMusicLayerTargets(ctx.currentTime);
     const stepDuration = 60 / track.bpm / 2;
     const horizon = ctx.currentTime + 0.18;
     if (nextNoteTime < ctx.currentTime - 0.2) nextNoteTime = ctx.currentTime + 0.05;
     while (nextNoteTime < horizon) {
-      playStep(track, step, nextNoteTime);
-      step = (step + 1) % track.steps;
+      playMusicStep(track, step, nextNoteTime);
+      step = (step + 1) % (track.totalBars * track.stepsPerBar);
       nextNoteTime += stepDuration;
     }
   }
 
-  function playStep(track, index, time) {
-    const bar = Math.floor(index / 8) % track.chords.length;
-    const chord = track.chords[bar];
-    const root = track.roots[bar];
-    const isBattle = activeScene === 'battle';
+  function playMusicStep(track, index, time) {
+    const stepsPerBar = track.stepsPerBar;
+    const bar = Math.floor(index / stepsPerBar);
+    const stepInBar = index % stepsPerBar;
+    const { section, localBar, loopBar } = getSectionAtBar(track, bar);
+    const chord = section.chords[localBar] || section.chords[0];
+    const root = section.roots[localBar] || section.roots[0];
+    const theme = getThemePalette();
     const stepDuration = 60 / track.bpm / 2;
+    const isMenu = activeScene === 'menu';
+    const isBattle = activeScene === 'battle';
+    const isBoss = isBattle && bossActive;
 
-    if (index % 8 === 0) {
-      playPad(chord, time, isBattle ? 1.6 : stepDuration * 7.2, isBattle ? 0.026 : 0.042);
+    if (stepInBar === 0) {
+      playPad(
+        chord,
+        time,
+        isMenu ? stepDuration * 7.6 : stepDuration * 7.2,
+        isMenu ? 0.04 : 0.03,
+        theme
+      );
+    }
+
+    if (isMenu) {
+      if (stepInBar === 0 || stepInBar === 4) {
+        playBass(midiToFreq(root), time, stepDuration * 3.4, 0.06, theme);
+      }
+      if (stepInBar % 2 === 0) {
+        playPluck(
+          midiToFreq(chord[(stepInBar / 2) % chord.length] + 12),
+          time,
+          stepDuration * 1.6,
+          0.022,
+          theme.arpWave,
+          'arp'
+        );
+      }
+    } else if (isBattle) {
+      if (stepInBar === 0) {
+        playBass(midiToFreq(root), time, stepDuration * 1.7, 0.11, theme);
+      } else if (stepInBar === 3) {
+        playBass(midiToFreq(chord[1] - 12), time, stepDuration * 1.2, 0.07, theme);
+      } else if (stepInBar === 4) {
+        playBass(midiToFreq(root), time, stepDuration * 1.3, 0.08, theme);
+      } else if (stepInBar === 6 && localBar % 2 === 1) {
+        playBass(midiToFreq(chord[2] - 12), time, stepDuration * 1.2, 0.065, theme);
+      }
+      if (stepInBar % 2 === 0) {
+        playPluck(
+          midiToFreq(chord[(stepInBar / 2) % chord.length] + 12),
+          time,
+          stepDuration * 1.3,
+          0.028,
+          theme.arpWave,
+          'arp'
+        );
+      }
+    }
+
+    const melody = track.melody[loopBar % track.melody.length];
+    const degree = melody ? melody[stepInBar] : null;
+    if (degree !== null && degree !== undefined && (isMenu || intensity > 0.36 || isBoss)) {
+      const midi = degreeToMidi(root + 12, degree, theme.scale);
+      playLayerTone(
+        'lead',
+        midiToFreq(midi),
+        time,
+        stepDuration * (isMenu ? 2.4 : 1.7),
+        isMenu ? 0.026 : 0.032,
+        theme.leadWave
+      );
     }
 
     if (isBattle) {
-      if (index % 2 === 0) {
-        playBass(midiToFreq(root), time, 0.18, 0.12);
+      const barVariant = loopBar % 4;
+      if (
+        stepInBar === 0 ||
+        stepInBar === 3 ||
+        (barVariant >= 2 && stepInBar === 6)
+      ) {
+        playKick(time);
       }
-      playPluck(midiToFreq(chord[index % chord.length] + 12), time, 0.13, 0.032, 'square');
-      if (index % 8 === 0 || index % 8 === 4) playKick(time);
-      if (index % 8 === 4) playSnare(time);
-      if (index % 2 === 0) playHat(time, 0.022);
-    } else {
-      if (index % 8 === 0) {
-        playBass(midiToFreq(root), time, 0.9, 0.075);
-      }
-      if (index % 2 === 0) {
-        playPluck(midiToFreq(chord[(index / 2) % chord.length] + 12), time, 0.5, 0.038, 'triangle');
-      }
-      if (index % 16 === 8) {
-        playPluck(midiToFreq(chord[0] + 24), time + stepDuration * 0.5, 0.6, 0.018, 'sine');
-      }
+      if (stepInBar === 4) playSnare(time);
+      if (stepInBar % 2 === 0) playHat(time, isBoss ? 0.03 : 0.022);
+      if (barVariant === 3 && (stepInBar === 6 || stepInBar === 7)) playSnare(time);
+      if (isBoss && stepInBar === 7) playKick(time + stepDuration * 0.5);
+    }
+
+    if (eventMusic && stepInBar === 2) {
+      playLayerTone(
+        'arp',
+        midiToFreq(root + 24),
+        time,
+        stepDuration,
+        0.016,
+        theme.arpWave
+      );
+    }
+
+    if (lowHp && stepInBar === 0) {
+      playLayerTone(
+        'tension',
+        midiToFreq(root - 12),
+        time,
+        stepDuration * 7.4,
+        0.026,
+        'sine'
+      );
     }
   }
 
@@ -462,7 +821,7 @@
     osc.stop(start + duration + 0.02);
   }
 
-  function playMusicTone(frequency, start, duration, gain, type, endFrequency) {
+  function playMusicTone(frequency, start, duration, gain, type, endFrequency, destination) {
     if (!ctx || !musicBus) return;
     const osc = ctx.createOscillator();
     const envelope = ctx.createGain();
@@ -475,25 +834,40 @@
     envelope.gain.exponentialRampToValueAtTime(Math.max(0.0001, gain), start + Math.min(0.03, duration * 0.3));
     envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration);
     osc.connect(envelope);
-    envelope.connect(musicBus);
+    envelope.connect(destination || musicBus);
     osc.start(start);
     osc.stop(start + duration + 0.02);
   }
 
-  function playPad(chord, start, duration, gain) {
+  function playLayerTone(layerName, frequency, start, duration, gain, type, endFrequency) {
+    const layer = musicLayers && musicLayers[layerName];
+    playMusicTone(frequency, start, duration, gain, type, endFrequency, layer || musicBus);
+  }
+
+  function playPad(chord, start, duration, gain, theme) {
+    const palette = theme || getThemePalette();
     for (let i = 0; i < chord.length; i += 1) {
       const frequency = midiToFreq(chord[i]);
-      playMusicTone(frequency, start, duration, gain, 'triangle');
-      playMusicTone(frequency * 1.005, start, duration, gain * 0.55, 'sine');
+      playLayerTone('pad', frequency, start, duration, gain, palette.padWave);
+      playLayerTone('pad', frequency * (1 + palette.detune), start, duration, gain * 0.52, 'sine');
     }
   }
 
-  function playBass(frequency, start, duration, gain) {
-    playMusicTone(frequency, start, duration, gain, 'triangle', frequency * 0.96);
+  function playBass(frequency, start, duration, gain, theme) {
+    const palette = theme || getThemePalette();
+    playLayerTone(
+      'bass',
+      frequency,
+      start,
+      duration,
+      gain,
+      palette.bassWave,
+      frequency * 0.96
+    );
   }
 
-  function playPluck(frequency, start, duration, gain, type) {
-    playMusicTone(frequency, start, duration, gain, type || 'triangle');
+  function playPluck(frequency, start, duration, gain, type, layerName) {
+    playLayerTone(layerName || 'arp', frequency, start, duration, gain, type || 'triangle');
   }
 
   function playNoise(duration, gain, filterType, frequency, start, destination) {
@@ -515,17 +889,17 @@
   }
 
   function playKick(start) {
-    playMusicTone(120, start, 0.18, 0.2, 'sine', 38);
-    playNoise(0.06, 0.05, 'lowpass', 180, start, musicBus);
+    playLayerTone('perc', 120, start, 0.18, 0.2, 'sine', 38);
+    playNoise(0.06, 0.05, 'lowpass', 180, start, musicLayers && musicLayers.perc);
   }
 
   function playSnare(start) {
-    playNoise(0.11, 0.09, 'bandpass', 1400, start, musicBus);
-    playMusicTone(180, start, 0.07, 0.045, 'triangle', 90);
+    playNoise(0.11, 0.09, 'bandpass', 1400, start, musicLayers && musicLayers.perc);
+    playLayerTone('perc', 180, start, 0.07, 0.045, 'triangle', 90);
   }
 
   function playHat(start, gain) {
-    playNoise(0.035, gain, 'highpass', 6000, start, musicBus);
+    playNoise(0.035, gain, 'highpass', 6000, start, musicLayers && musicLayers.perc);
   }
 
   function sfxIceBody(start) {
@@ -657,6 +1031,21 @@
     playPreset(name);
   }
 
+  function baseballBatTick(ready) {
+    if (!ctx || !unlocked) return;
+    const t = ctx.currentTime + 0.002;
+    if (ready) {
+      playNoise(0.07, 0.13, 'highpass', 3800, t);
+      playTone(1700, t, 0.09, 0.1, 'triangle', 850);
+      playTone(3000, t + 0.004, 0.05, 0.05, 'sine', 1900);
+      playTone(520, t + 0.01, 0.12, 0.06, 'sine', 300);
+    } else {
+      playNoise(0.04, 0.075, 'highpass', 5200, t);
+      playTone(2200, t, 0.05, 0.055, 'triangle', 1300);
+      playTone(3400, t + 0.003, 0.035, 0.03, 'sine', 2600);
+    }
+  }
+
   function weaponHit(sourceId, damageType, options) {
     if (!ctx || !unlocked) return;
     const flags = options || {};
@@ -699,7 +1088,41 @@
     playPreset(ACTIVE_PRESETS[weaponId] || 'cast');
   }
 
+  function setTheme(theme) {
+    if (!MUSIC_THEMES[theme]) return;
+    musicTheme = theme;
+  }
+
+  function setBossActive(value) {
+    const next = Boolean(value);
+    if (bossActive === next) return;
+    bossActive = next;
+    if (!ctx || !musicBus) return;
+    if (next && activeScene === 'battle') {
+      step = 0;
+      nextNoteTime = ctx.currentTime + 0.05;
+    }
+    applyMusicLayerTargets(ctx.currentTime);
+  }
+
+  function setEventMusic(eventId) {
+    eventMusic = eventId || null;
+    if (!ctx || !musicBus) return;
+    applyMusicLayerTargets(ctx.currentTime);
+  }
+
+  function setLowHp(value) {
+    const next = Boolean(value);
+    if (lowHp === next) return;
+    lowHp = next;
+    if (!ctx || !musicBus) return;
+    applyMusicLayerTargets(ctx.currentTime);
+  }
+
   function getState() {
+    const track = getCurrentTrack();
+    const bar = track ? Math.floor(step / track.stepsPerBar) : 0;
+    const section = track ? getSectionAtBar(track, bar).section.id : null;
     return {
       supported: true,
       unlocked,
@@ -707,6 +1130,12 @@
       paused,
       volume,
       contextState: ctx ? ctx.state : 'none',
+      theme: musicTheme,
+      section,
+      intensity,
+      bossActive,
+      eventMusic,
+      lowHp,
       bombTargetA,
       bombTargetB,
       bombDuck,
@@ -720,10 +1149,15 @@
     setVolume,
     setScene,
     setPaused,
+    setTheme,
+    setBossActive,
+    setEventMusic,
+    setLowHp,
     setBombMusic,
     sfx,
     explosion,
     weaponHit,
+    baseballBatTick,
     weaponActive,
     getState
   };

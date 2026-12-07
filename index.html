@@ -107,7 +107,7 @@
         <section>
           <div class="loadout-head">
             <h2>圣物</h2>
-            <button id="relic-select-btn" class="mini-button" type="button">选择 3 件</button>
+            <button id="relic-select-btn" class="mini-button" type="button">选择圣物</button>
           </div>
           <ul id="menu-relics" class="loadout-list"></ul>
         </section>
@@ -134,7 +134,7 @@
         <button id="records-btn" type="button">游戏记录</button>
       </div>
 
-      <p class="fineprint">本版包含第一至第四大关、7 新手 + 10 进阶 + 10 老手 + 20 社区 + 9 熔炼武器（共 56 种，出战选 3 种）和 66 种圣物（赛前选 3 种）；社区道具页还可购买 17 张制造蓝图，在制造台合成熔炼武器与圣物。</p>
+      <p class="fineprint">本版包含第一至第四大关、7 新手 + 10 进阶 + 10 老手 + 20 社区 + 9 熔炼武器（共 56 种，出战选 3 种）和 66 种圣物（赛前最多选 3 种，可不选）；社区道具页还可购买 17 张制造蓝图，在制造台合成熔炼武器与圣物。</p>
     </div>
   </div>
 
@@ -165,6 +165,7 @@
       <div id="weapon-select-grid" class="weapon-select-grid"></div>
       <p id="weapon-select-hint" class="weapon-select-hint">点击武器卡选择或取消；必须选满 3 件。</p>
       <div class="menu-actions">
+        <button id="weapon-select-reset" type="button">重选</button>
         <button id="weapon-random" type="button">随机 3 件</button>
         <button id="weapon-select-confirm" class="primary" type="button">确认配置</button>
         <button id="weapon-select-cancel" type="button">取消</button>
@@ -176,11 +177,12 @@
     <div class="panel weapon-select-panel relic-select-panel">
       <p class="eyebrow">RELICS</p>
       <h2>选择出战圣物</h2>
-      <p id="relic-select-count" class="subtitle compact">已选 3 / 3</p>
+      <p id="relic-select-count" class="subtitle compact">已选 0 / 3</p>
       <div id="relic-select-grid" class="relic-select-grid"></div>
-      <p id="relic-select-hint" class="weapon-select-hint">最多选择 3 件；冰晶体与墨鱼丸不能同时装备。</p>
+      <p id="relic-select-hint" class="weapon-select-hint">最多选择 3 件，也可以不选圣物直接开始；冰晶体与墨鱼丸不能同时装备。</p>
       <div class="menu-actions">
-        <button id="relic-random" type="button">随机 3 件</button>
+        <button id="relic-select-reset" type="button">重选</button>
+        <button id="relic-random" type="button">随机选择</button>
         <button id="relic-select-confirm" class="primary" type="button">确认配置</button>
         <button id="relic-select-cancel" type="button">取消</button>
       </div>
@@ -306,6 +308,10 @@
         <section class="guide-section">
           <h3>伤害类型</h3>
           <p>所有来自于玩家的伤害都有4种基础属性之一（物理、能量、冰系、毒系），伤害的附加属性有（真实、持续、尖刺、爆炸）；敌方可能有某些伤害的免疫、减伤或易伤；其中真实伤害无视所有的改变伤害的效果，但无法无视免疫。</p>
+        </section>
+        <section class="guide-section">
+          <h3>随机事件</h3>
+          <p>游戏中会遇到多种随机事件，并且会根据你选择的主题，出现不同随机事件的概率会不同。可能会很危险，但也会带来一些奖励。</p>
         </section>
         <section class="guide-section">
           <h3>武器优劣</h3>

@@ -3610,7 +3610,33 @@ body[class*='theme-'] #weapon-select .weapon-choice.is-selected,
 body[class*='theme-'] #starter-select .weapon-choice.is-selected,
 body[class*='theme-'] #level-unlock .weapon-choice.is-selected,
 body[class*='theme-'] #relic-select .relic-choice.is-selected {
-  background: var(--menu-accent-soft);
+  --selected-glow: var(--menu-glow);
+  background:
+    radial-gradient(circle at 50% 42%, var(--selected-glow), transparent 72%),
+    var(--menu-accent-soft);
+  box-shadow: 0 0 0 1px var(--selected-glow), 0 0 18px var(--selected-glow);
+}
+
+body[class*='theme-'] #weapon-select .weapon-choice.clear-silver.is-selected,
+body[class*='theme-'] #weapon-select .weapon-choice.clear-gold.is-selected,
+body[class*='theme-'] #weapon-select .weapon-choice.clear-prismatic.is-selected,
+body[class*='theme-'] #starter-select .weapon-choice.clear-silver.is-selected,
+body[class*='theme-'] #starter-select .weapon-choice.clear-gold.is-selected,
+body[class*='theme-'] #starter-select .weapon-choice.clear-prismatic.is-selected,
+body[class*='theme-'] #level-unlock .weapon-choice.clear-silver.is-selected,
+body[class*='theme-'] #level-unlock .weapon-choice.clear-gold.is-selected,
+body[class*='theme-'] #level-unlock .weapon-choice.clear-prismatic.is-selected {
+  --selected-glow: var(--clear-glow);
+}
+
+body[class*='theme-'] #weapon-select .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic),
+body[class*='theme-'] #starter-select .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic),
+body[class*='theme-'] #level-unlock .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic) {
+  --selected-glow: var(--menu-glow);
+  background:
+    radial-gradient(circle at 50% 42%, var(--selected-glow), transparent 72%),
+    var(--menu-accent-soft);
+  box-shadow: 0 0 0 1px var(--selected-glow), 0 0 18px var(--selected-glow);
 }
 
 body[class*='theme-'] #weapon-select .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic),
@@ -3618,6 +3644,24 @@ body[class*='theme-'] #starter-select .weapon-choice.is-selected:not(.clear-silv
 body[class*='theme-'] #level-unlock .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic),
 body[class*='theme-'] #relic-select .relic-choice.is-selected {
   border-color: var(--menu-accent);
+}
+
+/* 无奖章武器选中时，除了边框也要有主题色中心高亮，避免只剩一圈边。 */
+
+
+body[class*='theme-'] #weapon-select .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic) .weapon-choice-name,
+body[class*='theme-'] #weapon-select .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic) .weapon-choice-tag,
+body[class*='theme-'] #starter-select .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic) .weapon-choice-name,
+body[class*='theme-'] #starter-select .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic) .weapon-choice-tag,
+body[class*='theme-'] #level-unlock .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic) .weapon-choice-name,
+body[class*='theme-'] #level-unlock .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic) .weapon-choice-tag {
+  color: var(--menu-accent);
+}
+
+body[class*='theme-'] #weapon-select .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic) .weapon-icon,
+body[class*='theme-'] #starter-select .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic) .weapon-icon,
+body[class*='theme-'] #level-unlock .weapon-choice.is-selected:not(.clear-silver):not(.clear-gold):not(.clear-prismatic) .weapon-icon {
+  filter: drop-shadow(0 0 5px var(--menu-glow));
 }
 
 body[class*='theme-'] #weapon-select .level-pill.is-active {
