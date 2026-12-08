@@ -650,7 +650,7 @@
     starStaff: { category: '社区', tags: ['分裂', '追踪', '弹幕'], damage: ['物理'], detail: '发射旋转星星弹，命中后向五个方向分裂出碎片；主动技能向五个旋转着的方向各发射三枚星星弹；1级缩短技能冷却，增加星星弹伤害；2级星星弹会在第 4 秒自动分裂，提高攻速；3级让碎片开始追踪。' },
     energyTowerBox: { category: '社区', tags: ['建造', '能量线', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，最多 3 座，达到上限后再次建造会移除最早的一座；玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；1级提高伤害；2级塔会发射穿透光束；3级让线上敌人减速 25%，能量线连接范围和光束索敌范围提高到8米。' },
     symbioticVulture: { category: '社区', tags: ['召唤', '斩杀', '恢复'], damage: ['物理'], detail: '召唤共生秃鹫，锁定玩家 5 米内血量最低的敌人高速追击并持续撕咬；目标已损失生命越多伤害越高，击杀有概率为玩家回血；1级提高移速；2级提高伤害；3级增强回血效果。' },
-    bloodGlory: { category: '社区', tags: ['反击', '全方位', '尖刺'], damage: ['能量', '尖刺'], detail: '每当你损失生命值，向周围 12 个方向发射细长光芒，对敌人造成能量尖刺伤害，每束独立结算；主动技能持续烧血 5 秒。1级增加光束的范围和伤害；2级使技能结束后回血，3级低血量时提高自然恢复。' },
+    bloodGlory: { category: '社区', tags: ['反击', '全方位', '尖刺'], damage: ['能量', '尖刺'], detail: '每当你损失生命值，向周围 12 个方向发射细长光芒，对敌人造成能量尖刺伤害，每束独立结算；主动技能持续烧血 5 秒，期间光芒伤害×1.5。1级增加光束的范围和伤害；2级使技能结束后回血，3级低血量时提高自然恢复。' },
     scavengerCrown: { category: '社区', tags: ['召唤', '成长', '协同'], damage: ['毒', '物理', '尖刺', '爆炸'], detail: '入场或每过一段时间召唤拾荒猴，会自动投掷竹矛或竹制雷管；玩家靠近后开始跟随；1级降低拾荒猴刷新时间；2级降低拾荒猴攻击间隔；3级获得主动技能，短时间提高跟随使拾荒猴的攻速。' },
     spiderTowerBox: { category: '社区', tags: ['建造', '支援', '成长'], damage: ['毒'], detail: '在地图正中心建造蜘蛛塔，建成后主动发送信号切换喷丝、狙杀或蜕壳模式；蜕壳积累新生强化后续攻击；1级减少建造时间；2级再次减少建造时间；3级初始获得1点新生。' },
     frostCannon: { category: '社区', tags: ['蓄力', '贯穿', '冰冻'], damage: ['冰', '能量'], detail: '按住蓄力积攒凝结核，松开后向移动方向释放贯穿寒霜光线；凝结核越多，光线越宽、越远、伤害越高；1级光线造成冰冻；2级提高凝结核上限，蓄力时提高移速；3级额外附加能量伤害。' },
@@ -1072,11 +1072,11 @@ const WEAPON_CODEX_TEXT = {
     ]
   },
   "bloodGlory": {
-    "passive": "每当你损失生命值（内置冷却0.1秒），向周围12个均匀方向发射长5米的光芒；每支光芒独立结算，同一敌人可被多束命中，每束造成16点能量尖刺伤害。",
+    "passive": "每当你损失生命值（内置冷却0.1秒），向周围12个均匀方向发射长5米的光芒；每支光芒独立结算，同一敌人可被多束命中，每束造成20点能量尖刺伤害。",
     "auto": "无。",
-    "active": "接下来的5秒，每0.5秒受到1点自伤；持续时间结束后进入15秒冷却。",
+    "active": "接下来的5秒，每0.5秒受到1点自伤；期间血耀光芒的伤害×1.5。持续时间结束后进入15秒冷却。",
     "levels": [
-      "光芒长度提高至5.5米，伤害提高至20。",
+      "光芒长度提高至5.5米，伤害提高至24。",
       "主动持续时间结束后恢复6HP。",
       "生命值低于30时，自然生命恢复+0.2/s。"
     ]
@@ -1350,7 +1350,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'darkSpear',
       name: '暗黑之枪',
       hp: 4,
-      desc: '+4HP；每 4 秒扣除 1HP，然后造成的伤害 ×1.2，持续 2.5 秒。'
+      desc: '+4HP；每 4 秒扣除 1HP，然后造成的伤害 ×1.2，持续 3 秒。'
     },
     {
       id: 'thornTotem',
@@ -1680,7 +1680,7 @@ const WEAPON_CODEX_TEXT = {
     vineShield: '15%：紫藤蔓',
     lizardTooth: '5%：满血时被一击秒杀的毒蜥',
     moonRock: '15%：梦岩',
-    spellArmor: '15%：咒术师',
+    spellArmor: '25%：咒术师',
     victoryGem: '首次完成第一大关（任意难度）',
     witheringRose: '5%：因自伤死去的枯萎瑰兽',
     darkSpear: '5%：因自伤死亡并复活的枯萎骑士',
@@ -1691,7 +1691,7 @@ const WEAPON_CODEX_TEXT = {
     otherShoreReef: '15%：新生亡魂',
     entangleOrb: '5%：从未复活过的菌者',
     underworldAxe: '15%：生死门卫',
-    soulWoodArmor: '15%：死神棺',
+    soulWoodArmor: '25%：死神棺',
     karmaFruit: '首次完成第二大关（任意难度）',
     spearSpirit: '5%：已经投出长枪的地底卫士',
     crossbowSpirit: '5%：在距离玩家 6 米内死亡的地底连弩手',
@@ -1702,7 +1702,7 @@ const WEAPON_CODEX_TEXT = {
     phantomOrb: '15%：完美圆球',
     relicJewelry: '3%：失落财宝',
     corruptedShell: '15%：贪餮蠕虫',
-    mysticCell: '15%：幻造基因',
+    mysticCell: '25%：幻造基因',
     regenDish: '首次完成第三大关（任意难度）',
     gauzeShield: '制造台合成（需纱盾蓝图与材料）',
     wondrousVineRock: '制造台合成（需邪恶蔓岩蓝图与材料）',
@@ -1734,7 +1734,7 @@ const WEAPON_CODEX_TEXT = {
     brokenEncounter: '15%：烛光晚餐',
     sweetChiliSauce: '3%：番茄辣汤',
     magicCake: '15%：双层大蛋糕',
-    grotesqueCell: '15%：怪诞主理人',
+    grotesqueCell: '25%：怪诞主理人',
     guestInvite: '首次完成第四大关（任意难度）'
   };
 //弹幕内容
@@ -1747,10 +1747,10 @@ const WEAPON_CODEX_TEXT = {
     ],
     staminaFull: [
       '体力条存着过年？', '弹幕别吵，主播在规划体力条',
-      '跑步键被你封印了？', '满体力站桩，战术大师'
+      '跑步键被你封印了？', '你就在此地不要走动'
     ],
     kill: [
-      '一波带走', '这也能杀？', '对面在挂机吗？',
+      '一波带走', '这也有伤害？', '对面在挂机吗？',
       '伤害终于够了', '击杀+1，含金量+0', '别骄傲，是小怪让着你',
       '不怎么滴啊', '这是什么游戏？', '直播间有活人吗？', '有点无敌',
       '来点厉害的', '这配装竟然有伤害？', '听我的，直接冲', '我上我也行',
@@ -1774,7 +1774,8 @@ const WEAPON_CODEX_TEXT = {
       '听劝，别头铁', '战术压血条', '对面强不是主播菜'
     ],
     staminaEmpty: [
-      '体力见底，嘴还硬', '跑啊，怎么不跑了？', '没体力了，开始用脸走位？'
+      '体力见底，嘴还硬', '主播怎么不跑了？',
+      '没体力了，开始用脸走位？','警告，Low Battery！'
     ],
     levelUp: [
       '升级了，操作没升', '等级上去了，脑子没跟上', '升级奖励：继续挨打',
@@ -1782,7 +1783,7 @@ const WEAPON_CODEX_TEXT = {
     ],
     revive: [
       '复活了，然后再挂一遍', '这波复活，下波还死', '仰卧起坐冠军',
-      '这游戏还能复活？'
+      '这游戏还能复活？', '忘川无波澜'
     ]
   };
   const DANMAKU_COLORS = {
@@ -1809,7 +1810,7 @@ const WEAPON_CODEX_TEXT = {
     vine: [{ id: 'vineShield', chance: 0.15 }],
     poisonLizard: [{ id: 'lizardTooth', chance: 0.05, condition: (enemy) => enemy.lastHitWasFullHpLethal }],
     dreamRock: [{ id: 'moonRock', chance: 0.15 }],
-    spellcaster: [{ id: 'spellArmor', chance: 0.15 }],
+    spellcaster: [{ id: 'spellArmor', chance: 0.25 }],
     witheredRose: [{ id: 'witheringRose', chance: 0.05, condition: (enemy) => enemy.lastDamageSource === 'self' }],
     witheredKnight: [{ id: 'darkSpear', chance: 0.05, condition: (enemy) => enemy.diedFromSelfDamage }],
     witheredVine: [{ id: 'thornTotem', chance: 0.05, condition: (enemy) => Boolean(state.player) && dist2(enemy.x, enemy.y, state.player.x, state.player.y) <= 4 }],
@@ -1819,7 +1820,7 @@ const WEAPON_CODEX_TEXT = {
     newbornWraith: [{ id: 'otherShoreReef', chance: 0.15 }],
     fungus: [{ id: 'entangleOrb', chance: 0.05, condition: (enemy) => enemy.fungusRevives === 0 }],
     gatekeeper: [{ id: 'underworldAxe', chance: 0.15 }],
-    deathCoffin: [{ id: 'soulWoodArmor', chance: 0.15 }],
+    deathCoffin: [{ id: 'soulWoodArmor', chance: 0.25 }],
     earthGuardian: [{ id: 'spearSpirit', chance: 0.05, condition: (enemy) => enemy.thrown }],
     earthCrossbow: [{ id: 'crossbowSpirit', chance: 0.05, condition: (enemy) => Boolean(state.player) && dist2(enemy.x, enemy.y, state.player.x, state.player.y) <= 36 }],
     elementShifter: [{ id: 'mutationCell', chance: 0.05, condition: (enemy) => enemy.lastHitWasFullHpLethal }],
@@ -1829,7 +1830,7 @@ const WEAPON_CODEX_TEXT = {
     perfectOrb: [{ id: 'phantomOrb', chance: 0.15 }],
     lostTreasure: [{ id: 'relicJewelry', chance: 0.03 }],
     gluttonWorm: [{ id: 'corruptedShell', chance: 0.15 }],
-    geneBoss: [{ id: 'mysticCell', chance: 0.15 }],
+    geneBoss: [{ id: 'mysticCell', chance: 0.25 }],
     absurdPlate: [{
       id: 'porcelainDisc',
       chance: 0.05,
@@ -1847,7 +1848,7 @@ const WEAPON_CODEX_TEXT = {
     candleDinner: [{ id: 'brokenEncounter', chance: 0.15 }],
     tomatoSoup: [{ id: 'sweetChiliSauce', chance: 0.03 }],
     layerCake: [{ id: 'magicCake', chance: 0.15 }],
-    dinnerHost: [{ id: 'grotesqueCell', chance: 0.15 }]
+    dinnerHost: [{ id: 'grotesqueCell', chance: 0.25 }]
   };
 
   const DEFAULT_RELIC_IDS = ['fruitBag'];
@@ -1906,8 +1907,8 @@ const WEAPON_CODEX_TEXT = {
       immuneTraps: true,
       stats: {
         normal: { hp: 40, damage: 3, speed: 1.4 },
-        hard: { hp: 60, damage: 4, speed: 1.6 },
-        extreme: { hp: [70, 120], damage: 4, speed: 1.8 }
+        hard: { hp: 60, damage: 4, speed: 1.5 },
+        extreme: { hp: [70, 120], damage: 4, speed: 1.6 }
       }
     },
     shieldDog: {
@@ -2798,7 +2799,7 @@ const WEAPON_CODEX_TEXT = {
   const EVENT_DEFS = [
     { id: 'slimeCloud', name: '史莱姆云', desc: '气球史莱姆和钱包从屏幕边缘飘来。', duration: 20 },
     { id: 'sandstorm', name: '沙尘暴', desc: '沙尘牵引并减速，结束后移速提高。', duration: 25 },
-    { id: 'abyssRift', name: '深渊裂隙', desc: '击杀裂隙可获得生命上限奖励。', duration: 20 },
+    { id: 'abyssRift', name: '深渊裂隙', desc: '召唤随机敌怪20秒；结束后裂隙仍存在20秒，击杀可获得生命上限奖励。', duration: 20 },
     { id: 'scavengerSupport', name: '拾荒猴支援', desc: '两只拾荒猴前来支援。', duration: 2 },
     { id: 'scorchingSun', name: '烈日', desc: '敌人燃烧，但刷怪加快且体力停止恢复。', duration: 20 },
     { id: 'bloodAltar', name: '鲜血祭坛', desc: '地图中央 | 站立 5 秒，献祭 BOSS 生命上限换取祝福。', duration: 4 },
@@ -3202,6 +3203,34 @@ const WEAPON_CODEX_TEXT = {
   let tutorialCompleteTimer = null;
   let weaponCardTutorialTimer = null;
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-08',
+      title: '修复手机横屏背包/商店布局',
+      status: '已修复',
+      problem: '手机横屏时背包/商店面板高度被头部信息占满，商品列表只剩很矮的一条，商品无法正常显示；关闭按钮位置也不对。',
+      fix: '横屏低高度下让面板占满可视区域并压缩标题、货币、标签和间距，把剩余高度全部分配给商品列表；商店与战利品固定双列、列表内部滚动，关闭按钮固定在面板右下角。'
+    },
+    {
+      date: '2026-12-08',
+      title: '修复殒命刀斩杀被抢导致收益丢失',
+      status: '已修复',
+      problem: '殒命刀进入 0.2 秒斩杀锁定后，如果目标被其他武器提前击杀，斩杀标记会被直接移除，不回殒命值也不回血。',
+      fix: '敌人死亡时统一检查殒命刀斩杀标记；无论击杀来自殒命刀本身还是其他武器/效果，只要目标带有该标记，都会按斩杀结算恢复 60 殒命值与 1HP，熟练 3 对精英额外恢复 40 殒命值与 2HP。'
+    },
+    {
+      date: '2026-12-08',
+      title: '血耀主动期间伤害增加',
+      status: '已调整',
+      problem: '血耀主动技能只提供持续自伤触发，缺少直接的收益。',
+      fix: '血耀主动持续 5 秒期间，被动光芒的每束伤害×1.5。主动结束后恢复正常伤害。'
+    },
+    {
+      date: '2026-12-08',
+      title: '修复枯萎地蔓消耗穿透与深渊裂隙余留',
+      status: '已修复',
+      problem: '潜地的枯萎地蔓不可被瞄准，但部分武器投射物仍会与其碰撞并消耗穿透；深渊裂隙在 20 秒召唤结束时立即消失。',
+      fix: '所有玩家投射物碰撞统一跳过不可瞄准的敌人（包括潜地枯萎地蔓），不再错误消耗穿透或触发命中效果。深渊裂隙 20 秒召唤结束后进入 20 秒余留阶段，期间保留裂隙、停止召唤敌怪并继续显示 HUD 倒计时；余留期间击杀仍可获得生命上限奖励。'
+    },
     {
       date: '2026-12-08',
       title: '新增熔炼武器粘球召唤书',
@@ -8735,7 +8764,7 @@ const WEAPON_CODEX_TEXT = {
         const lethalBefore = player.hp <= 1;
         damagePlayer(1, 'true', true, true);
         if (!lethalBefore && player.hp > 0 && state.mode === 'playing') {
-          player.darkSpearBuffTimer = 2.5;
+          player.darkSpearBuffTimer = 3;
         }
       }
     }
@@ -11294,6 +11323,13 @@ const WEAPON_CODEX_TEXT = {
     }
   }
 
+  function resolveDeathKnifeExecutionOnDeath(enemy) {
+    if (!enemy || !enemy.deathKnifeExecution) return;
+    const execution = enemy.deathKnifeExecution;
+    delete enemy.deathKnifeExecution;
+    grantDeathKnifeKill(execution.weapon, enemy);
+  }
+
   function fireDeathKnife(weapon) {
     const player = state.player;
     if (weapon.deathValue < 80) return;
@@ -11326,6 +11362,7 @@ const WEAPON_CODEX_TEXT = {
       const execution = enemy.deathKnifeExecution;
       if (!execution) continue;
       if (enemy.dead) {
+        resolveDeathKnifeExecutionOnDeath(enemy);
         delete enemy.deathKnifeExecution;
         continue;
       }
@@ -13170,7 +13207,8 @@ const WEAPON_CODEX_TEXT = {
     if (player.bloodGloryCooldown > 0) return;
     player.bloodGloryCooldown = 0.1;
     const length = weapon.level >= 1 ? 5.5 : 5;
-    const damage = weapon.level >= 1 ? 20 : 16;
+    const baseDamage = weapon.level >= 1 ? 24 : 20;
+    const damage = weapon.activeTimer > 0 ? baseDamage * 1.5 : baseDamage;
     const beamCount = 12;
     for (let i = 0; i < beamCount; i += 1) {
       const angle = (i / beamCount) * Math.PI * 2;
@@ -17956,6 +17994,7 @@ const WEAPON_CODEX_TEXT = {
 
     enemy.dead = true;
     state.kills += 1;
+    resolveDeathKnifeExecutionOnDeath(enemy);
     spawnEnemyFragments(enemy);
     if (enemy.type === 'pineappleBread') {
       pushDinnerHazard({
@@ -18065,6 +18104,7 @@ const WEAPON_CODEX_TEXT = {
     if (!enemy || enemy.dead) return;
     enemy.dead = true;
     enemy.hp = 0;
+    resolveDeathKnifeExecutionOnDeath(enemy);
     spawnEnemyFragments(enemy);
     handleFleshPillarDeath(enemy);
     for (const segment of state.enemies) {
@@ -18585,7 +18625,7 @@ const WEAPON_CODEX_TEXT = {
         });
       } else if (projectile.kind === 'arcane') {
         for (const enemy of state.enemies) {
-          if (enemy.dead || projectile.hitIds.has(enemy.id)) continue;
+          if (!isEnemyTargetable(enemy) || projectile.hitIds.has(enemy.id)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             const isTracked = enemy.id === projectile.targetId;
@@ -18607,7 +18647,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'poisonArrow') {
         for (const enemy of state.enemies) {
-          if (enemy.dead || projectile.hitIds.has(enemy.id)) continue;
+          if (!isEnemyTargetable(enemy) || projectile.hitIds.has(enemy.id)) continue;
           if (projectile.lockedTargetId && enemy.id !== projectile.lockedTargetId) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
@@ -18633,7 +18673,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'swordWave') {
         for (const enemy of state.enemies) {
-          if (enemy.dead || projectile.hitIds.has(enemy.id)) continue;
+          if (!isEnemyTargetable(enemy) || projectile.hitIds.has(enemy.id)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             projectile.hitIds.add(enemy.id);
@@ -18645,7 +18685,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'experienceOrb') {
         for (const enemy of state.enemies) {
-          if (enemy.dead) continue;
+          if (!isEnemyTargetable(enemy)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             damageEnemy(enemy, projectile.damage, 'energy', false, 'experienceScroll');
@@ -18659,7 +18699,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'iceBurst') {
         for (const enemy of state.enemies) {
-          if (enemy.dead) continue;
+          if (!isEnemyTargetable(enemy)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             explodeIceBurst(projectile);
@@ -18668,7 +18708,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'knife') {
         for (const enemy of state.enemies) {
-          if (enemy.dead || projectile.hitIds.has(enemy.id)) continue;
+          if (!isEnemyTargetable(enemy) || projectile.hitIds.has(enemy.id)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             projectile.hitIds.add(enemy.id);
@@ -18682,7 +18722,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'relicBolt') {
         for (const enemy of state.enemies) {
-          if (enemy.dead || projectile.hitIds.has(enemy.id)) continue;
+          if (!isEnemyTargetable(enemy) || projectile.hitIds.has(enemy.id)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             projectile.hitIds.add(enemy.id);
@@ -18731,7 +18771,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'shadowSpear') {
         for (const enemy of state.enemies) {
-          if (enemy.dead || projectile.hitIds.has(enemy.id)) continue;
+          if (!isEnemyTargetable(enemy) || projectile.hitIds.has(enemy.id)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             projectile.hitIds.add(enemy.id);
@@ -18746,7 +18786,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'banana') {
         for (const enemy of state.enemies) {
-          if (enemy.dead) continue;
+          if (!isEnemyTargetable(enemy)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             damageEnemy(enemy, projectile.damage, 'physical', false, 'banana');
@@ -18757,7 +18797,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'bloodKnife') {
         for (const enemy of state.enemies) {
-          if (enemy.dead) continue;
+          if (!isEnemyTargetable(enemy)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             damageEnemy(enemy, projectile.damage, 'physical', false, 'bloodKnife', { spike: true });
@@ -18770,7 +18810,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'iceSpikeOrb') {
         for (const enemy of state.enemies) {
-          if (enemy.dead) continue;
+          if (!isEnemyTargetable(enemy)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             applyEnemySlow(enemy, 0.75, 1, 'iceSpikeGun');
@@ -18787,7 +18827,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'diceShot') {
         for (const enemy of state.enemies) {
-          if (enemy.dead) continue;
+          if (!isEnemyTargetable(enemy)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             damageEnemy(enemy, projectile.damage, 'physical', false, 'deathDice');
@@ -18797,7 +18837,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'launcherArrow') {
         for (const enemy of state.enemies) {
-          if (enemy.dead || projectile.hitIds.has(enemy.id)) continue;
+          if (!isEnemyTargetable(enemy) || projectile.hitIds.has(enemy.id)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             projectile.hitIds.add(enemy.id);
@@ -18813,7 +18853,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'undeadArrow') {
         for (const enemy of state.enemies) {
-          if (enemy.dead || projectile.hitIds.has(enemy.id)) continue;
+          if (!isEnemyTargetable(enemy) || projectile.hitIds.has(enemy.id)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             projectile.hitIds.add(enemy.id);
@@ -18986,7 +19026,7 @@ const WEAPON_CODEX_TEXT = {
         }
       } else if (projectile.kind === 'durian') {
         for (const enemy of state.enemies) {
-          if (enemy.dead) continue;
+          if (!isEnemyTargetable(enemy)) continue;
           const hitDistance = projectile.r + enemy.r;
           if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             damageEnemy(enemy, projectile.damage, 'physical', false, 'durianBox');
@@ -19268,6 +19308,7 @@ const WEAPON_CODEX_TEXT = {
   function startEvent(def) {
     const eventState = state.eventState;
     if (!eventState || eventState.active) return;
+    if (eventState.rift && !eventState.rift.dead && eventState.rift.lingerTimer > 0) return;
     const active = {
       id: def.id,
       name: def.name,
@@ -19391,7 +19432,7 @@ const WEAPON_CODEX_TEXT = {
       }
     }
     if (!point) point = randomWorldPoint(3);
-    const hp = state.difficulty === 'hard' ? 150 : state.difficulty === 'extreme' ? 200 : 100;
+    const hp = state.difficulty === 'hard' ? 300 : state.difficulty === 'extreme' ? 400 : 200;
     const rift = {
       id: nextEntityId++,
       type: 'eventRift',
@@ -19412,7 +19453,8 @@ const WEAPON_CODEX_TEXT = {
       noKillExp: true,
       dead: false,
       hitFlash: 0,
-      contactRadius: 0
+      contactRadius: 0,
+      lingerTimer: 0
     };
     state.enemies.push(rift);
     state.eventState.rift = rift;
@@ -19430,6 +19472,7 @@ const WEAPON_CODEX_TEXT = {
       addDamageNumber(state.player.x, state.player.y - 0.9, '生命上限 +10', '#8fffc4', 1.2);
     }
     showRunNotice('深渊裂隙已关闭：生命上限 +10', '#8fffc4', 4);
+    if (state.eventState) state.eventState.rift = null;
     finishEvent();
   }
 
@@ -19679,6 +19722,20 @@ const WEAPON_CODEX_TEXT = {
     }
   }
 
+  function updateAbyssRiftLinger(dt) {
+    const eventState = state.eventState;
+    if (!eventState) return;
+    const rift = eventState.rift;
+    if (!rift || rift.dead || !(rift.lingerTimer > 0)) return;
+    rift.lingerTimer = Math.max(0, rift.lingerTimer - dt);
+    if (rift.lingerTimer <= 0) {
+      rift.hp = 0;
+      rift.dead = true;
+      eventState.rift = null;
+      showRunNotice('深渊裂隙已消散', '#d8a8ff', 3);
+    }
+  }
+
   function updateBloodAltar(dt) {
     const eventState = state.eventState;
     if (!eventState || !eventState.altar) return;
@@ -19834,6 +19891,7 @@ const WEAPON_CODEX_TEXT = {
     updateEventFlyers(dt);
     updateEventWallets(dt);
     updateBloodAltar(dt);
+    updateAbyssRiftLinger(dt);
     if (state.mode !== 'playing') return;
     const active = eventState.active;
     if (active) {
@@ -19855,7 +19913,21 @@ const WEAPON_CODEX_TEXT = {
         }
       }
       if (state.mode !== 'playing') return;
-      if (active.timeLeft <= 0) finishEvent();
+      if (active.timeLeft <= 0) {
+        if (
+          active.id === 'abyssRift'
+          && eventState.rift
+          && !eventState.rift.dead
+        ) {
+          active.timeLeft = 0;
+          eventState.rift.lingerTimer = 20;
+          eventState.active = null;
+          if (window.GameAudio) GameAudio.setEventMusic(null);
+          showRunNotice('深渊裂隙召唤结束：裂隙余留20秒', '#d8a8ff', 3);
+          return;
+        }
+        finishEvent();
+      }
     }
     if (!state.eventState || state.mode !== 'playing') return;
     const bossTime = getLevelConfig().boss.time;
@@ -20137,12 +20209,20 @@ const WEAPON_CODEX_TEXT = {
       setHidden(ui.ruinStatus, true);
     }
     const activeEvent = getActiveEvent();
-    const persistentAltar = !activeEvent && state.eventState && state.eventState.altar;
-    if (activeEvent || persistentAltar) {
+    const lingeringRift = !activeEvent
+      && state.eventState
+      && state.eventState.rift
+      && !state.eventState.rift.dead
+      && state.eventState.rift.lingerTimer > 0;
+    const persistentAltar = !activeEvent && !lingeringRift && state.eventState && state.eventState.altar;
+    if (activeEvent || lingeringRift || persistentAltar) {
       setHidden(ui.eventStatus, false);
       if (activeEvent) {
         ui.eventStatusName.textContent = activeEvent.name;
         ui.eventStatusDesc.textContent = activeEvent.desc;
+      } else if (lingeringRift) {
+        ui.eventStatusName.textContent = '深渊裂隙';
+        ui.eventStatusDesc.textContent = '召唤已结束';
       } else {
         ui.eventStatusName.textContent = '鲜血祭坛';
         ui.eventStatusDesc.textContent = '地图中央 | 站立 5 秒，增加 BOSS 生命上限换取祝福。';
@@ -20156,14 +20236,18 @@ const WEAPON_CODEX_TEXT = {
             : activeEvent.id === 'abyssRift'
               ? state.eventState.rift
               : null
-        : state.eventState.altar;
+        : lingeringRift
+          ? state.eventState.rift
+          : state.eventState.altar;
       if (eventTarget && player) {
         const distance = Math.hypot(eventTarget.x - player.x, eventTarget.y - player.y);
         distanceText = ` · ${Math.ceil(distance)}m`;
       }
       ui.eventStatusTimer.textContent = activeEvent
         ? `${Math.max(0, Math.ceil(activeEvent.timeLeft))}s${distanceText}`
-        : `至BOSS${distanceText}`;
+        : lingeringRift
+          ? `${Math.ceil(state.eventState.rift.lingerTimer)}s${distanceText}`
+          : `至BOSS${distanceText}`;
     } else {
       setHidden(ui.eventStatus, true);
     }
