@@ -3821,6 +3821,33 @@ body[class*='theme-'] #level-unlock .weapon-choice.is-selected:not(.clear-silver
   filter: drop-shadow(0 0 5px var(--menu-glow));
 }
 
+/* 有通关奖章的武器同样使用主题底板，奖章颜色只保留在边框/文字上。 */
+body[class*='theme-'] #weapon-select .weapon-choice.clear-silver:not(.is-selected),
+body[class*='theme-'] #weapon-select .weapon-choice.clear-gold:not(.is-selected),
+body[class*='theme-'] #weapon-select .weapon-choice.clear-prismatic:not(.is-selected),
+body[class*='theme-'] #starter-select .weapon-choice.clear-silver:not(.is-selected),
+body[class*='theme-'] #starter-select .weapon-choice.clear-gold:not(.is-selected),
+body[class*='theme-'] #starter-select .weapon-choice.clear-prismatic:not(.is-selected),
+body[class*='theme-'] #level-unlock .weapon-choice.clear-silver:not(.is-selected),
+body[class*='theme-'] #level-unlock .weapon-choice.clear-gold:not(.is-selected),
+body[class*='theme-'] #level-unlock .weapon-choice.clear-prismatic:not(.is-selected) {
+  border-radius: var(--menu-section-radius);
+  background: var(--menu-section-bg);
+}
+
+body[class*='theme-'] #weapon-select .weapon-choice.clear-silver:not(.is-selected):hover,
+body[class*='theme-'] #weapon-select .weapon-choice.clear-gold:not(.is-selected):hover,
+body[class*='theme-'] #weapon-select .weapon-choice.clear-prismatic:not(.is-selected):hover,
+body[class*='theme-'] #starter-select .weapon-choice.clear-silver:not(.is-selected):hover,
+body[class*='theme-'] #starter-select .weapon-choice.clear-gold:not(.is-selected):hover,
+body[class*='theme-'] #starter-select .weapon-choice.clear-prismatic:not(.is-selected):hover,
+body[class*='theme-'] #level-unlock .weapon-choice.clear-silver:not(.is-selected):hover,
+body[class*='theme-'] #level-unlock .weapon-choice.clear-gold:not(.is-selected):hover,
+body[class*='theme-'] #level-unlock .weapon-choice.clear-prismatic:not(.is-selected):hover {
+  background: var(--menu-accent-soft);
+  box-shadow: 0 0 0 1px var(--clear-glow), 0 0 14px var(--clear-glow);
+}
+
 body[class*='theme-'] #weapon-select .level-pill.is-active {
   border-color: var(--menu-accent);
   background: var(--menu-accent-soft);
