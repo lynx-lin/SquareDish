@@ -371,6 +371,16 @@
       id: 'aromaTornado',
       name: '香味龙卷',
       activeUnlockLevel: 0,
+    },
+    {
+      id: 'psychicBow',
+      name: '念力弓',
+      activeUnlockLevel: 1,
+    },
+    {
+      id: 'stickyBallBook',
+      name: '粘球召唤书',
+      activeUnlockLevel: 0,
     }
   ];
 
@@ -384,7 +394,8 @@
   const SMELTING_WEAPON_IDS = [
     'fleshPillar', 'undertaker', 'chimera',
     'corruptedMushroom', 'oscillationSafe', 'waterShuriken',
-    'shardPlate', 'aromaTornado', 'doubleDrama'
+    'shardPlate', 'aromaTornado', 'doubleDrama', 'psychicBow',
+    'stickyBallBook'
   ];
   const COMMUNITY_WEAPON_PRICE = 160;
   const COMMUNITY_RELIC_IDS = [
@@ -401,6 +412,7 @@
     'blueprintWitheredNucleus', 'blueprintFertileNucleus',
     'blueprintCorruptedMushroom', 'blueprintOscillationSafe', 'blueprintWaterShuriken',
     'blueprintShardPlate', 'blueprintAromaTornado', 'blueprintDoubleDrama',
+    'blueprintPsychicBow', 'blueprintStickyBallBook',
     'blueprintLv999Cassette', 'blueprintBanquetMask', 'blueprintMemorialCoat',
     'blueprintEngineeringGuide'
   ];
@@ -571,6 +583,22 @@
         { id: 'geneCell', count: 80 },
         { id: 'mask', count: 1 }
       ]
+    },
+    {
+      type: 'weapon',
+      targetId: 'psychicBow',
+      blueprintId: 'blueprintPsychicBow',
+      materials: [
+        { id: 'activator', count: 20 }
+      ]
+    },
+    {
+      type: 'weapon',
+      targetId: 'stickyBallBook',
+      blueprintId: 'blueprintStickyBallBook',
+      materials: [
+        { id: 'activator', count: 20 }
+      ]
     }
   ];
   const DURIAN_TARGET_MODES = ['nearest', 'random', 'farthest', 'highest'];
@@ -608,7 +636,7 @@
     deathKnife: { category: '老手', tags: ['积攒', '爆发'], damage: ['能量'], detail: '积攒殒命值，主动消耗全部殒命值对最近敌人造成能量爆发，击杀恢复殒命值和生命值；1级提高殒命值获取效率，入场获得一定殒命值；2级在满殒命值时提高移速并造成双倍伤害；3级斩杀精英目标获得额外收益。' },
     forestBoots: { category: '老手', tags: ['陷阱', '轨迹', '区域'], damage: ['毒', '尖刺'], detail: '移速+10%；移动时留下尖刺丛，对经过的敌人造成伤害和减速；主动技能瞬间眩晕周围非精英敌人3秒，碰触被眩晕者的敌人受伤；1级增加尖刺丛半径和使用次数；2级提高尖刺丛伤害；3级提高尖刺从存在时间。' },
     bloodKnife: { category: '老手', tags: ['自伤', '环形', '回血'], damage: ['物理'], detail: '自动消耗生命发射环形飞刀，击杀时回血；1级低于一定生命值时恢复；2级获得主动技能，消耗HP使得短时间内伤害翻倍；3级提高伤害。' },
-    cheatCode: { category: '老手', tags: ['锁定', '秒杀', '无敌'], damage: ['能量','真实'], detail: '锁定数秒后秒杀非精英，或重创精英；受到伤害后短暂无敌；1级降低锁定所需时间；2级获得主动技能，立刻释放3次秒杀/重创；3级无敌时刻的 冷却缩短，在无敌时提高移速。' },
+    cheatCode: { category: '老手', tags: ['锁定', '秒杀', '无敌'], damage: ['能量','真实'], detail: '锁定数秒后秒杀非精英，或重创精英；受到伤害后短暂无敌；1级降低锁定所需时间；2级获得主动技能，立刻释放3次秒杀/重创；3级无敌时刻的 冷却缩短，在无敌时提高移速，自动攻击改为锁定范围内生命值最高的敌人。' },
     poisonSacBook: { category: '社区', tags: ['召唤', '自爆', '传播'], damage: ['毒', '爆炸', '持续'], detail: '静止吟唱召唤毒胞，毒胞追敌自爆并传播胞毒；被感染的敌人死亡后会变成新的毒胞；1级使感染的敌人受到持续伤害；2级加快吟唱、加快毒胞移速；3级一次召唤2个毒胞。' },
     iceSpikeGun: { category: '社区', tags: ['地面','高频','距离伤害'], damage: ['冰', '物理', '尖刺'], detail: '冰球减速并留下冰刺地，敌人在其中移动会随距离高频受伤；1级使冰球有伤害；2级可切换随机/最远/最近/最高血索敌；3级提高冰刺地的半径和持续时间。' },
     deathDice: { category: '社区', tags: ['随机', '骰子', '防御'], damage: ['物理', '能量', '真实'], detail: '每隔一段时间投骰子，触发重击、骰盾、弹幕、全屏真伤或连锁重投；1级把无效果的骰面换成回血；2级不会掷出当前无效的点数；3级加快攻速。' },
@@ -637,7 +665,9 @@
     waterShuriken: { category: '熔炼', tags: ['追踪', '易伤', '成长'], damage: ['冰', '尖刺'], detail: '自动向移动方向发射追踪飞水手里剑，数量随时间增长；主动技能召唤巨大手里剑，停止手里剑自动攻击并让移速×2；1级提高手里剑伤害；2级提高初始数量；3级手里剑附加易伤。' },
     shardPlate: { category: '熔炼', tags: ['弹幕', '恢复'], damage: ['物理', '尖刺'], detail: '每秒向5.5米内随机敌人投掷瓷盘，命中或到期后裂成瓷片；主动技能消耗背包中的回味回血并短暂加速；1级增加分裂瓷片的数量；2级增强技能恢复量和减少冷却；3级瓷盘附带眩晕。' },
     doubleDrama: { category: '熔炼', tags: ['传送', '爆炸', '距离'], damage: ['能量', '爆炸'], detail: '放置无生命值、无仇恨的面具傀儡，最长存在60秒；再次使用主动在当前位置引爆能量爆炸并传送回傀儡。爆炸半径和伤害随玩家与傀儡的距离提高；1级降低冷却；2级在傀儡存在时提高奔跑速度，3级强化爆炸伤害和半径。' },
-    aromaTornado: { category: '熔炼', tags: ['弹幕', '弹射', '漩涡'], damage: ['能量'], detail: '每秒发射撞墙反弹的香味龙卷；每40秒获得1个回味；主动技能在6米内最高血量敌人处生成吸引敌人的香味漩涡；1级降低技能冷却；2级提高龙卷的速度和穿透；3级增加技能的持续时间、半径、伤害。' }
+    aromaTornado: { category: '熔炼', tags: ['弹幕', '弹射', '漩涡'], damage: ['能量'], detail: '每秒发射撞墙反弹的香味龙卷；每40秒获得1个回味；主动技能在6米内最高血量敌人处生成吸引敌人的香味漩涡；1级降低技能冷却；2级提高龙卷的速度和穿透；3级增加技能的持续时间、半径、伤害。' },
+    psychicBow: { category: '熔炼', tags: ['贯穿', '治疗'], damage: ['能量', '尖刺', '爆炸'], detail: '每0.5秒在脚下留下持续2秒的能量弦，玩家离开弦心时弦被拉开；距离超过0.6米后念力矢朝弦心发射，贯穿敌人并治疗经过的己方造物。主动技能让念力矢一次发射5发；1级解锁主动；2级提高伤害；3级提高弹速，并让自然消失的能量弦产生范围爆炸。' },
+    stickyBallBook: { category: '熔炼', tags: ['召唤', '感染', '正反馈'], damage: ['物理'], detail: '静止吟唱1.5秒召唤活化粘球，粘球自动追击最近的敌人，接触敌人时持续造成物理伤害。粘球击杀敌人后会生成新的粘球；1级提高粘球生命；2级提高伤害并附加减速；3级对低生命敌人造成额外伤害。' }
   };
 // 所有武器图鉴描述文本
 const WEAPON_CODEX_TEXT = {
@@ -823,12 +853,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "focusGauntlet": {
     "passive": "无。",
-    "auto": "对半径1.8米内最近的单体敌人每0.2秒造成一定物理伤害。单次伤害从12开始，每秒+3，最多18。范围内超过1个敌人时，每多1个敌人，单次伤害上限-3。",
+    "auto": "对半径1.8米内最近的单体敌人每0.2秒造成一定物理伤害。单次伤害从15开始，每秒+3，最多24。范围内超过1个敌人时，每多1个敌人，单次伤害上限-3。",
     "active": "熟练1解锁",
     "levels": [
       "主动释放：切换为远距模式，半径变为2.7米，切换冷却1秒，切换不重置当前伤害。",
       "攻击使得敌人减速40%，持续0.4s",
-      "最高每次伤害可达到24。伤害增加间隔从每秒减少至每0.5秒"
+      "最高每次伤害可达到30。伤害增加间隔从每秒减少至每0.5秒"
     ]
   },
   "iceWhisper": {
@@ -903,12 +933,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "cheatCode": {
     "passive": "受到伤害后无敌并免疫所有debuff，持续3秒，该被动冷却30秒。",
-    "auto": "锁定8米内一个随机敌人，持续2.5秒后，若为非精英，将其秒杀；若为精英敌人，对其造成240点能量真实伤害，造成伤害后重新随机锁定。",
+    "auto": "锁定8米内一个随机敌人，持续2.4秒后，若为非精英，将其秒杀；若为精英敌人，对其造成240点能量真实伤害，造成伤害后重新随机锁定。",
     "active": "熟练2解锁",
     "levels": [
-      "锁定时间缩短至2.2秒",
+      "锁定时间缩短至2.1秒",
       "获得主动技能：立即造成3次自动攻击的效果。冷却20秒。",
-      "被动效果的冷却缩短至25秒，并且持续期间移速提高20%。"
+      "被动效果的冷却缩短至25秒，并且持续期间移速提高20%。自动攻击会瞄准范围内生命值最高的目标。"
     ]
   },
   "poisonSacBook": {
@@ -1003,7 +1033,7 @@ const WEAPON_CODEX_TEXT = {
   },
   "iceFireTome": {
     "passive": "入场时进入冰模式。若同时存在冰标记和火标记，且不在同一个敌人上，两个标记之间形成冰火能量线；线每0.5秒对除两个标记目标外的线上敌人造成8点能量伤害和8点冰系伤害。",
-    "auto": "冰模式：每秒立即命中10米内最近敌人，造成32点冰系伤害，并为最新命中的敌人附加冰标记。火模式：每秒立即命中最远敌人，造成24点能量伤害，并为最新命中的敌人附加火标记。",
+    "auto": "冰模式：每秒立即命中10米内最近敌人，造成24点冰系伤害，并为最新命中的敌人附加冰标记。火模式：每秒立即命中最远敌人，造成24点能量伤害，并为最新命中的敌人附加火标记。",
     "active": "在冰模式和火模式之间切换，冷却1秒；切换不重置自动攻击计时。",
     "levels": [
       "能量线的能量和冰系伤害各提高至10点。",
@@ -1179,6 +1209,26 @@ const WEAPON_CODEX_TEXT = {
       "主动冷却降低至25秒。",
       "香味龙卷射弹速度提高25%，穿透提高25%。",
       "香味漩涡持续时间增加1秒，半径提高至2.7米，伤害提高至7点。"
+    ]
+  },
+  "psychicBow": {
+    "passive": "无。",
+    "auto": "每0.5秒在玩家当前位置生成持续2秒的能量弦，弦心固定。玩家移动后会拉动念力弓。玩家距弦心0到0.4米时，弦上念力矢的不透明度随距离增加；超过0.6米时，念力矢从玩家位置朝弦心发射，同时能量弦消失。念力矢穿透无限，对沿途每个敌人最多造成15点能量尖刺伤害，对经过的有生命值己方造物治疗1HP。",
+    "active": "熟练1解锁。",
+    "levels": [
+      "进入活化状态，持续5秒；期间每次发射念力矢会一次发射5发，相隔15°。冷却25秒。",
+      "念力矢伤害提高至18点。",
+      "念力矢射弹速度提高25%。自然消失的能量弦会在弦心产生半径2.5米的能量爆炸，对范围内敌方造成36-18点能量爆炸伤害，伤害随距离线性递减。"
+    ]
+  },
+  "stickyBallBook": {
+    "passive": "无。",
+    "auto": "无。",
+    "active": "静止吟唱1.5秒召唤1颗活化粘球。粘球生命值25点，移动速度在0.6到1米/秒之间变化。粘球会朝最近的敌人移动，对所有接触到的敌人每0.6秒造成8点物理伤害；粘球击杀敌人时生成新的活化粘球。场上最多存在10颗粘球。",
+    "levels": [
+      "活化粘球的生命值提高至32点。",
+      "活化粘球的伤害提高至10点；伤害到的敌人减速25%，持续3秒。",
+      "活化粘球对生命值低于25%的敌人造成的伤害提高25%。"
     ]
   },
   "mudRoller": {
@@ -1597,7 +1647,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'lv999Cassette',
       name: 'Lv999卡带',
       hp: 8,
-      desc: '+8HP；与武器“作弊代码”同时携带时，作弊代码的自动锁定间隔减半。'
+      desc: '+8HP；与武器“作弊代码”同时携带时，作弊代码的自动锁定间隔减少1/3。'
     },
     {
       id: 'banquetMask',
@@ -2301,21 +2351,21 @@ const WEAPON_CODEX_TEXT = {
       iceReduction: 0.25,
       stats: {
         normal: {
-          hp: 400,
+          hp: 175,
           damage: 3,
           speed: 1,
           projectileDamage: 4,
           healAmount: 20
         },
         hard: {
-          hp: 550,
+          hp: 220,
           damage: 4,
           speed: 1.1,
           projectileDamage: 5,
           healAmount: 30
         },
         extreme: {
-          hp: [630, 800],
+          hp: [240, 300],
           damage: 4,
           speed: 1.2,
           projectileDamage: 6,
@@ -2499,7 +2549,7 @@ const WEAPON_CODEX_TEXT = {
       blueprint: true,
       craftType: 'weapon',
       targetId: 'corruptedMushroom',
-      desc: '制造台材料：与食用菌×80、地下核心×50、腐化甲壳一起制造腐化蘑菇。购买上限 1 张，无法出售。'
+      desc: '制造台材料：与食用菌×50、地下核心×50、腐化甲壳一起制造腐化蘑菇。购买上限 1 张，无法出售。'
     },
     blueprintOscillationSafe: {
       name: '振荡保险箱蓝图',
@@ -2517,7 +2567,7 @@ const WEAPON_CODEX_TEXT = {
       blueprint: true,
       craftType: 'weapon',
       targetId: 'waterShuriken',
-      desc: '制造台材料：与硬铁×20、生命水×60、陀螺仪×2 一起制造飞水手里剑。购买上限 1 张，无法出售。'
+      desc: '制造台材料：与硬铁×20、生命水×50、陀螺仪×2 一起制造飞水手里剑。购买上限 1 张，无法出售。'
     },
     blueprintShardPlate: {
       name: '破片瓷盘蓝图',
@@ -2545,6 +2595,24 @@ const WEAPON_CODEX_TEXT = {
       craftType: 'weapon',
       targetId: 'doubleDrama',
       desc: '制造台材料：与咒符×1、幻造细胞×80、面具×1 一起制造双面戏剧。购买上限 1 张，无法出售。'
+    },
+    blueprintPsychicBow: {
+      name: '念力弓蓝图',
+      value: 0,
+      price: BLUEPRINT_PRICE,
+      blueprint: true,
+      craftType: 'weapon',
+      targetId: 'psychicBow',
+      desc: '制造台材料：与活化剂×20 一起制造念力弓。购买上限 1 张，无法出售。'
+    },
+    blueprintStickyBallBook: {
+      name: '粘球蓝图',
+      value: 0,
+      price: BLUEPRINT_PRICE,
+      blueprint: true,
+      craftType: 'weapon',
+      targetId: 'stickyBallBook',
+      desc: '制造台材料：与活化剂×20 一起制造粘球召唤书。购买上限 1 张，无法出售。'
     },
     blueprintLv999Cassette: {
       name: 'Lv999卡带蓝图',
@@ -2765,7 +2833,8 @@ const WEAPON_CODEX_TEXT = {
   const DEFAULT_SETTINGS = {
     background: 'industrial',
     brightness: 100,
-    volume: 70,
+    musicVolume: 70,
+    sfxVolume: 70,
     joystickSide: 'left',
     keys: { ...DEFAULT_KEYBINDS }
   };
@@ -2863,6 +2932,8 @@ const WEAPON_CODEX_TEXT = {
     recordsList: $('records-list'),
     recordsHistory: $('records-history'),
     recordsHistoryBtn: $('records-history-btn'),
+    recordsStats: $('records-stats'),
+    recordsStatsBtn: $('records-stats-btn'),
     recordsSubtitle: $('records-subtitle'),
     guide: $('guide'),
     inventory: $('inventory'),
@@ -2976,8 +3047,10 @@ const WEAPON_CODEX_TEXT = {
     backgroundPicker: $('background-picker'),
     brightnessSlider: $('brightness-slider'),
     brightnessValue: $('brightness-value'),
-    volumeSlider: $('volume-slider'),
-    volumeValue: $('volume-value'),
+    musicVolumeSlider: $('music-volume-slider'),
+    musicVolumeValue: $('music-volume-value'),
+    sfxVolumeSlider: $('sfx-volume-slider'),
+    sfxVolumeValue: $('sfx-volume-value'),
     saveSlotList: $('save-slot-list'),
     settingsHint: $('settings-hint')
   };
@@ -3001,6 +3074,7 @@ const WEAPON_CODEX_TEXT = {
     player: null,
     enemies: [],
     projectiles: [],
+    psychicStrings: [],
     enemyProjectiles: [],
     dinnerHazards: [],
     burns: [],
@@ -3028,6 +3102,7 @@ const WEAPON_CODEX_TEXT = {
     bombs: [],
     clones: [],
     sacs: [],
+    stickyBalls: [],
     iceFields: [],
     launchers: [],
     energyTowers: [],
@@ -3095,6 +3170,8 @@ const WEAPON_CODEX_TEXT = {
       exp: 0,
       currency: 0,
       clears: {},
+      clearCounts: {},
+      totalRuns: 0,
       inventory: [],
       weaponProficiency: {},
       unlockedWeapons: {},
@@ -3125,6 +3202,69 @@ const WEAPON_CODEX_TEXT = {
   let tutorialCompleteTimer = null;
   let weaponCardTutorialTimer = null;
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-08',
+      title: '新增熔炼武器粘球召唤书',
+      status: '已加入',
+      problem: '熔炼武器缺少以召唤、感染和持续接触伤害为核心的武器。',
+      fix: '新增粘球蓝图（活化剂×20 合成）。静止吟唱 1.5 秒召唤活化粘球：半径 0.28 米、生命 25、移动速度 0.6-1m/s 正弦变化，追击最近敌人并对接触敌人每 0.6 秒造成 14 物理伤害；击杀生成新粘球，上限 10。熟练 1 生命 32，熟练 2 伤害 16 并附加 25% 减速 3 秒，熟练 3 对生命低于 25% 的敌人伤害提高 25%。活化粘球、召唤特效与武器图标使用粉色系；敌方投射物现在会命中并伤害粘球。'
+    },
+    {
+      date: '2026-12-08',
+      title: '新增熔炼武器念力弓',
+      status: '已加入',
+      problem: '活化剂长期没有制造用途，熔炼武器池也缺少以拉弓和贯穿治疗为核心的新武器。',
+      fix: '新增念力弓蓝图（活化剂×20 合成）。每 0.5 秒留下持续 2 秒的能量弦，玩家离开弦心时弦被拉成 V 形、弓臂随拉距增加弯曲，超过 0.6 米后朝弦心发射无限穿透的念力矢，造成 13 能量尖刺伤害并治疗经过的己方造物 1HP。熟练 1 解锁 5 秒五连发主动，熟练 2 伤害 16，熟练 3 弹速 7.5m/s，且自然到期的弦产生 2.5 米、32-16 能量爆炸；发射消失不爆炸。弓与弦的绘制尺寸已放大，箭搭在弦上，弓和弦绘制在玩家上方。武器卡会显示“主动未解锁 / 活化 / 冷却 / 五连就绪”，冷却条按 25 秒计算。'
+    },
+    {
+      date: '2026-12-08',
+      title: '祝福选择支持键盘并跟随主题',
+      status: '已优化',
+      problem: '鲜血祭坛的祝福面板在电脑端只能用鼠标点击，且面板配色不随当前主题变化。',
+      fix: '电脑端可按武器 1/2/3 的主动键直接选择对应祝福，并显示当前按键提示；祝福面板、标题、说明和卡片边框/背景/强调色改为读取主题变量。'
+    },
+    {
+      date: '2026-12-08',
+      title: '修复移动端 HUD 与背包布局',
+      status: '已修复',
+      problem: '手机端遗迹/随机事件提示位置偏低且会互相重叠，遗迹文字可能被挤成竖排；横屏时背包/商店的关闭按钮会被内容顶出面板。',
+      fix: '抬高触屏遗迹与事件提示并强制单行省略；背包面板改为固定头部/底部、中间区域滚动，横屏下关闭按钮保持在面板底部。'
+    },
+    {
+      date: '2026-12-08',
+      title: '修复武器解锁图标、移速显示与 AI 演示碎片',
+      status: '已修复',
+      problem: '选择新武器的界面没有武器图标；电脑端 HUD 显示的是理论移速而不是实时位移；主菜单 AI 演示中的敌人死亡时不播放碎片。',
+      fix: '升级解锁卡片补回武器图标并执行图标绘制；HUD 移速统一使用 actualMoveSpeed（站立/受阻时为 0.00）；AI 演示不再跳过死亡碎片生成。'
+    },
+    {
+      date: '2026-12-08',
+      title: '作弊代码熟练 3 锁定最高生命值目标',
+      status: '已调整',
+      problem: '作弊代码的随机性大大减少了实用性。',
+      fix: '熟练 3 时自动攻击重新锁定会改为选择 8 米内当前生命值最高的可命中敌人；主动技能仍保持随机 3 次结算，锁定距离和伤害不变。'
+    },
+    {
+      date: '2026-12-08',
+      title: '音乐与音效音量独立控制',
+      status: '已优化',
+      problem: '设置里只有一个总音量，无法单独调整背景音乐和战斗音效。',
+      fix: '拆分为音乐音量和音效音量两个 0%–100% 滑块，分别控制音乐总线与音效总线；旧存档的单一音量会迁移为两项相同的初始值。'
+    },
+    {
+      date: '2026-12-08',
+      title: '修正制造配方文字与代码不一致',
+      status: '已修复',
+      problem: '腐化蘑菇蓝图写食用菌×80、飞水手里剑蓝图写生命水×60，但实际配方分别是 50。',
+      fix: '以代码为准，把蓝图描述和 README 统一为腐化蘑菇食用菌×50、飞水手里剑生命水×50。'
+    },
+    {
+      date: '2026-12-08',
+      title: '游戏记录新增游戏统计',
+      status: '已加入',
+      problem: '游戏记录只显示最近 50 局，无法查看总游戏次数和各关卡各难度的累计通关次数。',
+      fix: '游戏记录左下角新增“游戏统计”按钮；显示关卡总通关次数、总游戏次数，以及第一至第四关在普通/困难/极难下的通关次数（用 / 分隔）。新增按存档槽持久化的通关计数与已结算对局计数。'
+    },
     {
       date: '2026-12-07',
       title: '虚空主题背景升级为深空星海',
@@ -3593,7 +3733,7 @@ const WEAPON_CODEX_TEXT = {
     loadSaveData();
     if (window.GameAudio) {
       GameAudio.init();
-      GameAudio.setVolume(state.settings.volume / 100);
+      GameAudio.setVolumes(state.settings.musicVolume / 100, state.settings.sfxVolume / 100);
       GameAudio.setScene('menu');
     }
     ui.menuRelics.innerHTML = '';
@@ -3732,6 +3872,8 @@ const WEAPON_CODEX_TEXT = {
       version: 1,
       player: { level: 1, exp: 0, unlockPoints: 0, unlockTokens: createEmptyUnlockTokens(), currency: 0 },
       clears: {},
+      clearCounts: {},
+      totalRuns: 0,
       inventory: [],
       weaponLevels: {},
       weaponProficiency: Object.fromEntries(WEAPONS.map((weapon) => [weapon.id, 0])),
@@ -3778,6 +3920,16 @@ const WEAPON_CODEX_TEXT = {
     );
     if (profile.player.level >= MAX_PLAYER_LEVEL) profile.player.exp = 0;
     profile.clears = raw.clears && typeof raw.clears === 'object' ? raw.clears : {};
+    profile.clearCounts = {};
+    const rawClearCounts = raw.clearCounts && typeof raw.clearCounts === 'object' ? raw.clearCounts : {};
+    for (const [key, value] of Object.entries(rawClearCounts)) {
+      const [levelId, difficulty] = String(key).split(':');
+      if (!LEVEL_ORDER.includes(Number(levelId)) || !DIFFICULTY_ORDER.includes(difficulty)) continue;
+      profile.clearCounts[key] = Math.max(0, Math.floor(Number(value) || 0));
+    }
+    for (const key of Object.keys(profile.clears)) {
+      if (profile.clears[key] && !profile.clearCounts[key]) profile.clearCounts[key] = 1;
+    }
     profile.inventory = Array.isArray(raw.inventory) ? raw.inventory : [];
     profile.weaponLevels = raw.weaponLevels && typeof raw.weaponLevels === 'object'
       ? raw.weaponLevels
@@ -3854,8 +4006,23 @@ const WEAPON_CODEX_TEXT = {
       profile.settings.joystickSide = 'left';
     }
     profile.settings.brightness = clamp(Number(profile.settings.brightness) || 100, 60, 140);
-    profile.settings.volume = clamp(Number(profile.settings.volume) || 0, 0, 100);
+    const legacyVolume = raw.settings && Number.isFinite(Number(raw.settings.volume))
+      ? Number(raw.settings.volume)
+      : 70;
+    const musicVolume = raw.settings && raw.settings.musicVolume !== undefined
+      ? Number(raw.settings.musicVolume)
+      : legacyVolume;
+    const sfxVolume = raw.settings && raw.settings.sfxVolume !== undefined
+      ? Number(raw.settings.sfxVolume)
+      : legacyVolume;
+    profile.settings.musicVolume = clamp(Number.isFinite(musicVolume) ? musicVolume : 70, 0, 100);
+    profile.settings.sfxVolume = clamp(Number.isFinite(sfxVolume) ? sfxVolume : 70, 0, 100);
+    delete profile.settings.volume;
     profile.records = Array.isArray(raw.records) ? raw.records.slice(0, 50) : [];
+    profile.totalRuns = Math.max(
+      Math.max(0, Math.floor(Number(raw.totalRuns) || 0)),
+      profile.records.length
+    );
     const validWeapons = Array.isArray(raw.loadout)
       ? raw.loadout.filter((id) => getWeaponById(id) && profile.unlockedWeapons[id] !== false)
       : [];
@@ -3907,6 +4074,8 @@ const WEAPON_CODEX_TEXT = {
       exp: Number(profile.player.exp) || 0,
       currency: Number(profile.player.currency) || 0,
       clears: { ...profile.clears },
+      clearCounts: { ...(profile.clearCounts || {}) },
+      totalRuns: Math.max(0, Math.floor(Number(profile.totalRuns) || 0)),
       inventory: Array.isArray(profile.inventory) ? profile.inventory.slice() : [],
       weaponProficiency: { ...(profile.weaponProficiency || {}) },
       weaponClearTiers: { ...(profile.weaponClearTiers || {}) },
@@ -3964,6 +4133,8 @@ const WEAPON_CODEX_TEXT = {
       currency: state.progress.currency
     };
     profile.clears = { ...state.progress.clears };
+    profile.clearCounts = { ...(state.progress.clearCounts || {}) };
+    profile.totalRuns = Math.max(0, Math.floor(Number(state.progress.totalRuns) || 0));
     profile.inventory = state.progress.inventory.slice();
     profile.weaponProficiency = { ...(state.progress.weaponProficiency || {}) };
     profile.weaponClearTiers = { ...(state.progress.weaponClearTiers || {}) };
@@ -4004,7 +4175,7 @@ const WEAPON_CODEX_TEXT = {
       settings: {
         target: 'help-btn',
         title: '设置',
-        text: '这里可以改键位、切换主题、调整亮度和音量。主题会同时改变关卡场景和主菜单样式。',
+        text: '这里可以改键位、切换主题、调整亮度和音乐/音效音量。主题会同时改变关卡场景和主菜单样式。',
         action: '打开设置'
       },
       guide: {
@@ -4434,6 +4605,7 @@ const WEAPON_CODEX_TEXT = {
   function recordRun(victory) {
     const profile = getActiveProfile();
     if (!profile) return;
+    state.progress.totalRuns = Math.max(0, Math.floor(Number(state.progress.totalRuns) || 0)) + 1;
     const acceptanceStacks = state.player
       ? Math.max(0, Math.floor(state.player.acceptanceStacks || 0))
       : 0;
@@ -4464,8 +4636,13 @@ const WEAPON_CODEX_TEXT = {
     });
     if (profile.records.length > 50) profile.records.length = 50;
     if (victory) {
-      profile.clears[`${state.levelId}:${state.difficulty}`] = true;
-      state.progress.clears[`${state.levelId}:${state.difficulty}`] = true;
+      const clearKey = `${state.levelId}:${state.difficulty}`;
+      profile.clearCounts = profile.clearCounts || {};
+      state.progress.clearCounts = state.progress.clearCounts || {};
+      profile.clears[clearKey] = true;
+      state.progress.clears[clearKey] = true;
+      profile.clearCounts[clearKey] = Math.max(0, Math.floor(Number(profile.clearCounts[clearKey]) || 0)) + 1;
+      state.progress.clearCounts[clearKey] = Math.max(0, Math.floor(Number(state.progress.clearCounts[clearKey]) || 0)) + 1;
       recordWeaponClearTiers(
         profile,
         state.player ? state.player.weapons : [],
@@ -4717,10 +4894,16 @@ const WEAPON_CODEX_TEXT = {
       ui.brightnessSlider.value = String(state.settings.brightness);
       ui.brightnessValue.textContent = `${state.settings.brightness}%`;
     }
-    if (ui.volumeSlider) {
-      ui.volumeSlider.value = String(state.settings.volume);
-      ui.volumeValue.textContent = `${state.settings.volume}%`;
-      if (window.GameAudio) GameAudio.setVolume(state.settings.volume / 100);
+    if (ui.musicVolumeSlider) {
+      ui.musicVolumeSlider.value = String(state.settings.musicVolume);
+      ui.musicVolumeValue.textContent = `${state.settings.musicVolume}%`;
+    }
+    if (ui.sfxVolumeSlider) {
+      ui.sfxVolumeSlider.value = String(state.settings.sfxVolume);
+      ui.sfxVolumeValue.textContent = `${state.settings.sfxVolume}%`;
+    }
+    if (window.GameAudio) {
+      GameAudio.setVolumes(state.settings.musicVolume / 100, state.settings.sfxVolume / 100);
     }
   }
 
@@ -4736,16 +4919,56 @@ const WEAPON_CODEX_TEXT = {
     `).join('') || '<div class="record-empty">暂无修改历史。</div>';
   }
 
+  function renderGameStats() {
+    const profile = getActiveProfile();
+    const counts = (profile && profile.clearCounts) || {};
+    const totalRuns = profile ? Math.max(0, Math.floor(Number(profile.totalRuns) || 0)) : 0;
+    const totalClears = Object.values(counts).reduce(
+      (sum, value) => sum + Math.max(0, Math.floor(Number(value) || 0)),
+      0
+    );
+    const levelCards = LEVEL_ORDER.map((id) => {
+      const level = LEVELS[id];
+      const values = DIFFICULTY_ORDER.map((difficulty) => (
+        Math.max(0, Math.floor(Number(counts[`${id}:${difficulty}`]) || 0))
+      ));
+      return `
+        <div class="record-card">
+          <strong>${level.name}通关次数</strong>
+          <div class="record-detail">普通 / 困难 / 极难：${values.join('/')}</div>
+        </div>
+      `;
+    }).join('');
+    ui.recordsStats.innerHTML = `
+      <div class="record-card">
+        <strong>关卡总通关次数</strong>
+        <div class="record-detail">${totalClears}</div>
+      </div>
+      <div class="record-card">
+        <strong>总游戏次数</strong>
+        <div class="record-detail">${totalRuns}（已结算对局）</div>
+      </div>
+      ${levelCards}
+    `;
+  }
+
   function setRecordsView(view) {
-    recordsView = view === 'history' ? 'history' : 'records';
+    recordsView = view === 'history' ? 'history' : (view === 'stats' ? 'stats' : 'records');
     const history = recordsView === 'history';
-    setHidden(ui.recordsList, history);
+    const stats = recordsView === 'stats';
+    setHidden(ui.recordsList, history || stats);
     setHidden(ui.recordsHistory, !history);
+    setHidden(ui.recordsStats, !stats);
     ui.recordsHistoryBtn.textContent = history ? '返回游戏记录' : '修改历史';
     ui.recordsHistoryBtn.setAttribute('aria-expanded', history ? 'true' : 'false');
+    ui.recordsStatsBtn.textContent = stats ? '返回游戏记录' : '游戏统计';
+    ui.recordsStatsBtn.setAttribute('aria-expanded', stats ? 'true' : 'false');
     if (history) {
       ui.recordsSubtitle.textContent = `修改历史 · ${CHANGE_HISTORY.length} 条`;
       renderChangeHistory();
+    } else if (stats) {
+      ui.recordsSubtitle.textContent = `游戏统计 · ${state.activeSlot} 号存档槽`;
+      renderGameStats();
     } else {
       const profile = getActiveProfile();
       ui.recordsSubtitle.textContent = `${state.activeSlot} 号存档槽 · 共 ${profile ? profile.records.length : 0} 局`;
@@ -4754,6 +4977,10 @@ const WEAPON_CODEX_TEXT = {
 
   function toggleRecordsHistory() {
     setRecordsView(recordsView === 'history' ? 'records' : 'history');
+  }
+
+  function toggleRecordsStats() {
+    setRecordsView(recordsView === 'stats' ? 'records' : 'stats');
   }
 
   function showRecords() {
@@ -4965,7 +5192,7 @@ const WEAPON_CODEX_TEXT = {
       if (!target) return '';
       const stateInfo = getCraftRecipeState(recipe);
       const typeLabel = recipe.type === 'weapon' ? '熔炼武器' : '制造圣物';
-      const description = target.desc;
+      const description = recipe.type === 'weapon' ? getWeaponDetail(target) : target.desc;
       const ingredients = [
         { id: recipe.blueprintId, count: 1, blueprint: true },
         ...recipe.materials
@@ -6110,11 +6337,12 @@ const WEAPON_CODEX_TEXT = {
       return `
         <div class="weapon-choice${selected ? ' is-selected' : ''}" data-unlock-weapon="${weapon.id}" role="button" tabindex="0">
           <span class="weapon-choice-tag">${selected ? '已选' : category}</span>
-          <span class="weapon-choice-name">${weapon.name}</span>
+          <span class="weapon-choice-name">${weaponIconMarkup(weapon.id, 'option')}<span>${weapon.name}</span></span>
           <span class="weapon-choice-desc">${getWeaponDetail(weapon)}</span>
         </div>
       `;
     }).join('');
+    hydrateWeaponIcons(ui.levelUnlockGrid);
     ui.levelUnlockGrid.querySelectorAll('.weapon-choice[data-unlock-weapon]').forEach((card) => {
       const choose = () => {
         unlockDraftId = card.dataset.unlockWeapon;
@@ -6527,6 +6755,7 @@ const WEAPON_CODEX_TEXT = {
     $('records-btn').addEventListener('click', showRecords);
     $('settings-records').addEventListener('click', showRecords);
     $('records-history-btn').addEventListener('click', toggleRecordsHistory);
+    ui.recordsStatsBtn.addEventListener('click', toggleRecordsStats);
     $('records-close').addEventListener('click', hideRecords);
     $('guide-btn').addEventListener('click', showGuide);
     $('guide-close').addEventListener('click', hideGuide);
@@ -6566,12 +6795,18 @@ const WEAPON_CODEX_TEXT = {
       ui.brightnessValue.textContent = `${state.settings.brightness}%`;
     });
     ui.brightnessSlider.addEventListener('change', () => saveActiveSlot());
-    ui.volumeSlider.addEventListener('input', () => {
-      state.settings.volume = Number(ui.volumeSlider.value);
-      ui.volumeValue.textContent = `${state.settings.volume}%`;
-      if (window.GameAudio) GameAudio.setVolume(state.settings.volume / 100);
+    ui.musicVolumeSlider.addEventListener('input', () => {
+      state.settings.musicVolume = Number(ui.musicVolumeSlider.value);
+      ui.musicVolumeValue.textContent = `${state.settings.musicVolume}%`;
+      if (window.GameAudio) GameAudio.setMusicVolume(state.settings.musicVolume / 100);
     });
-    ui.volumeSlider.addEventListener('change', () => saveActiveSlot());
+    ui.musicVolumeSlider.addEventListener('change', () => saveActiveSlot());
+    ui.sfxVolumeSlider.addEventListener('input', () => {
+      state.settings.sfxVolume = Number(ui.sfxVolumeSlider.value);
+      ui.sfxVolumeValue.textContent = `${state.settings.sfxVolume}%`;
+      if (window.GameAudio) GameAudio.setSfxVolume(state.settings.sfxVolume / 100);
+    });
+    ui.sfxVolumeSlider.addEventListener('change', () => saveActiveSlot());
     $('pause-resume').addEventListener('click', resumeGame);
     $('pause-codex').addEventListener('click', () => showCodex('weapons'));
     $('pause-restart').addEventListener('click', restartRun);
@@ -6866,6 +7101,19 @@ const WEAPON_CODEX_TEXT = {
       return;
     }
 
+    if (state.mode === 'blessing') {
+      const blessingActions = ['weapon1', 'weapon2', 'weapon3'];
+      const blessingIndex = blessingActions.findIndex((action) => code === getBind(action));
+      if (blessingIndex >= 0 && state.eventState) {
+        const blessingId = state.eventState.blessingChoices[blessingIndex];
+        if (blessingId) {
+          event.preventDefault();
+          chooseBlessing(blessingId);
+        }
+      }
+      return;
+    }
+
     if (code === getBind('pause') && (state.mode === 'playing' || state.mode === 'paused')) {
       event.preventDefault();
       if (state.mode === 'playing') pauseGame();
@@ -7027,6 +7275,10 @@ const WEAPON_CODEX_TEXT = {
     state.mode = 'blessing';
     resetInput();
     renderBlessingChoices();
+    const hotkeyHint = document.getElementById('blessing-hotkey-hint');
+    if (hotkeyHint) {
+      hotkeyHint.textContent = `电脑端可按 ${keyLabel(getBind('weapon1'))} / ${keyLabel(getBind('weapon2'))} / ${keyLabel(getBind('weapon3'))} 主动键选择。`;
+    }
     setHidden(ui.blessingSelect, false);
     if (window.GameAudio) GameAudio.setPaused(true);
   }
@@ -7089,6 +7341,7 @@ const WEAPON_CODEX_TEXT = {
     state.ruins = [];
     state.enemies = [];
     state.projectiles = [];
+    state.psychicStrings = [];
     state.enemyProjectiles = [];
     state.dinnerHazards = [];
     state.burns = [];
@@ -7116,6 +7369,7 @@ const WEAPON_CODEX_TEXT = {
     state.bombs = [];
     state.clones = [];
     state.sacs = [];
+    state.stickyBalls = [];
     state.iceFields = [];
     state.launchers = [];
     state.energyTowers = [];
@@ -7219,6 +7473,7 @@ const WEAPON_CODEX_TEXT = {
     state.player = null;
     state.enemies = [];
     state.projectiles = [];
+    state.psychicStrings = [];
     state.enemyProjectiles = [];
     state.dinnerHazards = [];
     state.burns = [];
@@ -7246,6 +7501,7 @@ const WEAPON_CODEX_TEXT = {
     state.bombs = [];
     state.clones = [];
     state.sacs = [];
+    state.stickyBalls = [];
     state.iceFields = [];
     state.launchers = [];
     state.energyTowers = [];
@@ -7957,7 +8213,7 @@ const WEAPON_CODEX_TEXT = {
           lowNutritionCooldown: 0,
           rampTimer: 0,
           rampTargetId: null,
-          focusDamage: weapon.id === 'focusGauntlet' ? 12 : 0,
+          focusDamage: weapon.id === 'focusGauntlet' ? 15 : 0,
           punchPulse: 0,
           punchSide: 1,
           punchX: 0,
@@ -9114,6 +9370,12 @@ const WEAPON_CODEX_TEXT = {
         case 'doubleDrama':
           weapon.activeCooldown = Math.max(0, weapon.activeCooldown - dt);
           break;
+        case 'psychicBow':
+          updatePsychicBowWeapon(weapon, dt);
+          break;
+        case 'stickyBallBook':
+          updateStickyBallBookWeapon(weapon, dt);
+          break;
         default:
           break;
       }
@@ -9388,6 +9650,12 @@ const WEAPON_CODEX_TEXT = {
         break;
       case 'spiderTowerBox':
         activateSpiderTower(weapon);
+        break;
+      case 'psychicBow':
+        activatePsychicBow(weapon);
+        break;
+      case 'stickyBallBook':
+        activateStickyBallBook(weapon);
         break;
       default:
         break;
@@ -10560,7 +10828,7 @@ const WEAPON_CODEX_TEXT = {
       y: player.y,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
-      life: 0.8,
+      life: 1.2,
       r: 0.1,
       damage: 27,
       pierce: 6,
@@ -10711,9 +10979,9 @@ const WEAPON_CODEX_TEXT = {
       isEnemyTargetable(enemy) && dist2(player.x, player.y, enemy.x, enemy.y) <= radius * radius
     )).length;
     const step = weapon.level >= 3 ? 0.5 : 1;
-    const maxDamage = weapon.level >= 3 ? 24 : 18;
-    const cap = Math.max(12, maxDamage - 3 * Math.max(0, inRange - 1));
-    if (!Number.isFinite(weapon.focusDamage)) weapon.focusDamage = 12;
+    const maxDamage = weapon.level >= 3 ? 30 : 24;
+    const cap = Math.max(15, maxDamage - 3 * Math.max(0, inRange - 1));
+    if (!Number.isFinite(weapon.focusDamage)) weapon.focusDamage = 15;
 
     if (target && weapon.focusDamage < maxDamage) {
       weapon.rampTimer += dt;
@@ -11229,9 +11497,16 @@ const WEAPON_CODEX_TEXT = {
         weapon.cheatTargetId = null;
         return;
       }
-      target = candidates[Math.floor(Math.random() * candidates.length)];
+      target = weapon.level >= 3
+        ? highestHpEnemyWithin(player.x, player.y, 8)
+        : candidates[Math.floor(Math.random() * candidates.length)];
+      if (!target) {
+        weapon.cheatTimer = 0;
+        weapon.cheatTargetId = null;
+        return;
+      }
       weapon.cheatTargetId = target.id;
-      weapon.cheatTimer = (weapon.level >= 1 ? 2.2 : 2.5) * (player.hasLv999Cassette ? 0.5 : 1);
+      weapon.cheatTimer = (weapon.level >= 1 ? 2.1 : 2.4) * (player.hasLv999Cassette ? 2/3 : 1);
       return;
     }
 
@@ -14124,6 +14399,264 @@ const WEAPON_CODEX_TEXT = {
     addDamageNumber(target.x, target.y - 1, '香味漩涡', '#d8e88a');
   }
 
+  function updatePsychicBowWeapon(weapon, dt) {
+    const player = state.player;
+    if (!player) return;
+    weapon.activeCooldown = Math.max(0, weapon.activeCooldown - dt);
+    if (weapon.activeTimer > 0) {
+      weapon.activeTimer = Math.max(0, weapon.activeTimer - dt);
+    }
+    weapon.timer -= dt;
+    let spawned = 0;
+    while (weapon.timer <= 0 && spawned < 8) {
+      spawnPsychicString(weapon);
+      weapon.timer += 0.5;
+      spawned += 1;
+    }
+    if (spawned >= 8 && weapon.timer <= 0) weapon.timer = 0.5;
+  }
+
+  function spawnPsychicString(weapon) {
+    const player = state.player;
+    if (!player) return;
+    let fx = player.facing.x;
+    let fy = player.facing.y;
+    if (Math.hypot(fx, fy) < 0.01) {
+      fx = 1;
+      fy = 0;
+    }
+    state.psychicStrings.push({
+      id: nextEntityId++,
+      x: player.x,
+      y: player.y,
+      angle: Math.atan2(fy, fx) + Math.PI / 2,
+      life: 2,
+      maxLife: 2,
+      exploded: false,
+      dead: false,
+      weaponId: weapon.id
+    });
+  }
+
+  function getPsychicBowWeapon() {
+    const player = state.player;
+    if (!player) return null;
+    return player.weapons.find((weapon) => weapon.id === 'psychicBow') || null;
+  }
+
+  function updatePsychicStrings(dt) {
+    const player = state.player;
+    if (!player || !state.psychicStrings.length) return;
+    const weapon = getPsychicBowWeapon();
+    for (const string of state.psychicStrings) {
+      if (string.dead) continue;
+      string.life -= dt;
+      const dx = string.x - player.x;
+      const dy = string.y - player.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance > 0.02) {
+        string.angle = Math.atan2(dy, dx) + Math.PI / 2;
+      }
+      if (distance > 0.6) {
+        firePsychicString(string, weapon);
+        string.dead = true;
+        continue;
+      }
+      if (string.life <= 0) {
+        if (weapon && weapon.level >= 3) detonatePsychicString(string);
+        string.dead = true;
+      }
+    }
+    state.psychicStrings = state.psychicStrings.filter((string) => !string.dead);
+  }
+
+  function firePsychicString(string, weapon) {
+    const player = state.player;
+    if (!player || !string) return;
+    const dx = string.x - player.x;
+    const dy = string.y - player.y;
+    const baseAngle = Math.atan2(dy, dx);
+    const active = Boolean(weapon && weapon.activeTimer > 0);
+    const offsets = active ? [-30, -15, 0, 15, 30] : [0];
+    const damage = weapon && weapon.level >= 2 ? 18 : 15;
+    const speed = weapon && weapon.level >= 3 ? 7.5 : 6;
+    for (const offset of offsets) {
+      const angle = baseAngle + offset * Math.PI / 180;
+      state.projectiles.push({
+        kind: 'psychicArrow',
+        x: player.x,
+        y: player.y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        speed,
+        angle,
+        r: 0.12,
+        life: 3,
+        damage,
+        hitIds: new Set(),
+        healedIds: new Set(),
+        dead: false
+      });
+    }
+  }
+
+  function detonatePsychicString(string) {
+    if (!string || string.exploded) return;
+    string.exploded = true;
+    const radius = 2.5;
+    addEffect({
+      kind: 'ring',
+      x: string.x,
+      y: string.y,
+      r: radius,
+      life: 0.35,
+      maxLife: 0.35,
+      color: '#b9a6ff'
+    });
+    for (const enemy of state.enemies) {
+      if (!isEnemyTargetable(enemy)) continue;
+      const distance = Math.hypot(enemy.x - string.x, enemy.y - string.y);
+      if (distance > radius) continue;
+      const damage = 36 - 18 * clamp(distance / radius, 0, 1);
+      damageEnemy(enemy, damage, 'energy', false, 'psychicBow', { explosion: true });
+    }
+  }
+
+  function activatePsychicBow(weapon) {
+    if (weapon.activeCooldown > 0 || weapon.activeTimer > 0) return;
+    weapon.activeTimer = 5;
+    weapon.activeCooldown = 25;
+  }
+
+  function updateStickyBallBookWeapon(weapon, dt) {
+    if (weapon.channelTimer <= 0) return;
+    const player = state.player;
+    if (isMovingInput() || player.hp < weapon.channelHp) {
+      weapon.channelTimer = 0;
+      showChannelInterrupted();
+      endStationaryAction();
+      return;
+    }
+    weapon.channelTimer -= dt;
+    if (weapon.channelTimer > 0) return;
+    weapon.channelTimer = 0;
+    const activeCount = state.stickyBalls.reduce((count, ball) => count + (ball.dead ? 0 : 1), 0);
+    if (activeCount >= 10) {
+      showRunNotice('活化粘球已达上限', '#ff8fc7', 2);
+      endStationaryAction();
+      return;
+    }
+    const angle = Math.random() * Math.PI * 2;
+    const radius = Math.random() * 0.8;
+    spawnStickyBall(
+      player.x + Math.cos(angle) * radius,
+      player.y + Math.sin(angle) * radius,
+      weapon.level
+    );
+    addDamageNumber(player.x, player.y - 0.8, '活化粘球', '#ff9ecf');
+    endStationaryAction();
+  }
+
+  function activateStickyBallBook(weapon) {
+    if (weapon.channelTimer > 0) return;
+    const activeCount = state.stickyBalls.reduce((count, ball) => count + (ball.dead ? 0 : 1), 0);
+    if (activeCount >= 10) {
+      showRunNotice('活化粘球已达上限', '#ff8fc7', 2);
+      return;
+    }
+    beginStationaryAction();
+    weapon.channelTimer = 1.5;
+    weapon.channelHp = state.player.hp;
+  }
+
+  function spawnStickyBall(x, y, level) {
+    const activeCount = state.stickyBalls.reduce((count, ball) => count + (ball.dead ? 0 : 1), 0);
+    if (activeCount >= 10) return null;
+    const maxHp = level >= 1 ? 32 : 25;
+    const ball = {
+      id: nextEntityId++,
+      x: clamp(x, 0.3, WORLD.w - 0.3),
+      y: clamp(y, 0.3, WORLD.h - 0.3),
+      r: 0.28,
+      hp: maxHp,
+      maxHp,
+      level,
+      phase: Math.random() * Math.PI * 2,
+      hitFlash: 0,
+      hitCooldowns: new Map(),
+      dead: false
+    };
+    state.stickyBalls.push(ball);
+    addEffect({
+      kind: 'ring',
+      x: ball.x,
+      y: ball.y,
+      r: 0.55,
+      life: 0.25,
+      maxLife: 0.25,
+      color: '#ff8fc7'
+    });
+    return ball;
+  }
+
+  function damageStickyBall(ball, amount) {
+    if (!ball || ball.dead) return;
+    ball.hp -= amount;
+    ball.hitFlash = 0.08;
+    if (ball.hp <= 0) {
+      ball.hp = 0;
+      ball.dead = true;
+      notifyPlayerCreationDeath(ball.x, ball.y);
+    }
+  }
+
+  function updateStickyBalls(dt) {
+    const balls = state.stickyBalls.slice();
+    for (const ball of balls) {
+      if (ball.dead) continue;
+      ball.hitFlash = Math.max(0, ball.hitFlash - dt);
+      for (const [key, timer] of ball.hitCooldowns) {
+        const next = timer - dt;
+        if (next <= 0) ball.hitCooldowns.delete(key);
+        else ball.hitCooldowns.set(key, next);
+      }
+
+      const target = nearestEnemy(ball.x, ball.y, Infinity);
+      if (target) {
+        const distance = Math.hypot(target.x - ball.x, target.y - ball.y);
+        const contactDistance = ball.r + target.r;
+        if (distance > contactDistance) {
+          const speed = 0.8 + 0.2 * Math.sin(state.time * 2 + ball.phase);
+          const step = Math.min(distance - contactDistance, speed * dt);
+          ball.x += ((target.x - ball.x) / distance) * step;
+          ball.y += ((target.y - ball.y) / distance) * step;
+        }
+      }
+
+      for (const enemy of state.enemies) {
+        if (!isEnemyTargetable(enemy)) continue;
+        const hitDistance = ball.r + enemy.r;
+        if (dist2(ball.x, ball.y, enemy.x, enemy.y) > hitDistance * hitDistance) continue;
+        const key = enemy.wormHeadId || enemy.id;
+        if ((ball.hitCooldowns.get(key) || 0) > 0) continue;
+        ball.hitCooldowns.set(key, 0.6);
+        let damage = ball.level >= 2 ? 10 : 8;
+        if (ball.level >= 3 && enemy.maxHp > 0 && enemy.hp / enemy.maxHp < 0.25) {
+          damage = Math.round(damage * 1.25);
+        }
+        const wasAlive = !enemy.dead;
+        damageEnemy(enemy, damage, 'physical', false, 'stickyBallBook');
+        if (ball.level >= 2 && !enemy.dead) {
+          applyEnemySlow(enemy, 0.75, 3, 'stickyBallBook');
+        }
+        if (wasAlive && enemy.dead) {
+          spawnStickyBall(enemy.x, enemy.y, ball.level);
+        }
+      }
+    }
+    state.stickyBalls = state.stickyBalls.filter((ball) => !ball.dead);
+  }
+
   function updateAromaVortex(dt) {
     const vortex = state.aromaVortex;
     if (!vortex) return;
@@ -14744,6 +15277,21 @@ const WEAPON_CODEX_TEXT = {
       };
     }
 
+    for (const ball of state.stickyBalls) {
+      if (ball.dead) continue;
+      const distance = dist2(enemy.x, enemy.y, ball.x, ball.y);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        target = {
+          type: 'stickyBall',
+          x: ball.x,
+          y: ball.y,
+          r: ball.r,
+          ref: ball
+        };
+      }
+    }
+
     for (const bomb of state.bombs) {
       if (bomb.dead) continue;
       const distance = dist2(enemy.x, enemy.y, bomb.x, bomb.y);
@@ -14806,7 +15354,7 @@ const WEAPON_CODEX_TEXT = {
         r: enemy.shooter.radius,
         damage: enemy.shooterDamage,
         targetType: target.type,
-        targetId: target.type === 'bomb' || target.type === 'clone' || target.type === 'launcher' || target.type === 'rod' || target.type === 'undead'
+        targetId: target.type === 'bomb' || target.type === 'clone' || target.type === 'launcher' || target.type === 'rod' || target.type === 'undead' || target.type === 'stickyBall'
           ? target.ref.id
           : null,
         dead: false
@@ -14879,6 +15427,9 @@ const WEAPON_CODEX_TEXT = {
     for (const chimera of state.chimeras) {
       if (!chimera.dead) callback('chimera', chimera);
     }
+    for (const ball of state.stickyBalls) {
+      if (!ball.dead) callback('stickyBall', ball);
+    }
     if (state.porcelainDisc && !state.porcelainDisc.dead) {
       callback('porcelainDisc', state.porcelainDisc);
     }
@@ -14920,6 +15471,10 @@ const WEAPON_CODEX_TEXT = {
     }
     if (kind === 'chimera') {
       damageChimera(ref, amount);
+      return true;
+    }
+    if (kind === 'stickyBall') {
+      damageStickyBall(ref, amount);
       return true;
     }
     return false;
@@ -16619,6 +17174,9 @@ const WEAPON_CODEX_TEXT = {
         } else if (target.type === 'rod') {
           damageRod(target.ref, enemy.damage);
           applied = true;
+        } else if (target.type === 'stickyBall') {
+          damageStickyBall(target.ref, enemy.damage);
+          applied = true;
         } else {
           let contactDamage = enemy.damage;
           if (enemy.curse && enemy.curse.level >= 3) {
@@ -16771,7 +17329,7 @@ const WEAPON_CODEX_TEXT = {
       r: 0.1,
       damage: enemy.damage,
       targetType: target.type,
-      targetId: target.type === 'bomb' || target.type === 'clone' || target.type === 'launcher' || target.type === 'undead'
+      targetId: target.type === 'bomb' || target.type === 'clone' || target.type === 'launcher' || target.type === 'undead' || target.type === 'stickyBall'
         ? target.ref.id
         : null,
       dead: false
@@ -16863,6 +17421,21 @@ const WEAPON_CODEX_TEXT = {
       }
       if (blockedByRod) continue;
 
+      let blockedByStickyBall = false;
+      if (projectile.damage > 0) {
+        for (const ball of state.stickyBalls) {
+          if (ball.dead) continue;
+          const ballDistance = ball.r + projectile.r;
+          if (dist2(projectile.x, projectile.y, ball.x, ball.y) <= ballDistance * ballDistance) {
+            projectile.dead = true;
+            damageStickyBall(ball, projectile.damage);
+            blockedByStickyBall = true;
+            break;
+          }
+        }
+      }
+      if (blockedByStickyBall) continue;
+
       if (projectile.kind === 'geneArrow') {
         for (const enemy of state.enemies) {
           if (enemy.dead || enemy.fungusDowned || enemy.reviving) continue;
@@ -16923,6 +17496,19 @@ const WEAPON_CODEX_TEXT = {
         if (dist2(projectile.x, projectile.y, rod.x, rod.y) <= hitDistance * hitDistance) {
           projectile.dead = true;
           damageRod(rod, projectile.damage);
+        }
+        continue;
+      }
+
+      if (projectile.targetType === 'stickyBall') {
+        const ball = state.stickyBalls.find(
+          (item) => item.id === projectile.targetId && !item.dead
+        );
+        if (!ball) continue;
+        const hitDistance = ball.r + projectile.r;
+        if (dist2(projectile.x, projectile.y, ball.x, ball.y) <= hitDistance * hitDistance) {
+          projectile.dead = true;
+          damageStickyBall(ball, projectile.damage);
         }
         continue;
       }
@@ -17500,7 +18086,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function spawnEnemyFragments(enemy, countOverride) {
-    if (!enemy || menuDemo) return;
+    if (!enemy) return;
     const baseCount = Math.max(8, Math.round(8 + enemy.r * 12));
     const count = Math.min(22, countOverride || (enemy.isBoss ? Math.round(baseCount * 1.5) : baseCount));
     if (state.enemyFragments.length > 500) {
@@ -17979,7 +18565,25 @@ const WEAPON_CODEX_TEXT = {
         continue;
       }
 
-      if (projectile.kind === 'arcane') {
+      if (projectile.kind === 'psychicArrow') {
+        for (const enemy of state.enemies) {
+          if (!isEnemyTargetable(enemy)) continue;
+          const hitKey = enemy.wormHeadId || enemy.id;
+          if (projectile.hitIds.has(hitKey)) continue;
+          const hitDistance = projectile.r + enemy.r;
+          if (dist2(projectile.x, projectile.y, enemy.x, enemy.y) > hitDistance * hitDistance) continue;
+          projectile.hitIds.add(hitKey);
+          damageEnemy(enemy, projectile.damage, 'energy', false, 'psychicBow', { spike: true });
+        }
+        forEachPlayerCreation((kind, ref) => {
+          if (!ref || ref.dead || projectile.healedIds.has(ref)) return;
+          if (!(ref.hp > 0) || !(ref.maxHp > 0)) return;
+          const hitDistance = projectile.r + (ref.r || 0);
+          if (dist2(projectile.x, projectile.y, ref.x, ref.y) > hitDistance * hitDistance) return;
+          projectile.healedIds.add(ref);
+          ref.hp = Math.min(ref.maxHp, ref.hp + 1);
+        });
+      } else if (projectile.kind === 'arcane') {
         for (const enemy of state.enemies) {
           if (enemy.dead || projectile.hitIds.has(enemy.id)) continue;
           const hitDistance = projectile.r + enemy.r;
@@ -18758,7 +19362,7 @@ const WEAPON_CODEX_TEXT = {
       active.data.rewardApplied = true;
       if (state.player) {
         state.player.moveSpeedMultiplier += 0.1;
-        showRunNotice('沙尘暴结束：本局移速 +10%', '#8fffc4', 3);
+        showRunNotice('获得沙之力：本局移速 +10%', '#8fffc4', 3);
       }
     }
     if (active.id === 'abyssRift' && eventState.rift && !eventState.rift.dead) {
@@ -18787,7 +19391,7 @@ const WEAPON_CODEX_TEXT = {
       }
     }
     if (!point) point = randomWorldPoint(3);
-    const hp = state.difficulty === 'hard' ? 500 : state.difficulty === 'extreme' ? 600 : 400;
+    const hp = state.difficulty === 'hard' ? 150 : state.difficulty === 'extreme' ? 200 : 100;
     const rift = {
       id: nextEntityId++,
       type: 'eventRift',
@@ -19290,6 +19894,7 @@ const WEAPON_CODEX_TEXT = {
     updateProficiencyTimer(dt);
     updateRelicEffects(dt);
     updateWeapons(dt);
+    updatePsychicStrings(dt);
     updateDramaPuppet(dt);
     updateAromaVortex(dt);
     updateMushroomClusters(dt);
@@ -19313,6 +19918,7 @@ const WEAPON_CODEX_TEXT = {
     updateCandies(dt);
     updatePatches(dt);
     updateSacs(dt);
+    updateStickyBalls(dt);
     updateLaunchers(dt);
     updateUndeadGuard(dt);
     updateGrenades(dt);
@@ -19469,6 +20075,8 @@ const WEAPON_CODEX_TEXT = {
         return weapon.level >= 1 ? 25 : 30;
       case 'doubleDrama':
         return weapon.level >= 1 ? 25 : 30;
+      case 'psychicBow':
+        return 25;
       case 'iceFireTome':
         return 1;
       case 'iceWhisper':
@@ -19590,9 +20198,7 @@ const WEAPON_CODEX_TEXT = {
     ui.difficultyBadge.className = state.difficulty === 'normal'
       ? 'difficulty-badge'
       : `difficulty-badge ${state.difficulty}`;
-    const shownMoveSpeed = TOUCH_DEVICE
-      ? (player.actualMoveSpeed || 0)
-      : (player.displayMoveSpeed || PLAYER.walkSpeed);
+    const shownMoveSpeed = player.actualMoveSpeed || 0;
     ui.moveSpeed.textContent = `移速 ${shownMoveSpeed.toFixed(2)} m/s`;
     if (ui.touchMoveSpeed) {
       ui.touchMoveSpeed.textContent = ui.moveSpeed.textContent;
@@ -20032,6 +20638,29 @@ const WEAPON_CODEX_TEXT = {
           card.state.className = 'weapon-state cooling';
         } else {
           card.state.textContent = `漩涡就绪`;
+          card.state.className = 'weapon-state ready';
+        }
+      } else if (weapon.id === 'psychicBow') {
+        if (!weapon.activeUnlocked) {
+          card.state.textContent = '主动未解锁';
+          card.state.className = 'weapon-state';
+        } else if (weapon.activeTimer > 0) {
+          card.state.textContent = `活化 ${weapon.activeTimer.toFixed(1)}s`;
+          card.state.className = 'weapon-state ready';
+        } else if (weapon.activeCooldown > 0) {
+          card.state.textContent = `冷却 ${Math.ceil(weapon.activeCooldown)}s`;
+          card.state.className = 'weapon-state cooling';
+        } else {
+          card.state.textContent = '五连就绪';
+          card.state.className = 'weapon-state ready';
+        }
+      } else if (weapon.id === 'stickyBallBook') {
+        if (weapon.channelTimer > 0) {
+          card.state.textContent = `吟唱 ${weapon.channelTimer.toFixed(1)}s`;
+          card.state.className = 'weapon-state cooling';
+        } else {
+          const count = state.stickyBalls.reduce((total, ball) => total + (ball.dead ? 0 : 1), 0);
+          card.state.textContent = `粘球 ${count}/10`;
           card.state.className = 'weapon-state ready';
         }
       } else {
@@ -20612,6 +21241,7 @@ const WEAPON_CODEX_TEXT = {
     drawPatches(ctx);
     drawIceFields(ctx);
     drawSacs(ctx);
+    drawStickyBalls(ctx);
     drawLaunchers(ctx);
     drawEnemyZones(ctx);
     drawDinnerHazards(ctx);
@@ -20643,6 +21273,7 @@ const WEAPON_CODEX_TEXT = {
     drawRabbit(ctx);
     drawGiantWaterShuriken(ctx);
     drawPlayer(ctx);
+    drawPsychicStrings(ctx);
     drawBurns(ctx);
     drawIceStandoffOrbs(ctx);
     drawSymbioticVulture(ctx);
@@ -22101,6 +22732,40 @@ const WEAPON_CODEX_TEXT = {
         ctx.strokeStyle = '#ffcf72';
         ctx.lineWidth = 0.05;
         ctx.stroke();
+      }
+    }
+  }
+
+  function drawStickyBalls(ctx) {
+    for (const ball of state.stickyBalls) {
+      if (ball.dead) continue;
+      const wobble = 1 + Math.sin(state.time * 5 + ball.phase) * 0.05;
+      ctx.save();
+      ctx.translate(ball.x, ball.y);
+      ctx.scale(wobble, 2 - wobble);
+      ctx.beginPath();
+      ctx.arc(0, 0, ball.r, 0, Math.PI * 2);
+      ctx.fillStyle = ball.hitFlash > 0 ? '#fff0f6' : '#ff8fc7';
+      ctx.fill();
+      ctx.strokeStyle = '#ffd6ea';
+      ctx.lineWidth = 0.05;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-0.08, -0.07, 0.075, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 240, 247, 0.8)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(0.09, 0.08, 0.045, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(176, 63, 116, 0.68)';
+      ctx.fill();
+      ctx.restore();
+
+      if (ball.hp < ball.maxHp) {
+        const ratio = clamp(ball.hp / ball.maxHp, 0, 1);
+        ctx.fillStyle = 'rgba(3, 8, 18, 0.8)';
+        ctx.fillRect(ball.x - 0.28, ball.y - ball.r - 0.18, 0.56, 0.055);
+        ctx.fillStyle = ratio > 0.5 ? '#ff9ecf' : ratio > 0.25 ? '#ffd479' : '#ff7288';
+        ctx.fillRect(ball.x - 0.28, ball.y - ball.r - 0.18, 0.56 * ratio, 0.055);
       }
     }
   }
@@ -25089,6 +25754,137 @@ const WEAPON_CODEX_TEXT = {
     }
   }
 
+  function drawPsychicStrings(ctx) {
+    const player = state.player;
+    if (!player) return;
+    const weapon = getPsychicBowWeapon();
+    if (weapon && weapon.activeTimer > 0) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = 'rgba(185, 166, 255, 0.35)';
+      ctx.lineWidth = 0.05;
+      ctx.beginPath();
+      ctx.arc(player.x, player.y, player.r + 0.16, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (!state.psychicStrings.length) return;
+    for (const string of state.psychicStrings) {
+      if (string.dead) continue;
+      const dx = string.x - player.x;
+      const dy = string.y - player.y;
+      const distance = Math.hypot(dx, dy);
+      const half = 0.65;
+      const aimAngle = string.angle - Math.PI / 2;
+      const aimX = Math.cos(aimAngle);
+      const aimY = Math.sin(aimAngle);
+      const tipX = Math.cos(string.angle) * half;
+      const tipY = Math.sin(string.angle) * half;
+      const ex1 = string.x + tipX;
+      const ey1 = string.y + tipY;
+      const ex2 = string.x - tipX;
+      const ey2 = string.y - tipY;
+      const pull = Math.min(distance, 0.6);
+      const nockX = player.x;
+      const nockY = player.y;
+      const bowDepth = (0.7 + pull) * 0.6;
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.strokeStyle = 'rgba(150, 120, 255, 0.36)';
+      ctx.lineWidth = 0.18;
+      ctx.beginPath();
+      ctx.moveTo(ex1, ey1);
+      ctx.quadraticCurveTo(
+        string.x + aimX * bowDepth,
+        string.y + aimY * bowDepth,
+        ex2,
+        ey2
+      );
+      ctx.stroke();
+
+      ctx.strokeStyle = '#a58cff';
+      ctx.lineWidth = 0.075;
+      ctx.beginPath();
+      ctx.moveTo(ex1, ey1);
+      ctx.quadraticCurveTo(
+        string.x + aimX * bowDepth,
+        string.y + aimY * bowDepth,
+        ex2,
+        ey2
+      );
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 170, 220, 0.24)';
+      ctx.lineWidth = 0.14;
+      ctx.beginPath();
+      ctx.moveTo(ex1, ey1);
+      ctx.lineTo(nockX, nockY);
+      ctx.lineTo(ex2, ey2);
+      ctx.stroke();
+      ctx.strokeStyle = '#ffc4ec';
+      ctx.lineWidth = 0.05;
+      ctx.beginPath();
+      ctx.moveTo(ex1, ey1);
+      ctx.lineTo(nockX, nockY);
+      ctx.lineTo(ex2, ey2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#d9c8ff';
+      ctx.beginPath();
+      ctx.arc(ex1, ey1, 0.055, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(ex2, ey2, 0.055, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffd6f0';
+      ctx.beginPath();
+      ctx.arc(nockX, nockY, 0.065, 0, Math.PI * 2);
+      ctx.fill();
+
+      const opacity = clamp(distance / 0.4, 0, 1);
+      if (opacity > 0.01) {
+        ctx.save();
+        ctx.translate(nockX, nockY);
+        ctx.rotate(aimAngle);
+        ctx.scale(1.3, 1.3);
+        ctx.globalAlpha = opacity;
+        ctx.strokeStyle = 'rgba(185, 166, 255, 0.45)';
+        ctx.lineWidth = 0.14;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0.62, 0);
+        ctx.stroke();
+        ctx.strokeStyle = '#fff4dc';
+        ctx.lineWidth = 0.065;
+        ctx.beginPath();
+        ctx.moveTo(0.02, 0);
+        ctx.lineTo(0.58, 0);
+        ctx.stroke();
+        ctx.fillStyle = '#fffaf0';
+        ctx.beginPath();
+        ctx.moveTo(0.78, 0);
+        ctx.lineTo(0.55, -0.11);
+        ctx.lineTo(0.6, 0);
+        ctx.lineTo(0.55, 0.11);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#b9a6ff';
+        ctx.lineWidth = 0.04;
+        ctx.beginPath();
+        ctx.moveTo(0.04, 0);
+        ctx.lineTo(-0.04, -0.1);
+        ctx.moveTo(0.04, 0);
+        ctx.lineTo(-0.04, 0.1);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+  }
+
   function drawPlayerProjectiles(ctx) {
     for (const projectile of state.projectiles) {
       if (projectile.dead) continue;
@@ -25153,6 +25949,34 @@ const WEAPON_CODEX_TEXT = {
         ctx.lineTo(-0.035, 0);
         ctx.closePath();
         ctx.fillStyle = '#fff0b0';
+        ctx.fill();
+        ctx.restore();
+      } else if (projectile.kind === 'psychicArrow') {
+        const angle = Math.atan2(projectile.vy, projectile.vx);
+        ctx.save();
+        ctx.translate(projectile.x, projectile.y);
+        ctx.rotate(angle);
+        ctx.scale(1.3, 1.3);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = 'rgba(185, 166, 255, 0.35)';
+        ctx.lineWidth = 0.1;
+        ctx.beginPath();
+        ctx.moveTo(-0.82, 0);
+        ctx.lineTo(-0.18, 0);
+        ctx.stroke();
+        ctx.strokeStyle = '#dff7ff';
+        ctx.lineWidth = 0.065;
+        ctx.beginPath();
+        ctx.moveTo(-0.68, 0);
+        ctx.lineTo(-0.2, 0);
+        ctx.stroke();
+        ctx.fillStyle = '#f1ecff';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-0.2, -0.11);
+        ctx.lineTo(-0.15, 0);
+        ctx.lineTo(-0.2, 0.11);
+        ctx.closePath();
         ctx.fill();
         ctx.restore();
       } else if (projectile.kind === 'energyTowerBeam') {

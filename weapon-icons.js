@@ -55,7 +55,9 @@
     waterShuriken: '#8fe8ff',
     shardPlate: '#f4ead8',
     aromaTornado: '#d8e88a',
-    doubleDrama: '#d9b8ff'
+    doubleDrama: '#d9b8ff',
+    psychicBow: '#b9a6ff',
+    stickyBallBook: '#ff9ecf'
   };
 
   function markup(id, variant) {
@@ -824,6 +826,41 @@
         dot(46, 18, 1.8, '#f4f0a8');
         dot(17, 43, 1.5, '#f4f0a8');
         line(43, 45, 49, 51, '#f4f0a8', 1.4);
+        break;
+      case 'psychicBow':
+        ctx.save();
+        ctx.translate(32, 32);
+        ctx.rotate(-Math.PI / 4);
+        ctx.beginPath();
+        ctx.moveTo(0, -22);
+        ctx.quadraticCurveTo(30, -8, 30, 0);
+        ctx.quadraticCurveTo(30, 8, 0, 22);
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, -22);
+        ctx.lineTo(-10, 0);
+        ctx.lineTo(0, 22);
+        ctx.strokeStyle = '#e8ddff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        line(-12, 0, 27, 0, '#dff7ff', 2.2);
+        poly([[27, 0], [20, -4.5], [20, 4.5]], '#dff7ff', true, 1.2);
+        line(-12, 0, -18, -5, '#b9a6ff', 1.5);
+        line(-12, 0, -18, 5, '#b9a6ff', 1.5);
+        dot(-10, 0, 2.2, '#f4edff');
+        ctx.restore();
+        break;
+      case 'stickyBallBook':
+        poly([[15,18], [31,15], [31,51], [15,48]], accent, false, 2.4);
+        poly([[31,15], [49,18], [49,48], [31,51]], accent, false, 2.4);
+        line(31,16,31,50,'#ffe0ef',1.4);
+        circle(38,33,9,'#ff8fc7',true,2);
+        dot(35,29,2.2,'#fff0f7');
+        dot(41,36,1.5,'#b03f74');
+        line(38,42,36,47,'#ffc3de',1.6);
+        dot(36,48,1.4,'#ffc3de');
         break;
       default:
         circle(32, 32, 13, accent, false, 2.5);

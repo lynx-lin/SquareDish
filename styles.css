@@ -1818,7 +1818,20 @@ body:not(.touch-device) .settings-touch-section {
 }
 
 .records-panel {
+  display: flex;
+  flex-direction: column;
   width: min(900px, 100%);
+  overflow: hidden;
+}
+
+.records-panel .records-list {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+
+.records-stats-btn {
+  margin-right: auto;
 }
 
 .records-panel h2 {
@@ -1936,6 +1949,17 @@ body:not(.touch-device) .settings-touch-section {
   max-height: 90vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+
+.inventory-panel .shop-layout {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+
+.inventory-panel .menu-actions {
+  flex: 0 0 auto;
 }
 
 .inventory-panel h2 {
@@ -2719,6 +2743,10 @@ body:not(.touch-device) .settings-touch-section {
     grid-template-columns: 1fr;
   }
 
+  .inventory-panel .shop-layout {
+    overflow-y: auto;
+  }
+
   .crafting-layout {
     flex: 0 0 auto;
     max-height: none;
@@ -3035,24 +3063,22 @@ body {
 }
 
 #hud.touch-mode .ruin-status {
-  position: absolute;
-  top: calc(140px + env(safe-area-inset-top, 0px));
-  left: 50%;
-  margin: 0;
+  width: max-content;
+  max-width: 88vw;
+  margin: 4px auto 0;
   padding: 3px 8px;
-  transform: translateX(-50%);
+  overflow: hidden;
   font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 #hud.touch-mode .event-status {
-  position: absolute;
-  top: calc(166px + env(safe-area-inset-top, 0px));
-  left: 50%;
   max-width: 88vw;
-  margin: 0;
+  margin: 4px auto 0;
   padding: 4px 9px;
-  transform: translateX(-50%);
   font-size: 9px;
+  white-space: nowrap;
 }
 
 #hud.touch-mode .event-status strong {
@@ -3567,7 +3593,8 @@ body.theme-abyss,
 body[class*='theme-'] #weapon-select .panel,
 body[class*='theme-'] #relic-select .panel,
 body[class*='theme-'] #starter-select .panel,
-body[class*='theme-'] #level-unlock .panel {
+body[class*='theme-'] #level-unlock .panel,
+body[class*='theme-'] #blessing-select .panel {
   border-color: var(--menu-panel-border);
   border-radius: var(--menu-panel-radius);
   background: var(--menu-panel-bg);
@@ -3581,7 +3608,9 @@ body[class*='theme-'] #relic-select h2,
 body[class*='theme-'] #starter-select .eyebrow,
 body[class*='theme-'] #starter-select h2,
 body[class*='theme-'] #level-unlock .eyebrow,
-body[class*='theme-'] #level-unlock h2 {
+body[class*='theme-'] #level-unlock h2,
+body[class*='theme-'] #blessing-select .eyebrow,
+body[class*='theme-'] #blessing-select h2 {
   color: var(--menu-title-color);
   text-shadow: var(--menu-title-shadow);
 }
@@ -3593,8 +3622,30 @@ body[class*='theme-'] #relic-select .weapon-select-hint,
 body[class*='theme-'] #starter-select .subtitle,
 body[class*='theme-'] #starter-select .weapon-select-hint,
 body[class*='theme-'] #level-unlock .subtitle,
-body[class*='theme-'] #level-unlock .weapon-select-hint {
+body[class*='theme-'] #level-unlock .weapon-select-hint,
+body[class*='theme-'] #blessing-select .subtitle {
   color: var(--menu-muted);
+}
+
+body[class*='theme-'] #blessing-select .blessing-card {
+  border-color: var(--menu-section-line);
+  border-radius: var(--menu-section-radius);
+  background: var(--menu-section-bg);
+  color: var(--menu-title-color);
+}
+
+body[class*='theme-'] #blessing-select .blessing-card strong {
+  color: var(--menu-accent);
+}
+
+body[class*='theme-'] #blessing-select .blessing-card span {
+  color: var(--menu-muted);
+}
+
+body[class*='theme-'] #blessing-select .blessing-card:hover,
+body[class*='theme-'] #blessing-select .blessing-card:focus-visible {
+  border-color: var(--menu-accent);
+  background: var(--menu-accent-soft);
 }
 
 body[class*='theme-'] #weapon-select .weapon-choice:not(.clear-silver):not(.clear-gold):not(.clear-prismatic),

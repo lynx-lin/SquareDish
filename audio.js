@@ -7,6 +7,9 @@
       init() {},
       unlock() {},
       setVolume() {},
+      setVolumes() {},
+      setMusicVolume() {},
+      setSfxVolume() {},
       setScene() {},
       setPaused() {},
       setTheme() {},
@@ -19,7 +22,7 @@
       weaponHit() {},
       weaponActive() {},
       getState() {
-        return { supported: false, unlocked: false, scene: 'silent', paused: false, volume: 0 };
+        return { supported: false, unlocked: false, scene: 'silent', paused: false, volume: 0, musicVolume: 0, sfxVolume: 0 };
       }
     };
     return;
@@ -238,6 +241,7 @@
   let master = null;
   let musicBus = null;
   let musicCompressor = null;
+  let musicOut = null;
   let musicLayers = null;
   let sfxBus = null;
   let bombBus = null;
@@ -246,7 +250,8 @@
   let noiseBuffer = null;
   let initialized = false;
   let unlocked = false;
-  let volume = 0.7;
+  let musicVolume = 0.7;
+  let sfxVolume = 0.7;
   let desiredScene = 'silent';
   let activeScene = null;
   let paused = false;
@@ -371,7 +376,7 @@
     try {
       ctx = new AudioContextClass();
       master = ctx.createGain();
-      master.gain.value = volume;
+      master.gain.value = 1;
       master.connect(ctx.destination);
       musicCompressor = ctx.createDynamicsCompressor();
       musicCompressor.threshold.value = -18;
@@ -379,7 +384,10 @@
       musicCompressor.ratio.value = 4;
       musicCompressor.attack.value = 0.003;
       musicCompressor.release.value = 0.25;
-      musicCompressor.connect(master);
+      musicOut = ctx.createGain();
+      musicOut.gain.value = musicVolume;
+      musicOut.connect(master);
+      musicCompressor.connect(musicOut);
       musicBus = ctx.createGain();
       musicBus.gain.value = 0;
       musicBus.connect(musicCompressor);
@@ -391,7 +399,7 @@
         musicLayers[layerName] = layer;
       }
       sfxBus = ctx.createGain();
-      sfxBus.gain.value = SFX_LEVEL;
+      sfxBus.gain.value = SFX_LEVEL * sfxVolume;
       sfxBus.connect(master);
       bombBus = ctx.createGain();
       bombBus.gain.value = 0;
@@ -413,6 +421,7 @@
       master = null;
       musicBus = null;
       musicCompressor = null;
+      musicOut = null;
       musicLayers = null;
       sfxBus = null;
       bombBus = null;
@@ -446,7 +455,7 @@
       document.removeEventListener('touchstart', unlockHandler);
       unlockHandler = null;
     }
-    setVolume(volume);
+    setVolumes(musicVolume, sfxVolume);
     if (desiredScene === 'menu' || desiredScene === 'battle') {
       startScene(desiredScene);
     }
@@ -461,11 +470,31 @@
     document.addEventListener('touchstart', unlockHandler, { passive: true });
   }
 
-  function setVolume(value) {
-    volume = clamp(Number(value) || 0, 0, 1);
+  function setVolumes(music, sfx) {
+    musicVolume = clamp(Number(music) || 0, 0, 1);
+    sfxVolume = clamp(Number(sfx) || 0, 0, 1);
     if (!ctx || !master) return;
-    master.gain.cancelScheduledValues(ctx.currentTime);
-    master.gain.setTargetAtTime(volume, ctx.currentTime, 0.03);
+    const now = ctx.currentTime;
+    if (sfxBus) {
+      sfxBus.gain.cancelScheduledValues(now);
+      sfxBus.gain.setTargetAtTime(SFX_LEVEL * sfxVolume, now, 0.03);
+    }
+    if (musicOut) {
+      musicOut.gain.cancelScheduledValues(now);
+      musicOut.gain.setTargetAtTime(musicVolume, now, 0.03);
+    }
+  }
+
+  function setVolume(value) {
+    setVolumes(value, value);
+  }
+
+  function setMusicVolume(value) {
+    setVolumes(value, sfxVolume);
+  }
+
+  function setSfxVolume(value) {
+    setVolumes(musicVolume, value);
   }
 
   function musicTarget() {
@@ -1128,7 +1157,9 @@
       unlocked,
       scene: activeScene,
       paused,
-      volume,
+      volume: musicVolume,
+      musicVolume,
+      sfxVolume,
       contextState: ctx ? ctx.state : 'none',
       theme: musicTheme,
       section,
@@ -1147,6 +1178,9 @@
     init,
     unlock,
     setVolume,
+    setVolumes,
+    setMusicVolume,
+    setSfxVolume,
     setScene,
     setPaused,
     setTheme,
