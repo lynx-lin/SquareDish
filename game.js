@@ -381,6 +381,11 @@
       id: 'stickyBallBook',
       name: '粘球召唤书',
       activeUnlockLevel: 0,
+    },
+    {
+      id: 'missingNo',
+      name: 'MissingNo.',
+      activeUnlockLevel: 0,
     }
   ];
 
@@ -395,7 +400,7 @@
     'fleshPillar', 'undertaker', 'chimera',
     'corruptedMushroom', 'oscillationSafe', 'waterShuriken',
     'shardPlate', 'aromaTornado', 'doubleDrama', 'psychicBow',
-    'stickyBallBook'
+    'stickyBallBook', 'missingNo'
   ];
   const COMMUNITY_WEAPON_PRICE = 160;
   const COMMUNITY_RELIC_IDS = [
@@ -406,13 +411,13 @@
   ];
   const COMMUNITY_RELIC_PRICE = 160;
   const COMMUNITY_ITEM_IDS = [
-    'omniscience', 'bottledSoul',
+    'omniscience', 'bottledSoul', 'packedMeal',
     'blueprintFleshPillar', 'blueprintUndertaker', 'blueprintChimera',
     'blueprintGauzeShield', 'blueprintWondrousVineRock',
     'blueprintWitheredNucleus', 'blueprintFertileNucleus',
     'blueprintCorruptedMushroom', 'blueprintOscillationSafe', 'blueprintWaterShuriken',
     'blueprintShardPlate', 'blueprintAromaTornado', 'blueprintDoubleDrama',
-    'blueprintPsychicBow', 'blueprintStickyBallBook',
+    'blueprintPsychicBow', 'blueprintStickyBallBook', 'blueprintMissingNo',
     'blueprintLv999Cassette', 'blueprintBanquetMask', 'blueprintMemorialCoat',
     'blueprintEngineeringGuide'
   ];
@@ -599,6 +604,14 @@
       materials: [
         { id: 'activator', count: 20 }
       ]
+    },
+    {
+      type: 'weapon',
+      targetId: 'missingNo',
+      blueprintId: 'blueprintMissingNo',
+      materials: [
+        { id: 'glitchLoot', count: 1 }
+      ]
     }
   ];
 
@@ -660,7 +673,8 @@
     doubleDrama: { category: '熔炼', tags: ['传送', '爆炸', '距离'], damage: ['能量', '爆炸'], detail: '放置无生命值、无仇恨的面具傀儡，最长存在60秒；再次使用主动在当前位置引爆能量爆炸并传送回傀儡。爆炸半径和伤害随玩家与傀儡的距离提高；1级降低冷却；2级在傀儡存在时提高奔跑速度，并把傀儡存在时间延长至80秒；3级强化爆炸伤害和半径。' },
     aromaTornado: { category: '熔炼', tags: ['弹幕', '弹射', '漩涡'], damage: ['能量'], detail: '每秒发射撞墙反弹的香味龙卷；每40秒获得1个回味；主动技能在6米内最高血量敌人处生成吸引敌人的香味漩涡；1级降低技能冷却；2级提高龙卷的速度和穿透；3级增加技能的持续时间、半径、伤害。' },
     psychicBow: { category: '熔炼', tags: ['贯穿', '治疗'], damage: ['能量', '尖刺', '爆炸'], detail: '每0.5秒在脚下留下持续2秒的能量弦，玩家离开弦心时弦被拉开；距离超过0.6米后念力矢朝弦心发射，贯穿敌人并治疗经过的己方造物。1级解锁主动技能：暂时让念力矢一次发射5发；2级提高伤害；3级提高弹速，并让自然消失的能量弦产生范围爆炸。' },
-    stickyBallBook: { category: '熔炼', tags: ['召唤', '感染', '正反馈'], damage: ['物理'], detail: '静止吟唱1.5秒召唤活化粘球，粘球自动追击最近的敌人，接触敌人时持续造成物理伤害。粘球击杀敌人后会生成新的粘球；1级提高粘球生命；2级提高伤害并附加减速；3级对低生命敌人造成额外伤害。' }
+    stickyBallBook: { category: '熔炼', tags: ['召唤', '感染', '正反馈'], damage: ['物理'], detail: '静止吟唱1.5秒召唤活化粘球，粘球自动追击最近的敌人，接触敌人时持续造成物理伤害。粘球击杀敌人后会生成新的粘球；1级提高粘球生命；2级提高伤害并附加减速；3级对低生命敌人造成额外伤害。' },
+    missingNo: { category: '熔炼', tags: ['混乱', '弹幕', '传送'], damage: ['物理', '毒', '冰', '能量', '真实'], detail: '地图上会周期出现混乱的纯色条纹；每2.5秒在远处生成大量随机颜色光球，光球朝玩家移动并穿透经过的敌人，造成随机属性真实伤害；主动技能随机传送到地图任意位置，冷却100秒。1级增加光球数量；2级提高伤害；3级光球附加眩晕。' }
   };
 // 所有武器图鉴描述文本
 const WEAPON_CODEX_TEXT = {
@@ -1224,6 +1238,16 @@ const WEAPON_CODEX_TEXT = {
       "活化粘球对生命值低于25%的敌人造成的伤害提高25%。"
     ]
   },
+  "missingNo": {
+    "passive": "地图随机出现混乱的纯色条纹。",
+    "auto": "每2.5秒在地图边缘随机生成12个随机颜色光球；光球半径0.2米、移动速度随机4.5-9米/秒、穿透无限，每0.25秒更新一次位置并朝玩家移动，碰到玩家后消失。光球经过敌方时造成21点随机属性（物理、毒系、冰系、能量）真实伤害。",
+    "active": "随机传送到地图的任意位置，冷却100秒。",
+    "levels": [
+      "每次生成16个光球。",
+      "光球伤害提高至26点。",
+      "光球伤害到的敌方眩晕0.6秒，精英减半。"
+    ]
+  },
   "mudRoller": {
     "passive": "无。",
     "auto": "每3秒朝最近的敌人方向释放泥滚球：生命周期10秒、射弹速度2米/秒、半径0.6米。碰到敌方后造成半径2米的爆炸，对范围内敌方造成40-20点物理爆炸伤害，伤害随距离线性递减。每次爆炸后向速度方向两侧各分裂出2个更小的泥滚球：半径-0.15米、爆炸半径-0.3米、伤害×0.75、生命周期-2秒。半径降至0.15米时不再分裂。",
@@ -1538,7 +1562,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'falseSerpent',
       name: '虚与委蛇',
       hp: 4,
-      desc: '+4HP体力值上限、恢复速率、消耗速率翻倍。'
+      desc: '+4HP；体力值上限、恢复速率、消耗速率翻倍。'
     },
     {
       id: 'calmNightLight',
@@ -2387,6 +2411,7 @@ const WEAPON_CODEX_TEXT = {
     souvenir: { name: '纪念', value: 5 },
     mask: { name: '面具', value: 10 },
     activator: { name: '活化剂', value: 2 },
+    glitchLoot: { name: '▓▒▓▒', value: 1 },
     omniscience: {
       name: '全知体验',
       value: 0,
@@ -2402,6 +2427,14 @@ const WEAPON_CODEX_TEXT = {
       usable: true,
       effect: 'experience',
       desc: '在背包中使用：增加 100 人物经验。'
+    },
+    packedMeal: {
+      name: '打包饭菜',
+      value: 0,
+      price: 10,
+      usable: true,
+      effect: 'randomLoot',
+      desc: '在背包中使用：随机获得 1 个战利品（不包含商店道具和制造蓝图）。'
     },
     blueprintFleshPillar: {
       name: '血肉柱蓝图',
@@ -2537,6 +2570,15 @@ const WEAPON_CODEX_TEXT = {
       craftType: 'weapon',
       targetId: 'stickyBallBook',
       desc: '制造台材料：与活化剂×20 一起制造粘球召唤书。购买上限 1 张，无法出售。'
+    },
+    blueprintMissingNo: {
+      name: 'MissingNo.蓝图',
+      value: 0,
+      price: BLUEPRINT_PRICE,
+      blueprint: true,
+      craftType: 'weapon',
+      targetId: 'missingNo',
+      desc: '制造台材料：与▓▒▓▒×1 一起制造 MissingNo.。购买上限 1 张，无法出售。'
     },
     blueprintLv999Cassette: {
       name: 'Lv999卡带蓝图',
@@ -2720,17 +2762,17 @@ const WEAPON_CODEX_TEXT = {
   const ACTIVATION_POOL_SPAWN_INTERVAL = 0.8;
   const ACTIVATION_POOL_SPAWN_DISTANCE = 13.5;
   const EVENT_DEFS = [
-    { id: 'slimeCloud', name: '史莱姆云', desc: '气球史莱姆和钱包从屏幕边缘飘来。', duration: 20 },
-    { id: 'sandstorm', name: '沙尘暴', desc: '沙尘牵引并减速，结束后移速提高。', duration: 25 },
-    { id: 'abyssRift', name: '深渊裂隙', desc: '召唤随机敌怪20秒；结束后裂隙仍存在20秒，击杀可获得生命上限奖励。', duration: 20 },
+    { id: 'slimeCloud', name: '史莱姆云', desc: '气球史莱姆和钱包从边缘飘来。', duration: 20 },
+    { id: 'sandstorm', name: '沙尘暴', desc: '沙尘牵引。', duration: 25 },
+    { id: 'abyssRift', name: '深渊裂隙', desc: '随机敌怪从裂隙溢出，击杀裂隙提高生命上限。', duration: 20 },
     { id: 'scavengerSupport', name: '拾荒猴支援', desc: '两只拾荒猴前来支援。', duration: 2 },
     { id: 'scorchingSun', name: '烈日', desc: '敌人燃烧，但刷怪加快且体力停止恢复。', duration: 20 },
-    { id: 'bloodAltar', name: '鲜血祭坛', desc: '地图中央 | 站立 5 秒，献祭 BOSS 生命上限换取祝福。', duration: 4 },
+    { id: 'bloodAltar', name: '鲜血祭坛', desc: '寻找祭坛，激活后大幅提高 BOSS 生命上限以换取祝福。', duration: 4 },
     { id: 'bloodMoon', name: '血月', desc: '刷怪加快，战利品概率提高。', duration: 20 },
-    { id: 'meteorShower', name: '流星雨', desc: '陨石随机落下，伤害敌我双方。', duration: 20 },
-    { id: 'merchant', name: '商队', desc: '站在商品上 2 秒，用资源购买临时强化。', duration: 30 },
-    { id: 'windyDay', name: '大风天', desc: '强风持续推动玩家。', duration: 20 },
-    { id: 'activationPool', name: '活化潭', desc: '活化因子不断出现，生命自然恢复大幅提高，体力恢复速度翻倍。', duration: 20 }
+    { id: 'meteorShower', name: '流星雨', desc: '陨石随机落下。', duration: 20 },
+    { id: 'merchant', name: '商队', desc: '站在商品上，用资源购买临时强化。', duration: 30 },
+    { id: 'windyDay', name: '大风天', desc: '强风来袭。', duration: 20 },
+    { id: 'activationPool', name: '活化潭', desc: '活化因子不断出现，你的体能大幅提高。', duration: 20 }
   ];
   const BLESSINGS = [
     { id: 'vitality', name: '生命祝福', desc: '生命上限 +5，并回复 5 点生命。' },
@@ -3163,10 +3205,38 @@ const WEAPON_CODEX_TEXT = {
   const CHANGE_HISTORY = [
     {
       date: '2026-12-10',
+      title: '调整小怪群生成规则',
+      status: '已调整',
+      problem: '6 分钟后的小怪群会在小范围内随机生成不同非精英敌人，看起来不够像同一群怪。',
+      fix: '小怪群现在会先选定 1 种当前可出现的非精英敌人，再在半径 3 米内生成同类型的 4–7 只敌人。'
+    },
+    {
+      date: '2026-12-10',
+      title: '调整 MissingNo. 光球出生点与冷却显示',
+      status: '已调整',
+      problem: '光球按玩家周围 18 米外随机生成，玩家靠近地图边缘出现问题；HUD 武器卡只显示“自动”，传送冷却没有明确状态。',
+      fix: '光球改为在地图四边边缘随机生成，不再依赖玩家位置；HUD 武器卡新增“传送冷却 Ns / 传送就绪”状态，冷却条继续按 100 秒冷却显示。'
+    },
+    {
+      date: '2026-12-10',
+      title: '新增熔炼武器 MissingNo. 与战利品 ▓▒▓▒',
+      status: '已加入',
+      problem: '需要一把以混乱、随机弹幕和传送为核心的新熔炼武器，并增加只能在打包饭菜中获得的特殊战利品。',
+      fix: '新增战利品 ▓▒▓▒（打包饭菜随机获得，售价 1 币）与 MissingNo.蓝图；制造台配方为 MissingNo.蓝图 + ▓▒▓▒×1。武器会在全图随机生成条纹，每 2.5 秒生成穿透光球，主动随机传送并冷却 100 秒；熟练 1/2/3 分别提升光球数量、伤害和眩晕。'
+    },
+    {
+      date: '2026-12-10',
+      title: '商店新增打包饭菜',
+      status: '已加入',
+      problem: '社区道具价格集中在 50，缺少低价的随机战利品来源。',
+      fix: '社区商店新增“打包饭菜”，售价 10 社区货币；购买后进入背包，使用后随机获得 1 个战利品，不包含商店道具和制造蓝图，可单独使用或全部使用。'
+    },
+    {
+      date: '2026-12-10',
       title: '新增战利品图鉴',
       status: '已加入',
       problem: '图鉴只有武器、圣物和敌方，无法查询战利品的来源、出售价格和制造用途。',
-      fix: '图鉴新增“战利品”标签，按合成材料（30）、商店道具（2）、制造蓝图（19）分组；每个条目显示获得方式与基础掉率、出售价格，以及能制造的武器/圣物和所需数量。'
+      fix: '图鉴新增“战利品”标签，按合成材料（31）、商店道具（3）、制造蓝图（20）分组；每个条目显示获得方式与基础掉率、出售价格，以及能制造的武器/圣物和所需数量。'
     },
     {
       date: '2026-12-09',
@@ -4387,7 +4457,7 @@ const WEAPON_CODEX_TEXT = {
       codex: {
         target: 'codex-btn',
         title: '图鉴',
-        text: '图鉴可以查武器、圣物和敌人的详细机制，适合在遇到新敌人后查阅。',
+        text: '图鉴可以查武器、圣物、敌人和战利品的详细机制，适合在遇到新敌人或需要查材料来源时查阅。',
         action: '打开图鉴'
       },
       inventory: {
@@ -5822,6 +5892,37 @@ const WEAPON_CODEX_TEXT = {
     let available = state.progress.inventory.filter((entry) => entry === id).length;
     if (available <= 0) return;
 
+    if (item.effect === 'randomLoot') {
+      const lootPool = Object.keys(LOOT_ITEMS).filter((lootId) => {
+        const loot = LOOT_ITEMS[lootId];
+        return !loot.blueprint && !loot.usable;
+      });
+      if (lootPool.length === 0) return;
+      let used = 0;
+      const gained = {};
+      while (available > 0) {
+        const index = state.progress.inventory.lastIndexOf(id);
+        if (index < 0) break;
+        state.progress.inventory.splice(index, 1);
+        const lootId = lootPool[Math.floor(Math.random() * lootPool.length)];
+        state.progress.inventory.push(lootId);
+        gained[lootId] = (gained[lootId] || 0) + 1;
+        used += 1;
+        available -= 1;
+        if (!all) break;
+      }
+      if (used <= 0) return;
+      saveActiveSlot();
+      renderInventory();
+      if (ui.shopHint) {
+        const lootText = Object.entries(gained)
+          .map(([lootId, count]) => `${LOOT_ITEMS[lootId].name}×${count}`)
+          .join('、');
+        ui.shopHint.textContent = `使用 ${used} 个${item.name}：获得 ${lootText}。`;
+      }
+      return;
+    }
+
     if (item.effect === 'experience') {
       let used = 0;
       while (available > 0 && state.progress.level < MAX_PLAYER_LEVEL) {
@@ -5922,8 +6023,9 @@ const WEAPON_CODEX_TEXT = {
     const item = LOOT_ITEMS[id];
     if (!item) return '获取方式未知';
     if (id === 'ruinSilver') return '遗迹共鸣完成（1 个）或开启振荡保险箱（10 个）';
-    if (item.blueprint) return '社区商店 → 社区道具（50 社区货币，限购 1 张）';
-    if (item.usable) return '社区商店 → 社区道具（50 社区货币，可重复购买）';
+    if (id === 'glitchLoot') return '使用打包饭菜随机获得';
+    if (item.blueprint) return `社区商店 → 社区道具（${item.price} 社区货币，限购 1 张）`;
+    if (item.usable) return `社区商店 → 社区道具（${item.price} 社区货币，可重复购买）`;
     const drops = new Map();
     for (const [typeId, entries] of Object.entries(ENEMY_LOOT)) {
       const entry = entries.find((candidate) => candidate.id === id);
@@ -9840,6 +9942,9 @@ const WEAPON_CODEX_TEXT = {
         case 'stickyBallBook':
           updateStickyBallBookWeapon(weapon, dt);
           break;
+        case 'missingNo':
+          updateMissingNoWeapon(weapon, dt);
+          break;
         default:
           break;
       }
@@ -10120,6 +10225,9 @@ const WEAPON_CODEX_TEXT = {
         break;
       case 'stickyBallBook':
         activateStickyBallBook(weapon);
+        break;
+      case 'missingNo':
+        activateMissingNo(weapon);
         break;
       default:
         break;
@@ -15134,9 +15242,216 @@ const WEAPON_CODEX_TEXT = {
     state.stickyBalls = state.stickyBalls.filter((ball) => !ball.dead);
   }
 
+  function getMissingNoWeapon() {
+    const player = state.player;
+    if (!player) return null;
+    return player.weapons.find((weapon) => weapon.id === 'missingNo') || null;
+  }
+
+  function randomMissingNoColor(minChannel = 40) {
+    const channel = () => Math.floor(minChannel + Math.random() * (256 - minChannel));
+    return `rgb(${channel()}, ${channel()}, ${channel()})`;
+  }
+
+  function regenerateMissingNoStripes(weapon) {
+    const minChannel = state.settings.background === 'abyss' ? 127 : 40;
+    weapon.stripes = [];
+    const count = 10 + Math.floor(Math.random() * 9);
+    for (let i = 0; i < count; i += 1) {
+      const vertical = Math.random() < 0.5;
+      const length = 2 + Math.random() * 8;
+      const thickness = 0.6 + Math.random() * 2.2;
+      const width = vertical ? thickness : length;
+      const height = vertical ? length : thickness;
+      const x = Math.random() * Math.max(0.5, WORLD.w - width);
+      const y = Math.random() * Math.max(0.5, WORLD.h - height);
+      weapon.stripes.push({
+        x,
+        y,
+        width,
+        height,
+        color: randomMissingNoColor(minChannel)
+      });
+    }
+  }
+
+  function randomMissingNoSpawnPoint() {
+    const margin = 0.6;
+    const side = Math.floor(Math.random() * 4);
+    if (side === 0) {
+      return { x: margin, y: margin + Math.random() * (WORLD.h - margin * 2) };
+    }
+    if (side === 1) {
+      return { x: WORLD.w - margin, y: margin + Math.random() * (WORLD.h - margin * 2) };
+    }
+    if (side === 2) {
+      return { x: margin + Math.random() * (WORLD.w - margin * 2), y: margin };
+    }
+    return { x: margin + Math.random() * (WORLD.w - margin * 2), y: WORLD.h - margin };
+  }
+
+  function spawnMissingNoOrbs(weapon) {
+    const player = state.player;
+    if (!player) return;
+    const count = weapon.level >= 1 ? 16 : 12;
+    if (!weapon.orbs) weapon.orbs = [];
+    for (let i = 0; i < count; i += 1) {
+      const point = randomMissingNoSpawnPoint();
+      weapon.orbs.push({
+        x: point.x,
+        y: point.y,
+        r: 0.2,
+        speed: 4.5 + Math.random() * 4.5,
+        life: 17,
+        tick: 0,
+        hitIds: new Set(),
+        color: randomMissingNoColor(80),
+        dead: false
+      });
+    }
+    if (weapon.orbs.length > 96) weapon.orbs = weapon.orbs.slice(-96);
+  }
+
+  function updateMissingNoOrbs(weapon, dt) {
+    const player = state.player;
+    if (!player || !weapon.orbs || weapon.orbs.length === 0) return;
+    const damage = weapon.level >= 2 ? 26 : 21;
+    const elements = ['physical', 'poison', 'ice', 'energy'];
+    for (const orb of weapon.orbs) {
+      if (orb.dead) continue;
+      orb.life -= dt;
+      if (orb.life <= 0) {
+        orb.dead = true;
+        continue;
+      }
+      orb.tick += dt;
+      let steps = 0;
+      while (orb.tick >= 0.25 && !orb.dead && steps < 4) {
+        orb.tick -= 0.25;
+        steps += 1;
+        const dx = player.x - orb.x;
+        const dy = player.y - orb.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance <= player.r + orb.r) {
+          orb.dead = true;
+          break;
+        }
+        const step = Math.min(orb.speed * 0.25, distance);
+        const nextX = orb.x + (dx / distance) * step;
+        const nextY = orb.y + (dy / distance) * step;
+        for (const enemy of state.enemies) {
+          if (!isEnemyTargetable(enemy)) continue;
+          const key = enemy.wormHeadId || enemy.id;
+          if (orb.hitIds.has(key)) continue;
+          if (distanceToSegment(enemy.x, enemy.y, orb.x, orb.y, nextX, nextY) > enemy.r + orb.r + 0.1) continue;
+          orb.hitIds.add(key);
+          const element = elements[Math.floor(Math.random() * elements.length)];
+          damageEnemy(enemy, damage, element, true, 'missingNo');
+          if (weapon.level >= 3) applyEnemyStun(enemy, 0.6);
+        }
+        orb.x = nextX;
+        orb.y = nextY;
+        if (Math.hypot(player.x - orb.x, player.y - orb.y) <= player.r + orb.r) {
+          orb.dead = true;
+        }
+      }
+    }
+    weapon.orbs = weapon.orbs.filter((orb) => !orb.dead);
+  }
+
+  function updateMissingNoWeapon(weapon, dt) {
+    weapon.activeCooldown = Math.max(0, weapon.activeCooldown - dt);
+    if (!weapon.orbs) weapon.orbs = [];
+    if (typeof weapon.stripeTimer !== 'number') weapon.stripeTimer = 0;
+    weapon.stripeTimer -= dt;
+    if (weapon.stripeTimer <= 0) {
+      regenerateMissingNoStripes(weapon);
+      weapon.stripeTimer = 5;
+    }
+    weapon.timer -= dt;
+    if (weapon.timer <= 0) {
+      spawnMissingNoOrbs(weapon);
+      weapon.timer += 2.5;
+      if (weapon.timer <= 0) weapon.timer = 2.5;
+    }
+    updateMissingNoOrbs(weapon, dt);
+  }
+
+  function activateMissingNo(weapon) {
+    if (weapon.activeCooldown > 0) return;
+    const player = state.player;
+    if (!player) return;
+    const oldX = player.x;
+    const oldY = player.y;
+    player.x = clamp(1 + Math.random() * (WORLD.w - 2), PLAYER.radius, WORLD.w - PLAYER.radius);
+    player.y = clamp(1 + Math.random() * (WORLD.h - 2), PLAYER.radius, WORLD.h - PLAYER.radius);
+    weapon.activeCooldown = 100;
+    state.camera.x = player.x;
+    state.camera.y = player.y;
+    updateCamera();
+    state.shake = Math.max(state.shake, 0.28);
+    addEffect({
+      kind: 'ring',
+      x: oldX,
+      y: oldY,
+      r: 1.6,
+      life: 0.35,
+      maxLife: 0.35,
+      color: randomMissingNoColor(80)
+    });
+    addEffect({
+      kind: 'ring',
+      x: player.x,
+      y: player.y,
+      r: 1.6,
+      life: 0.35,
+      maxLife: 0.35,
+      color: randomMissingNoColor(80)
+    });
+    addDamageNumber(player.x, player.y - 1, 'MISSINGNO.', randomMissingNoColor(80));
+  }
+
+  function drawMissingNoStripes(ctx) {
+    const weapon = getMissingNoWeapon();
+    if (!weapon || !weapon.stripes || weapon.stripes.length === 0) return;
+    ctx.save();
+    ctx.globalAlpha = 0.55;
+    for (const stripe of weapon.stripes) {
+      ctx.fillStyle = stripe.color;
+      ctx.fillRect(stripe.x, stripe.y, stripe.width, stripe.height);
+    }
+    ctx.restore();
+  }
+
+  function drawMissingNoOrbs(ctx) {
+    const weapon = getMissingNoWeapon();
+    if (!weapon || !weapon.orbs || weapon.orbs.length === 0) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const orb of weapon.orbs) {
+      if (orb.dead) continue;
+      ctx.save();
+      ctx.translate(orb.x, orb.y);
+      const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, orb.r * 2.6);
+      glow.addColorStop(0, orb.color);
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 0.65;
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, orb.r * 2.6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = orb.color;
+      ctx.beginPath();
+      ctx.arc(0, 0, orb.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   function updateAromaVortex(dt) {
-    const vortex = state.aromaVortex;
-    if (!vortex) return;
+    const vortex = state.aromaVortex;    if (!vortex) return;
     vortex.life -= dt;
     vortex.spin += dt * 3.5;
     if (vortex.life <= 0) {
@@ -16728,14 +17043,14 @@ const WEAPON_CODEX_TEXT = {
     const types = unlockedEnemyTypes();
     if (types.length === 0) return;
     const center = randomSpawnPoint();
-    const count = randomInt(5, 8);
+    const type = types[Math.floor(Math.random() * types.length)];
+    const count = randomInt(4, 7);
     for (let i = 0; i < count; i += 1) {
       if (state.enemies.length >= getSpawnCap()) break;
       const angle = Math.random() * Math.PI * 2;
       const distance = Math.sqrt(Math.random()) * 3;
       const x = clamp(center.x + Math.cos(angle) * distance, 1, WORLD.w - 1);
       const y = clamp(center.y + Math.sin(angle) * distance, 1, WORLD.h - 1);
-      const type = types[Math.floor(Math.random() * types.length)];
       spawnEnemy(type, x, y);
     }
   }
@@ -20651,6 +20966,8 @@ const WEAPON_CODEX_TEXT = {
         return weapon.level >= 1 ? 25 : 30;
       case 'psychicBow':
         return 25;
+      case 'missingNo':
+        return 100;
       case 'iceFireTome':
         return 1;
       case 'iceWhisper':
@@ -21249,6 +21566,14 @@ const WEAPON_CODEX_TEXT = {
           card.state.textContent = `粘球 ${count}/10`;
           card.state.className = 'weapon-state ready';
         }
+      } else if (weapon.id === 'missingNo') {
+        if (weapon.activeCooldown > 0) {
+          card.state.textContent = `传送 ${Math.ceil(weapon.activeCooldown)}s`;
+          card.state.className = 'weapon-state cooling';
+        } else {
+          card.state.textContent = '传送就绪';
+          card.state.className = 'weapon-state ready';
+        }
       } else {
         card.state.textContent = '自动';
         card.state.className = 'weapon-state';
@@ -21813,6 +22138,7 @@ const WEAPON_CODEX_TEXT = {
 
     drawGrid(ctx);
     drawBoundary(ctx);
+    drawMissingNoStripes(ctx);
     drawRuins(ctx);
     drawEventWorld(ctx);
     drawMushroomClusters(ctx);
@@ -21865,6 +22191,7 @@ const WEAPON_CODEX_TEXT = {
     drawSymbioticVulture(ctx);
     drawExperienceOrbs(ctx);
     drawPlayerProjectiles(ctx);
+    drawMissingNoOrbs(ctx);
     drawEnemyProjectiles(ctx);
     drawDamageNumbers(ctx);
     drawEffects(ctx);

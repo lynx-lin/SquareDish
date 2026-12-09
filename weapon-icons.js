@@ -57,7 +57,8 @@
     aromaTornado: '#d8e88a',
     doubleDrama: '#d9b8ff',
     psychicBow: '#b9a6ff',
-    stickyBallBook: '#ff9ecf'
+    stickyBallBook: '#ff9ecf',
+    missingNo: '#9bff6b'
   };
 
   function markup(id, variant) {
@@ -861,6 +862,22 @@
         dot(41,36,1.5,'#b03f74');
         line(38,42,36,47,'#ffc3de',1.6);
         dot(36,48,1.4,'#ffc3de');
+        break;
+      case 'missingNo':
+        poly([[14,15], [50,15], [50,49], [14,49]], accent, false, 2.6);
+        ctx.fillStyle = '#ff6b75';
+        ctx.fillRect(18, 20, 17, 5);
+        ctx.fillStyle = '#6bd5ff';
+        ctx.fillRect(35, 20, 11, 5);
+        ctx.fillStyle = '#ffd166';
+        ctx.fillRect(18, 29, 28, 5);
+        ctx.fillStyle = '#b79bff';
+        ctx.fillRect(18, 38, 13, 5);
+        ctx.fillStyle = '#7bffb2';
+        ctx.fillRect(31, 38, 15, 5);
+        ctx.fillStyle = '#f4f0ff';
+        ctx.fillRect(18, 27, 4, 4);
+        ctx.fillRect(43, 36, 4, 4);
         break;
       default:
         circle(32, 32, 13, accent, false, 2.5);
