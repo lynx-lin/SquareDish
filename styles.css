@@ -2761,6 +2761,32 @@ body:not(.touch-device) .settings-touch-section {
   line-height: 1.55;
 }
 
+.codex-loot-section {
+  margin: 0 0 16px;
+}
+
+.codex-loot-section h3 {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.codex-loot-note {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.codex-loot-card .codex-meta {
+  margin: 3px 0;
+}
+
+.codex-loot-card .codex-id {
+  flex: 0 0 auto;
+}
+
 .codex-enemy-card {
   display: grid;
   grid-template-columns: 76px 1fr;
@@ -4354,6 +4380,14 @@ body[class*='theme-'] #codex .codex-tag.damage {
 
 body[class*='theme-'] #codex .codex-enemy-preview {
   border-color: var(--menu-section-line);
+}
+
+body[class*='theme-'] #codex .codex-loot-section h3 {
+  color: var(--menu-accent);
+}
+
+body[class*='theme-'] #codex .codex-loot-note {
+  color: var(--menu-muted);
 }
 
 /* 局内 HUD 也使用当前主题的强调色与面板色。 */

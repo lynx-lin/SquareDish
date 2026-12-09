@@ -2315,45 +2315,45 @@ const WEAPON_CODEX_TEXT = {
     slime: '死亡后分裂出小史莱姆；难度越高分裂数量越多。',
     slimeSmall: '史莱姆球的分裂产物，不继续分裂。',
     frozen: '远程投掷冰弹一次；免疫冰系伤害，极难下额外免疫减速。',
-    poison: '远程投掷毒弹一次；免疫毒系伤害，极难下免疫所有持续伤害（包括真实持续伤害）。',
-    ghost: '非真实伤害减半；不触发陷阱，但会受到陷阱爆炸等非接触效果；只以玩家为移动目标，不会被陷阱类造物吸引。',
-    shieldDog: '单次受到的伤害有上限，真伤无视该机制。',
-    shieldSheep: '固定减伤较高，真伤无视该减伤。',
-    vine: '精英；5m 内持续减速玩家，极难下每秒回复生命。',
-    poisonLizard: '高速接近玩家，接触会附加中毒。',
-    dreamRock: '精英；保持距离一次发射5发低速弹，极难下受伤时治疗周围敌人。',
-    spellcaster: 'BOSS：按弹幕、咒术分身/牵制/自伤技能循环，极难下跳过自伤技能。',
-    witheredRose: '只有玩家本人进入 4.5m 内才会蓄力，玩家造物不会触发；蓄力3秒后死亡并对玩家造成真实伤害，即使玩家离开范围也会受伤，蓄力时被击杀会打断。',
-    witheredKnight: '周期性自伤；因自伤死亡后以半血复活，复活后接触伤害提高且不再自伤。',
-    witheredVine: '远离玩家时潜地不可瞄准，靠近后减速玩家并持续自伤；持续伤害仍可命中。',
-    fawnBeast: '绕着玩家移动并治疗附近受伤的非丰饶麒兽敌人，自身承受等量真伤；冰系易伤。',
-    fertileRock: '持续回血，死亡时治疗附近其他敌人；冰系易伤。',
-    fertileTurtle: '附近有单位死亡时叠加伤害和移速；冰系易伤。',
-    newbornWraith: '精英；物理减伤，接触范围比看起来大，附近单位死亡/复活时回血加速。',
-    fungus: '被击杀后进入倒地状态，附近单位死亡提供足够的养料将使其复活；受到能量伤害提高。',
-    gatekeeper: '精英；周期性静止吟唱，结束后加速；吟唱可被击退打断，极难下它存在时敌方死亡/复活会脉冲伤害玩家。',
-    deathCoffin: 'BOSS；不移动且免疫位移，远离玩家时传送并造成伤害；可消耗自身生命复活附近非 BOSS 敌人。',
+    poison: '远程投掷毒弹一次；免疫毒系伤害，极难下免疫所有持续伤害。',
+    ghost: '受到的非真实伤害减半；不触发陷阱，但会受到陷阱爆炸等非接触效果；不会被陷阱类造物吸引。',
+    shieldDog: '单次受到的伤害有上限20/15/15，真伤无视该机制。极难难度下受到击退减半。',
+    shieldSheep: '拥有固定减伤1/2/2，真伤无视该减伤。极难难度下受到击退减半。',
+    vine: '精英；5m 内持续减速玩家25%，极难下每秒回复10生命。',
+    poisonLizard: '高速接近玩家，接触会附加短时间的中毒。',
+    dreamRock: '精英；与玩家保持距离，一次发射5发低速弹，极难下受伤时治疗周围敌人2HP。',
+    spellcaster: 'BOSS：按弹幕、咒术、牵制、自伤技能循环，极难下跳过自伤技能。弹幕：发射2圈环形子弹。咒术：召唤20HP的玩家分身，受到的伤害一半给予玩家。牵制：玩家移速降低40%持续3s。自伤：对自身造成30点伤害',
+    witheredRose: '玩家进入 4.5m 内蓄力；蓄力3秒后死亡并对玩家造成真实伤害，即使玩家离开范围也会受伤，蓄力时被击杀会打断。',
+    witheredKnight: '周期性自伤2点；因自伤死亡后以半血复活，复活后接触伤害提高至1.5倍且不再自伤。',
+    witheredVine: '远离玩家时潜地不可瞄准，靠近后减速玩家并持续自伤1点；潜地时仍可被持续伤害等其他效果作用。',
+    fawnBeast: '高速接近玩家，绕着玩家移动并治疗附近受伤的非丰饶麒兽敌人，自身承受等量真伤；冰系易伤。极难难度下会发射低速射弹。',
+    fertileRock: '持续回血5/6/8，死亡时治疗附近其他敌人20/25/30；冰系易伤。',
+    fertileTurtle: '附近有单位死亡时叠加1伤害和0.1移速，最多10层；冰系易伤。',
+    newbornWraith: '精英；物理减伤50%，接触范围隐形且比看起来大得多，附近任意单位死亡/复活时回10血、加速0.1。',
+    fungus: '被击杀后进入倒地状态3s，附近单位死亡提供足够的养料将使其复活，每次复活需要的养料提高；受到能量伤害提高50%。',
+    gatekeeper: '精英；周期性静止吟唱，结束后加速60%；吟唱可被击退打断，极难下它存在时敌方死亡/复活会脉冲伤害玩家2点，冷却4s。',
+    deathCoffin: 'BOSS；不移动且免疫位移，离玩家8m时传送到玩家上并造成高额伤害；可消耗自身生命复活附近非 BOSS 敌人。偶尔发射环形弹幕。',
     earthGuardian: '接近到投掷距离后投出一次长枪，之后继续靠近；投掷后外观状态改变。',
-    earthCrossbow: '保持距离停下，每 1 秒射出一支弩箭；离得太远会重新靠近，不会后撤。',
-    elementShifter: '第一次受到的伤害翻倍；之后对该属性获得高额减伤。能量适应环为红色。',
-    undergroundGhost: '免疫物理伤害，受到能量伤害提高。',
-    ironWorm: '生命值较高，三节共用生命，每节都有较高的固定减伤。',
-    waterElement: '冰系易伤，受冰伤后大幅减速；免疫毒系和尖刺伤害。',
+    earthCrossbow: '与玩家接近后停下，每1秒射出一支弩箭；离得太远会重新靠近，不会后撤。',
+    elementShifter: '第一次受到的伤害翻倍；之后对该属性获得高额90%减伤。。',
+    undergroundGhost: '免疫物理伤害，受到能量伤害提高50%。',
+    ironWorm: '生命值较高，三节共用生命，每节都有固定减伤1/2/3。',
+    waterElement: '冰系易伤50%，受冰系伤害后80%减速；免疫毒系和尖刺伤害。',
     perfectOrb: '精英；免疫爆炸和减速，从静止开始加速并惯性追踪玩家，速度越高伤害越高。受到击退速度会下降',
-    lostTreasure: '免疫能量且受到其他伤害大幅提高；无视减速；每2秒朝玩家冲刺一次，死亡时治疗玩家并提供10点人物经验。',
+    lostTreasure: '免疫能量且受到其他伤害提高200%；无视减速；每2秒朝玩家冲刺一次，死亡时治疗玩家5HP，并提供10点人物经验。',
     gluttonWorm: '精英；六节共用生命，接触玩家会施加黑暗和减速。',
-    geneBoss: 'BOSS；每6秒记录下一次受到的基础属性伤害（物理/毒/冰/能量）并免疫该属性；每6秒会交替使用领域、精神箭和精神混乱。',
-    absurdPlate: '随机以叉子或餐勺形态出现，接近后投掷一次；投出后变成空盘，仍会接触伤害。物理易伤，免疫毒系。',
-    dramaPot: '周期性治疗自身周围生命值未满的敌方，不治疗自己；会显示鸡腿回血粒子。',
+    geneBoss: 'BOSS；每6秒记录下一次受到的基础属性伤害（物理/毒/冰/能量）并免疫该属性；每6秒会交替使用领域、精神箭和精神混乱。领域：玩家离开领域会受到伤害。精神箭：攻击到的敌人恢复HP且不消耗穿透。精神混乱：反转玩家移动方向。',
+    absurdPlate: '随机以叉子或餐勺形态出现，接近后投掷一次；投出后变成空盘，仍会接触伤害。物理易伤50%，免疫毒系。',
+    dramaPot: '周期性治疗自身周围生命值未满的敌方10/20/30HP，不治疗自己；会显示鸡腿回血粒子。',
     pineappleBread: '死亡后留下1秒爆炸预警，然后对周围玩家及其造物造成范围伤害。',
     flameBottle: '首次降至半血时破碎并加速，原地留下持续火圈，为范围内玩家及其造物施加着火。',
-    jumpingFish: '不移动，每0.8秒朝玩家冲刺一次，无视减速和嘲讽，冲刺距离为普通1.3米、困难1.4米、极难1.6米；每次冲刺对同一目标只结算一次接触伤害。冰系易伤、能量减伤。',
-    frozenPlatter: '受到伤害时掉落冻肉，玩家踩到会被减速；能量易伤、冰系减伤。',
-    candleDinner: '精英；定期召唤烈焰酒瓶、蹦跳红烧鱼或冻肉拼盘；极难下受伤会缩短召唤冷却。',
-    tomatoSoup: '受到伤害时在周围撒下热汤汁，玩家及其造物接触会受到伤害并消耗汤汁。',
-    layerCake: '精英；血量越低体型越小、速度越快；极难下造成接触伤害会回复生命。',
-    dinnerHost: 'BOSS；远离玩家时传送，周期性使用大乱炖、热情点燃或酣醉时刻。',
-    activationFactor: '随机事件“活化潭”的敌人；毒系伤害×2、冰系伤害-25%；每1.8秒停止0.6秒后发射无限穿透、会治疗敌人的精神箭，可被嘲讽。'
+    jumpingFish: '不移动，每0.8秒朝玩家冲刺一次，无视减速和嘲讽，冲刺距离为普通1.3米、困难1.4米、极难1.6米；每次冲刺对同一目标只结算一次接触伤害。冰系易伤50%、能量减伤75%。',
+    frozenPlatter: '受到伤害时原地掉落冻肉，玩家踩到会被减速；能量易伤50%、冰系减伤75%。',
+    candleDinner: '精英；每5秒召唤烈焰酒瓶、蹦跳红烧鱼或冻肉拼盘；极难下受伤会缩短召唤冷却。',
+    tomatoSoup: '受到伤害时在周围撒下3/4/5处热汤汁，玩家及其造物接触会受到1点伤害并消耗汤汁。',
+    layerCake: '精英；血量越低体型越小、速度越快；极难下造成接触伤害会回复50生命。',
+    dinnerHost: 'BOSS；远离玩家时传送，周期性使用大乱炖、热情点燃或酣醉时刻。大乱炖：所有敌方随机到玩家为中心的环形区域。热情点燃，放出5个大炸弹。酣醉时刻：玩家身边多出4个分身，受到伤害50%给予玩家。',
+    activationFactor: '随机事件“活化潭”的敌人；受到毒系伤害×2、冰系伤害-25%；每1.8秒停止0.6秒后发射无限穿透、会治疗敌人的精神箭，可被嘲讽。'
   };
 // 战利品价格设置、背包道具
   const LOOT_ITEMS = {
@@ -3161,6 +3161,13 @@ const WEAPON_CODEX_TEXT = {
   let menuHintTimer = null;
 //历史修改
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-10',
+      title: '新增战利品图鉴',
+      status: '已加入',
+      problem: '图鉴只有武器、圣物和敌方，无法查询战利品的来源、出售价格和制造用途。',
+      fix: '图鉴新增“战利品”标签，按合成材料（30）、商店道具（2）、制造蓝图（19）分组；每个条目显示获得方式与基础掉率、出售价格，以及能制造的武器/圣物和所需数量。'
+    },
     {
       date: '2026-12-09',
       title: '新增主角外观与移动特效',
@@ -5896,6 +5903,107 @@ const WEAPON_CODEX_TEXT = {
     return RELIC_SOURCES[relic.id] || '获取方式未知';
   }
 
+  function getEnemyLevelLabels(typeId) {
+    const labels = [];
+    for (const levelId of LEVEL_ORDER) {
+      const level = LEVELS[levelId];
+      if (level.normals.some((entry) => entry.id === typeId)) {
+        labels.push(level.name);
+      } else if (level.elites.some((entry) => entry.id === typeId)) {
+        labels.push(`${level.name}（精英）`);
+      } else if (level.boss.id === typeId) {
+        labels.push(`${level.name}（BOSS）`);
+      }
+    }
+    return labels;
+  }
+
+  function getLootSourceText(id) {
+    const item = LOOT_ITEMS[id];
+    if (!item) return '获取方式未知';
+    if (id === 'ruinSilver') return '遗迹共鸣完成（1 个）或开启振荡保险箱（10 个）';
+    if (item.blueprint) return '社区商店 → 社区道具（50 社区货币，限购 1 张）';
+    if (item.usable) return '社区商店 → 社区道具（50 社区货币，可重复购买）';
+    const drops = new Map();
+    for (const [typeId, entries] of Object.entries(ENEMY_LOOT)) {
+      const entry = entries.find((candidate) => candidate.id === id);
+      if (!entry) continue;
+      const levels = getEnemyLevelLabels(typeId);
+      const where = levels.length > 0
+        ? levels.join(' / ')
+        : (typeId === 'activationFactor' ? '深渊裂隙事件' : '特殊事件');
+      const name = ENEMY_TYPES[typeId] ? ENEMY_TYPES[typeId].name : typeId;
+      const chance = Math.round(entry.chance * 100);
+      const key = `${where}|${chance}`;
+      if (!drops.has(key)) drops.set(key, []);
+      drops.get(key).push(name);
+    }
+    if (drops.size === 0) return '暂未开放';
+    const parts = [];
+    for (const [key, names] of drops) {
+      const [where, chance] = key.split('|');
+      parts.push(`${where} · ${names.join('、')}（${chance}%）`);
+    }
+    return parts.join('；');
+  }
+
+  function getLootCraftText(id) {
+    const uses = [];
+    for (const recipe of CRAFTING_RECIPES) {
+      const target = recipe.type === 'weapon'
+        ? getWeaponById(recipe.targetId)
+        : getRelicById(recipe.targetId);
+      const name = target ? target.name : recipe.targetId;
+      const typeLabel = recipe.type === 'weapon' ? '武器' : '圣物';
+      if (recipe.blueprintId === id) {
+        uses.push(`${name}（${typeLabel}）`);
+        continue;
+      }
+      const material = recipe.materials.find((entry) => entry.id === id);
+      if (material) uses.push(`${name} ×${material.count}（${typeLabel}）`);
+    }
+    return uses.length > 0 ? uses.join('、') : '无';
+  }
+
+  function codexLootCard(id) {
+    const item = LOOT_ITEMS[id];
+    if (!item) return '';
+    const sellable = !item.blueprint && !item.usable;
+    const sellText = sellable ? `${item.value} 社区货币 / 个` : '不可出售';
+    return `
+      <div class="codex-card codex-loot-card">
+        <div class="codex-card-head">
+          <strong>${item.name}</strong>
+          <span class="codex-id">${id}</span>
+        </div>
+        <div class="codex-meta"><b>获得：</b>${getLootSourceText(id)}</div>
+        <div class="codex-meta"><b>出售：</b>${sellText}</div>
+        <div class="codex-meta"><b>制造：</b>${getLootCraftText(id)}</div>
+        ${item.usable && item.desc ? `<p class="codex-detail">${item.desc}</p>` : ''}
+      </div>
+    `;
+  }
+
+  function renderCodexLoot() {
+    const ids = Object.keys(LOOT_ITEMS);
+    const materials = ids.filter((id) => !LOOT_ITEMS[id].blueprint && !LOOT_ITEMS[id].usable);
+    const consumables = ids.filter((id) => LOOT_ITEMS[id].usable);
+    const blueprints = ids.filter((id) => LOOT_ITEMS[id].blueprint);
+    const section = (title, note, groupIds) => `
+      <section class="codex-loot-section">
+        <h3>${title}（${groupIds.length}）</h3>
+        <p class="codex-loot-note">${note}</p>
+        <div class="codex-grid">${groupIds.map(codexLootCard).join('')}</div>
+      </section>
+    `;
+    return `
+      <p class="codex-meta">敌方掉率为普通难度基础值；困难 ×1.5、极难 ×2。所有材料均可在背包中按个出售。</p>
+      ${section('合成材料', '击杀对应敌人获得，用于制造台配方。', materials)}
+      ${section('商店道具', '社区商店购买，不可出售。', consumables)}
+      ${section('制造蓝图', '社区商店购买，每种限购 1 张，不可出售。', blueprints)}
+    `;
+  }
+
   function codexText(text) {
     return String(text || '')
       .replace(/\[[^\]]*\]/g, '')
@@ -6064,6 +6172,8 @@ const WEAPON_CODEX_TEXT = {
     } else if (codexTab === 'relics') {
       ui.codexContent.innerHTML = `<p class="codex-meta">圣物掉率在困难/极难难度分别 ×1.5/×2；已解锁圣物不会再次掉落，获得时只解锁、不装备。</p><div class="codex-grid">${RELICS.map(codexRelicCard).join('')}</div>`;
       hydrateRelicIcons(ui.codexContent);
+    } else if (codexTab === 'loot') {
+      ui.codexContent.innerHTML = renderCodexLoot();
     } else {
       ui.codexContent.innerHTML = `<div class="codex-grid">${ENEMY_CODEX_ORDER.map(codexEnemyCard).join('')}</div>`;
       ui.codexContent.querySelectorAll('[data-enemy-preview]').forEach((canvas) => {
@@ -17484,7 +17594,7 @@ const WEAPON_CODEX_TEXT = {
             maxLife: 0.35,
             color: '#f1c96d'
           });
-          enemy.summonTimer = 6;
+          enemy.summonTimer = 5;
           enemy.summonReductions = 0;
         }
       }
@@ -18211,7 +18321,7 @@ const WEAPON_CODEX_TEXT = {
       for (const ally of state.enemies) {
         if (ally.dead || ally === enemy) continue;
         if (dist2(enemy.x, enemy.y, ally.x, ally.y) > 2.5 * 2.5) continue;
-        ally.hp = Math.min(ally.maxHp, ally.hp + 1);
+        ally.hp = Math.min(ally.maxHp, ally.hp + 2);
       }
     }
 
