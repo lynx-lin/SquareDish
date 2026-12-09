@@ -891,6 +891,15 @@ button {
     right: calc(env(safe-area-inset-right, 0px) + 12px);
     max-width: calc(100vw - 24px);
   }
+
+  #menu .profile-progress {
+    align-items: flex-start;
+  }
+
+  #menu .profile-progress-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
 }
 
 @media (max-height: 960px) {
@@ -1044,6 +1053,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  flex-wrap: wrap;
   margin: 0 0 8px;
   padding: 12px 16px;
   border: 1px solid rgba(123, 213, 255, 0.16);
@@ -1100,6 +1110,40 @@ button {
   font-size: 10px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
+}
+
+.profile-progress-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.starter-select-btn {
+  border-color: rgba(255, 196, 107, 0.55);
+  background: rgba(77, 47, 18, 0.55);
+  color: var(--warn);
+  font-weight: 700;
+  white-space: nowrap;
+  animation: starter-cta-pulse 2.4s ease-in-out infinite;
+}
+
+.starter-select-btn:hover {
+  border-color: rgba(255, 212, 121, 0.85);
+  background: rgba(104, 62, 22, 0.72);
+}
+
+@keyframes starter-cta-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 180, 94, 0); }
+  50% { box-shadow: 0 0 0 3px rgba(255, 180, 94, 0.16); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starter-select-btn {
+    animation: none;
+  }
 }
 
 .loadout {
@@ -1598,6 +1642,56 @@ button.primary {
   font-weight: 700;
 }
 
+.welcome-overlay {
+  z-index: 44;
+}
+
+.welcome-panel {
+  width: min(760px, 100%);
+  text-align: center;
+}
+
+.welcome-panel h2 {
+  margin: 4px 0 18px;
+  font-size: clamp(26px, 4vw, 38px);
+}
+
+.welcome-art {
+  display: block;
+  width: 100%;
+  max-height: min(52vh, 520px);
+  object-fit: contain;
+  border: 1px solid rgba(140, 178, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(4, 10, 20, 0.5);
+}
+
+.welcome-actions {
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.menu-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  z-index: 46;
+  width: min(520px, calc(100vw - 28px));
+  margin: 0;
+  padding: 10px 14px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 196, 107, 0.45);
+  border-left: 3px solid var(--warn);
+  border-radius: 10px;
+  background: rgba(48, 28, 10, 0.94);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  color: var(--warn);
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: center;
+  pointer-events: none;
+}
+
 .fineprint {
   margin: 18px 0 0;
   color: rgba(142, 163, 196, 0.72);
@@ -1749,6 +1843,159 @@ body:not(.touch-device) .settings-touch-section {
 
 .background-option small {
   color: var(--muted);
+  font-size: 10px;
+}
+
+.player-skin-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.player-skin-option {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.player-skin-preview {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(123, 213, 255, 0.08), rgba(4, 10, 20, 0.28));
+}
+
+.player-skin-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.player-skin-copy strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-skin-copy small {
+  display: none;
+}
+
+.player-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 9px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.player-setting-row > span {
+  white-space: nowrap;
+}
+
+.player-color-picker {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.player-color-option {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: var(--swatch, #7bd5ff);
+}
+
+.player-color-auto {
+  width: auto;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7bd5ff, #d79a4b, #ffd166);
+  color: #08111c;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.player-color-option.is-active,
+.player-color-custom.is-active {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.player-color-option:hover {
+  border-color: #fff;
+  background: var(--swatch, #7bd5ff);
+  transform: none;
+}
+
+.player-color-auto:hover {
+  background: linear-gradient(135deg, #7bd5ff, #d79a4b, #ffd166);
+}
+
+.player-color-custom {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: conic-gradient(#ff6b6b, #ffd166, #7bffb2, #6bd5ff, #b79bff, #ff6b6b);
+  cursor: pointer;
+}
+
+.player-color-custom::after {
+  content: '';
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--custom-color, #7bd5ff);
+}
+
+.player-color-custom input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.player-effect-picker {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+
+.player-effect-option {
+  padding: 5px 7px;
+}
+
+.player-effect-option strong {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.settings-player-section .help-note {
+  margin: 10px 0 0;
   font-size: 10px;
 }
 
@@ -3611,6 +3858,18 @@ body.theme-abyss,
   color: var(--menu-title-color);
 }
 
+#menu[class*='theme-'] .profile-progress-actions .starter-select-btn {
+  border-color: rgba(255, 196, 107, 0.55);
+  background: rgba(77, 47, 18, 0.5);
+  color: var(--warn);
+}
+
+#menu[class*='theme-'] .profile-progress-actions .starter-select-btn:hover {
+  border-color: rgba(255, 212, 121, 0.85);
+  background: rgba(104, 62, 22, 0.68);
+  color: var(--warn);
+}
+
 #menu[class*='theme-'] .menu-demo-toggle,
 #menu[class*='theme-'] .menu-demo-badge {
   border-color: var(--menu-section-line);
@@ -3700,6 +3959,7 @@ body[class*='theme-'] #weapon-select .panel,
 body[class*='theme-'] #relic-select .panel,
 body[class*='theme-'] #starter-select .panel,
 body[class*='theme-'] #level-unlock .panel,
+body[class*='theme-'] #welcome .panel,
 body[class*='theme-'] #blessing-select .panel {
   border-color: var(--menu-panel-border);
   border-radius: var(--menu-panel-radius);
@@ -3715,6 +3975,8 @@ body[class*='theme-'] #starter-select .eyebrow,
 body[class*='theme-'] #starter-select h2,
 body[class*='theme-'] #level-unlock .eyebrow,
 body[class*='theme-'] #level-unlock h2,
+body[class*='theme-'] #welcome .eyebrow,
+body[class*='theme-'] #welcome h2,
 body[class*='theme-'] #blessing-select .eyebrow,
 body[class*='theme-'] #blessing-select h2 {
   color: var(--menu-title-color);
@@ -3861,6 +4123,237 @@ body[class*='theme-'] #level-unlock .primary {
   border-color: var(--menu-accent);
   background: linear-gradient(135deg, var(--menu-accent-2), var(--menu-accent));
   color: var(--menu-primary-text);
+}
+
+/* 设置、说明、背包、制造台和图鉴界面跟随当前主题。 */
+body[class*='theme-'] #help .panel,
+body[class*='theme-'] #guide .panel,
+body[class*='theme-'] #inventory .panel,
+body[class*='theme-'] #crafting .panel,
+body[class*='theme-'] #codex .panel {
+  border-color: var(--menu-panel-border);
+  border-radius: var(--menu-panel-radius);
+  background: var(--menu-panel-bg);
+  box-shadow: var(--menu-panel-shadow);
+}
+
+body[class*='theme-'] #help .eyebrow,
+body[class*='theme-'] #help h2,
+body[class*='theme-'] #guide .eyebrow,
+body[class*='theme-'] #guide h2,
+body[class*='theme-'] #inventory .eyebrow,
+body[class*='theme-'] #inventory h2,
+body[class*='theme-'] #crafting .eyebrow,
+body[class*='theme-'] #crafting h2,
+body[class*='theme-'] #codex .eyebrow,
+body[class*='theme-'] #codex h2 {
+  color: var(--menu-title-color);
+  text-shadow: var(--menu-title-shadow);
+}
+
+body[class*='theme-'] #help .help-note,
+body[class*='theme-'] #help .keybind-row,
+body[class*='theme-'] #help .slider-row,
+body[class*='theme-'] #help .save-slot-button small,
+body[class*='theme-'] #guide .help-note,
+body[class*='theme-'] #guide .guide-section p,
+body[class*='theme-'] #guide .guide-section ul,
+body[class*='theme-'] #inventory .shop-summary,
+body[class*='theme-'] #inventory .shop-item small,
+body[class*='theme-'] #crafting .shop-summary,
+body[class*='theme-'] #crafting .shop-item small,
+body[class*='theme-'] #crafting .craft-desc,
+body[class*='theme-'] #codex .codex-id,
+body[class*='theme-'] #codex .codex-meta,
+body[class*='theme-'] #codex .codex-detail,
+body[class*='theme-'] #codex .codex-brief {
+  color: var(--menu-muted);
+}
+
+body[class*='theme-'] #help .settings-section,
+body[class*='theme-'] #guide .guide-section,
+body[class*='theme-'] #inventory .shop-section,
+body[class*='theme-'] #inventory .shop-item,
+body[class*='theme-'] #crafting .shop-section,
+body[class*='theme-'] #crafting .shop-item,
+body[class*='theme-'] #crafting .craft-card,
+body[class*='theme-'] #codex .codex-card {
+  border-color: var(--menu-section-line);
+  border-radius: var(--menu-section-radius);
+  background: var(--menu-section-bg);
+}
+
+body[class*='theme-'] #help .settings-section h3,
+body[class*='theme-'] #guide .guide-section h3,
+body[class*='theme-'] #inventory .shop-section h3,
+body[class*='theme-'] #crafting .shop-section h3 {
+  color: var(--menu-accent);
+}
+
+body[class*='theme-'] #help .settings-section,
+body[class*='theme-'] #guide .guide-section {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+}
+
+body[class*='theme-'] #help .menu-actions .primary,
+body[class*='theme-'] #guide .menu-actions .primary,
+body[class*='theme-'] #inventory .menu-actions .primary,
+body[class*='theme-'] #crafting .menu-actions .primary,
+body[class*='theme-'] #codex .menu-actions .primary {
+  border-color: var(--menu-accent);
+  background: linear-gradient(135deg, var(--menu-accent-2), var(--menu-accent));
+  color: var(--menu-primary-text);
+  box-shadow: 0 10px 26px var(--menu-accent-soft);
+}
+
+body[class*='theme-'] #help .menu-actions button:not(.primary),
+body[class*='theme-'] #help .mini-button,
+body[class*='theme-'] #help .keybind-button:not(.capturing),
+body[class*='theme-'] #help .background-option,
+body[class*='theme-'] #help .save-slot-button,
+body[class*='theme-'] #guide .menu-actions button:not(.primary),
+body[class*='theme-'] #inventory .menu-actions button:not(.primary),
+body[class*='theme-'] #inventory .crafting-open,
+body[class*='theme-'] #inventory .shop-item button:not(.primary),
+body[class*='theme-'] #crafting .menu-actions button:not(.primary),
+body[class*='theme-'] #crafting .crafting-close,
+body[class*='theme-'] #crafting .shop-item button:not(.primary),
+body[class*='theme-'] #crafting .craft-button,
+body[class*='theme-'] #codex .menu-actions button:not(.primary) {
+  border-color: var(--menu-section-line);
+  border-radius: var(--menu-button-radius);
+  background: var(--menu-section-bg);
+  color: var(--menu-muted);
+}
+
+body[class*='theme-'] #help .menu-actions button:not(.primary):hover,
+body[class*='theme-'] #help .mini-button:hover,
+body[class*='theme-'] #help .keybind-button:not(.capturing):hover,
+body[class*='theme-'] #help .background-option:hover,
+body[class*='theme-'] #help .save-slot-button:hover,
+body[class*='theme-'] #guide .menu-actions button:not(.primary):hover,
+body[class*='theme-'] #inventory .menu-actions button:not(.primary):hover,
+body[class*='theme-'] #inventory .crafting-open:hover,
+body[class*='theme-'] #inventory .shop-item button:not(.primary):hover,
+body[class*='theme-'] #crafting .menu-actions button:not(.primary):hover,
+body[class*='theme-'] #crafting .crafting-close:hover,
+body[class*='theme-'] #crafting .shop-item button:not(.primary):hover,
+body[class*='theme-'] #crafting .craft-button:hover,
+body[class*='theme-'] #codex .menu-actions button:not(.primary):hover {
+  border-color: var(--menu-accent);
+  background: var(--menu-accent-soft);
+  color: var(--menu-title-color);
+}
+
+body[class*='theme-'] #help .keybind-button:not(.capturing) {
+  border-color: var(--menu-section-line);
+  color: var(--menu-accent);
+}
+
+body[class*='theme-'] #help .background-option.is-active,
+body[class*='theme-'] #help .save-slot-button.is-active {
+  border-color: var(--menu-accent);
+  background: var(--menu-accent-soft);
+  color: var(--menu-title-color);
+}
+
+body[class*='theme-'] #help .background-option:not(.is-active),
+body[class*='theme-'] #help .save-slot-button:not(.is-active) {
+  background: var(--menu-section-bg);
+}
+
+body[class*='theme-'] #help .slider-row input {
+  accent-color: var(--menu-accent);
+}
+
+body[class*='theme-'] #help .player-color-option {
+  border-color: var(--menu-section-line);
+}
+
+body[class*='theme-'] #help .player-color-custom {
+  border-color: var(--menu-section-line);
+}
+
+body[class*='theme-'] #help .player-color-option.is-active,
+body[class*='theme-'] #help .player-color-custom.is-active {
+  border-color: var(--menu-title-color);
+  box-shadow: 0 0 0 2px var(--menu-accent);
+}
+
+body[class*='theme-'] #help .player-skin-copy strong {
+  color: var(--menu-title-color);
+}
+
+body[class*='theme-'] #help .player-skin-copy small {
+  color: var(--menu-muted);
+}
+
+body[class*='theme-'] #inventory .shop-tab,
+body[class*='theme-'] #codex .codex-tab {
+  border-color: var(--menu-section-line);
+  border-radius: var(--menu-button-radius);
+  background: var(--menu-section-bg);
+  color: var(--menu-muted);
+}
+
+body[class*='theme-'] #inventory .shop-tab.is-active,
+body[class*='theme-'] #codex .codex-tab.is-active {
+  border-color: var(--menu-accent);
+  background: var(--menu-accent-soft);
+  color: var(--menu-title-color);
+}
+
+body[class*='theme-'] #inventory .shop-summary strong,
+body[class*='theme-'] #crafting .shop-summary strong {
+  color: var(--menu-accent);
+}
+
+body[class*='theme-'] #inventory .shop-item strong,
+body[class*='theme-'] #crafting .shop-item strong,
+body[class*='theme-'] #crafting .craft-card-head strong,
+body[class*='theme-'] #codex .codex-card-head strong,
+body[class*='theme-'] #codex .codex-weapon-title strong,
+body[class*='theme-'] #codex .codex-meta b {
+  color: var(--menu-title-color);
+}
+
+body[class*='theme-'] #inventory .crafting-open {
+  border-color: var(--menu-accent);
+  background: var(--menu-accent-soft);
+  color: var(--menu-title-color);
+}
+
+body[class*='theme-'] #crafting .craft-type,
+body[class*='theme-'] #codex .codex-toggle-icon {
+  color: var(--menu-accent);
+}
+
+body[class*='theme-'] #codex .codex-weapon-details {
+  border-top-color: var(--menu-section-line);
+}
+
+body[class*='theme-'] #codex .codex-weapon-card.is-expanded {
+  border-color: var(--menu-accent);
+}
+
+body[class*='theme-'] #codex .codex-toggle:hover {
+  background: var(--menu-accent-soft);
+}
+
+body[class*='theme-'] #codex .codex-tag {
+  border-color: var(--menu-section-line);
+  background: var(--menu-accent-soft);
+  color: var(--menu-accent);
+}
+
+body[class*='theme-'] #codex .codex-tag.damage {
+  border-color: rgba(255, 212, 121, 0.3);
+  background: rgba(255, 212, 121, 0.1);
+  color: var(--warn);
+}
+
+body[class*='theme-'] #codex .codex-enemy-preview {
+  border-color: var(--menu-section-line);
 }
 
 /* 局内 HUD 也使用当前主题的强调色与面板色。 */

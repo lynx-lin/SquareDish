@@ -26,6 +26,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html styles.css ./*.js _site/
+          if [ -d assets ]; then cp -R assets _site/; fi
           if [ -d asset ]; then cp -R asset _site/; fi
           touch _site/.nojekyll
       - name: Verify runtime files
@@ -33,6 +34,7 @@ jobs:
           for file in index.html styles.css game.js audio.js weapon-icons.js relic-icons.js; do
             test -s "_site/$file"
           done
+          test -s "_site/assets/icons.png"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

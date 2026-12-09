@@ -2760,6 +2760,9 @@ const WEAPON_CODEX_TEXT = {
     musicVolume: 70,
     sfxVolume: 70,
     joystickSide: 'left',
+    playerSkin: 'cell',
+    playerEffect: 'direction',
+    playerEffectColor: 'auto',
     keys: { ...DEFAULT_KEYBINDS }
   };
 //设置
@@ -2801,6 +2804,27 @@ const WEAPON_CODEX_TEXT = {
   const TOUCH_SIDE_OPTIONS = [
     { id: 'left', name: '摇杆在左', desc: '武器 HUD 在右' },
     { id: 'right', name: '摇杆在右', desc: '武器 HUD 在左' }
+  ];
+  const PLAYER_SKIN_OPTIONS = [
+    { id: 'cell', name: '蓝色细胞', desc: '默认', accent: '#7bd5ff', rgb: '123, 213, 255' },
+    { id: 'coin', name: '方孔铜钱', desc: '旋转 / 透明方孔', accent: '#d79a4b', rgb: '215, 154, 75' },
+    { id: 'loader', name: '加载中...', desc: '旋转蓝色光环', accent: '#6bd5ff', rgb: '107, 213, 255' },
+    { id: 'meatball', name: '肉丸', desc: '棕色肉丸', accent: '#b06a3b', rgb: '176, 106, 59' },
+    { id: 'waterdrop', name: '水珠', desc: '轻微晃动', accent: '#8fd8ff', rgb: '143, 216, 255' },
+    { id: 'egg', name: '荷包蛋', desc: '蛋白与蛋黄', accent: '#ffd166', rgb: '255, 209, 102' }
+  ];
+  const PLAYER_EFFECT_OPTIONS = [
+    { id: 'direction', name: '指示线' },
+    { id: 'afterimage', name: '残影' },
+    { id: 'trail', name: '拖尾' }
+  ];
+  const PLAYER_EFFECT_COLORS = [
+    { id: 'blue', name: '冰蓝', color: '#7bd5ff', rgb: '123, 213, 255' },
+    { id: 'cyan', name: '青色', color: '#6be4ff', rgb: '107, 228, 255' },
+    { id: 'gold', name: '金色', color: '#ffcf72', rgb: '255, 207, 114' },
+    { id: 'red', name: '赤红', color: '#ff6b75', rgb: '255, 107, 117' },
+    { id: 'green', name: '绿色', color: '#7bffb2', rgb: '123, 255, 178' },
+    { id: 'violet', name: '紫色', color: '#b79bff', rgb: '183, 155, 255' }
   ];
   const CANDY_COLORS = ['#b8b8c8', '#7ee08a', '#6fb7ff', '#ff6b6b', '#ff9ad5'];
   const KEY_ACTION_LABELS = {
@@ -2938,11 +2962,15 @@ const WEAPON_CODEX_TEXT = {
     tutorialCoachSkip: $('tutorial-coach-skip'),
     tutorialCompleteToast: $('tutorial-complete-toast'),
     tutorialCompleteClose: $('tutorial-complete-close'),
+    welcome: $('welcome'),
+    welcomeEnter: $('welcome-enter'),
     starterTutorial: $('starter-tutorial'),
     menuPlayerLevel: $('menu-player-level'),
     menuExpFill: $('menu-exp-fill'),
     menuExpText: $('menu-exp-text'),
     menuUnlockPoints: $('menu-unlock-points'),
+    menuHint: $('menu-hint'),
+    starterSelectBtn: $('starter-select-btn'),
     levelUnlockBtn: $('level-unlock-btn'),
     levelUnlock: $('level-unlock'),
     levelUnlockGrid: $('level-unlock-grid'),
@@ -2970,6 +2998,9 @@ const WEAPON_CODEX_TEXT = {
     statLevel: $('stat-level'),
     keybindList: $('keybind-list'),
     backgroundPicker: $('background-picker'),
+    playerSkinPicker: $('player-skin-picker'),
+    playerColorPicker: $('player-color-picker'),
+    playerEffectPicker: $('player-effect-picker'),
     brightnessSlider: $('brightness-slider'),
     brightnessValue: $('brightness-value'),
     musicVolumeSlider: $('music-volume-slider'),
@@ -3104,6 +3135,7 @@ const WEAPON_CODEX_TEXT = {
       unlockTokens: createEmptyUnlockTokens(),
       starterSelected: false,
       starterWeaponIds: [],
+      welcomeShown: false,
       unlockedRelics: ['fruitBag'],
       tutorial: createDefaultTutorial()
     },
@@ -3125,9 +3157,52 @@ const WEAPON_CODEX_TEXT = {
   let tutorialStepKey = null;
   let tutorialTargetElement = null;
   let tutorialCompleteTimer = null;
-  let weaponCardTutorialTimer = null;
+  let combatTipTimer = null;
+  let menuHintTimer = null;
 //历史修改
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-09',
+      title: '新增主角外观与移动特效',
+      status: '已加入',
+      problem: '主角只有固定的蓝白圆形和短线，长时间游戏视觉单调。',
+      fix: '设置新增“主角”板块：6 种外观（蓝色细胞、方孔铜钱、加载圈、肉丸、水珠、荷包蛋），移动特效三选一（默认方向指示线、残影、拖尾），特效颜色可跟随皮肤或自定义。方孔铜钱使用 Canvas 奇偶填充挖出透明方孔，孔内可透出地形；默认蓝色细胞和方向指示线保持原样。'
+    },
+    {
+      date: '2026-12-09',
+      title: '设置、说明、背包、制造台和图鉴跟随主题',
+      status: '已调整',
+      problem: '主题切换只影响主菜单、武器/圣物选择和局内 HUD，设置、游戏说明、背包、制造台和图鉴仍使用固定的深蓝配色，打开后与当前主题脱节。',
+      fix: '这些界面的面板、标题、分区卡片、标签页、按钮、输入控件和高亮状态统一使用当前主题的面板底色、边框、圆角、强调色和文字颜色；危险操作按钮保持红色语义色。'
+    },
+    {
+      date: '2026-12-09',
+      title: '新增新存档欢迎界面',
+      status: '已加入',
+      problem: '新建存档后直接进入主菜单，缺少品牌主视觉和进入游戏的欢迎提示。',
+      fix: '新增全屏欢迎界面，展示“欢迎来到方形皿”和 assets/icons.png 主视觉；每个新存档首次进入主菜单时显示一次，点击“进入菜单”后写入存档并继续原有新手引导。'
+    },
+    {
+      date: '2026-12-09',
+      title: '手机端增加摇杆移动教学卡',
+      status: '已加入',
+      problem: '手机玩家在首次对局看到武器卡提示后，仍不清楚摇杆内圈调速、外圈步行和推过外圈奔跑的关系。',
+      fix: '触屏设备在武器卡提示结束后追加一次“摇杆移动”教练卡：内圈控制速度到步行速度，内圈到外圈固定最大步行速度，推过外圈进入奔跑并消耗体力；可点知道了、跳过、触摸摇杆或10秒后关闭，每个存档只显示一次。'
+    },
+    {
+      date: '2026-12-09',
+      title: '开局武器选择改为手动入口',
+      status: '已调整',
+      problem: '新建存档后直接弹出选择 3 件开局武器的界面太突然；取消后关闭设置、图鉴等界面时还会反复自动弹出，容易打断操作。',
+      fix: '主菜单人物等级右侧新增“选择初始武器”按钮，点击后才打开开局选择界面；新手引导第一张教练卡指向该按钮。未选择时点击“开始游戏”不再自动弹窗，只显示提示并定位按钮；确认开局武器后按钮隐藏，并继续圣物等后续引导。'
+    },
+    {
+      date: '2026-12-09',
+      title: '修复教学卡在菜单演示重启时自动关闭',
+      status: '已修复',
+      problem: '主菜单 AI 演示每 38 秒自动重启一次，重启流程会调用开始对局的初始化并关闭当前教练卡；重启路径又没有重新同步教学状态，导致圣物、设置、AI 演示等教学卡会在阅读时突然消失，并且之后不再弹出，直到重新进入主菜单。',
+      fix: '菜单演示启动时不再执行隐藏教学卡和完成提示的初始化；演示重启结束后重新同步教学卡。现在无论演示重启多少次，当前教学卡都会保持显示。'
+    },
     {
       date: '2026-12-09',
       title: '能量适应环改为红色',
@@ -3758,10 +3833,10 @@ const WEAPON_CODEX_TEXT = {
     applyTouchLayout();
     refreshControlHint();
     refreshStartButton();
-    maybeOpenStarterSelection();
     resizeCanvas();
     startMenuDemo();
     syncTutorialTip();
+    maybeShowWelcome();
   }
 
   function getWeaponById(id) {
@@ -3794,9 +3869,66 @@ const WEAPON_CODEX_TEXT = {
   function refreshStartButton() {
     const level = getLevelConfig();
     const difficulty = DIFFICULTIES[state.difficulty] || DIFFICULTIES.normal;
-    ui.startBtn.textContent = state.progress.starterSelected
-      ? `开始游戏 · ${level.name} · ${difficulty.name}`
-      : `选择开局武器 · ${level.name} · ${difficulty.name}`;
+    ui.startBtn.textContent = `开始游戏 · ${level.name} · ${difficulty.name}`;
+  }
+
+  function showMenuHint(text, duration = 4000) {
+    if (!ui.menuHint) return;
+    if (menuHintTimer) {
+      clearTimeout(menuHintTimer);
+      menuHintTimer = null;
+    }
+    ui.menuHint.textContent = text;
+    setHidden(ui.menuHint, false);
+    menuHintTimer = setTimeout(() => {
+      menuHintTimer = null;
+      setHidden(ui.menuHint, true);
+    }, duration);
+  }
+
+  function hideMenuHint() {
+    if (menuHintTimer) {
+      clearTimeout(menuHintTimer);
+      menuHintTimer = null;
+    }
+    if (ui.menuHint) setHidden(ui.menuHint, true);
+  }
+
+  function maybeShowWelcome() {
+    if (!ui.welcome || !state.progress || state.mode !== 'menu') return;
+    if (state.progress.welcomeShown) return;
+    if (!ui.welcome.classList.contains('hidden')) return;
+    const blockers = [
+      ui.help,
+      ui.guide,
+      ui.records,
+      ui.codex,
+      ui.weaponSelect,
+      ui.relicSelect,
+      ui.levelUnlock,
+      ui.starterSelect,
+      ui.inventory,
+      ui.crafting,
+      ui.result,
+      ui.saveDeleteConfirm,
+      ui.blessingSelect,
+      ui.pause
+    ];
+    if (blockers.some((overlay) => overlay && !overlay.classList.contains('hidden'))) return;
+    setHidden(ui.welcome, false);
+    if (ui.welcomeEnter) ui.welcomeEnter.focus({ preventScroll: true });
+    syncTutorialTip();
+  }
+
+  function closeWelcome() {
+    if (!ui.welcome || ui.welcome.classList.contains('hidden')) return;
+    setHidden(ui.welcome, true);
+    if (document.activeElement === ui.welcomeEnter) ui.welcomeEnter.blur();
+    if (!state.progress.welcomeShown) {
+      state.progress.welcomeShown = true;
+      saveActiveSlot();
+    }
+    syncTutorialTip();
   }
 
   function freshEliteSpawned() {
@@ -3830,6 +3962,7 @@ const WEAPON_CODEX_TEXT = {
       postRunDismissed: false,
       completeNoticeShown: false,
       weaponCardsShown: false,
+      joystickGuideShown: false,
       weaponSelectShown: false,
       weaponSelectClicked: false
     };
@@ -3847,6 +3980,7 @@ const WEAPON_CODEX_TEXT = {
         tutorial.postRunDismissed = true;
         tutorial.completeNoticeShown = true;
         tutorial.weaponCardsShown = true;
+        tutorial.joystickGuideShown = true;
         tutorial.weaponSelectShown = true;
         tutorial.weaponSelectClicked = true;
       }
@@ -3861,6 +3995,7 @@ const WEAPON_CODEX_TEXT = {
       || (tutorial.introDismissed && tutorial.firstRunCompleted && tutorial.postRunDismissed);
     tutorial.weaponCardsShown = Boolean(rawTutorial.weaponCardsShown)
       || (tutorial.introDismissed && tutorial.firstRunCompleted);
+    tutorial.joystickGuideShown = Boolean(rawTutorial.joystickGuideShown);
     tutorial.weaponSelectShown = Boolean(rawTutorial.weaponSelectShown);
     tutorial.weaponSelectClicked = Boolean(rawTutorial.weaponSelectClicked);
     if (rawTutorial.intro && typeof rawTutorial.intro === 'object') {
@@ -3891,6 +4026,7 @@ const WEAPON_CODEX_TEXT = {
       unlockedWeapons: Object.fromEntries(WEAPONS.map((weapon) => [weapon.id, false])),
       starterSelected: false,
       starterWeaponIds: [],
+      welcomeShown: false,
       storeInitialized: true,
       tutorial: createDefaultTutorial(),
       unlockedRelics: ['fruitBag'],
@@ -3988,6 +4124,9 @@ const WEAPON_CODEX_TEXT = {
         ? true
         : Boolean(raw.starterSelected);
     }
+    profile.welcomeShown = raw.welcomeShown === undefined
+      ? legacyHasProgress
+      : Boolean(raw.welcomeShown);
     profile.tutorial = normalizeTutorial(raw.tutorial, legacyHasProgress);
     profile.starterWeaponIds = Array.isArray(raw.starterWeaponIds)
       ? raw.starterWeaponIds.filter((id) => getWeaponById(id)).slice(0, 3)
@@ -4014,6 +4153,18 @@ const WEAPON_CODEX_TEXT = {
     }
     if (!TOUCH_SIDE_OPTIONS.some((option) => option.id === profile.settings.joystickSide)) {
       profile.settings.joystickSide = 'left';
+    }
+    if (!PLAYER_SKIN_OPTIONS.some((option) => option.id === profile.settings.playerSkin)) {
+      profile.settings.playerSkin = 'cell';
+    }
+    if (!PLAYER_EFFECT_OPTIONS.some((option) => option.id === profile.settings.playerEffect)) {
+      profile.settings.playerEffect = 'direction';
+    }
+    if (
+      profile.settings.playerEffectColor !== 'auto'
+      && !/^#[0-9a-fA-F]{6}$/.test(String(profile.settings.playerEffectColor || ''))
+    ) {
+      profile.settings.playerEffectColor = 'auto';
     }
     profile.settings.brightness = clamp(Number(profile.settings.brightness) || 100, 60, 140);
     const legacyVolume = raw.settings && Number.isFinite(Number(raw.settings.volume))
@@ -4094,6 +4245,7 @@ const WEAPON_CODEX_TEXT = {
       unlockTokens: createEmptyUnlockTokens(),
       starterSelected: Boolean(profile.starterSelected),
       starterWeaponIds: Array.isArray(profile.starterWeaponIds) ? profile.starterWeaponIds.slice(0, 3) : [],
+      welcomeShown: Boolean(profile.welcomeShown),
       tutorial: cloneData(profile.tutorial || createDefaultTutorial()),
       unlockedRelics: Array.isArray(profile.unlockedRelics)
         ? [...new Set(['fruitBag', ...profile.unlockedRelics.filter((id) => getRelicById(id))])]
@@ -4159,6 +4311,7 @@ const WEAPON_CODEX_TEXT = {
     profile.starterWeaponIds = Array.isArray(state.progress.starterWeaponIds)
       ? state.progress.starterWeaponIds.slice(0, 3)
       : [];
+    profile.welcomeShown = Boolean(state.progress.welcomeShown);
     profile.tutorial = cloneData(state.progress.tutorial || createDefaultTutorial());
     profile.storeInitialized = true;
     profile.unlockedRelics = [...new Set(['fruitBag', ...(state.progress.unlockedRelics || [])])];
@@ -4176,6 +4329,12 @@ const WEAPON_CODEX_TEXT = {
 //指引卡内容
   function getTutorialStepInfo(step) {
     const info = {
+      starter: {
+        target: 'starter-select-btn',
+        title: '选择初始武器',
+        text: '新存档需要先选 3 件新手武器作为首套出战武器。点击这里打开选择界面；选好并确认后才能开始游戏，之后升级还能解锁更多武器。',
+        action: '选择初始武器'
+      },
       relic: {
         target: 'relic-select-btn',
         title: '圣物',
@@ -4275,13 +4434,18 @@ const WEAPON_CODEX_TEXT = {
 
   function getCurrentTutorialStep() {
     if (startingMenuDemo) return null;
-    if (state.mode !== 'menu' || !state.progress || !state.progress.starterSelected) return null;
+    if (state.mode !== 'menu' || !state.progress) return null;
     const tutorial = getTutorialData();
     if (!tutorial) return null;
     if (!tutorial.introDismissed) {
       for (const step of TUTORIAL_INTRO_STEPS) {
-        if (step === 'starter') continue;
-        if (!tutorial.intro[step]) return step;
+        if (tutorial.intro[step]) continue;
+        if (step === 'starter') {
+          if (state.progress.starterSelected) continue;
+          return 'starter';
+        }
+        if (!state.progress.starterSelected) return null;
+        return step;
       }
     }
     if (tutorial.firstRunCompleted && tutorial.postRunPending && !tutorial.postRunDismissed) {
@@ -4301,6 +4465,7 @@ const WEAPON_CODEX_TEXT = {
 
   function isTutorialOverlayBlocking(step) {
     const overlays = [
+      ui.welcome,
       ui.help,
       ui.guide,
       ui.records,
@@ -4350,48 +4515,87 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function hideTutorialTip() {
-    if (weaponCardTutorialTimer) {
-      clearTimeout(weaponCardTutorialTimer);
-      weaponCardTutorialTimer = null;
+    if (combatTipTimer) {
+      clearTimeout(combatTipTimer);
+      combatTipTimer = null;
     }
     clearTutorialTarget();
     tutorialStepKey = null;
     setHidden(ui.tutorialCoach, true);
   }
 
-  function showWeaponCardTutorialTip() {
-    const target = ui.weaponBar;
-    if (!target) return;
-    if (weaponCardTutorialTimer) clearTimeout(weaponCardTutorialTimer);
-    tutorialStepKey = 'weaponCardsTip';
+  function isCombatTutorialTip(key) {
+    return key === 'weaponCardsTip' || key === 'joystickTip';
+  }
+
+  function getCombatTutorialTipConfig(key) {
+    if (key === 'weaponCardsTip') {
+      return {
+        target: ui.weaponBar,
+        title: '武器卡',
+        text: '武器卡不只能看：触屏点击底部卡牌，或按武器主动键1/2/3可释放主动效果。不同武器会触发技能、切换模式、切换索敌、吟唱、建造或蓄力。'
+      };
+    }
+    if (key === 'joystickTip') {
+      return {
+        target: ui.joystick,
+        title: '摇杆移动',
+        text: '摇杆内圈可以控制速度，推得越远越快，最大到步行速度；内圈到外圈之间固定为最大步行速度；把摇杆推过外圈会进入奔跑，持续消耗体力。松开摇杆即可停下。'
+      };
+    }
+    return null;
+  }
+
+  function showCombatTutorialTip(key) {
+    const config = getCombatTutorialTipConfig(key);
+    const target = config && config.target;
+    if (!target || target.getClientRects().length === 0) return false;
+    if (combatTipTimer) {
+      clearTimeout(combatTipTimer);
+      combatTipTimer = null;
+    }
+    tutorialStepKey = key;
     ui.tutorialCoachKicker.textContent = '新手引导';
-    ui.tutorialCoachTitle.textContent = '武器卡';
-    ui.tutorialCoachText.textContent = '武器卡不只能看：触屏点击底部卡牌，或按武器主动键1/2/3可释放主动效果。不同武器会触发技能、切换模式、切换索敌、吟唱、建造或蓄力。';
+    ui.tutorialCoachTitle.textContent = config.title;
+    ui.tutorialCoachText.textContent = config.text;
     ui.tutorialCoachAction.textContent = '知道了';
     setHidden(ui.tutorialCoachSkip, false);
     setHidden(ui.tutorialCoach, false);
+    clearTutorialTarget();
     target.classList.add('tutorial-target');
     tutorialTargetElement = target;
     positionTutorialTip(target);
-    weaponCardTutorialTimer = setTimeout(() => {
-      hideWeaponCardTutorialTip();
+    combatTipTimer = setTimeout(() => {
+      combatTipTimer = null;
+      if (tutorialStepKey === key) dismissCombatTutorialTip();
     }, 10000);
+    return true;
   }
 
-  function hideWeaponCardTutorialTip() {
-    if (weaponCardTutorialTimer) {
-      clearTimeout(weaponCardTutorialTimer);
-      weaponCardTutorialTimer = null;
+  function hideCombatTutorialTip() {
+    if (combatTipTimer) {
+      clearTimeout(combatTipTimer);
+      combatTipTimer = null;
     }
-    if (tutorialStepKey === 'weaponCardsTip') tutorialStepKey = null;
+    if (isCombatTutorialTip(tutorialStepKey)) tutorialStepKey = null;
     clearTutorialTarget();
     setHidden(ui.tutorialCoach, true);
   }
 
+  function dismissCombatTutorialTip() {
+    const dismissedKey = tutorialStepKey;
+    hideCombatTutorialTip();
+    if (dismissedKey === 'weaponCardsTip') maybeShowJoystickGuideTip();
+  }
+
   function syncTutorialTip() {
-    if (tutorialStepKey === 'weaponCardsTip') {
-      const target = ui.weaponBar;
-      if (!target) return;
+    if (isCombatTutorialTip(tutorialStepKey)) {
+      const config = getCombatTutorialTipConfig(tutorialStepKey);
+      const target = config && config.target;
+      if (!target || target.getClientRects().length === 0) {
+        hideCombatTutorialTip();
+        return;
+      }
       clearTutorialTarget();
       target.classList.add('tutorial-target');
       tutorialTargetElement = target;
@@ -4514,12 +4718,12 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function skipTutorialStep() {
-    if (tutorialStepKey === 'weaponCardsTip') {
-      hideWeaponCardTutorialTip();
+    if (isCombatTutorialTip(tutorialStepKey)) {
+      dismissCombatTutorialTip();
       return;
     }
     const step = getCurrentTutorialStep();
-    if (!step || step === 'starter') return;
+    if (!step) return;
     if (step === 'start') {
       finishIntroTutorial();
       return;
@@ -4532,8 +4736,12 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function runTutorialAction(step) {
-    if (step === 'weaponCardsTip') {
-      hideWeaponCardTutorialTip();
+    if (isCombatTutorialTip(step)) {
+      dismissCombatTutorialTip();
+      return;
+    }
+    if (step === 'starter') {
+      openStarterSelect();
       return;
     }
     if (step === 'weaponSelect') {
@@ -4593,6 +4801,7 @@ const WEAPON_CODEX_TEXT = {
     setDifficulty(state.difficulty);
     refreshControlHint();
     saveActiveSlot();
+    hideMenuHint();
     syncTutorialTip();
   }
 
@@ -4781,6 +4990,101 @@ const WEAPON_CODEX_TEXT = {
     });
   }
 
+  function getPlayerSkinOption(id = state.settings.playerSkin) {
+    return PLAYER_SKIN_OPTIONS.find((option) => option.id === id) || PLAYER_SKIN_OPTIONS[0];
+  }
+
+  function hexToRgbString(hex) {
+    const value = String(hex || '').replace('#', '');
+    if (!/^[0-9a-fA-F]{6}$/.test(value)) return '123, 213, 255';
+    return `${parseInt(value.slice(0, 2), 16)}, ${parseInt(value.slice(2, 4), 16)}, ${parseInt(value.slice(4, 6), 16)}`;
+  }
+
+  function getPlayerEffectColor() {
+    const value = state.settings.playerEffectColor;
+    if (value !== 'auto') {
+      return { color: value, rgb: hexToRgbString(value) };
+    }
+    const skin = getPlayerSkinOption();
+    return { color: skin.accent, rgb: skin.rgb };
+  }
+
+  function renderPlayerSkinPicker() {
+    if (!ui.playerSkinPicker) return;
+    ui.playerSkinPicker.innerHTML = PLAYER_SKIN_OPTIONS.map((option) => `
+      <button type="button" class="background-option player-skin-option${state.settings.playerSkin === option.id ? ' is-active' : ''}" data-player-skin="${option.id}" title="${option.name}：${option.desc}">
+        <canvas class="player-skin-preview" width="68" height="68" aria-hidden="true"></canvas>
+        <span class="player-skin-copy"><strong>${option.name}</strong><small>${option.desc}</small></span>
+      </button>
+    `).join('');
+    ui.playerSkinPicker.querySelectorAll('.player-skin-option').forEach((button) => {
+      const canvas = button.querySelector('.player-skin-preview');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.save();
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          drawPlayerSkin(ctx, button.dataset.playerSkin, 26, 1.2);
+          ctx.restore();
+        }
+      }
+      button.addEventListener('click', () => {
+        state.settings.playerSkin = button.dataset.playerSkin;
+        saveActiveSlot();
+        renderPlayerSkinPicker();
+        renderPlayerColorPicker();
+      });
+    });
+  }
+
+  function renderPlayerColorPicker() {
+    if (!ui.playerColorPicker) return;
+    const custom = state.settings.playerEffectColor;
+    const skin = getPlayerSkinOption();
+    const preset = PLAYER_EFFECT_COLORS.find((option) => option.color === custom);
+    ui.playerColorPicker.innerHTML = `
+      <button type="button" class="player-color-option player-color-auto${custom === 'auto' ? ' is-active' : ''}" data-player-color="auto" aria-label="跟随皮肤颜色" title="跟随皮肤颜色">自动</button>
+      ${PLAYER_EFFECT_COLORS.map((option) => `
+        <button type="button" class="player-color-option${preset && preset.id === option.id ? ' is-active' : ''}" data-player-color="${option.color}" style="--swatch:${option.color}" aria-label="${option.name}" title="${option.name}"></button>
+      `).join('')}
+      <label class="player-color-custom${custom !== 'auto' && !preset ? ' is-active' : ''}" title="自定义颜色" style="--custom-color:${custom !== 'auto' ? custom : skin.accent}">
+        <input id="player-color-input" type="color" value="${custom !== 'auto' ? custom : skin.accent}" aria-label="自定义残影拖尾颜色">
+      </label>
+    `;
+    ui.playerColorPicker.querySelectorAll('[data-player-color]').forEach((button) => {
+      button.addEventListener('click', () => {
+        state.settings.playerEffectColor = button.dataset.playerColor;
+        saveActiveSlot();
+        renderPlayerColorPicker();
+      });
+    });
+    const colorInput = ui.playerColorPicker.querySelector('#player-color-input');
+    if (colorInput) {
+      colorInput.addEventListener('change', () => {
+        state.settings.playerEffectColor = colorInput.value;
+        saveActiveSlot();
+        renderPlayerColorPicker();
+      });
+    }
+  }
+
+  function renderPlayerEffectPicker() {
+    if (!ui.playerEffectPicker) return;
+    ui.playerEffectPicker.innerHTML = PLAYER_EFFECT_OPTIONS.map((option) => `
+      <button type="button" class="background-option player-effect-option${state.settings.playerEffect === option.id ? ' is-active' : ''}" data-player-effect="${option.id}">
+        <strong>${option.name}</strong>
+      </button>
+    `).join('');
+    ui.playerEffectPicker.querySelectorAll('.player-effect-option').forEach((button) => {
+      button.addEventListener('click', () => {
+        state.settings.playerEffect = button.dataset.playerEffect;
+        saveActiveSlot();
+        renderPlayerEffectPicker();
+      });
+    });
+  }
+
   function renderTouchSidePicker() {
     if (!ui.touchSidePicker) return;
     ui.touchSidePicker.innerHTML = TOUCH_SIDE_OPTIONS.map((option) => `
@@ -4891,6 +5195,7 @@ const WEAPON_CODEX_TEXT = {
     renderSaveSlots();
     if (ui.settingsHint) ui.settingsHint.textContent = `${slot} 号存档已删除。`;
     if (slot === state.activeSlot) saveActiveSlot();
+    hideMenuHint();
     syncTutorialTip();
   }
 
@@ -4898,6 +5203,9 @@ const WEAPON_CODEX_TEXT = {
     applyTouchLayout();
     renderKeybinds();
     renderBackgroundPicker();
+    renderPlayerSkinPicker();
+    renderPlayerColorPicker();
+    renderPlayerEffectPicker();
     renderTouchSidePicker();
     renderSaveSlots();
     if (ui.brightnessSlider) {
@@ -5028,7 +5336,6 @@ const WEAPON_CODEX_TEXT = {
     if (getCurrentTutorialStep() === 'records') {
       completeTutorialStep('records');
     }
-    maybeOpenStarterSelection();
     syncTutorialTip();
   }
 
@@ -5043,7 +5350,6 @@ const WEAPON_CODEX_TEXT = {
     if (getCurrentTutorialStep() === 'guide') {
       completeTutorialStep('guide');
     }
-    maybeOpenStarterSelection();
     syncTutorialTip();
   }
 
@@ -5428,7 +5734,6 @@ const WEAPON_CODEX_TEXT = {
       completeTutorialStep('inventory');
       return;
     }
-    maybeOpenStarterSelection();
     syncTutorialTip();
   }
 
@@ -5788,7 +6093,6 @@ const WEAPON_CODEX_TEXT = {
       return;
     }
     if (wasTutorialCodex) completeTutorialStep('codex');
-    maybeOpenStarterSelection();
     syncTutorialTip();
   }
 
@@ -6147,7 +6451,7 @@ const WEAPON_CODEX_TEXT = {
     hydrateWeaponIcons(ui.menuWeapons);
     ui.weaponSelectBtn.textContent = state.progress.starterSelected
       ? `选择 3 件（${state.loadout.length}/3）`
-      : '先选择开局武器';
+      : '请先选择初始武器';
     ui.weaponSelectBtn.disabled = !state.progress.starterSelected;
     refreshMenuProgress();
   }
@@ -6212,16 +6516,9 @@ const WEAPON_CODEX_TEXT = {
     });
   }
 
-  function maybeOpenStarterSelection() {
-    if (state.mode !== 'menu' || state.progress.starterSelected) return;
-    if (!ui.starterSelect || !ui.starterSelect.classList.contains('hidden')) return;
-    const blockingOverlays = [ui.help, ui.inventory, ui.crafting, ui.codex, ui.records, ui.guide, ui.saveDeleteConfirm, ui.weaponSelect, ui.relicSelect, ui.levelUnlock];
-    if (blockingOverlays.some((overlay) => overlay && !overlay.classList.contains('hidden'))) return;
-    openStarterSelect();
-  }
-
   function openStarterSelect() {
     if (state.mode !== 'menu' || state.progress.starterSelected) return;
+    hideMenuHint();
     starterDraft = [];
     renderStarterSelect();
     setHidden(ui.starterSelect, false);
@@ -6322,6 +6619,7 @@ const WEAPON_CODEX_TEXT = {
     const hasChoice = pending > 0 && getUpgradeableWeapons().length > 0;
     setHidden(ui.levelUnlockBtn, !hasChoice);
     ui.levelUnlockBtn.textContent = pending > 1 ? `选择新武器（${pending}）` : '选择新武器';
+    setHidden(ui.starterSelectBtn, state.progress.starterSelected);
   }
 
   function openLevelUnlock() {
@@ -6535,10 +6833,7 @@ const WEAPON_CODEX_TEXT = {
 
   function openWeaponSelect() {
     if (state.mode !== 'menu') return;
-    if (!state.progress.starterSelected) {
-      maybeOpenStarterSelection();
-      return;
-    }
+    if (!state.progress.starterSelected) return;
     const tutorial = getTutorialData();
     if (tutorial) {
       tutorial.weaponSelectClicked = true;
@@ -6742,11 +7037,13 @@ const WEAPON_CODEX_TEXT = {
     });
     ui.tutorialCoachSkip.addEventListener('click', skipTutorialStep);
     ui.tutorialCompleteClose.addEventListener('click', hideTutorialCompleteNotice);
+    ui.welcomeEnter.addEventListener('click', closeWelcome);
     window.addEventListener('resize', () => {
       if (tutorialStepKey) syncTutorialTip();
     });
     ui.menuDemoToggle.addEventListener('click', toggleMenuDemoView);
     $('weapon-select-btn').addEventListener('click', openWeaponSelect);
+    $('starter-select-btn').addEventListener('click', openStarterSelect);
     $('weapon-select-reset').addEventListener('click', resetWeaponDraft);
     $('weapon-random').addEventListener('click', randomizeWeaponDraft);
     $('weapon-select-confirm').addEventListener('click', confirmWeaponSelect);
@@ -6965,6 +7262,7 @@ const WEAPON_CODEX_TEXT = {
     const joystick = ui.joystick;
     joystick.addEventListener('pointerdown', (event) => {
       if (event.pointerType === 'mouse' || state.mode !== 'playing') return;
+      if (tutorialStepKey === 'joystickTip') dismissCombatTutorialTip();
       if (joystickPointerId !== null) return;
       event.preventDefault();
       event.stopPropagation();
@@ -7015,6 +7313,14 @@ const WEAPON_CODEX_TEXT = {
     if (state.rebindingAction) {
       event.preventDefault();
       applyRebind(code);
+      return;
+    }
+
+    if (!ui.welcome.classList.contains('hidden')) {
+      if (code === 'Escape') {
+        event.preventDefault();
+        closeWelcome();
+      }
       return;
     }
 
@@ -7315,18 +7621,35 @@ const WEAPON_CODEX_TEXT = {
     updateHud();
   }
 
-  function showFirstRunWeaponCardTutorial() {
+  function maybeShowJoystickGuideTip() {
+    if (!TOUCH_DEVICE || menuDemo || startingMenuDemo) return;
+    if (state.mode !== 'playing') return;
+    const tutorial = getTutorialData();
+    if (!tutorial || tutorial.joystickGuideShown) return;
+    if (!showCombatTutorialTip('joystickTip')) return;
+    tutorial.joystickGuideShown = true;
+    saveActiveSlot();
+  }
+
+  function showFirstRunCombatTutorialTips() {
     if (menuDemo || startingMenuDemo) return;
     const tutorial = getTutorialData();
-    if (!tutorial || tutorial.weaponCardsShown) return;
-    tutorial.weaponCardsShown = true;
-    saveActiveSlot();
-    showWeaponCardTutorialTip();
+    if (!tutorial) return;
+    if (!tutorial.weaponCardsShown) {
+      tutorial.weaponCardsShown = true;
+      saveActiveSlot();
+      if (showCombatTutorialTip('weaponCardsTip')) return;
+    }
+    maybeShowJoystickGuideTip();
   }
 
   function beginRun() {
-    hideTutorialTip();
-    hideTutorialCompleteNotice();
+    hideMenuHint();
+    if (!startingMenuDemo) {
+      hideTutorialTip();
+      hideTutorialCompleteNotice();
+      setHidden(ui.welcome, true);
+    }
     state.rebindingAction = null;
     state.mode = 'playing';
     if (window.GameAudio && !menuDemo) {
@@ -7444,16 +7767,19 @@ const WEAPON_CODEX_TEXT = {
     ui.resultTitle.className = '';
     layoutTouchRelicBar();
 
-    showFirstRunWeaponCardTutorial();
+    showFirstRunCombatTutorialTips();
     lastFrame = performance.now();
     updateHud();
   }
 
   function startRun() {
     if (!state.progress.starterSelected) {
-      maybeOpenStarterSelection();
+      ui.starterSelectBtn.scrollIntoView({ block: 'nearest' });
+      if (tutorialStepKey) syncTutorialTip();
+      showMenuHint('请先选择初始武器：点击人物等级右侧的“选择初始武器”按钮。');
       return;
     }
+    hideMenuHint();
     finishIntroTutorial();
     stopMenuDemo();
     beginRun();
@@ -7468,7 +7794,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function showMenu() {
-    if (tutorialStepKey === 'weaponCardsTip') hideWeaponCardTutorialTip();
+    if (isCombatTutorialTip(tutorialStepKey)) hideCombatTutorialTip();
     stopMenuDemo();
     saveActiveSlot();
     state.rebindingAction = null;
@@ -7569,9 +7895,11 @@ const WEAPON_CODEX_TEXT = {
     setHidden(ui.blessingSelect, true);
     setHidden(ui.levelUnlock, true);
     setHidden(ui.starterSelect, true);
-    maybeOpenStarterSelection();
+    setHidden(ui.welcome, true);
+    hideMenuHint();
     startMenuDemo();
     syncTutorialTip();
+    maybeShowWelcome();
   }
 
   function stopMenuDemo() {
@@ -7612,6 +7940,7 @@ const WEAPON_CODEX_TEXT = {
 
   function canRestartMenuDemo() {
     const overlays = [
+      ui.welcome,
       ui.help,
       ui.inventory,
       ui.crafting,
@@ -7714,6 +8043,7 @@ const WEAPON_CODEX_TEXT = {
       GameAudio.setScene('menu');
     }
     updateCamera();
+    syncTutorialTip();
   }
 
   function seedMenuDemoEnemies() {
@@ -7874,12 +8204,13 @@ const WEAPON_CODEX_TEXT = {
     if (getCurrentTutorialStep() === 'settings') {
       completeTutorialStep('settings');
     }
-    maybeOpenStarterSelection();
     syncTutorialTip();
+    maybeShowWelcome();
   }
 
   function pauseGame() {
     if (state.mode !== 'playing') return;
+    if (isCombatTutorialTip(tutorialStepKey)) hideCombatTutorialTip();
     state.mode = 'paused';
     if (window.GameAudio) GameAudio.setPaused(true);
     resetInput();
@@ -7915,7 +8246,7 @@ const WEAPON_CODEX_TEXT = {
   function endRun(victory) {
     if (menuDemo) return;
     if (state.mode !== 'playing') return;
-    if (tutorialStepKey === 'weaponCardsTip') hideWeaponCardTutorialTip();
+    if (isCombatTutorialTip(tutorialStepKey)) hideCombatTutorialTip();
     if (!victory && trySoulWoodArmorRevive()) return;
     state.mode = victory ? 'victory' : 'defeat';
     if (window.GameAudio) {
@@ -8169,6 +8500,12 @@ const WEAPON_CODEX_TEXT = {
       balloonSpeedTimer: 0,
       heldWeaponIndex: -1,
       facing: { x: 0, y: 1 },
+      afterimages: [],
+      afterimageTimer: 0,
+      afterimageDistance: 0,
+      afterimageX: null,
+      afterimageY: null,
+      trailAlpha: 0,
       weapons: selectedWeapons.map((weapon, index) => {
         const level = getWeaponLevel(weapon.id);
         return {
@@ -8413,6 +8750,9 @@ const WEAPON_CODEX_TEXT = {
     player.actualMoveSpeed = dt > 0
       ? Math.hypot(player.x - beforeMoveX, player.y - beforeMoveY) / dt
       : 0;
+
+    updatePlayerAfterimages(player, dt);
+    updatePlayerTrailAlpha(player, dt);
 
     if (running) {
       player.stamina = Math.max(0, player.stamina - player.staminaDrain * dt);
@@ -9397,7 +9737,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function activateWeapon(index) {
-    if (tutorialStepKey === 'weaponCardsTip') hideWeaponCardTutorialTip();
+    if (isCombatTutorialTip(tutorialStepKey)) dismissCombatTutorialTip();
     const player = state.player;
     if (!player || state.mode !== 'playing') return;
     const weapon = player.weapons[index];
@@ -15686,8 +16026,8 @@ const WEAPON_CODEX_TEXT = {
         x: boss.x + 1,
         y: boss.y,
         r: 0.4,
-        hp: 30,
-        maxHp: 30,
+        hp: 20,
+        maxHp: 20,
         hitFlash: 0,
         dead: false
       };
@@ -22569,23 +22909,14 @@ const WEAPON_CODEX_TEXT = {
     ctx.restore();
   }
 
-  function drawPlayer(ctx) {
-    const player = state.player;
-    if (!player) return;
-
-    const blinking = player.invuln > 0 && Math.floor(performance.now() / 60) % 2 === 0;
-
-    ctx.save();
-    ctx.translate(player.x, player.y);
-    ctx.globalAlpha = blinking ? 0.45 : 1;
-
+  function drawPlayerCellSkin(ctx, r) {
     ctx.beginPath();
-    ctx.arc(0, 0, player.r + 0.12, 0, Math.PI * 2);
+    ctx.arc(0, 0, r + 0.12, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(123, 213, 255, 0.16)';
     ctx.fill();
 
     ctx.beginPath();
-    ctx.arc(0, 0, player.r, 0, Math.PI * 2);
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
     ctx.fillStyle = '#e8f7ff';
     ctx.fill();
     ctx.lineWidth = 0.07;
@@ -22593,17 +22924,332 @@ const WEAPON_CODEX_TEXT = {
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(0.08, 0, player.r * 0.52, 0, Math.PI * 2);
+    ctx.arc(0.08, 0, r * 0.52, 0, Math.PI * 2);
     ctx.fillStyle = '#3b9bd5';
     ctx.fill();
+  }
 
+  function drawPlayerCoinSkin(ctx, r, time) {
+    ctx.save();
+    ctx.rotate(time * 1.3);
+
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 1.12, 0, Math.PI * 2);
+    ctx.lineWidth = r * 0.3;
+    ctx.strokeStyle = 'rgba(215, 154, 75, 0.22)';
+    ctx.stroke();
+
+    const hole = r * 0.42;
+    const copper = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.12, 0, 0, r);
+    copper.addColorStop(0, '#f7dc9b');
+    copper.addColorStop(0.5, '#d79a4b');
+    copper.addColorStop(1, '#875326');
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.rect(-hole / 2, -hole / 2, hole, hole);
+    ctx.fillStyle = copper;
+    ctx.fill('evenodd');
+
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.94, 0, Math.PI * 2);
+    ctx.lineWidth = r * 0.09;
+    ctx.strokeStyle = '#8a5a2b';
+    ctx.stroke();
+
+    ctx.lineWidth = r * 0.055;
+    ctx.strokeStyle = '#8a5a2b';
+    ctx.strokeRect(-hole / 2, -hole / 2, hole, hole);
+
+    ctx.strokeStyle = 'rgba(255, 235, 178, 0.55)';
+    ctx.lineWidth = r * 0.035;
+    for (let i = 0; i < 8; i += 1) {
+      const angle = (Math.PI * 2 * i) / 8;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(angle) * r * 0.72, Math.sin(angle) * r * 0.72);
+      ctx.lineTo(Math.cos(angle) * r * 0.85, Math.sin(angle) * r * 0.85);
+      ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.78, Math.PI * 1.08, Math.PI * 1.34);
+    ctx.lineWidth = r * 0.055;
+    ctx.strokeStyle = 'rgba(255, 244, 205, 0.7)';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPlayerLoaderSkin(ctx, r, time) {
+    const spokes = 12;
+    const spin = time * 2.2;
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < spokes; i += 1) {
+      const alpha = 0.1 + 0.85 * (i / (spokes - 1));
+      const angle = spin + (Math.PI * 2 * i) / spokes;
+      ctx.save();
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.moveTo(r * 0.42, 0);
+      ctx.lineTo(r * 1.02, 0);
+      ctx.lineWidth = r * 0.17;
+      ctx.strokeStyle = `rgba(107, 213, 255, ${alpha.toFixed(3)})`;
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawPlayerMeatballSkin(ctx, r, time) {
+    const squash = 1 + Math.sin(time * 2.8) * 0.04;
+    ctx.save();
+    ctx.rotate(Math.sin(time * 1.4) * 0.08);
+    ctx.scale(squash, 2 - squash);
+
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 1.14, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(176, 106, 59, 0.16)';
+    ctx.fill();
+
+    const meat = ctx.createRadialGradient(-r * 0.32, -r * 0.3, r * 0.1, 0, 0, r);
+    meat.addColorStop(0, '#d59a67');
+    meat.addColorStop(0.55, '#b06a3b');
+    meat.addColorStop(1, '#6d3418');
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fillStyle = meat;
+    ctx.fill();
+    ctx.lineWidth = r * 0.07;
+    ctx.strokeStyle = '#6d3418';
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(84, 43, 23, 0.55)';
+    const speckles = [
+      [-0.34, -0.28, 0.09],
+      [0.22, -0.42, 0.07],
+      [0.4, 0.16, 0.1],
+      [-0.12, 0.38, 0.075],
+      [0.02, -0.02, 0.06]
+    ];
+    for (const [sx, sy, sr] of speckles) {
+      ctx.beginPath();
+      ctx.arc(r * sx, r * sy, r * sr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.28, -r * 0.3, r * 0.2, r * 0.12, -0.6, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 220, 180, 0.42)';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPlayerWaterdropSkin(ctx, r, time) {
+    const wobble = Math.sin(time * 4.2) * 0.06;
+    ctx.save();
+    ctx.scale(1 + wobble, 1 - wobble);
+
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 1.16, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(143, 216, 255, 0.14)';
+    ctx.fill();
+
+    const water = ctx.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.08, 0, 0, r);
+    water.addColorStop(0, 'rgba(225, 250, 255, 0.95)');
+    water.addColorStop(0.5, 'rgba(143, 216, 255, 0.85)');
+    water.addColorStop(1, 'rgba(66, 150, 210, 0.72)');
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fillStyle = water;
+    ctx.fill();
+    ctx.lineWidth = r * 0.06;
+    ctx.strokeStyle = 'rgba(200, 245, 255, 0.75)';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.28, -r * 0.32, r * 0.2, r * 0.12, -0.7, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPlayerEggSkin(ctx, r, time) {
+    const wobble = Math.sin(time * 3.6) * 0.03;
+    ctx.save();
+    ctx.scale(1 + wobble, 1 - wobble);
+
+    ctx.beginPath();
+    for (let i = 0; i < 7; i += 1) {
+      const angle = (Math.PI * 2 * i) / 7 + 0.35;
+      const cx = Math.cos(angle) * r * 0.34;
+      const cy = Math.sin(angle) * r * 0.28;
+      ctx.moveTo(cx + r * 0.66, cy);
+      ctx.arc(cx, cy, r * 0.66, 0, Math.PI * 2);
+    }
+    ctx.fillStyle = '#fff7e8';
+    ctx.fill();
+    ctx.lineWidth = r * 0.07;
+    ctx.strokeStyle = '#f0d6ae';
+    ctx.stroke();
+
+    const yolkX = Math.sin(time * 2.1) * r * 0.05;
+    const yolkY = Math.cos(time * 1.8) * r * 0.04;
+    const yolk = ctx.createRadialGradient(yolkX - r * 0.1, yolkY - r * 0.1, r * 0.05, yolkX, yolkY, r * 0.45);
+    yolk.addColorStop(0, '#ffe28a');
+    yolk.addColorStop(0.55, '#ffc94d');
+    yolk.addColorStop(1, '#d78a1f');
+    ctx.beginPath();
+    ctx.arc(yolkX, yolkY, r * 0.42, 0, Math.PI * 2);
+    ctx.fillStyle = yolk;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.ellipse(yolkX - r * 0.12, yolkY - r * 0.14, r * 0.11, r * 0.06, -0.6, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPlayerSkin(ctx, skinId, radius, time) {
+    const scale = radius / PLAYER.radius;
+    ctx.save();
+    ctx.scale(scale, scale);
+    const r = PLAYER.radius;
+    if (skinId === 'coin') {
+      drawPlayerCoinSkin(ctx, r, time);
+    } else if (skinId === 'loader') {
+      drawPlayerLoaderSkin(ctx, r, time);
+    } else if (skinId === 'meatball') {
+      drawPlayerMeatballSkin(ctx, r, time);
+    } else if (skinId === 'waterdrop') {
+      drawPlayerWaterdropSkin(ctx, r, time);
+    } else if (skinId === 'egg') {
+      drawPlayerEggSkin(ctx, r, time);
+    } else {
+      drawPlayerCellSkin(ctx, r);
+    }
+    ctx.restore();
+  }
+
+  function drawPlayerDirectionLine(ctx, player) {
+    const accent = getPlayerEffectColor();
     const facingAngle = Math.atan2(player.facing.y, player.facing.x);
     ctx.beginPath();
     ctx.moveTo(Math.cos(facingAngle) * (player.r + 0.02), Math.sin(facingAngle) * (player.r + 0.02));
     ctx.lineTo(Math.cos(facingAngle) * (player.r + 0.34), Math.sin(facingAngle) * (player.r + 0.34));
     ctx.lineWidth = 0.08;
-    ctx.strokeStyle = '#bdeaff';
+    ctx.strokeStyle = accent.color;
     ctx.stroke();
+  }
+
+  function drawPlayerAfterimages(ctx, player) {
+    if (!player.afterimages.length) return;
+    const accent = getPlayerEffectColor();
+    for (const image of player.afterimages) {
+      const lifeRatio = clamp(image.life / image.maxLife, 0, 1);
+      const radius = image.r * (0.2 + 0.6 * lifeRatio);
+      const fade = clamp(lifeRatio / 0.3, 0, 1);
+      ctx.globalAlpha = fade * 0.24;
+      ctx.fillStyle = `rgb(${accent.rgb})`;
+      ctx.beginPath();
+      ctx.arc(image.x, image.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = fade * 0.42;
+      ctx.strokeStyle = `rgb(${accent.rgb})`;
+      ctx.lineWidth = 0.028;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawPlayerTrail(ctx, player) {
+    if (player.trailAlpha <= 0.01) return;
+    const accent = getPlayerEffectColor();
+    const facingAngle = Math.atan2(player.facing.y, player.facing.x);
+    const trailStart = -player.r * 0.9;
+    const trailEnd = trailStart - 1.6;
+    const frontWidth = player.r * 1.2;
+    const tailWidth = player.r * 0.35;
+    ctx.save();
+    ctx.translate(player.x, player.y);
+    ctx.rotate(facingAngle);
+    ctx.globalAlpha = player.trailAlpha;
+    const gradient = ctx.createLinearGradient(trailStart, 0, trailEnd, 0);
+    gradient.addColorStop(0, `rgba(${accent.rgb}, 0.34)`);
+    gradient.addColorStop(1, `rgba(${accent.rgb}, 0)`);
+    ctx.beginPath();
+    ctx.moveTo(trailStart, -frontWidth / 2);
+    ctx.lineTo(trailEnd, -tailWidth / 2);
+    ctx.lineTo(trailEnd, tailWidth / 2);
+    ctx.lineTo(trailStart, frontWidth / 2);
+    ctx.closePath();
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function updatePlayerAfterimages(player, dt) {
+    for (const image of player.afterimages) image.life -= dt;
+    player.afterimages = player.afterimages.filter((image) => image.life > 0);
+    if (state.settings.playerEffect !== 'afterimage') {
+      player.afterimageTimer = 0;
+      player.afterimageDistance = 0;
+      player.afterimageX = player.x;
+      player.afterimageY = player.y;
+      return;
+    }
+    if (player.afterimageX === null || player.afterimageY === null) {
+      player.afterimageX = player.x;
+      player.afterimageY = player.y;
+      player.afterimageTimer = 0;
+      player.afterimageDistance = 0;
+      return;
+    }
+    const dx = player.x - player.afterimageX;
+    const dy = player.y - player.afterimageY;
+    const moved = Math.hypot(dx, dy);
+    if (moved > 2.5) {
+      player.afterimages = [];
+      player.afterimageDistance = 0;
+    } else {
+      player.afterimageDistance += moved;
+    }
+    player.afterimageX = player.x;
+    player.afterimageY = player.y;
+    player.afterimageTimer += dt;
+    if (player.afterimageTimer < 0.1) return;
+    player.afterimageTimer -= 0.1;
+    if (player.afterimageDistance < 0.03) return;
+    player.afterimageDistance = 0;
+    if (player.afterimages.length > 12) player.afterimages.shift();
+    player.afterimages.push({
+      x: player.x,
+      y: player.y,
+      r: player.r,
+      life: 0.8,
+      maxLife: 0.8
+    });
+  }
+
+  function updatePlayerTrailAlpha(player, dt) {
+    const target = state.settings.playerEffect === 'trail' && player.isMoving ? 1 : 0;
+    player.trailAlpha += (target - player.trailAlpha) * Math.min(1, dt * 14);
+    if (player.trailAlpha < 0.01) player.trailAlpha = 0;
+  }
+
+  function drawPlayer(ctx) {
+    const player = state.player;
+    if (!player) return;
+
+    const blinking = player.invuln > 0 && Math.floor(performance.now() / 60) % 2 === 0;
+
+    ctx.save();
+    if (state.settings.playerEffect === 'afterimage') drawPlayerAfterimages(ctx, player);
+    if (state.settings.playerEffect === 'trail') drawPlayerTrail(ctx, player);
+    ctx.translate(player.x, player.y);
+    ctx.globalAlpha = blinking ? 0.45 : 1;
+
+    drawPlayerSkin(ctx, state.settings.playerSkin, player.r, performance.now() / 1000);
+    if (state.settings.playerEffect === 'direction') drawPlayerDirectionLine(ctx, player);
 
     if (player.slowTimer > 0) {
       ctx.beginPath();

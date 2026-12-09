@@ -93,8 +93,13 @@
           <div class="exp-track menu-exp-track"><div id="menu-exp-fill" class="exp-fill"></div></div>
           <span id="menu-exp-text" class="profile-exp-text">0 / 200 XP</span>
         </div>
-        <button id="level-unlock-btn" class="mini-button hidden" type="button">选择新武器</button>
+        <div class="profile-progress-actions">
+          <button id="starter-select-btn" class="mini-button starter-select-btn" type="button">选择初始武器</button>
+          <button id="level-unlock-btn" class="mini-button hidden" type="button">选择新武器</button>
+        </div>
       </div>
+
+      <p id="menu-hint" class="menu-hint hidden" role="status" aria-live="polite"></p>
 
       <div class="loadout">
         <section>
@@ -155,6 +160,19 @@
       <p>你已经了解开局构筑、菜单设置和局外成长入口，之后可以自由探索。</p>
     </div>
     <button id="tutorial-complete-close" type="button">知道了</button>
+  </div>
+
+  <div id="welcome" class="overlay welcome-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="panel welcome-panel">
+      <h2 id="welcome-title">欢迎来到《方形皿》</h2>
+      <p style="text-align:left;line-height:1.8;font-size:15px;color:#d8d8d8;margin:12px 0 20px;text-indent:2em;">
+      你在方形皿中醒来，头顶很亮，像是刚刚被打开了餐盖，一切潜藏的威胁都在这束光下苏醒。你正在被屏幕外的观测员注视着。这会是实验室？深渊巨口？地下世界？还是怪诞主题的餐厅？带着观测员为你所准备的，在它为你精心准备的方形皿中生存下去。
+      </p>
+      <img class="welcome-art" src="assets/icons.png" alt="方形皿" decoding="async">
+      <div class="menu-actions welcome-actions">
+        <button id="welcome-enter" class="primary" type="button">进入菜单</button>
+      </div>
+    </div>
   </div>
 
   <div id="weapon-select" class="overlay hidden">
@@ -248,7 +266,19 @@
             <input id="sfx-volume-slider" type="range" min="0" max="100" step="1" value="70">
             <strong id="sfx-volume-value">70%</strong>
           </label>
-          <p class="help-note">音乐与音效音量独立控制，设置会自动保存。</p>
+        </section>
+
+        <section class="settings-section settings-player-section">
+          <h3>主角</h3>
+          <div id="player-skin-picker" class="player-skin-picker"></div>
+          <div class="player-setting-row">
+            <span>特效颜色</span>
+            <div id="player-color-picker" class="player-color-picker"></div>
+          </div>
+          <div class="player-setting-row">
+            <span>移动特效</span>
+            <div id="player-effect-picker" class="player-effect-picker"></div>
+          </div>
         </section>
 
         <section class="settings-section settings-touch-section">
@@ -294,7 +324,7 @@
       <div class="guide-content">
         <section class="guide-section">
           <h3>游戏介绍</h3>
-          <p>先选择携带的武器和圣物，再选择关卡与难度后进入对局。撑过 10 分钟并击败最终 BOSS 即可通关。游戏的主要玩法在于：用不同的武器和圣物搭配来实现通关，并收集解锁多样的武器和圣物。不同于肉鸽的局内随机成长，你的构筑在开局就完全由你确定。背景设定可自行脑补:P。</p>
+          <p>先选择携带的武器和圣物，再选择关卡与难度后进入对局。撑过 10 分钟并击败最终 BOSS 即可通关。游戏的主要玩法在于：用不同的武器和圣物搭配来实现通关来获得奖章，并收集解锁多样的武器和圣物。不同于肉鸽的局内随机成长，你的构筑在开局就完全由你确定，不用总是进行多选一的数值判断。</p>
         </section>
         <section class="guide-section">
           <h3>基本操作</h3>
@@ -305,7 +335,7 @@
           <p>每局携带 3 件武器和最多 3 件圣物。武器的熟练度提升后，仍然以低等级进行游戏。新存档会先从 7 件新手武器中选择 3 件作为开局武器。</p>
         </section>
         <section class="guide-section">
-          <h3>局内成长</h3>
+          <h3>局内收益</h3>
           <p>击杀敌人可获得人物经验和战利品，随着时间增长经验会减少。击杀与存活时间都会积累武器熟练度。人物升级会获得武器解锁额度；熟练度达到 300 / 700 / 1200 后分别开放 1 / 2 / 3 级效果。局内可能有随机事件来强化局内的属性。</p>
         </section>
         <section class="guide-section">
@@ -326,7 +356,7 @@
         </section>
         <section class="guide-section">
           <h3>通关证明</h3>
-          <p>通关普通/困难/极难后，通关武器的武器卡会分别变成银/金/炫彩，只记录最高难度。</p>
+          <p>通关普通/困难/极难后，通关武器的武器卡会分别获得奖章，武器卡变成银/金/炫彩，奖章只记录最高难度。</p>
         </section>
         <section class="guide-section">
           <h3>玩家数据</h3>

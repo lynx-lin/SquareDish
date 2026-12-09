@@ -1,6 +1,6 @@
 # 部署到 GitHub Pages
 
-本项目是纯静态站点，运行需要 `index.html`、`styles.css`、`audio.js`、`game.js`、`weapon-icons.js`、`relic-icons.js`，不需要构建、服务器或数据库。
+本项目是纯静态站点，运行需要 `index.html`、`styles.css`、`audio.js`、`game.js`、`weapon-icons.js`、`relic-icons.js` 和 `assets/`（欢迎界面主视觉），不需要构建、服务器或数据库。
 
 - 仓库：<https://github.com/lynx-lin/SquareDish>
 - 默认公开链接：<https://lynx-lin.github.io/SquareDish/>

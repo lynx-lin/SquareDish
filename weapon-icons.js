@@ -40,7 +40,7 @@
     iceFireTome: '#9bdcff',
     energyTowerBox: '#8dffbc',
     symbioticVulture: '#d8c4a0',
-    bloodGlory: '#ff7b8a',
+    bloodGlory: '#f8a872',
     scavengerCrown: '#ffcf6b',
     spiderTowerBox: '#b7a4ff',
     frostCannon: '#9fe8ff',
