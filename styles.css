@@ -4271,6 +4271,44 @@ body[class*='theme-'] #codex .menu-actions button:not(.primary):hover {
   color: var(--menu-title-color);
 }
 
+/* 暂停界面也使用当前主题的面板、按钮和文字颜色。 */
+body[class*='theme-'] #pause .panel {
+  border-color: var(--menu-panel-border);
+  border-radius: var(--menu-panel-radius);
+  background: var(--menu-panel-bg);
+  box-shadow: var(--menu-panel-shadow);
+}
+
+body[class*='theme-'] #pause .eyebrow,
+body[class*='theme-'] #pause h2 {
+  color: var(--menu-title-color);
+  text-shadow: var(--menu-title-shadow);
+}
+
+body[class*='theme-'] #pause .subtitle {
+  color: var(--menu-muted);
+}
+
+body[class*='theme-'] #pause .menu-actions .primary {
+  border-color: var(--menu-accent);
+  background: linear-gradient(135deg, var(--menu-accent-2), var(--menu-accent));
+  color: var(--menu-primary-text);
+  box-shadow: 0 10px 26px var(--menu-accent-soft);
+}
+
+body[class*='theme-'] #pause .menu-actions button:not(.primary) {
+  border-color: var(--menu-section-line);
+  border-radius: var(--menu-button-radius);
+  background: var(--menu-section-bg);
+  color: var(--menu-muted);
+}
+
+body[class*='theme-'] #pause .menu-actions button:not(.primary):hover {
+  border-color: var(--menu-accent);
+  background: var(--menu-accent-soft);
+  color: var(--menu-title-color);
+}
+
 body[class*='theme-'] #help .keybind-button:not(.capturing) {
   border-color: var(--menu-section-line);
   color: var(--menu-accent);
@@ -4511,6 +4549,17 @@ body[class*='theme-'] #hud .exp-text {
 
 .codex-weapon-card.clear-silver .codex-weapon-title strong,
 .codex-weapon-card.clear-gold .codex-weapon-title strong {
+  color: var(--clear-color);
+}
+
+/* 图鉴卡片的主题边框规则优先级更高，需要单独保留通关奖章颜色。 */
+body[class*='theme-'] #codex .codex-weapon-card.clear-silver,
+body[class*='theme-'] #codex .codex-weapon-card.clear-gold {
+  border-color: var(--clear-color);
+}
+
+body[class*='theme-'] #codex .codex-weapon-card.clear-silver .codex-weapon-title strong,
+body[class*='theme-'] #codex .codex-weapon-card.clear-gold .codex-weapon-title strong {
   color: var(--clear-color);
 }
 

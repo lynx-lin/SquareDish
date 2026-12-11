@@ -852,7 +852,7 @@ const WEAPON_CODEX_TEXT = {
   "fruitStaff": {
     "passive": "初始为生长模式。生长模式下被动效果：每0.5秒+1营养，移动速度提高12%，至多存储32点营养。",
     "auto": "结果模式下自动攻击：每0.5秒会在半径0.5米内随机散落1个果度为当前营养的果实，随后营养-2。果实掉落后在1.5秒后爆炸，基础爆炸半径1.6米，每点果度额外增加0.1米，造成1到0.5倍果度的物理爆炸伤害，该伤害随距离线性衰减。",
-    "active": "切换生长模式和结果模式，切换间隔为3秒。",
+    "active": "切换生长模式和结果模式，切换间隔1秒。",
     "levels": [
       "初始获得30点营养。每次散落果实营养只-1。",
       "营养存储上限增加至40点。",
@@ -1001,12 +1001,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "durianBox": {
     "passive": "无。",
-    "auto": "每0.6秒朝8米内最近的敌人丢出一个榴莲酥，击中的敌人受到10点物理伤害，并附加1层榴莲气味状态。敌方拥有榴莲气味状态时体型×1.1，速度×0.8，拥有2层榴莲气味及以上时，释放半径2.8米的榴莲气场，敌方处于榴莲气场内就会附加榴毒状态。榴毒状态下每0.5秒受到4点毒系持续伤害，不可叠加。榴莲气味持续6秒，最多3层；气场对携带者自身也生效；榴毒刷新持续时间。",
+    "auto": "每0.6秒朝8米内最近的敌人丢出一个榴莲酥，击中的敌人受到10点物理伤害，并附加1层榴莲气味状态。敌方拥有榴莲气味状态时体型×1.1，速度×0.8，拥有2层榴莲气味及以上时，释放半径2.8米的榴莲气场，敌方处于榴莲气场内就会附加榴毒状态。榴毒状态下每0.5秒受到6点毒系持续伤害，不可叠加。榴莲气味持续6秒，最多3层；气场对携带者自身也生效；榴毒刷新持续时间。",
     "active": "熟练2解锁。",
     "levels": [
       "投掷更大的榴莲派，伤害提高至14，拥有榴莲气味状态的敌方体型变为×1.2。",
-      "按主动键可轮流切换瞄准8米内随机/最远/最近/最高血量的目标。榴毒状态附加12%易伤。",
-      "榴毒状态下的毒系持续伤害增加到6点。榴莲气场半径扩大至3.2米。"
+      "按主动键可轮流切换瞄准8米内随机/最远/最近/最高血量的目标。榴毒状态附加20%易伤。",
+      "榴毒状态下的毒系持续伤害增加到8点。榴莲气场半径扩大至3.2米。"
     ]
   },
   "stickyGrenade": {
@@ -1221,12 +1221,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "psychicBow": {
     "passive": "无。",
-    "auto": "每0.5秒在玩家当前位置生成持续2秒的能量弦，弦心固定；携带圣物“致思想者”时持续时间延长至10秒。玩家移动后会拉动念力弓。玩家距弦心0到0.4米时，弦上念力矢的不透明度随距离增加；超过0.6米时，念力矢从玩家位置朝弦心发射，同时能量弦消失。念力矢穿透无限，对沿途每个敌人最多造成21点能量尖刺伤害，对经过的有生命值己方造物治疗1HP。",
+    "auto": "每0.5秒在玩家当前位置生成持续2秒的能量弦，弦心固定；携带圣物“致思想者”时持续时间延长至10秒。玩家移动后会拉动念力弓。玩家距弦心0到0.4米时，弦上念力矢的不透明度随距离增加；超过0.6米时，念力矢从玩家位置朝弦心发射，同时能量弦消失。念力矢穿透无限，对沿途每个敌人最多造成27点能量尖刺伤害，对经过的有生命值己方造物治疗5HP。",
     "active": "熟练1解锁。",
     "levels": [
       "进入活化状态，持续5秒；期间每次发射念力矢会一次发射5发，相隔15°。冷却25秒。",
-      "念力矢伤害提高至25点。",
-      "念力矢射弹速度提高25%。自然消失的能量弦会在弦心产生半径2.5米的能量爆炸，对范围内敌方造成40-20点能量爆炸伤害，伤害随距离线性递减。"
+      "念力矢伤害提高至34点。",
+      "念力矢射弹速度提高25%。自然消失的能量弦会在弦心产生半径3.2米的能量爆炸，对范围内敌方造成40-20点能量爆炸伤害，伤害随距离线性递减。"
     ]
   },
   "stickyBallBook": {
@@ -2378,7 +2378,7 @@ const WEAPON_CODEX_TEXT = {
     newbornWraith: '精英；物理减伤50%，接触范围隐形且比看起来大，附近任意单位死亡/复活时回10血、加速0.1。',
     fungus: '被击杀后进入倒地状态3s，附近单位死亡提供足够的养料将使其复活，每次复活需要的养料提高；受到能量伤害提高50%。',
     gatekeeper: '精英；周期性静止吟唱，结束后加速60%；吟唱可被击退打断，极难下它存在时敌方死亡/复活会对玩家造成2点脉冲伤害，冷却4s。',
-    deathCoffin: 'BOSS；不移动且免疫位移，离玩家8m时传送到玩家上并造成高额伤害；可消耗自身生命复活附近非 BOSS 敌人。偶尔发射环形弹幕。',
+    deathCoffin: 'BOSS；生成时直接出现在玩家位置；不移动且免疫位移，玩家离开8m后传送到玩家上并造成高额伤害；可消耗自身生命复活附近非 BOSS 敌人。偶尔发射环形弹幕。',
     earthGuardian: '与玩家一定距离时投出一次长枪，之后继续靠近；投掷后外观状态改变。',
     earthCrossbow: '与玩家接近后停下，每1秒射出一支弩箭；离得太远会重新靠近，不会后撤。',
     elementShifter: '第一次受到的伤害翻倍；之后对该属性获得高额减伤（90%）。。',
@@ -3225,6 +3225,20 @@ const WEAPON_CODEX_TEXT = {
   let menuHintTimer = null;
 //历史修改
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-11',
+      title: '修复图鉴通关奖章与暂停界面主题',
+      status: '已修复',
+      problem: '通关奖章在武器选择中显示正常，但图鉴卡片的主题边框和标题颜色优先级更高，金色/银色边框没有显示；暂停界面的面板和按钮也没有跟随主题。',
+      fix: '图鉴武器卡片为银/金边框和标题增加主题下的高优先级样式；暂停界面接入当前主题的面板、标题、主按钮和次要按钮配色。'
+    },
+    {
+      date: '2026-12-11',
+      title: '修复死神棺生成时立即传送并伤害玩家',
+      status: '已修复',
+      problem: '死神棺原本生成在玩家 13.5–17m 外，第一次更新时距离已超过 8m，会立刻触发传送并造成伤害。',
+      fix: '死神棺现在直接生成在玩家当前位置，生成时不会传送或造成伤害；只有生成后玩家离开 8m，才会触发现有传送和高额伤害。'
+    },
     {
       date: '2026-12-11',
       title: '新增三个社区圣物',
@@ -10102,7 +10116,7 @@ const WEAPON_CODEX_TEXT = {
       case 'fruitStaff':
         if (weapon.switchCooldown <= 0) {
           weapon.growMode = !weapon.growMode;
-          weapon.switchCooldown = 3;
+          weapon.switchCooldown = 1;
           weapon.fruitTimer = 0.5;
         } else {
           addDamageNumber(state.player.x, state.player.y - 0.8, '切换冷却中...', '#ffd479');
@@ -12911,7 +12925,7 @@ const WEAPON_CODEX_TEXT = {
         continue;
       }
       if (!enemy.durianPoison) {
-        enemy.durianPoison = { timer: 0.5, tickDamage: weapon.level >= 3 ? 6 : 4 };
+        enemy.durianPoison = { timer: 0.5, tickDamage: weapon.level >= 3 ? 8 : 6 };
       }
       enemy.durianVulnerable = weapon.level >= 2;
       enemy.durianPoison.timer -= dt;
@@ -15059,7 +15073,7 @@ const WEAPON_CODEX_TEXT = {
       weapon.timer += 0.5;
       spawned += 1;
     }
-    if (spawned >= 8 && weapon.timer <= 0) weapon.timer = 0.5;
+    if (spawned >= 20 && weapon.timer <= 0) weapon.timer = 0.5;
   }
 
   function spawnPsychicString(weapon) {
@@ -15124,7 +15138,7 @@ const WEAPON_CODEX_TEXT = {
     const baseAngle = Math.atan2(dy, dx);
     const active = Boolean(weapon && weapon.activeTimer > 0);
     const offsets = active ? [-30, -15, 0, 15, 30] : [0];
-    const damage = weapon && weapon.level >= 2 ? 25 : 21;
+    const damage = weapon && weapon.level >= 2 ? 34 : 27;
     const speed = weapon && weapon.level >= 3 ? 7.5 : 6;
     for (const offset of offsets) {
       const angle = baseAngle + offset * Math.PI / 180;
@@ -15149,7 +15163,7 @@ const WEAPON_CODEX_TEXT = {
   function detonatePsychicString(string) {
     if (!string || string.exploded) return;
     string.exploded = true;
-    const radius = 2.5;
+    const radius = 3.2;
     addEffect({
       kind: 'ring',
       x: string.x,
@@ -16667,6 +16681,10 @@ const WEAPON_CODEX_TEXT = {
       stats.hp *= state.eventBossHpMultiplier;
     }
     const point = x === undefined || y === undefined ? randomSpawnPoint() : { x, y };
+    if (typeId === 'deathCoffin' && state.player && (x === undefined || y === undefined)) {
+      point.x = state.player.x;
+      point.y = state.player.y;
+    }
     const enemy = {
       id: nextEntityId++,
       type: typeId,
@@ -18582,7 +18600,7 @@ const WEAPON_CODEX_TEXT = {
       if (enemy.fragileTimer > 0) vulnerabilityBonus += 0.25;
       if (enemy.waterVulnerableTimer > 0) vulnerabilityBonus += 0.12;
       if (enemy.launcherVulnerableTimer > 0) vulnerabilityBonus += 0.12;
-      if (enemy.durianVulnerable) vulnerabilityBonus += 0.12;
+      if (enemy.durianVulnerable) vulnerabilityBonus += 0.2;
       if (enemy.acidVulnerableTimer > 0) vulnerabilityBonus += 0.2;
       if (enemy.vulnerable) {
         vulnerabilityBonus += 0.25;
@@ -19448,7 +19466,7 @@ const WEAPON_CODEX_TEXT = {
           const hitDistance = projectile.r + (ref.r || 0);
           if (dist2(projectile.x, projectile.y, ref.x, ref.y) > hitDistance * hitDistance) return;
           projectile.healedIds.add(ref);
-          ref.hp = Math.min(ref.maxHp, ref.hp + 1);
+          ref.hp = Math.min(ref.maxHp, ref.hp + 5);
         });
       } else if (projectile.kind === 'arcane') {
         for (const enemy of state.enemies) {
@@ -20981,7 +20999,7 @@ const WEAPON_CODEX_TEXT = {
         return 2;
       case 'immortalSword':
       case 'fruitStaff':
-        return 3;
+        return 1;
       default:
         return 0;
     }
