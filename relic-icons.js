@@ -65,7 +65,10 @@
     lv999Cassette: '#6fc8ff',
     banquetMask: '#ffd166',
     memorialCoat: '#b98a5a',
-    engineeringGuide: '#d8c08a'
+    engineeringGuide: '#d8c08a',
+    bakingGloves: '#ff9e6b',
+    peacefulEra: '#bfe8ff',
+    thinker: '#c7a6ff'
   };
   const urlCache = new Map();
 
@@ -760,6 +763,32 @@
         line(37, 28, 46, 28, '#fff0bf', 1.1);
         line(37, 39, 47, 30, '#ffcf7a', 1.6);
         line(39, 41, 49, 32, '#ffcf7a', 1.1);
+        break;
+      case 'bakingGloves':
+        poly([[20, 45], [20, 31], [23, 23], [28, 21], [31, 26], [31, 38], [34, 38], [36, 28], [41, 27], [42, 39], [43, 45]], accent, false, 2.2);
+        line(19, 47, 44, 47, '#ffd7b5', 2.2);
+        line(19, 54, 44, 54, '#ffd7b5', 2);
+        line(19, 47, 19, 54, '#ffd7b5', 1.8);
+        line(44, 47, 44, 54, '#ffd7b5', 1.8);
+        line(31, 26, 31, 38, '#ffd7b5', 1.2);
+        break;
+      case 'peacefulEra':
+        circle(27, 31, 9, '#e8f7ff', true, 1.8);
+        poly([[36, 31], [50, 24], [46, 33], [50, 38], [36, 37]], '#e8f7ff', true, 1.6);
+        dot(23, 29, 1.4, accent);
+        line(22, 43, 12, 51, '#9be27a', 2.1);
+        dot(17, 47, 2.2, '#9be27a');
+        dot(21, 50, 1.8, '#9be27a');
+        dot(14, 46, 1.6, '#9be27a');
+        break;
+      case 'thinker':
+        circle(30, 27, 10, accent, false, 2.1);
+        line(30, 37, 30, 49, accent, 2.4);
+        line(23, 43, 37, 43, accent, 1.9);
+        line(24, 49, 36, 49, '#e8ddff', 1.5);
+        circle(45, 20, 4, '#e8ddff', false, 1.5);
+        circle(49, 12, 2, '#e8ddff', false, 1.2);
+        dot(39, 24, 1.4, '#e8ddff');
         break;
       default:
         circle(32, 32, 13, accent, false, 2.5);

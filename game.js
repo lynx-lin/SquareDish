@@ -407,7 +407,8 @@
     'falseSerpent', 'calmNightLight', 'ritualCandle', 'wishingStar',
     'spinachCan', 'focusCrown', 'slimeCandy', 'acidArmor',
     'zenShield', 'frostSuppression', 'acceptanceTest',
-    'falseAdvertising', 'bulletScreen'
+    'falseAdvertising', 'bulletScreen', 'bakingGloves', 'peacefulEra',
+    'thinker'
   ];
   const COMMUNITY_RELIC_PRICE = 160;
   const COMMUNITY_ITEM_IDS = [
@@ -617,7 +618,7 @@
 
   const WEAPON_CODEX = {
     arcane: { category: '新手', tags: ['追踪', '真伤'], damage: ['能量', '真实'], detail: '向随机方向发射法球，随后自动追踪目标；1级增加伤害和射弹速度；2级可切专注模式获得穿透和弹速；3级命中可短暂眩晕。' },
-    poisonBow: { category: '新手', tags: ['自动', '远程', '中毒'], damage: ['物理', '尖刺', '毒','持续'], detail: '自动射击最近敌人；造成物理尖刺伤害并附加毒系持续伤害。1级强化持续伤害并解锁对单的强毒模式；2级加快射速并每4发射出一次强化箭；3级对已中毒目标追加毒真伤。' },
+    poisonBow: { category: '新手', tags: ['自动', '远程', '中毒'], damage: ['物理', '尖刺', '毒','持续'], detail: '自动射击最近敌人；造成物理尖刺伤害并附加毒系持续伤害和减速。1级强化持续伤害并解锁对单的强毒模式；2级加快射速并每4发射出一次强化箭；3级对已中毒目标追加毒真伤。' },
     rabbit: { category: '新手', tags: ['召唤', '冲刺'], damage: ['物理'], detail: '召唤兔子朝最近的敌人冲刺攻击，主动技能小型爆发；1级增加一只锁最高血量敌方的兔子但降低伤害；2级冲刺更远、伤害增加；3级主动技能持续更久。' },
     springTrap: { category: '新手', tags: ['陷阱', '控制', '减速'], damage: ['物理'], detail: '被动移速+20%；静止0.8秒布置弹簧陷阱，踩中的敌人被弹飞并在落地时受伤；1级提升触发次数、放置上限；2级提升击退距离和伤害；3级附加永久减速。' },
     piranha: { category: '新手', tags: ['锁定', '持续', '减速'], damage: ['物理'], detail: '锁定近处最高血量敌人并持续减速；周期性撕咬，咬痕会提高后续伤害；1级提高基础伤害；2级缩短攻击间隔；3级主动技能额外的咬痕，并加强减速效果。' },
@@ -648,7 +649,7 @@
     deathDice: { category: '社区', tags: ['随机', '骰子', '防御'], damage: ['物理', '能量', '真实'], detail: '每隔一段时间投骰子，触发重击、骰盾、弹幕、全屏真伤或连锁重投；1级把无效果的骰面换成回血；2级不会掷出当前无效的点数；3级加快攻速。' },
     launcherBox: { category: '社区', tags: ['建造', '阵地', '易伤'], damage: ['物理', '尖刺'], detail: '静止建造发射器，自动向近处敌人发射穿透箭；发射器有生命值并可被敌人攻击；1级增加发射器的建造上限，命中敌人附加易伤；2级提高发射器的生命值和穿透；3级优先瞄准精英并对其额外造成伤害。' },
     necroBook: { category: '社区', tags: ['召唤', '护卫', '格挡'], damage: ['能量'], detail: '击杀积攒魂魄并加速；吟唱召唤跟随玩家的亡灵护卫，护卫近战并替玩家承担远程伤害；消耗30魂魄召唤的护卫会戴维京帽。1级在入场时召唤护卫，并使得溢出魂魄恢复护卫HP；2级提高魂魄上限和伤害；3级可以远程攻击。' },
-    durianBox: { category: '社区', tags: ['叠层', '光环', '易伤'], damage: ['物理', '毒', '持续'], detail: '投掷榴莲酥叠加气味并放大敌人；2层起释放毒气场；1级提高伤害和放大倍数；2级附加易伤，并可主动切换随机/最远/最近/最高血索敌；3级增加毒系持续伤害和毒气场半径。' },
+    durianBox: { category: '社区', tags: ['叠层', '光环', '易伤'], damage: ['物理', '毒', '持续'], detail: '投掷榴莲酥叠加气味，使命中敌人减速并放大；2层起释放毒气场；1级提高伤害和放大倍数；2级附加易伤，并可主动切换随机/最远/最近/最高血索敌；3级增加毒系持续伤害和毒气场半径。' },
     stickyGrenade: { category: '社区', tags: ['投掷', '范围', '延迟'], damage: ['物理', '爆炸'], detail: '向近处随机敌人投掷粘性手雷，一段时间后范围爆炸；1级使得手雷吸引范围内敌方；2级获得主动技能，可让范围内敌人全部粘雷；3级增加伤害和爆炸半径。' },
     colorBalloon: { category: '社区', tags: ['蓄力', '追踪', '爆炸'], damage: ['物理', '爆炸'], detail: '按住主动蓄气后松开，放出追踪气球，遇到敌人造成爆炸伤害并击退；蓄满会原地爆炸并自伤；1级提高气球的移速和击退距离；2级爆炸后带有眩晕效果；3级增加伤害和爆炸半径。' },
     balloonPump: { category: '社区', tags: ['组合', '升空', '自动化'], damage: ['物理', '爆炸'], detail: '单独携带时持续扇形喷气击退敌人；与彩色气球同带时自动吹气球，主动技能升空后大爆炸；1级加快气球吹气速度，增加喷气的距离和伤害；2级爆炸附带多属性真伤，增加喷气距离和角度；3级气球二次爆炸，技能的伤害和击退增加，喷气伤害增加。' },
@@ -690,7 +691,7 @@ const WEAPON_CODEX_TEXT = {
   },
   "poisonBow": {
     "passive": "无。",
-    "auto": "对10米内最近的敌方每隔0.7秒射出一发穿透3的弓箭，造成19点物理尖刺伤害，附加不可叠加的毒系持续伤害（每0.7秒造成4点毒系持续伤害，持续1.5秒）。",
+    "auto": "对10米内最近的敌方每隔0.7秒射出一发穿透3的弓箭，造成19点物理尖刺伤害，附加不可叠加的毒系持续伤害（每0.7秒造成4点毒系持续伤害，持续1.5秒）并在持续伤害期间减速15%。",
     "active": "熟练1解锁",
     "levels": [
       "毒的持续时间延长至3秒，伤害提高至5点。主动释放：切换强毒模式，箭矢无视其他单位直接攻击血量最高的敌方单位，持续伤害可以叠加，穿透降为1。切换冷却1秒。",
@@ -1000,7 +1001,7 @@ const WEAPON_CODEX_TEXT = {
   },
   "durianBox": {
     "passive": "无。",
-    "auto": "每0.6秒朝8米内最近的敌人丢出一个榴莲酥（熟练2后可切换随机/最远/最近/最高血目标），击中的敌人受到10点物理伤害，并附加1层榴莲气味状态。敌方拥有榴莲气味状态时体型×1.1，拥有2层榴莲气味及以上时，释放半径2.8米的榴莲气场，敌方处于榴莲气场内就会附加榴毒状态。榴毒状态下每0.5秒受到4点毒系持续伤害，不可叠加。榴莲气味持续6秒，最多3层；气场对携带者自身也生效；榴毒刷新持续时间。",
+    "auto": "每0.6秒朝8米内最近的敌人丢出一个榴莲酥，击中的敌人受到10点物理伤害，并附加1层榴莲气味状态。敌方拥有榴莲气味状态时体型×1.1，速度×0.8，拥有2层榴莲气味及以上时，释放半径2.8米的榴莲气场，敌方处于榴莲气场内就会附加榴毒状态。榴毒状态下每0.5秒受到4点毒系持续伤害，不可叠加。榴莲气味持续6秒，最多3层；气场对携带者自身也生效；榴毒刷新持续时间。",
     "active": "熟练2解锁。",
     "levels": [
       "投掷更大的榴莲派，伤害提高至14，拥有榴莲气味状态的敌方体型变为×1.2。",
@@ -1220,7 +1221,7 @@ const WEAPON_CODEX_TEXT = {
   },
   "psychicBow": {
     "passive": "无。",
-    "auto": "每0.5秒在玩家当前位置生成持续2秒的能量弦，弦心固定。玩家移动后会拉动念力弓。玩家距弦心0到0.4米时，弦上念力矢的不透明度随距离增加；超过0.6米时，念力矢从玩家位置朝弦心发射，同时能量弦消失。念力矢穿透无限，对沿途每个敌人最多造成21点能量尖刺伤害，对经过的有生命值己方造物治疗1HP。",
+    "auto": "每0.5秒在玩家当前位置生成持续2秒的能量弦，弦心固定；携带圣物“致思想者”时持续时间延长至10秒。玩家移动后会拉动念力弓。玩家距弦心0到0.4米时，弦上念力矢的不透明度随距离增加；超过0.6米时，念力矢从玩家位置朝弦心发射，同时能量弦消失。念力矢穿透无限，对沿途每个敌人最多造成21点能量尖刺伤害，对经过的有生命值己方造物治疗1HP。",
     "active": "熟练1解锁。",
     "levels": [
       "进入活化状态，持续5秒；期间每次发射念力矢会一次发射5发，相隔15°。冷却25秒。",
@@ -1261,10 +1262,10 @@ const WEAPON_CODEX_TEXT = {
   "baseballBat": {
     "passive": "主动技能冷却时，受到的伤害降低20%。",
     "auto": "无。",
-    "active": "使1.2米内最近的敌方单位以15米/秒的速度击退1秒（若目标与玩家完全重合则朝随机方向击飞），并撞击沿途的所有敌人，对碰到的敌方造成45点物理伤害并击退1.2米；目标落地后受到160点物理伤害。若目标是精英，则直接造成160点物理伤害，不造成击退。冷却5秒。即使没有击中敌人也会进入冷却。",
+    "active": "使1.2米内最近的敌方单位以15米/秒的速度击退1秒（若目标与玩家完全重合则朝随机方向击飞），并撞击沿途的所有敌人，对碰到的敌方造成45点物理伤害并击退1.2米；目标落地后受到160点物理伤害。若目标是精英，则直接造成160点物理伤害，不造成击退。冷却4秒。即使没有击中敌人也会进入冷却。",
     "levels": [
       "攻击范围提高至1.4米。",
-      "技能冷却降低至4秒；没有击中任何敌人时，技能冷却立刻缩短2秒。",
+      "技能冷却降低至3秒；没有击中任何敌人时，技能冷却立刻缩短2秒。",
       "目标落地伤害提高至188，沿途碰到的敌方受到的伤害提高至54。"
     ]
   }
@@ -1616,7 +1617,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'frostSuppression',
       name: '冰寒压制',
       hp: 4,
-      desc: '+4HP；所有受到伤害的敌方都会附加/刷新冻伤：每 2 秒受到 2 点冰系持续伤害，持续 3 秒。'
+      desc: '+4HP；所有受到伤害的敌方都会附加/刷新冻伤：每 2 秒受到 3 点冰系持续伤害，持续 3 秒。'
     },
     {
       id: 'acceptanceTest',
@@ -1683,6 +1684,24 @@ const WEAPON_CODEX_TEXT = {
       name: '工程指南',
       hp: 8,
       desc: '+8HP；同时携带发射器工具箱、避雷针工具箱、能量塔工具箱时，三者的建造时间减1/4，建造上限 +1。'
+    },
+    {
+      id: 'bakingGloves',
+      name: '烘焙手套',
+      hp: 4,
+      desc: '+4HP；携带武器“榴莲盒”时，榴莲盒攻击间隔×1.5，但每次攻击发射2发（间隔0.1秒）。'
+    },
+    {
+      id: 'peacefulEra',
+      name: '和平年代',
+      hp: 4,
+      desc: '+4HP；不再出现随机事件。'
+    },
+    {
+      id: 'thinker',
+      name: '致思想者',
+      hp: 4,
+      desc: '+4HP；念力弓的能量弦持续时间延长至10秒。'
     }
   ];
 // 未解锁时介绍圣物来源
@@ -1745,6 +1764,9 @@ const WEAPON_CODEX_TEXT = {
     acceptanceTest: '社区商店购买（160 社区货币）',
     falseAdvertising: '社区商店购买（160 社区货币）',
     bulletScreen: '社区商店购买（160 社区货币）',
+    bakingGloves: '社区商店购买（160 社区货币）',
+    peacefulEra: '社区商店购买（160 社区货币）',
+    thinker: '社区商店购买（160 社区货币）',
     gauzeShield: '制造台合成（需纱盾蓝图与材料）',
     wondrousVineRock: '制造台合成（需邪恶蔓岩蓝图与材料）',
     witheredNucleus: '制造台合成（需枯萎原核蓝图与材料）',
@@ -3203,6 +3225,27 @@ const WEAPON_CODEX_TEXT = {
   let menuHintTimer = null;
 //历史修改
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-11',
+      title: '新增三个社区圣物',
+      status: '已加入',
+      problem: '社区圣物缺少与榴莲盒、随机事件和念力弓联动的构筑选项。',
+      fix: '新增烘焙手套（榴莲盒攻击间隔×1.5，每次2发间隔0.1秒）、和平年代（不再出现随机事件）和致思想者（念力弓能量弦持续10秒），均+4HP，社区商店售价160。'
+    },
+    {
+      date: '2026-12-11',
+      title: '榴莲盒命中附加减速',
+      status: '已调整',
+      problem: '榴莲盒会放大敌人碰撞体积，但没有对应的减速，增大的体型明显提高了生存压力。',
+      fix: '榴莲酥命中目标时，在附加榴莲气味的同时施加20%减速，持续6秒，并与气味持续时间同步刷新。'
+    },
+    {
+      date: '2026-12-11',
+      title: '毒弓的中毒状态附加减速',
+      status: '已调整',
+      problem: '毒弓的穿透不高，会重复刷新中毒给同一个目标，持续伤害的实际效果很差。',
+      fix: '毒弓造成的中毒状态现在会使敌人减速15%，持续到该次中毒结束；其他来源的毒不会触发毒弓减速，毒被其他来源覆盖时也会移除该减速。'
+    },
     {
       date: '2026-12-10',
       title: '调整小怪群生成规则',
@@ -12784,8 +12827,30 @@ const WEAPON_CODEX_TEXT = {
     ), candidates[0]);
   }
 
+  function fireDurianProjectile(weapon, angle) {
+    state.projectiles.push({
+      kind: 'durian',
+      x: state.player.x,
+      y: state.player.y,
+      vx: Math.cos(angle) * 4,
+      vy: Math.sin(angle) * 4,
+      life: 3,
+      r: 0.18,
+      damage: weapon.level >= 1 ? 14 : 10,
+      level: weapon.level,
+      dead: false
+    });
+  }
+
   function updateDurianBoxWeapon(weapon, dt) {
     updateDurianStatuses(weapon, dt);
+    if (weapon.bakingGlovesSecondShot) {
+      weapon.bakingGlovesSecondShot.timer -= dt;
+      if (weapon.bakingGlovesSecondShot.timer <= 0) {
+        fireDurianProjectile(weapon, weapon.bakingGlovesSecondShot.angle);
+        weapon.bakingGlovesSecondShot = null;
+      }
+    }
     weapon.timer -= dt;
     if (weapon.timer > 0) return;
 
@@ -12797,19 +12862,14 @@ const WEAPON_CODEX_TEXT = {
       return;
     }
     const angle = Math.atan2(target.y - player.y, target.x - player.x);
-    state.projectiles.push({
-      kind: 'durian',
-      x: player.x,
-      y: player.y,
-      vx: Math.cos(angle) * 4,
-      vy: Math.sin(angle) * 4,
-      life: 3,
-      r: 0.18,
-      damage: weapon.level >= 1 ? 14 : 10,
-      level: weapon.level,
-      dead: false
-    });
-    weapon.timer = 0.6;
+    fireDurianProjectile(weapon, angle);
+    const hasBakingGloves = player.relicIds && player.relicIds.includes('bakingGloves');
+    if (hasBakingGloves) {
+      weapon.bakingGlovesSecondShot = { timer: 0.1, angle };
+      weapon.timer = 0.9;
+    } else {
+      weapon.timer = 0.6;
+    }
   }
 
   function updateDurianStatuses(weapon, dt) {
@@ -12869,6 +12929,7 @@ const WEAPON_CODEX_TEXT = {
     enemy.durianScentTimer = 6;
     enemy.durianScale = level >= 1 ? 1.2 : 1.1;
     enemy.r = enemy.baseR * enemy.durianScale;
+    applyEnemySlow(enemy, 0.8, 6, 'durianBoxScent');
   }
 
   function updateStickyGrenadeWeapon(weapon, dt) {
@@ -15015,8 +15076,8 @@ const WEAPON_CODEX_TEXT = {
       x: player.x,
       y: player.y,
       angle: Math.atan2(fy, fx) + Math.PI / 2,
-      life: 2,
-      maxLife: 2,
+      life: player.relicIds && player.relicIds.includes('thinker') ? 10 : 2,
+      maxLife: player.relicIds && player.relicIds.includes('thinker') ? 10 : 2,
       exploded: false,
       dead: false,
       weaponId: weapon.id
@@ -15767,7 +15828,7 @@ const WEAPON_CODEX_TEXT = {
     const player = state.player;
     if (!player) return;
     const range = weapon.level >= 1 ? 1.4 : 1.2;
-    weapon.activeCooldown = weapon.level >= 2 ? 4 : 5;
+    weapon.activeCooldown = weapon.level >= 2 ? 3 : 4;
     weapon.batTickAccum = 0;
 
     let target = null;
@@ -17776,7 +17837,7 @@ const WEAPON_CODEX_TEXT = {
         frostbite.timer -= dt;
         if (frostbite.timer <= 0 && frostbite.duration > 0) {
           frostbite.timer += 2;
-          damageEnemy(enemy, 2, 'ice', false, 'frostSuppression', {
+          damageEnemy(enemy, 3, 'ice', false, 'frostSuppression', {
             dot: true,
             frostbiteTick: true
           });
@@ -18420,6 +18481,17 @@ const WEAPON_CODEX_TEXT = {
       stacks,
       sourceId: weapon.id
     };
+    if (weapon.id === 'poisonBow' && !enemy.immuneSlow) {
+      if (!enemy.slowSources) enemy.slowSources = {};
+      enemy.slowSources.poisonBowPoison = {
+        factor: 0.85,
+        timer: enemy.poison.ticks * 0.7
+      };
+      recomputeEnemySlow(enemy);
+    } else if (enemy.slowSources && enemy.slowSources.poisonBowPoison) {
+      delete enemy.slowSources.poisonBowPoison;
+      recomputeEnemySlow(enemy);
+    }
   }
 
   function damageEnemy(enemy, amount, type, isTrue = false, sourceId = null, options = {}) {
@@ -20102,6 +20174,7 @@ const WEAPON_CODEX_TEXT = {
   function startRandomEvent() {
     const eventState = state.eventState;
     if (!eventState || eventState.active) return false;
+    if (state.player && state.player.relicIds && state.player.relicIds.includes('peacefulEra')) return false;
     const candidates = EVENT_DEFS
       .map((def) => ({ def, weight: getEventWeight(def.id) }))
       .filter((entry) => entry.weight > 0);
@@ -20949,7 +21022,7 @@ const WEAPON_CODEX_TEXT = {
       case 'outlawShotgun':
         return 10;
       case 'baseballBat':
-        return weapon.level >= 2 ? 4 : 5;
+        return weapon.level >= 2 ? 3 : 4;
       case 'chimera':
         return 8;
       case 'corruptedMushroom':
