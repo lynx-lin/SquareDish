@@ -58,6 +58,7 @@
     doubleDrama: '#d9b8ff',
     psychicBow: '#b9a6ff',
     stickyBallBook: '#ff9ecf',
+    starCoreArmor: '#ffeb66',
     missingNo: '#9bff6b'
   };
 
@@ -863,6 +864,17 @@
         line(38,42,36,47,'#ffc3de',1.6);
         dot(36,48,1.4,'#ffc3de');
         break;
+      case 'starCoreArmor': {
+        const points = [];
+        for (let i = 0; i < 12; i += 1) {
+          const angle = -Math.PI / 2 + (Math.PI * 2 * i) / 12;
+          const radius = i % 2 === 0 ? 21 : 9;
+          points.push([32 + Math.cos(angle) * radius, 32 + Math.sin(angle) * radius]);
+        }
+        poly(points, accent, false, 2.5);
+        circle(32, 32, 4.5, '#fff3c4', true, 1.2);
+        break;
+      }
       case 'missingNo':
         poly([[14,15], [50,15], [50,49], [14,49]], accent, false, 2.6);
         ctx.fillStyle = '#ff6b75';

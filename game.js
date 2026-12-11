@@ -55,6 +55,13 @@
     minSpawnDistance: 13.5,
     maxSpawnDistance: 17
   };
+  const STAR_CORE = {
+    maxSpeed: 12,
+    turnRate: Math.PI,
+    acceleration: 8,
+    targetRange: 6,
+    hitCooldown: 0.5
+  };
 
   const DIFFICULTY_ORDER = ['normal', 'hard', 'extreme'];
   const DIFFICULTY_SPAWN_CAPS = { normal: 60, hard: 80, extreme: 100 };
@@ -383,6 +390,11 @@
       activeUnlockLevel: 0,
     },
     {
+      id: 'starCoreArmor',
+      name: '星核铠甲',
+      activeUnlockLevel: 0,
+    },
+    {
       id: 'missingNo',
       name: 'MissingNo.',
       activeUnlockLevel: 0,
@@ -400,7 +412,7 @@
     'fleshPillar', 'undertaker', 'chimera',
     'corruptedMushroom', 'oscillationSafe', 'waterShuriken',
     'shardPlate', 'aromaTornado', 'doubleDrama', 'psychicBow',
-    'stickyBallBook', 'missingNo'
+    'stickyBallBook', 'starCoreArmor', 'missingNo'
   ];
   const COMMUNITY_WEAPON_PRICE = 160;
   const COMMUNITY_RELIC_IDS = [
@@ -418,7 +430,8 @@
     'blueprintWitheredNucleus', 'blueprintFertileNucleus',
     'blueprintCorruptedMushroom', 'blueprintOscillationSafe', 'blueprintWaterShuriken',
     'blueprintShardPlate', 'blueprintAromaTornado', 'blueprintDoubleDrama',
-    'blueprintPsychicBow', 'blueprintStickyBallBook', 'blueprintMissingNo',
+    'blueprintPsychicBow', 'blueprintStickyBallBook', 'blueprintStarCoreArmor',
+    'blueprintMissingNo',
     'blueprintLv999Cassette', 'blueprintBanquetMask', 'blueprintMemorialCoat',
     'blueprintEngineeringGuide'
   ];
@@ -608,6 +621,16 @@
     },
     {
       type: 'weapon',
+      targetId: 'starCoreArmor',
+      blueprintId: 'blueprintStarCoreArmor',
+      materials: [
+        { id: 'undergroundCore', count: 120 },
+        { id: 'corruptedCarapace', count: 2 },
+        { id: 'floatingRock', count: 1 }
+      ]
+    },
+    {
+      type: 'weapon',
       targetId: 'missingNo',
       blueprintId: 'blueprintMissingNo',
       materials: [
@@ -675,6 +698,7 @@
     aromaTornado: { category: '熔炼', tags: ['弹幕', '弹射', '漩涡'], damage: ['能量'], detail: '每秒发射撞墙反弹的香味龙卷；每40秒获得1个回味；主动技能在6米内最高血量敌人处生成吸引敌人的香味漩涡；1级降低技能冷却；2级提高龙卷的速度和穿透；3级增加技能的持续时间、半径、伤害。' },
     psychicBow: { category: '熔炼', tags: ['贯穿', '治疗'], damage: ['能量', '尖刺', '爆炸'], detail: '每0.5秒在脚下留下持续2秒的能量弦，玩家离开弦心时弦被拉开；距离超过0.6米后念力矢朝弦心发射，贯穿敌人并治疗经过的己方造物。1级解锁主动技能：暂时让念力矢一次发射5发；2级提高伤害；3级提高弹速，并让自然消失的能量弦产生范围爆炸。' },
     stickyBallBook: { category: '熔炼', tags: ['召唤', '感染', '正反馈'], damage: ['物理'], detail: '静止吟唱1.5秒召唤活化粘球，粘球自动追击最近的敌人，接触敌人时持续造成物理伤害。粘球击杀敌人后会生成新的粘球；1级提高粘球生命；2级提高伤害并附加减速；3级对低生命敌人造成额外伤害。' },
+    starCoreArmor: { category: '熔炼', tags: ['追踪', '形态切换', '反伤'], damage: ['物理', '真实'], detail: '游核模式：星核会在玩家6米内智能索敌追踪目标，碰撞造成物理伤害。可切换星铠模式：星核返回玩家后化为护甲，降低受到的伤害并以物理真伤反弹、眩晕攻击者；1级提高游核伤害和眩晕；2级提高加速度和反伤；3级缩短切换冷却并增加生命上限。' },
     missingNo: { category: '熔炼', tags: ['混乱', '弹幕', '传送'], damage: ['物理', '毒', '冰', '能量', '真实'], detail: '地图上会周期出现混乱的纯色条纹；每2.5秒在远处生成大量随机颜色光球，光球朝玩家移动并穿透经过的敌人，造成随机属性真实伤害；主动技能随机传送到地图任意位置，冷却100秒。1级增加光球数量；2级提高伤害；3级光球附加眩晕。' }
   };
 // 所有武器图鉴描述文本
@@ -810,12 +834,12 @@ const WEAPON_CODEX_TEXT = {
     ]
   },
   "bareHand": {
-    "passive": "每7秒获得一个白刃，最多持有1个。持有白刃时，当受到敌人的接触伤害，消耗一个白刃，免疫此次伤害并以被免疫伤害的2500%作为物理真实伤害返回攻击者（若该次伤害为0则返回0，不消耗）。",
+    "passive": "每6秒获得一个白刃，最多持有1个。持有白刃时，当受到敌人的接触伤害，消耗一个白刃，免疫此次伤害并以被免疫伤害的2500%作为物理真实伤害返回攻击者（若该次伤害为0则返回0，不消耗）。",
     "auto": "无。",
-    "active": "当持有白刃时可释放，消耗一个白刃，并且每0.1秒朝随机方向发射7支穿透为2的小刀，小刀每次造成12点物理伤害，持续0.8秒，持续期间不可再次释放此技能。",
+    "active": "当持有白刃时可释放，消耗一个白刃，并且每0.1秒朝随机方向发射10支穿透为2的小刀，小刀每次造成15点物理伤害，持续0.8秒，持续期间不可再次释放此技能。",
     "levels": [
       "获得白刃的冷却-1秒。",
-      "主动技能的小刀的伤害变为15点，持续时间+0.2秒。",
+      "主动技能的小刀的伤害变为18点，持续时间+0.2秒。",
       "持有白刃的最大数量+1。"
     ]
   },
@@ -952,7 +976,7 @@ const WEAPON_CODEX_TEXT = {
   "poisonSacBook": {
     "passive": "无。",
     "auto": "无。",
-    "active": "静止吟唱2秒，召唤一个毒胞。毒胞会缓慢朝最近的敌人靠近，一定距离存在敌人时预爆，再等待1秒后爆炸，对范围3.2米的所有敌人造成40到20的毒系爆炸伤害，该伤害随距离线性衰减，并附加胞毒状态。胞毒状态的敌人死亡后变成一个毒胞。",
+    "active": "静止吟唱2秒，召唤一个毒胞。毒胞会缓慢朝最近的敌人靠近，1.2米内存在敌人时预爆，再等待1秒后爆炸，对范围3.2米的所有敌人造成40到20点毒系爆炸伤害，该伤害随距离线性衰减，并附加胞毒状态。胞毒状态的敌人死亡后变成一个毒胞。",
     "levels": [
       "胞毒状态下的敌人每秒受到2点毒系持续伤害。",
       "增加毒胞的移动速度50%，并使得吟唱只需要1.5秒。",
@@ -1237,6 +1261,16 @@ const WEAPON_CODEX_TEXT = {
       "活化粘球的生命值提高至20点。",
       "活化粘球的伤害提高至10点；伤害到的敌人减速25%，持续3秒。",
       "活化粘球对生命值低于25%的敌人造成的伤害提高25%。"
+    ]
+  },
+  "starCoreArmor": {
+    "passive": "入场时处于游核模式。",
+    "auto": "游核模式下，星核从玩家位置出发，只锁定玩家6米内的敌方；最高速度12米/秒，最大转向速度180°/秒，加速度8米/秒²，靠近目标时智能减速。星核碰到敌人造成20点物理伤害，命中后根据当前速度和朝向重新锁定最快命中的目标；同一目标0.5秒内最多受到一次星核伤害。",
+    "active": "切换游核/星铠模式，冷却5秒。切换到星铠时，星核先以玩家为目标返回，接触玩家后化为环绕玩家的空心六芒星护甲：玩家移速-40%，受到伤害降低75%，并将减伤前的原始伤害以800%物理真实伤害反弹给攻击者，同时眩晕0.8秒，精英减半。星铠模式下再次主动可切回游核。",
+    "levels": [
+      "游核伤害提高至25点；星铠眩晕时间延长至1秒。",
+      "加速度提高至10米/秒²；星铠反伤提高至1000%。",
+      "切换冷却缩短至3秒；玩家生命上限额外+5。"
     ]
   },
   "missingNo": {
@@ -2593,6 +2627,15 @@ const WEAPON_CODEX_TEXT = {
       targetId: 'stickyBallBook',
       desc: '制造台材料：与活化剂×20 一起制造粘球召唤书。购买上限 1 张，无法出售。'
     },
+    blueprintStarCoreArmor: {
+      name: '星核铠甲蓝图',
+      value: 0,
+      price: BLUEPRINT_PRICE,
+      blueprint: true,
+      craftType: 'weapon',
+      targetId: 'starCoreArmor',
+      desc: '制造台材料：与地下核心×120、腐化甲壳×2、漂浮岩×1 一起制造星核铠甲。购买上限 1 张，无法出售。'
+    },
     blueprintMissingNo: {
       name: 'MissingNo.蓝图',
       value: 0,
@@ -3226,6 +3269,41 @@ const WEAPON_CODEX_TEXT = {
 //历史修改
   const CHANGE_HISTORY = [
     {
+      date: '2026-12-12',
+      title: '永生剑普通斩击添加斩击线',
+      status: '已加入',
+      problem: '永生剑的非蓄力近身攻击只有伤害数字，没有对应的斩击视觉，看起来很突兀。',
+      fix: '普通斩击在敌人靠近玩家一侧0.2m处生成一条短斩击线，线条相对连线随机倾斜±35°到±45°，快速前移并淡出，保留敏捷感。'
+    },
+    {
+      date: '2026-12-12',
+      title: '星核返回模式沿用游核运动',
+      status: '已调整',
+      problem: '切换星铠时，星核直接朝玩家飞行，忽略了最大转向速度、加速度和近目标减速，看起来不自然。',
+      fix: '返回模式现在与游核模式使用完全相同的转向、加速和减速逻辑，只把目标强制设为玩家；接近玩家后触发星铠。'
+    },
+    {
+      date: '2026-12-12',
+      title: '星核增加轻微过冲',
+      status: '已调整',
+      problem: '星核接近目标时减速过强，转向过于贴脸，运动看起来不够自然。',
+      fix: '提高游核模式近目标的最低速度占比和转向减速下限，让星核在命中前后保留少量惯性，产生轻微过冲和回旋。'
+    },
+    {
+      date: '2026-12-12',
+      title: '新增熔炼武器星核铠甲',
+      status: '已加入',
+      problem: '需要一把智能追踪、可在游核与星铠之间切换的熔炼武器。',
+      fix: '新增星核铠甲：游核星核在玩家6米内智能索敌，最高12m/s、转向180°/s、加速度8m/s²，近目标减速并命中后重新索敌；星铠模式提供减伤、反伤和眩晕。蓝图与制造配方位于MissingNo.之前。'
+    },
+    {
+      date: '2026-12-11',
+      title: '幻造兽朝向跟随攻击方向',
+      status: '已修复',
+      problem: '幻造兽攻击左侧目标时尖刺向左发射，但图像始终朝右，攻击方向和外观不一致。',
+      fix: '幻造兽在发射时根据目标的水平方向更新朝向，绘制时整体水平镜像；血条不镜像，攻击和数值不变。'
+    },
+    {
       date: '2026-12-11',
       title: '修复图鉴通关奖章与暂停界面主题',
       status: '已修复',
@@ -3293,7 +3371,7 @@ const WEAPON_CODEX_TEXT = {
       title: '新增战利品图鉴',
       status: '已加入',
       problem: '图鉴只有武器、圣物和敌方，无法查询战利品的来源、出售价格和制造用途。',
-      fix: '图鉴新增“战利品”标签，按合成材料（31）、商店道具（3）、制造蓝图（20）分组；每个条目显示获得方式与基础掉率、出售价格，以及能制造的武器/圣物和所需数量。'
+      fix: '图鉴新增“战利品”标签，按合成材料（31）、商店道具（3）、制造蓝图（21）分组；每个条目显示获得方式与基础掉率、出售价格，以及能制造的武器/圣物和所需数量。'
     },
     {
       date: '2026-12-09',
@@ -8604,6 +8682,11 @@ const WEAPON_CODEX_TEXT = {
 
     const maxHp = PLAYER.baseHp + bonusHp;
     const selectedWeapons = getSelectedWeapons();
+    const starCoreLevel = selectedWeapons.some((weapon) => weapon.id === 'starCoreArmor')
+      ? getWeaponLevel('starCoreArmor')
+      : 0;
+    const starCoreHpBonus = starCoreLevel >= 3 ? 5 : 0;
+    const totalMaxHp = maxHp + starCoreHpBonus;
     const moveSpeedMultiplier = (1 + selectedWeapons.reduce(
       (sum, weapon) => sum + (weapon.passiveMoveSpeed || 0),
       0
@@ -8619,9 +8702,9 @@ const WEAPON_CODEX_TEXT = {
       x: WORLD.w / 2,
       y: WORLD.h / 2,
       r: PLAYER.radius,
-      hp: maxHp,
-      maxHp,
-      lastHp: maxHp,
+      hp: totalMaxHp,
+      maxHp: totalMaxHp,
+      lastHp: totalMaxHp,
       bloodGloryCooldown: 0,
       stamina: (PLAYER.staminaMax + staminaBonus) * staminaScale,
       staminaMax: (PLAYER.staminaMax + staminaBonus) * staminaScale,
@@ -8738,6 +8821,7 @@ const WEAPON_CODEX_TEXT = {
       fruitBagUsed: false,
       hasCorruptedShell: hasRelic('corruptedShell'),
       hasMysticCell: hasRelic('mysticCell'),
+      starArmorActive: false,
       hasRegenDish: hasRelic('regenDish'),
       hasGauzeShield: hasRelic('gauzeShield'),
       gauzeLayers: 0,
@@ -8748,7 +8832,7 @@ const WEAPON_CODEX_TEXT = {
       hasWitheredNucleus: hasRelic('witheredNucleus'),
       hasFertileNucleus: hasRelic('fertileNucleus'),
       fertileBlessing: 0,
-      fertileLastHp: maxHp,
+      fertileLastHp: totalMaxHp,
       whiteBlades: 0,
       whiteBladeMax: hasBareHand ? 1 + (bareHandLevel >= 3 ? 1 : 0) : 0,
       whiteBladeTimer: hasBareHand ? (bareHandLevel >= 1 ? 6 : 7) : 0,
@@ -9000,6 +9084,7 @@ const WEAPON_CODEX_TEXT = {
       * (player.vineRockTimer > 0 && !running ? 1.5 : 1)
       * (player.hasHeartburnLiquor ? 1.2 : 1)
       * (player.hasMagicCake && player.hp < player.maxHp * 0.5 ? 1.12 : 1)
+      * (player.starArmorActive ? 0.6 : 1)
       * (frostChargeSpeed ? 1.2 : 1)
       * getEventPlayerSpeedMultiplier();
 
@@ -9636,14 +9721,18 @@ const WEAPON_CODEX_TEXT = {
     syncMagicCakeRadius();
   }
 
-  function damagePlayer(amount, kind, isTrue = false, ignoreIframe = false) {
+  function damagePlayer(amount, kind, isTrue = false, ignoreIframe = false, attacker = null) {
     const player = state.player;
     if (!player || state.mode !== 'playing' || player.hp <= 0) return false;
     if (state.invincible) return false;
     if (player.balloonFlightTimer > 0 || player.soulWoodArmorTimer > 0) return false;
     if (player.invuln > 0 && !ignoreIframe) return false;
 
+    const originalDamage = Math.max(0, Number(amount) || 0);
     let damage = amount;
+    if (player.starArmorActive) {
+      damage *= 0.25;
+    }
     if (damage > 0 && !isTrue && player.hasMutationCell) {
       const buffed = player.mutationCellBuffTimer > 0;
       damage *= 2;
@@ -9738,6 +9827,32 @@ const WEAPON_CODEX_TEXT = {
       player.oscillationShield = false;
       player.oscillationTimer = 10;
       addDamageNumber(player.x, player.y - 0.65, '灵体护盾', '#9fd8ff');
+    }
+
+    if (player.starArmorActive && originalDamage > 0 && damage > 0 && attacker) {
+      const weapon = getStarCoreWeapon();
+      const level = weapon ? weapon.level : 0;
+      let source = attacker;
+      if (source.wormHeadId) {
+        source = state.enemies.find((enemy) => enemy.id === source.wormHeadId && !enemy.dead) || null;
+      }
+      if (source && !source.dead) {
+        const multiplier = level >= 2 ? 10 : 8;
+        damageEnemy(source, originalDamage * multiplier, 'physical', true, 'starCoreArmor');
+        if (!source.dead) {
+          const stunDuration = 0.8 * (level >= 1 ? 1.25 : 1);
+          applyEnemyStun(source, stunDuration);
+        }
+        addEffect({
+          kind: 'ring',
+          x: source.x,
+          y: source.y,
+          r: 0.8,
+          life: 0.2,
+          maxLife: 0.2,
+          color: '#ffe7a3'
+        });
+      }
     }
 
     if (player.hp - damage <= 0 && tryUndertakerTombstoneRevive()) {
@@ -10001,6 +10116,9 @@ const WEAPON_CODEX_TEXT = {
           break;
         case 'missingNo':
           updateMissingNoWeapon(weapon, dt);
+          break;
+        case 'starCoreArmor':
+          updateStarCoreWeapon(weapon, dt);
           break;
         default:
           break;
@@ -10286,6 +10404,9 @@ const WEAPON_CODEX_TEXT = {
       case 'missingNo':
         activateMissingNo(weapon);
         break;
+      case 'starCoreArmor':
+        activateStarCore(weapon);
+        break;
       default:
         break;
     }
@@ -10498,8 +10619,21 @@ const WEAPON_CODEX_TEXT = {
 
     if (near) {
       const damage = weapon.level >= 3 ? 34 : weapon.level >= 2 ? 29 : 23;
+      const slashAngle = Math.atan2(near.y - player.y, near.x - player.x);
+      const slashDistance = Math.max(0, Math.hypot(near.x - player.x, near.y - player.y) - 0.2);
       damageEnemy(near, damage, 'physical', false, 'immortalSword');
       applyEnemySlow(near, 0.7, 0.5, 'immortalSword');
+      addEffect({
+        kind: 'immortalSlash',
+        x: player.x + Math.cos(slashAngle) * slashDistance,
+        y: player.y + Math.sin(slashAngle) * slashDistance,
+        angle: slashAngle + (Math.random() < 0.5 ? -1 : 1)
+          * (35 + Math.random() * 10) * (Math.PI / 180),
+        length: 0.9,
+        life: 0.14,
+        maxLife: 0.14,
+        color: '#bdeaff'
+      });
       weapon.timer = 0.4;
     } else {
       weapon.timer = 0.1;
@@ -11358,7 +11492,7 @@ const WEAPON_CODEX_TEXT = {
       player.whiteBladeTimer -= dt;
       if (player.whiteBladeTimer <= 0) {
         player.whiteBlades += 1;
-        player.whiteBladeTimer = weapon.level >= 1 ? 6 : 7;
+        player.whiteBladeTimer = weapon.level >= 1 ? 5 : 6;
       }
     }
 
@@ -11367,7 +11501,7 @@ const WEAPON_CODEX_TEXT = {
     weapon.knifeTimer -= dt;
     while (weapon.knifeTimer <= 0) {
       weapon.knifeTimer += 0.1;
-      for (let i = 0; i < 7; i += 1) {
+      for (let i = 0; i < 10; i += 1) {
         const angle = Math.random() * Math.PI * 2;
         state.projectiles.push({
           kind: 'knife',
@@ -11375,9 +11509,9 @@ const WEAPON_CODEX_TEXT = {
           y: player.y,
           vx: Math.cos(angle) * 6,
           vy: Math.sin(angle) * 6,
-          life: 1.5,
+          life: 1.8,
           r: 0.1,
-          damage: weapon.level >= 2 ? 15 : 12,
+          damage: weapon.level >= 2 ? 18 : 15,
           pierce: 2,
           hitIds: new Set(),
           dead: false
@@ -14515,6 +14649,10 @@ const WEAPON_CODEX_TEXT = {
       const target = nearestEnemy(chimera.x, chimera.y, Infinity);
       if (target && chimera.attackTimer <= 0) {
         const angle = Math.atan2(target.y - chimera.y, target.x - chimera.x);
+        const horizontalDelta = target.x - chimera.x;
+        if (Math.abs(horizontalDelta) > 0.01) {
+          chimera.facing = horizontalDelta < 0 ? -1 : 1;
+        }
         const damage = weapon.level >= 2 ? 22 : 18;
         state.projectiles.push({
           kind: 'chimeraSpike',
@@ -14587,6 +14725,7 @@ const WEAPON_CODEX_TEXT = {
       following: false,
       jump: null,
       hitFlash: 0,
+      facing: player.facing.x < 0 ? -1 : 1,
       dead: false
     });
     weapon.activeCooldown = 8;
@@ -14606,6 +14745,272 @@ const WEAPON_CODEX_TEXT = {
       addDamageNumber(chimera.x, chimera.y - 0.5, '幻造兽消散', '#b58cff');
     }
     notifyUnitDeath(chimera.x, chimera.y);
+  }
+
+  function getStarCoreWeapon() {
+    const player = state.player;
+    if (!player) return null;
+    return player.weapons.find((weapon) => weapon.id === 'starCoreArmor') || null;
+  }
+
+  function ensureStarCore(weapon) {
+    if (!weapon || !state.player) return null;
+    if (!weapon.starCore) {
+      const player = state.player;
+      const heading = Math.atan2(player.facing.y, player.facing.x);
+      weapon.starMode = 'orbit';
+      weapon.starCore = {
+        x: player.x,
+        y: player.y,
+        speed: 0,
+        heading: Number.isFinite(heading) ? heading : 0,
+        targetId: null,
+        hitCooldowns: new Map()
+      };
+    }
+    if (!weapon.starMode) weapon.starMode = 'orbit';
+    return weapon.starCore;
+  }
+
+  function starCoreEnemyKey(enemy) {
+    return enemy.wormHeadId || enemy.id;
+  }
+
+  function selectStarCoreTarget(weapon, core) {
+    const player = state.player;
+    if (!player) return null;
+    const current = core.targetId === null
+      ? null
+      : state.enemies.find((enemy) => enemy.id === core.targetId);
+    if (current && isEnemyTargetable(current)
+      && Math.hypot(current.x - player.x, current.y - player.y) <= STAR_CORE.targetRange
+      && !core.hitCooldowns.has(starCoreEnemyKey(current))) {
+      return current;
+    }
+
+    let best = null;
+    let bestScore = Infinity;
+    for (const enemy of state.enemies) {
+      if (!isEnemyTargetable(enemy)) continue;
+      if (Math.hypot(enemy.x - player.x, enemy.y - player.y) > STAR_CORE.targetRange) continue;
+      if (core.hitCooldowns.has(starCoreEnemyKey(enemy))) continue;
+      const dx = enemy.x - core.x;
+      const dy = enemy.y - core.y;
+      const distance = Math.hypot(dx, dy);
+      const angleDiff = Math.abs(normalizeAngle(Math.atan2(dy, dx) - core.heading));
+      const effectiveSpeed = Math.max(core.speed, STAR_CORE.maxSpeed * 0.5);
+      const score = angleDiff / STAR_CORE.turnRate + distance / effectiveSpeed;
+      if (score < bestScore) {
+        bestScore = score;
+        best = enemy;
+      }
+    }
+    core.targetId = best ? best.id : null;
+    return best;
+  }
+
+  function steerStarCore(weapon, core, target, dt, slowNearTarget = true, approachRadius = 4, minFactor = 0.35) {
+    const dx = target.x - core.x;
+    const dy = target.y - core.y;
+    const distance = Math.hypot(dx, dy);
+    const desiredAngle = Math.atan2(dy, dx);
+    const angleDiff = normalizeAngle(desiredAngle - core.heading);
+    const maxTurn = STAR_CORE.turnRate * dt;
+    core.heading = normalizeAngle(core.heading + clamp(angleDiff, -maxTurn, maxTurn));
+
+    const nearFactor = slowNearTarget ? clamp(distance / approachRadius, minFactor, 1) : 1;
+    const turnFactor = slowNearTarget ? clamp(1 - Math.abs(angleDiff) / Math.PI, 0.45, 1) : 1;
+    const desiredSpeed = distance < 0.15
+      ? 0
+      : STAR_CORE.maxSpeed * nearFactor * turnFactor;
+    const acceleration = STAR_CORE.acceleration * (weapon.level >= 2 ? 1.25 : 1);
+    const maxSpeedDelta = acceleration * dt;
+    core.speed += clamp(desiredSpeed - core.speed, -maxSpeedDelta, maxSpeedDelta);
+    core.speed = clamp(core.speed, 0, STAR_CORE.maxSpeed);
+    core.x += Math.cos(core.heading) * core.speed * dt;
+    core.y += Math.sin(core.heading) * core.speed * dt;
+    const nextX = clamp(core.x, 0.2, WORLD.w - 0.2);
+    const nextY = clamp(core.y, 0.2, WORLD.h - 0.2);
+    if (nextX !== core.x || nextY !== core.y) core.speed = Math.min(core.speed, 2);
+    core.x = nextX;
+    core.y = nextY;
+  }
+
+  function enterStarArmor(weapon, core) {
+    const player = state.player;
+    if (!player) return;
+    weapon.starMode = 'armor';
+    core.x = player.x;
+    core.y = player.y;
+    core.speed = 0;
+    core.targetId = null;
+    player.starArmorActive = true;
+    addEffect({
+      kind: 'ring',
+      x: player.x,
+      y: player.y,
+      r: 1.2,
+      life: 0.3,
+      maxLife: 0.3,
+      color: '#ffe7a3'
+    });
+    addDamageNumber(player.x, player.y - 0.85, '星铠', '#ffe7a3');
+  }
+
+  function updateStarCoreWeapon(weapon, dt) {
+    const player = state.player;
+    if (!player) return;
+    weapon.activeCooldown = Math.max(0, weapon.activeCooldown - dt);
+    const core = ensureStarCore(weapon);
+    if (!core) return;
+
+    for (const [key, timer] of core.hitCooldowns) {
+      const next = timer - dt;
+      if (next <= 0) core.hitCooldowns.delete(key);
+      else core.hitCooldowns.set(key, next);
+    }
+
+    if (weapon.starMode === 'armor') {
+      core.x = player.x;
+      core.y = player.y;
+      core.speed = 0;
+      return;
+    }
+
+    const previousX = core.x;
+    const previousY = core.y;
+
+    if (weapon.starMode === 'returning') {
+      steerStarCore(weapon, core, player, dt);
+      if (Math.hypot(player.x - core.x, player.y - core.y) <= player.r + 0.45) {
+        enterStarArmor(weapon, core);
+      }
+      return;
+    }
+
+    const target = selectStarCoreTarget(weapon, core);
+    if (target) {
+      steerStarCore(weapon, core, target, dt);
+    } else {
+      const distance = Math.hypot(player.x - core.x, player.y - core.y);
+      if (distance > 1.2) {
+        steerStarCore(weapon, core, player, dt, false);
+      } else {
+        core.speed = Math.max(0, core.speed - STAR_CORE.acceleration * dt);
+        core.x += Math.cos(core.heading) * core.speed * dt;
+        core.y += Math.sin(core.heading) * core.speed * dt;
+      }
+    }
+
+    for (const enemy of state.enemies) {
+      if (!isEnemyTargetable(enemy)) continue;
+      if (Math.hypot(enemy.x - player.x, enemy.y - player.y) > STAR_CORE.targetRange) continue;
+      const key = starCoreEnemyKey(enemy);
+      if (core.hitCooldowns.has(key)) continue;
+      if (Math.hypot(enemy.x - core.x, enemy.y - core.y) > enemy.r + 0.22) continue;
+      const damage = weapon.level >= 1 ? 25 : 20;
+      damageEnemy(enemy, damage, 'physical', false, 'starCoreArmor');
+      core.hitCooldowns.set(key, STAR_CORE.hitCooldown);
+      core.targetId = null;
+      addEffect({
+        kind: 'ring',
+        x: core.x,
+        y: core.y,
+        r: 0.55,
+        life: 0.18,
+        maxLife: 0.18,
+        color: '#ffe7a3'
+      });
+      break;
+    }
+
+    if (core.x === previousX && core.y === previousY && !target) {
+      core.speed = 0;
+    }
+  }
+
+  function activateStarCore(weapon) {
+    if (!weapon || weapon.activeCooldown > 0) return;
+    const player = state.player;
+    if (!player) return;
+    const core = ensureStarCore(weapon);
+    if (!core) return;
+    if (weapon.starMode === 'orbit') {
+      weapon.starMode = 'returning';
+      weapon.activeCooldown = getWeaponActiveCooldownDuration(weapon);
+      addDamageNumber(player.x, player.y - 0.85, '星核返回', '#ffe7a3');
+    } else if (weapon.starMode === 'armor') {
+      weapon.starMode = 'orbit';
+      player.starArmorActive = false;
+      core.x = player.x;
+      core.y = player.y;
+      core.speed = 0;
+      core.targetId = null;
+      weapon.activeCooldown = getWeaponActiveCooldownDuration(weapon);
+      addEffect({
+        kind: 'ring',
+        x: player.x,
+        y: player.y,
+        r: 1,
+        life: 0.25,
+        maxLife: 0.25,
+        color: '#ffe7a3'
+      });
+      addDamageNumber(player.x, player.y - 0.85, '游核', '#ffe7a3');
+    }
+  }
+
+  function drawStarCore(ctx) {
+    const weapon = getStarCoreWeapon();
+    if (!weapon) return;
+    const core = ensureStarCore(weapon);
+    if (!core) return;
+    const glow = '#ffe7a3';
+    if (weapon.starMode === 'armor') {
+      const player = state.player;
+      ctx.save();
+      ctx.translate(player.x, player.y);
+      ctx.rotate(state.time * 1.5);
+      ctx.strokeStyle = glow;
+      ctx.lineWidth = 0.06;
+      ctx.globalAlpha = 0.85;
+      for (let layer = 0; layer < 2; layer += 1) {
+        const outer = 0.92 + layer * 0.12;
+        const inner = 0.42 + layer * 0.06;
+        ctx.beginPath();
+        for (let i = 0; i < 12; i += 1) {
+          const angle = -Math.PI / 2 + (Math.PI * 2 * i) / 12;
+          const radius = i % 2 === 0 ? outer : inner;
+          const x = Math.cos(angle) * radius;
+          const y = Math.sin(angle) * radius;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      }
+      ctx.restore();
+      return;
+    }
+    ctx.save();
+    ctx.translate(core.x, core.y);
+    ctx.rotate(state.time * 3);
+    ctx.fillStyle = glow;
+    ctx.strokeStyle = '#fff6d2';
+    ctx.lineWidth = 0.035;
+    ctx.beginPath();
+    for (let i = 0; i < 12; i += 1) {
+      const angle = -Math.PI / 2 + (Math.PI * 2 * i) / 12;
+      const radius = i % 2 === 0 ? 0.23 : 0.1;
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
   }
 
   function randomEnemyWithin(x, y, range) {
@@ -16213,6 +16618,7 @@ const WEAPON_CODEX_TEXT = {
       const angle = baseAngle + (i - (enemy.shooter.count - 1) / 2) * 0.12;
       state.enemyProjectiles.push({
         kind: 'rock',
+        attacker: enemy,
         x: enemy.x,
         y: enemy.y,
         vx: Math.cos(angle) * enemy.shooter.speed,
@@ -16539,6 +16945,7 @@ const WEAPON_CODEX_TEXT = {
           const angle = (i / 16) * Math.PI * 2 + ring * (Math.PI / 16);
           state.enemyProjectiles.push({
             kind: 'bossRing',
+            attacker: boss,
             x: boss.x,
             y: boss.y,
             vx: Math.cos(angle) * 2,
@@ -17234,6 +17641,7 @@ const WEAPON_CODEX_TEXT = {
     const angle = Math.atan2(target.y - enemy.y, target.x - enemy.x);
     state.enemyProjectiles.push({
       kind: 'geneArrow',
+      attacker: enemy,
       x: enemy.x,
       y: enemy.y,
       vx: Math.cos(angle) * 4,
@@ -17337,7 +17745,7 @@ const WEAPON_CODEX_TEXT = {
         enemy.roseChargeTimer -= dt;
         if (enemy.roseChargeTimer <= 0) {
           // 献祭伤害无视距离：即使玩家在蓄力期间跑远也会结算。
-          damagePlayer(enemy.damage, 'true', true);
+          damagePlayer(enemy.damage, 'true', true, false, enemy);
           enemy.lastDamageSource = 'self';
           enemy.lastDamageType = 'true';
           enemy.lastDamageIsTrue = true;
@@ -17357,6 +17765,7 @@ const WEAPON_CODEX_TEXT = {
           const angle = Math.atan2(player.y - enemy.y, player.x - enemy.x);
           state.enemyProjectiles.push({
             kind: 'fawnBolt',
+            attacker: enemy,
             x: enemy.x,
             y: enemy.y,
             vx: Math.cos(angle) * 1,
@@ -17391,6 +17800,7 @@ const WEAPON_CODEX_TEXT = {
           const angle = (i / 16) * Math.PI * 2;
           state.enemyProjectiles.push({
             kind: 'coffinRing',
+            attacker: enemy,
             x: enemy.x,
             y: enemy.y,
             vx: Math.cos(angle) * 2,
@@ -17417,7 +17827,7 @@ const WEAPON_CODEX_TEXT = {
         enemy.coffinTeleportCd = 0.5;
         enemy.x = clamp(player.x, enemy.r, WORLD.w - enemy.r);
         enemy.y = clamp(player.y, enemy.r, WORLD.h - enemy.r);
-        damagePlayer(enemy.teleportDamage, 'magic');
+        damagePlayer(enemy.teleportDamage, 'magic', false, false, enemy);
         addEffect({
           kind: 'ring',
           x: enemy.x,
@@ -17495,7 +17905,7 @@ const WEAPON_CODEX_TEXT = {
           dist2(enemy.x, enemy.y, player.x, player.y) <= playerHitDistance * playerHitDistance
         ) {
           enemy.treasureDashHit.add('player');
-          damagePlayer(enemy.damage, 'contact');
+          damagePlayer(enemy.damage, 'contact', false, false, enemy);
         }
 
         const guard = state.undeadGuard;
@@ -17586,6 +17996,7 @@ const WEAPON_CODEX_TEXT = {
           const angle = Math.atan2(player.y - enemy.y, player.x - enemy.x);
           state.enemyProjectiles.push({
             kind: 'crossbowArrow',
+            attacker: enemy,
             x: enemy.x,
             y: enemy.y,
             vx: Math.cos(angle) * 2,
@@ -17622,7 +18033,7 @@ const WEAPON_CODEX_TEXT = {
         if (enemy.geneZone.timer <= 0) {
           enemy.geneZone = null;
         } else if (dist2(player.x, player.y, enemy.geneZone.x, enemy.geneZone.y) > 1.6 * 1.6) {
-          damagePlayer(enemy.zoneDamage, 'true', true);
+          damagePlayer(enemy.zoneDamage, 'true', true, false, enemy);
           enemy.geneZone = null;
         }
       }
@@ -17653,6 +18064,7 @@ const WEAPON_CODEX_TEXT = {
         const angle = baseAngle + i * (15 * Math.PI / 180);
         state.enemyProjectiles.push({
           kind: 'geneArrow',
+          attacker: boss,
           x: boss.x,
           y: boss.y,
           vx: Math.cos(angle) * 4,
@@ -18054,7 +18466,7 @@ const WEAPON_CODEX_TEXT = {
           if (enemy.curse && enemy.curse.level >= 3) {
             contactDamage = Math.max(0, contactDamage - 1);
           }
-          applied = damagePlayer(contactDamage, 'contact');
+          applied = damagePlayer(contactDamage, 'contact', false, false, enemy);
           if (applied && enemy.contactPoison) {
             applyPlayerPoison();
           }
@@ -18193,6 +18605,7 @@ const WEAPON_CODEX_TEXT = {
     const angle = Math.atan2(target.y - enemy.y, target.x - enemy.x);
     state.enemyProjectiles.push({
       kind: enemy.thrower,
+      attacker: enemy,
       x: enemy.x,
       y: enemy.y,
       vx: Math.cos(angle) * (enemy.throwSpeed || 4),
@@ -18388,7 +18801,7 @@ const WEAPON_CODEX_TEXT = {
       const hitDistance = player.r + projectile.r;
       if (dist2(projectile.x, projectile.y, player.x, player.y) <= hitDistance * hitDistance) {
         projectile.dead = true;
-        if (!damagePlayer(projectile.damage, 'projectile', Boolean(projectile.trueDamage))) continue;
+        if (!damagePlayer(projectile.damage, 'projectile', Boolean(projectile.trueDamage), false, projectile.attacker || null)) continue;
 
         if (projectile.kind === 'ice') {
           applyPlayerSlow(0.75, 3);
@@ -20165,7 +20578,7 @@ const WEAPON_CODEX_TEXT = {
         if (state.time < 60) return 0;
         return background === 'desert' ? 25 : 3;
       case 'abyssRift':
-        return state.time >= 180 ? 15 : 0;
+        return state.time >= 180 ? 10 : 0;
       case 'scavengerSupport':
         return state.time >= 180 && hasWeapon('scavengerCrown') ? 10 : 0;
       case 'scorchingSun':
@@ -21059,6 +21472,8 @@ const WEAPON_CODEX_TEXT = {
         return 25;
       case 'missingNo':
         return 100;
+      case 'starCoreArmor':
+        return weapon.level >= 3 ? 3 : 5;
       case 'iceFireTome':
         return 1;
       case 'iceWhisper':
@@ -21665,6 +22080,9 @@ const WEAPON_CODEX_TEXT = {
           card.state.textContent = '传送就绪';
           card.state.className = 'weapon-state ready';
         }
+      } else if (weapon.id === 'starCoreArmor') {
+        card.state.textContent = weapon.starMode === 'armor' ? '星铠' : '游核';
+        card.state.className = weapon.starMode === 'armor' ? 'weapon-state ready' : 'weapon-state';
       } else {
         card.state.textContent = '自动';
         card.state.className = 'weapon-state';
@@ -22276,6 +22694,7 @@ const WEAPON_CODEX_TEXT = {
     drawRabbit(ctx);
     drawGiantWaterShuriken(ctx);
     drawPlayer(ctx);
+    drawStarCore(ctx);
     drawPsychicStrings(ctx);
     drawBurns(ctx);
     drawIceStandoffOrbs(ctx);
@@ -24928,6 +25347,40 @@ const WEAPON_CODEX_TEXT = {
           Math.PI * 2
         );
         ctx.fill();
+      } else if (effect.kind === 'immortalSlash') {
+        const progress = 1 - alpha;
+        const length = effect.length * (0.65 + progress * 0.35);
+        const shift = 0.12 * progress;
+        ctx.save();
+        ctx.translate(
+          effect.x + Math.cos(effect.angle) * shift,
+          effect.y + Math.sin(effect.angle) * shift
+        );
+        ctx.rotate(effect.angle);
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(143, 232, 255, 0.35)';
+        ctx.lineWidth = 0.24 * (1 - progress * 0.45);
+        ctx.beginPath();
+        ctx.moveTo(-length / 2, 0);
+        ctx.lineTo(length / 2, 0);
+        ctx.stroke();
+        ctx.strokeStyle = effect.color;
+        ctx.lineWidth = 0.09 * (1 - progress * 0.55);
+        ctx.beginPath();
+        ctx.moveTo(-length / 2, 0);
+        ctx.lineTo(length / 2, 0);
+        ctx.stroke();
+        ctx.strokeStyle = '#f4ffff';
+        ctx.lineWidth = 0.035;
+        ctx.beginPath();
+        ctx.moveTo(-length * 0.42, 0);
+        ctx.lineTo(length * 0.42, 0);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.beginPath();
+        ctx.arc(length / 2, 0, 0.055 * (1 - progress * 0.6), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       } else if (effect.kind === 'crossStar') {
         const progress = 1 - alpha;
         const radius = effect.r * (0.2 + progress * 0.8);
@@ -25628,6 +26081,7 @@ const WEAPON_CODEX_TEXT = {
       if (chimera.dead) continue;
       ctx.save();
       ctx.translate(chimera.x, chimera.y);
+      ctx.scale(chimera.facing === -1 ? -1 : 1, 1);
       ctx.beginPath();
       ctx.ellipse(0, 0.24, 0.36, 0.12, 0, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
