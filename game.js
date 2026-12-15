@@ -640,7 +640,7 @@
   ];
 
   const WEAPON_CODEX = {
-    arcane: { category: '新手', tags: ['追踪', '真伤'], damage: ['能量', '真实'], detail: '向随机方向发射法球，随后自动追踪目标；1级增加伤害和射弹速度；2级可切专注模式获得穿透和弹速；3级命中可短暂眩晕。' },
+    arcane: { category: '新手', tags: ['追踪', '真伤', '眩晕'], damage: ['能量', '真实'], detail: '向随机方向发射法球，随后自动追踪目标；1级增加伤害和射弹速度；2级可切专注模式获得穿透和弹速；3级命中可短暂眩晕。' },
     poisonBow: { category: '新手', tags: ['自动', '远程', '中毒'], damage: ['物理', '尖刺', '毒','持续'], detail: '自动射击最近敌人；造成物理尖刺伤害并附加毒系持续伤害和减速。1级强化持续伤害并解锁对单的强毒模式；2级加快射速并每4发射出一次强化箭；3级对已中毒目标追加毒真伤。' },
     rabbit: { category: '新手', tags: ['召唤', '冲刺'], damage: ['物理'], detail: '召唤兔子朝最近的敌人冲刺攻击，主动技能小型爆发；1级增加一只锁最高血量敌方的兔子但降低伤害；2级冲刺更远、伤害增加；3级主动技能持续更久。' },
     springTrap: { category: '新手', tags: ['陷阱', '控制', '减速'], damage: ['物理'], detail: '被动移速+20%；静止0.8秒布置弹簧陷阱，踩中的敌人被弹飞并在落地时受伤；1级提升触发次数、放置上限；2级提升击退距离和伤害；3级附加永久减速。' },
@@ -681,7 +681,7 @@
     energyTowerBox: { category: '社区', tags: ['建造', '能量线', '减速'], damage: ['能量'], detail: '静止 3 秒建造能量塔，最多 3 座，达到上限后再次建造会移除最早的一座；玩家在 7.2 米内时与塔形成能量线，持续伤害线上的敌人；1级提高伤害；2级塔会发射穿透光束；3级让线上敌人减速 25%，能量线连接范围和光束索敌范围提高到8米。' },
     symbioticVulture: { category: '社区', tags: ['召唤', '斩杀', '恢复'], damage: ['物理'], detail: '召唤共生秃鹫，锁定玩家 5 米内血量最低的敌人高速追击并持续撕咬；目标已损失生命越多伤害越高，击杀有概率为玩家回血；1级提高移速；2级提高伤害；3级增强回血效果。' },
     bloodGlory: { category: '社区', tags: ['反击', '全方位', '尖刺'], damage: ['能量', '尖刺'], detail: '每当你损失生命值，向周围 12 个方向发射细长光芒，对敌人造成能量尖刺伤害，每束独立结算；主动技能持续烧血 5 秒，期间光芒伤害×1.5。1级增加光束的范围和伤害；2级使技能结束后回血，3级低血量时提高自然恢复。' },
-    scavengerCrown: { category: '社区', tags: ['召唤', '成长', '协同'], damage: ['毒', '物理', '尖刺', '爆炸'], detail: '入场或每过一段时间召唤拾荒猴，会自动投掷竹矛或竹制雷管；玩家靠近后开始跟随；1级降低拾荒猴刷新时间；2级降低拾荒猴攻击间隔；3级获得主动技能，短时间提高跟随使拾荒猴的攻速。' },
+    scavengerCrown: { category: '社区', tags: ['召唤', '成长', '协同'], damage: ['毒', '物理', '尖刺', '爆炸'], detail: '入场或每过一段时间召唤拾荒猴，会自动投掷竹矛或竹制雷管；玩家靠近后开始跟随；1级降低拾荒猴刷新时间；2级降低拾荒猴攻击间隔；3级获得主动技能，短时间提高跟随的拾荒猴的攻速。' },
     spiderTowerBox: { category: '社区', tags: ['建造', '支援', '成长'], damage: ['毒'], detail: '在地图正中心建造蜘蛛塔，建成后主动发送信号切换喷丝、狙杀或蜕壳模式；蜕壳积累新生强化后续攻击；1级减少建造时间；2级再次减少建造时间；3级初始获得1点新生。' },
     frostCannon: { category: '社区', tags: ['蓄力', '贯穿', '冰冻'], damage: ['冰', '能量'], detail: '按住蓄力积攒凝结核，松开后向移动方向释放贯穿寒霜光线；凝结核越多，光线越宽、越远、伤害越高；1级光线造成冰冻；2级提高凝结核上限，蓄力时提高移速；3级额外附加能量伤害。' },
     outlawShotgun: { category: '社区', tags: ['成长', '散弹', '穿透'], damage: ['物理'], detail: '朝最近的敌人发射扇形散弹；本局每50击杀获得增加1颗弹丸；1级增加子弹伤害；2级概率暴击，随击杀数提高暴击率；3级增加散弹伤害，获得主动技能，让下一轮散弹穿透提升至5。' },
@@ -705,12 +705,12 @@
 const WEAPON_CODEX_TEXT = {
   "arcane": {
     "passive": "无。",
-    "auto": "每0.2秒发射一个随机方向的奥术法球，法球追踪随机目标，距离越近越可能选为目标。奥术法球命中目标时造成10点能量真实伤害。",
+    "auto": "每0.2秒发射一个随机方向的奥术法球，法球追踪随机目标，距离越近越可能选为目标。奥术法球命中目标时造成13点能量真实伤害。",
     "active": "熟练2解锁。",
     "levels": [
-      "奥术法球转向角速度增加25%，奥术球的伤害提高至13.",
-      "可切换专注模式，每0.6秒发射一个奥术尖刺，穿透为6点（最多命中6个敌人），弹速+40%，伤害和类型不变。命中首个敌人后将沿直线飞行。切换冷却1秒。",
-      "击中任意目标都有10%造成眩晕0.5秒。"
+      "奥术法球转向角速度增加25%，奥术球的伤害提高至16.",
+      "可切换专注模式，每0.6秒发射一个奥术尖刺，穿透为8点（最多命中8个敌人），弹速+50%，伤害和类型不变。命中首个敌人后将沿直线飞行。切换冷却1秒。",
+      "击中任意目标都有50%造成眩晕0.6秒。"
     ]
   },
   "poisonBow": {
@@ -718,19 +718,19 @@ const WEAPON_CODEX_TEXT = {
     "auto": "对10米内最近的敌方每隔0.7秒射出一发穿透3的弓箭，造成19点物理尖刺伤害，附加不可叠加的毒系持续伤害（每0.7秒造成4点毒系持续伤害，持续1.5秒）并在持续伤害期间减速15%。",
     "active": "熟练1解锁",
     "levels": [
-      "毒的持续时间延长至3秒，伤害提高至5点。主动释放：切换强毒模式，箭矢无视其他单位直接攻击血量最高的敌方单位，持续伤害可以叠加，穿透降为1。切换冷却1秒。",
-      "攻击间隔缩短为0.6秒。非强毒模式下，每4次攻击发射一支穿透8，弹速更快的弓箭。强毒模式下，每4次攻击发射一支持续伤害时间长达6秒的箭矢。",
+      "毒的持续时间延长至3秒，伤害提高至6点。主动释放：切换强毒模式，箭矢无视其他单位直接攻击血量最高的敌方单位，持续伤害层数可以叠加，最高20层，每次命中刷新持续时间，穿透降为1。切换冷却1秒。",
+      "攻击间隔缩短为0.6秒。非强毒模式下，每4次攻击发射一支穿透8，弹速更快的弓箭。强毒模式下，每4次攻击发射一支叠3层毒的箭矢。",
       "箭矢命中处于中毒的目标额外造成6点毒系真实伤害。"
     ]
   },
   "rabbit": {
     "passive": "入场时召唤一只永久存在的兔子。",
-    "auto": "每0.5秒兔子会朝距离玩家最近的敌人极高速冲刺4米，并伤害一切沿途的敌人，造成21点物理伤害。如果没有攻击目标则静止。",
-    "active": "所有兔子的攻击冷却减半，并且伤害×1.5，持续3秒。技能冷却16秒。",
+    "auto": "每0.5秒兔子会朝距离玩家最近的敌人极高速冲刺4米，并伤害一切沿途的敌人，造成24点物理伤害。如果没有攻击目标则静止。",
+    "active": "所有兔子的攻击冷却减半，并且伤害×1.5，持续5秒。技能冷却16秒。",
     "levels": [
-      "兔子数量+1，第二只会朝全场血量最高的敌人冲刺。兔子的伤害变为14点。",
-      "兔子冲刺距离增加至5米，造成的伤害增加至21点。",
-      "主动技能持续时间延长至5秒。"
+      "兔子数量+1，第二只会朝全场血量最高的敌人冲刺。兔子的伤害变为16点。",
+      "兔子冲刺距离增加至5米，造成的伤害增加至24点。",
+      "主动技能持续时间延长至8秒。"
     ]
   },
   "springTrap": {
@@ -745,12 +745,12 @@ const WEAPON_CODEX_TEXT = {
   },
   "piranha": {
     "passive": "无。",
-    "auto": "锁定10米内当前血量最高的敌方单位，使其移速降低25%，并且每0.5秒受到(22+2×咬痕层数)点物理伤害，直到目标死亡会重新锁定。锁定目标期间，该目标每次受到食人鱼的伤害后，叠加一层咬痕，单个目标最多叠加10层，切换锁定目标会失去所有咬痕。目标离开10米范围解除锁定并使食人鱼重新锁定目标。",
+    "auto": "锁定10米内当前血量最高的敌方单位，使其移速降低50%，并且每0.5秒受到(22+2×咬痕层数)点物理伤害，直到目标死亡会重新锁定。锁定目标期间，该目标每次受到食人鱼的伤害后，叠加一层咬痕，单个目标最多叠加10层，切换锁定目标会失去所有咬痕。目标离开10米范围解除锁定并使食人鱼重新锁定目标。",
     "active": "重新选择当前10米内当前血量最高的敌方单位，如果锁定的已经是10米内血量最高的敌方单位，则锁定10米内随机的目标，如果没有其他可选目标，技能无效果。技能冷却1秒。",
     "levels": [
       "伤害公式变为(30+2×咬痕层数)",
       "攻击间隔缩短至0.4秒",
-      "主动锁定技能会对新锁定的目标附加2层咬痕。锁定的目标移速降低增至35%。"
+      "主动锁定技能会对新锁定的目标附加2层咬痕。锁定的目标移速降低增至75%。"
     ]
   },
   "immortalSword": {
@@ -850,7 +850,7 @@ const WEAPON_CODEX_TEXT = {
     "levels": [
       "可切换模式：绕圈模式，目的地在离玩家4米外的圆周上逆时针以15m/s移动。切换间隔2秒。",
       "碰撞伤害提高至40点。",
-      "火焰车伤害到的敌人有20%眩晕1秒，精英减半。"
+      "火焰车伤害到的敌人有40%眩晕1秒，精英减半。"
     ]
   },
   "shadowSpear": {
@@ -1016,7 +1016,7 @@ const WEAPON_CODEX_TEXT = {
   "necroBook": {
     "passive": "每死去一个敌方目标立刻积累1点魂魄，每点魂魄使移动速度提高0.6%，魂魄上限20。",
     "auto": "无。",
-    "active": "静止并吟唱2秒，消耗所有积累的魂魄在自身半径1米内召唤一个亡灵护卫，血量为（5+0.5×消耗魂魄数），近战伤害为（18+0.5×消耗魂魄数），近战伤害类型为能量。亡灵护卫会完全跟随玩家移动，并把玩家受到的远程伤害转移给亡灵。亡灵护卫受到的非真实伤害减半，并每0.8秒自动朝距离玩家2.4米内最近的敌方单位半圆形斩击，攻击半径2.4米，伤害半圆内所有的敌方单位。亡灵护卫只能存在一个，召唤新的会让旧的消失。消耗30魂魄召唤的护卫会戴上维京帽。",
+    "active": "静止并吟唱2秒，消耗所有积累的魂魄在自身半径1米内召唤一个亡灵护卫，血量为（5+0.5×消耗魂魄数），近战伤害为（18+0.5×消耗魂魄数），近战伤害类型为能量。亡灵护卫会完全跟随玩家移动，并把玩家受到的远程伤害转移给亡灵。亡灵护卫受到的非真实伤害减半，并每0.8秒自动朝距离玩家2.4米内最近的敌方单位半圆形斩击，攻击半径2.4米，伤害半圆内所有的敌方单位。亡灵护卫只能存在一个，召唤新的会让旧的消失。",
     "levels": [
       "入场时立刻召唤一个消耗灵魂数为10的亡灵护卫（单局只生效1次）。亡灵护卫存在时，溢出上限的魂魄每点能立即恢复亡灵护卫1点HP。",
       "魂魄上限提高至30。新召唤的亡灵护卫的近战伤害提高为26+0.8消耗魂魄数。",
@@ -1095,11 +1095,11 @@ const WEAPON_CODEX_TEXT = {
   },
   "symbioticVulture": {
     "passive": "入场时召唤一只半径0.2米的共生秃鹫。",
-    "auto": "锁定玩家5米内当前生命值最低的敌方，以12m/s追击；距离小于0.1米时每0.3秒造成17点物理伤害，伤害额外乘以（1+敌方已损失生命值百分比）。击杀敌方时有33%概率为玩家恢复1HP；目标死亡或离开范围后重新锁定范围内当前生命值最低的敌方。",
+    "auto": "锁定玩家5米内当前生命值最低的敌方，以12m/s追击；距离小于0.1米时每0.3秒造成22点物理伤害，伤害额外乘以（1+敌方已损失生命值百分比）。击杀敌方时有33%概率为玩家恢复1HP；目标死亡或离开范围后重新锁定范围内当前生命值最低的敌方。",
     "active": "无。",
     "levels": [
       "移动速度提高25%。",
-      "伤害提高至21。",
+      "伤害提高至27。",
       "击杀回血概率提高至50%；玩家生命值低于15时，触发回血改为恢复2HP。"
     ]
   },
@@ -1116,7 +1116,7 @@ const WEAPON_CODEX_TEXT = {
   "scavengerCrown": {
     "passive": "入场召唤2只拾荒猴；拾荒猴没有生命值，不会被敌方攻击或锁定。拾荒猴每1.2秒朝自身6米内最近的敌人随机投掷竹矛（75%）或竹制雷管（25%）。竹矛造成16点毒系尖刺伤害；竹制雷管碰到敌人或到期时爆炸，半径2.5米，造成22-11点物理爆炸伤害。玩家进入猴子1.5米内后猴子开始跟随，并在猴子位置显示黄色扩散圆环；跟随时距离超过1.5米会追赶玩家。地图上每60秒随机刷新1只拾荒猴。",
     "auto": "无。",
-    "active": "熟练3级解锁：所有正在跟随玩家的拾荒猴攻击间隔变为1/3，持续6秒，冷却30秒。未跟随的猴子不受影响。",
+    "active": "熟练3级解锁",
     "levels": [
       "拾荒猴的刷新间隔降低至50秒。",
       "拾荒猴的攻击间隔降低至1秒。",
@@ -1165,7 +1165,7 @@ const WEAPON_CODEX_TEXT = {
   },
   "undertaker": {
     "passive": "每4.8秒失去1点HP。",
-    "auto": "每秒朝最近的敌方释放1个缓慢灵魂球。灵魂球生命周期8秒、射弹速度1.5米/秒、穿透10、射弹半径0.3米，对碰到的所有敌方造成16点能量真实伤害。",
+    "auto": "每秒朝最近的敌方释放1个缓慢灵魂球。灵魂球生命周期8秒、穿透10，对碰到的所有敌方造成16点能量真实伤害。",
     "active": "静止吟唱（2+返渡值）秒后，在原地建造1个墓碑，最多存在1个。受到致命伤害时优先于所有其他复活机制，立刻传送到墓碑并以20HP复活，然后返渡值+1。",
     "levels": [
       "灵魂球的伤害提高至20。",
@@ -1196,7 +1196,7 @@ const WEAPON_CODEX_TEXT = {
   "oscillationSafe": {
     "passive": "保险箱有4位密码槽，每位可能为A/B/C/D，共256种组合；每秒随机切换密码槽。当密码槽与保险箱内置密码完全一致时宝箱打开，密码槽锁定为D D D D，玩家获得10个遗迹银币。每局最多开启1次。",
     "auto": "每秒朝6米内随机敌人投出1枚铜币，铜币造成12点物理伤害；命中后选取除已命中目标外最近的敌人弹射，总共命中4次后消失。没有命中时到达生命周期消失。",
-    "active": "立刻丢出（1+当前密码槽中A数量×1+B数量×2+C数量×3+D数量×4）枚铜币，冷却25秒。",
+    "active": "立刻丢出（1+当前密码槽中A数量×1+B数量×2+C数量×3+D数量×4）枚铜币，冷却20秒。",
     "levels": [
       "铜币射弹速度提高25%。",
       "铜币伤害提高至14；铜币总命中次数+1（变为5次）。",
@@ -1226,7 +1226,7 @@ const WEAPON_CODEX_TEXT = {
   "doubleDrama": {
     "passive": "无。",
     "auto": "无。",
-    "active": "原地放置一个无生命值、无仇恨的面具傀儡，最长存在60秒；放置本身不进入冷却。傀儡存在时再次使用主动，在玩家当前位置引爆能量爆炸，然后传送到傀儡位置，并进入30秒冷却。爆炸半径为(2+0.1×玩家与傀儡距离)，对敌方的最高伤害为(30+3×距离)点能量爆炸伤害，最低伤害为最高伤害的一半。",
+    "active": "原地放置一个无生命值、无仇恨的面具傀儡，最长存在60秒；放置本身不进入冷却。傀儡存在时再次使用主动，在玩家当前位置引爆能量爆炸，然后传送到傀儡位置，并进入30秒冷却。爆炸半径为(2+0.1×玩家与傀儡距离)，对敌方的最高伤害为(30+3×距离)点能量爆炸伤害，伤害随距离线性递减，最低伤害为最高伤害的一半。",
     "levels": [
       "主动冷却降低至25秒。",
       "傀儡存在时，玩家的奔跑速度+0.3。傀儡存在时间增加至80s。",
@@ -1265,10 +1265,10 @@ const WEAPON_CODEX_TEXT = {
   },
   "starCoreArmor": {
     "passive": "入场时处于游核模式。",
-    "auto": "游核模式下，星核从玩家位置出发，只锁定玩家6米内的敌方；最高速度12米/秒，最大转向速度180°/秒，加速度8米/秒²，靠近目标时智能减速。星核碰到敌人造成26点物理伤害，命中后根据当前速度和朝向重新锁定最快命中的目标；同一目标0.5秒内最多受到一次星核伤害。",
+    "auto": "游核模式下，星核从玩家位置出发，只锁定玩家6米内的敌方；最高速度12米/秒，最大转向速度180°/秒，加速度8米/秒²，靠近目标时智能减速。星核碰到敌人造成32点物理伤害，命中后根据当前速度和朝向重新锁定最快命中的目标；同一目标0.5秒内最多受到一次星核伤害。",
     "active": "切换游核/星铠模式，冷却5秒。切换到星铠时，星核先以玩家为目标返回，接触玩家后化为环绕玩家的空心六芒星护甲：玩家移速-40%，受到伤害降低75%，并将减伤前的原始伤害以800%物理真实伤害反弹给攻击者，同时眩晕0.8秒，精英减半。星铠模式下再次主动可切回游核。",
     "levels": [
-      "游核伤害提高至32点；星铠眩晕时间延长至1秒。",
+      "游核伤害提高至40点；星铠眩晕时间延长至1秒。",
       "游核加速度提高至10米/秒²；星铠反伤提高至1000%。",
       "切换冷却缩短至3秒；玩家生命上限额外+5。"
     ]
@@ -1627,7 +1627,7 @@ const WEAPON_CODEX_TEXT = {
       id: 'focusCrown',
       name: '专一王冠',
       hp: 4,
-      desc: '+4HP；每个少携带的圣物使伤害 ×1.1，最多 ×1.21。'
+      desc: '+4HP；每个少携带的圣物使伤害 ×1.15，最多 ×1.3。'
     },
     {
       id: 'slimeCandy',
@@ -2402,7 +2402,7 @@ const WEAPON_CODEX_TEXT = {
     vine: '精英；5m 内持续减速玩家25%，极难下每秒回复10生命。',
     poisonLizard: '高速接近玩家，接触会附加短时间的中毒。',
     dreamRock: '精英；与玩家保持距离，一次发射5发低速弹，极难下受伤时治疗周围敌人2HP。',
-    spellcaster: 'BOSS：与玩家保持距离。按弹幕、咒术、牵制、自伤技能循环，极难下跳过自伤技能。弹幕：发射2圈环形子弹。咒术：召唤20HP的玩家分身，受到的伤害一半给予玩家。牵制：玩家移速降低40%持续3s。自伤：对自身造成30点伤害',
+    spellcaster: 'BOSS：与玩家保持距离。按弹幕、咒术、牵制、自伤技能循环，极难下跳过自伤技能。弹幕：发射2圈环形子弹。咒术：召唤20HP的玩家分身（存在5秒），受到的伤害一半给予玩家。牵制：玩家移速降低40%持续3s。自伤：对自身造成30点伤害',
     witheredRose: '玩家进入 4.5m 内开始蓄力；蓄力3秒后死亡并对玩家造成真实伤害，即使玩家离开范围也会受伤，蓄力时被击杀会打断。',
     witheredKnight: '周期性自伤2点；因自伤死亡后以半血复活，复活后接触伤害提高至1.5倍且不再自伤。',
     witheredVine: '远离玩家时潜地不可瞄准，靠近后减速玩家并持续自伤1点；潜地时仍可被持续伤害等其他效果作用。',
@@ -2432,7 +2432,7 @@ const WEAPON_CODEX_TEXT = {
     candleDinner: '精英；每5秒召唤烈焰酒瓶、蹦跳红烧鱼或冻肉拼盘；极难下每次受伤会缩短召唤冷却。',
     tomatoSoup: '受到伤害时在周围撒下3/4/5处热汤汁，玩家及其造物接触会受到1点伤害并消耗汤汁。',
     layerCake: '精英；血量越低体型越小、速度越快；极难下造成接触伤害会回复50生命。',
-    dinnerHost: 'BOSS；远离玩家时传送到玩家身边，周期性使用大乱炖、热情点燃或酣醉时刻。大乱炖：所有敌方随机到玩家为中心的环形区域。热情点燃，放出5个大炸弹。酣醉时刻：玩家身边多出4个分身，受到伤害50%给予玩家。',
+    dinnerHost: 'BOSS；远离玩家时传送到玩家身边，周期性使用大乱炖、热情点燃或酣醉时刻。大乱炖：所有敌方随机到玩家为中心的环形区域。热情点燃，放出5个大炸弹。酣醉时刻：玩家身边多出4个分身（存在8秒），受到伤害50%给予玩家。',
     activationFactor: '随机事件“活化潭”的敌人；受到毒系伤害×2、冰系伤害-25%；每1.8秒停止0.6秒后发射无限穿透、会治疗敌人的精神箭，可被嘲讽。'
   };
 // 战利品价格设置、背包道具
@@ -3268,6 +3268,20 @@ const WEAPON_CODEX_TEXT = {
   let menuHintTimer = null;
 //历史修改
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-15',
+      title: '限制BOSS分身存在时间',
+      status: '已调整',
+      problem: '咒术师的分身没有存在时间上限，怪诞主理人的分身存在时间偏长。',
+      fix: '咒术师分身存在时间设为5秒，怪诞主理人的分身存在时间设为8秒；时间到后自动消散。'
+    },
+    {
+      date: '2026-12-15',
+      title: '做了武器的数值调整',
+      status: '已加入',
+      problem: '部分武器在后期过于难以使用，有些武器数值过低。',
+      fix: '增加了奥术球的眩晕概率和穿透、伤害。增加了食人鱼的减速效果。为毒弓添加了减速效果和调整了强毒模式。提高了兔子饲养手册的伤害和技能持续时间。提高了火焰车的眩晕概率。提高了共生秃鹫的伤害。减少了振荡保险箱的技能冷却。调整了专心王冠的额外倍率。增加了星核铠甲的伤害。'
+    },
     {
       date: '2026-12-12',
       title: '永生剑普通斩击添加斩击线',
@@ -8678,8 +8692,7 @@ const WEAPON_CODEX_TEXT = {
       0
     )) * (hasRelic('acidArmor') ? 0.92 : 1);
     const focusCrownMultiplier = hasRelic('focusCrown')
-      ? Math.min(1.21, 1.1 ** Math.max(0, 3 - selectedRelics.length))
-      : 1;
+      ? 1 + 0.15 * Math.max(0, 3 - selectedRelics.length) : 1;
     const hasRabbit = selectedWeapons.some((weapon) => weapon.id === 'rabbit');
     const hasBareHand = selectedWeapons.some((weapon) => weapon.id === 'bareHand');
     const bareHandLevel = getWeaponLevel('bareHand');
@@ -10123,7 +10136,7 @@ const WEAPON_CODEX_TEXT = {
     switch (weapon.id) {
       case 'rabbit':
         if (weapon.activeTimer <= 0 && weapon.activeCooldown <= 0) {
-          weapon.activeTimer = 3 + (weapon.level >= 3 ? 2 : 0);
+          weapon.activeTimer = 5 + (weapon.level >= 3 ? 3 : 0);
         }
         break;
       case 'arcane':
@@ -10522,7 +10535,7 @@ const WEAPON_CODEX_TEXT = {
       }
     }
 
-    applyEnemySlow(target, weapon.level >= 3 ? 0.65 : 0.75, 0.2, 'piranha');
+    applyEnemySlow(target, weapon.level >= 3 ? 0.25 : 0.5, 0.2, 'piranha');
     weapon.timer -= dt;
     if (weapon.timer > 0) return;
 
@@ -10674,7 +10687,7 @@ const WEAPON_CODEX_TEXT = {
     const target = pickWeightedEnemy();
     const angle = Math.random() * Math.PI * 2;
     const spike = Boolean(weapon.focusMode);
-    const speed = spike ? 5.6 : 4;
+    const speed = spike ? 6 : 4;
 
     state.projectiles.push({
       kind: 'arcane',
@@ -10683,10 +10696,10 @@ const WEAPON_CODEX_TEXT = {
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
       speed,
-      life: 5,
+      life: 7,
       r: 0.2,
-      damage: weapon.level >= 1 ? 13 : 10,
-      stunChance: weapon.level >= 3 ? 0.1 : 0,
+      damage: weapon.level >= 1 ? 16 : 13,
+      stunChance: weapon.level >= 3 ? 0.5 : 0,
       pierce: spike ? 6 : 0,
       spike,
       straight: false,
@@ -10738,7 +10751,7 @@ const WEAPON_CODEX_TEXT = {
           const hitDistance = rabbit.r + enemy.r;
           if (dist2(rabbit.x, rabbit.y, enemy.x, enemy.y) <= hitDistance * hitDistance) {
             dash.hit.add(enemy.id);
-            const baseDamage = weapon.level == 1 ? 14 : 18;
+            const baseDamage = weapon.level == 1 ? 16 : 24;
             const damage = baseDamage * (weapon.activeTimer > 0 ? 1.5 : 1);
             damageEnemy(enemy, damage, 'physical', false, 'rabbit');
           }
@@ -11564,7 +11577,7 @@ const WEAPON_CODEX_TEXT = {
           sourceId: 'flameCart'
         };
       }
-      if (weapon.level >= 3 && Math.random() < 0.2) {
+      if (weapon.level >= 3 && Math.random() < 0.4) {
         applyEnemyStun(enemy, 1);
       }
     }
@@ -13869,7 +13882,7 @@ const WEAPON_CODEX_TEXT = {
       if (distance <= 0.1 && vulture.attackTimer <= 0) {
         vulture.attackTimer += 0.3;
         const missing = clamp(1 - target.hp / Math.max(1, target.maxHp), 0, 1);
-        const damage = (weapon.level >= 2 ? 21 : 17) * (1 + missing);
+        const damage = (weapon.level >= 2 ? 27 : 22) * (1 + missing);
         damageEnemy(target, damage, 'physical', false, 'symbioticVulture');
         addEffect({
           kind: 'ring',
@@ -14894,7 +14907,7 @@ const WEAPON_CODEX_TEXT = {
       const key = starCoreEnemyKey(enemy);
       if (core.hitCooldowns.has(key)) continue;
       if (Math.hypot(enemy.x - core.x, enemy.y - core.y) > enemy.r + 0.22) continue;
-      const damage = weapon.level >= 1 ? 32 : 26;
+      const damage = weapon.level >= 1 ? 40 : 32;
       damageEnemy(enemy, damage, 'physical', false, 'starCoreArmor');
       core.hitCooldowns.set(key, STAR_CORE.hitCooldown);
       core.targetId = null;
@@ -15196,7 +15209,7 @@ const WEAPON_CODEX_TEXT = {
     for (let i = 0; i < count; i += 1) {
       spawnCopperCoin(weapon, randomEnemyWithin(player.x, player.y, 6));
     }
-    weapon.activeCooldown = 25;
+    weapon.activeCooldown = 20;
     addDamageNumber(player.x, player.y - 0.85, `铜币 ${count}`, '#ffd27a');
   }
 
@@ -16918,10 +16931,11 @@ const WEAPON_CODEX_TEXT = {
         x: boss.x + 1,
         y: boss.y,
         r: 0.4,
-        hp: 20,
-        maxHp: 20,
+        hp: 12,
+        maxHp: 12,
         hitFlash: 0,
-        dead: false
+        dead: false,
+        expires: 5
       };
       boss.cloneId = clone.id;
       state.clones.push(clone);
@@ -17023,7 +17037,7 @@ const WEAPON_CODEX_TEXT = {
           dead: false,
           followOffsetX: offset.x,
           followOffsetY: offset.y,
-          expires: 5,
+          expires: 8,
           ownerBossId: boss.id
         });
       }
@@ -18886,10 +18900,10 @@ const WEAPON_CODEX_TEXT = {
 
   function applyEnemyPoison(enemy, weapon, special = false) {
     if (!enemy || enemy.dead || enemy.immunePoison || enemy.immuneDot) return;
-    const tickDamage = weapon.level >= 1 ? 5 : 4;
-    const duration = special ? 6 : weapon.level >= 1 ? 3 : 1.5;
+    const tickDamage = weapon.level >= 1 ? 6 : 4;
+    const duration = weapon.level >= 1 ? 3 : 1.5;
     const stacks = weapon.strongMode
-      ? Math.min(10, (enemy.poison ? enemy.poison.stacks : 0) + 1)
+      ? Math.min(20, (enemy.poison ? enemy.poison.stacks : 0) + (special ? 3 : 1))
       : 1;
     enemy.poison = {
       ticks: Math.max(1, Math.floor(duration / 0.7)),
@@ -19876,7 +19890,7 @@ const WEAPON_CODEX_TEXT = {
             projectile.hitIds.add(enemy.id);
             damageEnemy(enemy, projectile.damage, 'energy', true, 'arcane');
             if (projectile.stunChance > 0 && Math.random() < projectile.stunChance) {
-              applyEnemyStun(enemy, 0.5);
+              applyEnemyStun(enemy, 0.6);
             }
 
             if (projectile.spike) {
@@ -21445,7 +21459,7 @@ const WEAPON_CODEX_TEXT = {
       case 'corruptedMushroom':
         return 6;
       case 'oscillationSafe':
-        return 25;
+        return 20;
       case 'waterShuriken':
         return 20;
       case 'shardPlate':
