@@ -2951,6 +2951,21 @@ const WEAPON_CODEX_TEXT = {
   const QUERY = new URLSearchParams(window.location.search);
   const DEBUG = QUERY.has('debug');
   const AUTOSTART = QUERY.has('autostart');
+
+  // 仅调试/自动试玩使用：可暂停实时模拟、固定随机种子、对状态做快照与恢复。
+  // 玩法随机走 gameRandom()：普通游玩时等同 Math.random()，调试固定种子时走独立 PRNG，
+  // 这样渲染、音频等非玩法随机不会打乱玩法随机序列。
+  let debugRandomState = null;
+  let debugSimPaused = false;
+
+  function gameRandom() {
+    if (debugRandomState === null) return Math.random();
+    debugRandomState = (debugRandomState + 0x6d2b79f5) >>> 0;
+    let t = debugRandomState;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
   const TOUCH_DEVICE = window.matchMedia('(pointer: coarse)').matches
     || (navigator.maxTouchPoints || 0) > 0;
   const QUERY_DIFFICULTY = QUERY.get('difficulty');
@@ -3122,7 +3137,7 @@ const WEAPON_CODEX_TEXT = {
   // 状态
   // ============================================================
 
-  const state = {
+  let state = {
     mode: 'menu',
     time: 0,
     kills: 0,
@@ -3946,7 +3961,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function randomInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
+    return Math.floor(gameRandom() * (max - min + 1)) + min;
   }
 
   function extremeHpAtTime(hpRange, time) {
@@ -5591,7 +5606,7 @@ const WEAPON_CODEX_TEXT = {
     const bananaBonus = banana && banana.level >= 2 ? 1.2 : 1;
     for (const entry of entries) {
       const chance = Math.min(1, entry.chance * difficultyMultiplier * bananaBonus * getEventLootMultiplier());
-      if (Math.random() >= chance) continue;
+      if (gameRandom() >= chance) continue;
       const item = LOOT_ITEMS[entry.id];
       if (!item) continue;
       state.progress.inventory.push(entry.id);
@@ -6039,7 +6054,7 @@ const WEAPON_CODEX_TEXT = {
         const index = state.progress.inventory.lastIndexOf(id);
         if (index < 0) break;
         state.progress.inventory.splice(index, 1);
-        const lootId = lootPool[Math.floor(Math.random() * lootPool.length)];
+        const lootId = lootPool[Math.floor(gameRandom() * lootPool.length)];
         state.progress.inventory.push(lootId);
         gained[lootId] = (gained[lootId] || 0) + 1;
         used += 1;
@@ -7131,7 +7146,7 @@ const WEAPON_CODEX_TEXT = {
   function shuffleArray(items) {
     const result = items.slice();
     for (let i = result.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(gameRandom() * (i + 1));
       [result[i], result[j]] = [result[j], result[i]];
     }
     return result;
@@ -7860,7 +7875,7 @@ const WEAPON_CODEX_TEXT = {
   // ============================================================
 
   function createEventState() {
-    const offset = 20 + Math.random() * 5;
+    const offset = 20 + gameRandom() * 5;
     return {
       offset,
       checks: 0,
@@ -7932,7 +7947,7 @@ const WEAPON_CODEX_TEXT = {
     if (!state.eventState || state.mode !== 'playing') return;
     const pool = BLESSINGS.map((blessing) => blessing.id);
     for (let i = pool.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(gameRandom() * (i + 1));
       [pool[i], pool[j]] = [pool[j], pool[i]];
     }
     state.eventState.blessingChoices = pool.slice(0, Math.min(count, pool.length));
@@ -8402,9 +8417,9 @@ const WEAPON_CODEX_TEXT = {
     const player = state.player;
     if (!player) return;
     for (let i = 0; i < 5; i += 1) {
-      const type = types[Math.floor(Math.random() * types.length)];
-      const angle = Math.random() * Math.PI * 2;
-      const distance = 4.5 + Math.random() * 3.5;
+      const type = types[Math.floor(gameRandom() * types.length)];
+      const angle = gameRandom() * Math.PI * 2;
+      const distance = 4.5 + gameRandom() * 3.5;
       const x = clamp(player.x + Math.cos(angle) * distance, 1, WORLD.w - 1);
       const y = clamp(player.y + Math.sin(angle) * distance, 1, WORLD.h - 1);
       spawnEnemy(type, x, y);
@@ -8431,14 +8446,14 @@ const WEAPON_CODEX_TEXT = {
       } else if (distance > 6.5) {
         angle = Math.atan2(-dy, -dx);
       } else {
-        angle = Math.atan2(dy, dx) + (Math.random() < 0.5 ? 1 : -1) * 1.35;
+        angle = Math.atan2(dy, dx) + (gameRandom() < 0.5 ? 1 : -1) * 1.35;
       }
     } else {
       const dx = WORLD.w / 2 - player.x;
       const dy = WORLD.h / 2 - player.y;
       angle = Math.hypot(dx, dy) < 1
-        ? Math.random() * Math.PI * 2
-        : Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.8;
+        ? gameRandom() * Math.PI * 2
+        : Math.atan2(dy, dx) + (gameRandom() - 0.5) * 0.8;
     }
 
     let mx = Math.cos(angle);
@@ -8468,8 +8483,8 @@ const WEAPON_CODEX_TEXT = {
     if (demo.stationaryTimer > 0) {
       clearMenuDemoInput();
     } else if (demo.nextStationary <= 0) {
-      demo.stationaryTimer = 2.4 + Math.random() * 1.3;
-      demo.nextStationary = 9 + Math.random() * 5;
+      demo.stationaryTimer = 2.4 + gameRandom() * 1.3;
+      demo.nextStationary = 9 + gameRandom() * 5;
       clearMenuDemoInput();
 
       const stationaryWeapons = player.weapons
@@ -8479,12 +8494,12 @@ const WEAPON_CODEX_TEXT = {
           ['springTrap', 'lightningRod', 'launcherBox', 'energyTowerBox', 'poisonSacBook', 'necroBook', 'iceWhisper', 'iceStandoff'].includes(weapon.id)
         ));
       if (stationaryWeapons.length > 0) {
-        const pick = stationaryWeapons[Math.floor(Math.random() * stationaryWeapons.length)];
+        const pick = stationaryWeapons[Math.floor(gameRandom() * stationaryWeapons.length)];
         activateWeapon(pick.index);
       }
     } else {
       if (demo.aiTimer <= 0) {
-        demo.aiTimer = 0.8 + Math.random() * 0.9;
+        demo.aiTimer = 0.8 + gameRandom() * 0.9;
         demo.moveAngle = chooseMenuDemoMoveAngle(player);
       }
       const mx = Math.cos(demo.moveAngle);
@@ -8497,7 +8512,7 @@ const WEAPON_CODEX_TEXT = {
     }
 
     if (demo.actionTimer <= 0) {
-      demo.actionTimer = 1.4 + Math.random() * 1.8;
+      demo.actionTimer = 1.4 + gameRandom() * 1.8;
       const moving = isMovingInput();
       const options = player.weapons
         .map((weapon, index) => ({ weapon, index }))
@@ -8507,7 +8522,7 @@ const WEAPON_CODEX_TEXT = {
           !['springTrap', 'lightningRod', 'launcherBox', 'energyTowerBox', 'poisonSacBook', 'necroBook', 'iceWhisper', 'iceStandoff'].includes(weapon.id)
         ));
       if (options.length > 0) {
-        const pick = options[Math.floor(Math.random() * options.length)];
+        const pick = options[Math.floor(gameRandom() * options.length)];
         activateWeapon(pick.index);
       }
     }
@@ -8957,10 +8972,10 @@ const WEAPON_CODEX_TEXT = {
           returnCount: 0,
           myceliumStacks: weapon.id === 'corruptedMushroom' && level >= 3 ? 5 : 0,
           passwordSlots: weapon.id === 'oscillationSafe'
-            ? Array.from({ length: 4 }, () => 'ABCD'[Math.floor(Math.random() * 4)])
+            ? Array.from({ length: 4 }, () => 'ABCD'[Math.floor(gameRandom() * 4)])
             : [],
           passwordTarget: weapon.id === 'oscillationSafe'
-            ? Array.from({ length: 4 }, () => 'ABCD'[Math.floor(Math.random() * 4)])
+            ? Array.from({ length: 4 }, () => 'ABCD'[Math.floor(gameRandom() * 4)])
             : [],
           passwordTimer: 1,
           safeOpened: false,
@@ -9218,7 +9233,7 @@ const WEAPON_CODEX_TEXT = {
           candidates.push(ref);
         });
         if (candidates.length > 0) {
-          const ally = candidates[Math.floor(Math.random() * candidates.length)];
+          const ally = candidates[Math.floor(gameRandom() * candidates.length)];
           ally.hp = Math.min(ally.maxHp, ally.hp + 1);
           addDamageNumber(ally.x, ally.y - 0.5, '+1', '#9ff0b0');
           addEffect({
@@ -9257,7 +9272,7 @@ const WEAPON_CODEX_TEXT = {
       player.heartburnLiquorTimer -= dt;
       if (player.heartburnLiquorTimer <= 0) {
         player.heartburnLiquorTimer += 1;
-        if (Math.random() < 0.05) applyBurn('player', player);
+        if (gameRandom() < 0.05) applyBurn('player', player);
       }
     }
 
@@ -9448,7 +9463,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function spawnBossWarningDanmaku() {
-    const text = Math.random() < 0.7 ? '前方高能' : pickDanmakuLine('bossWarning');
+    const text = gameRandom() < 0.7 ? '前方高能' : pickDanmakuLine('bossWarning');
     addDanmaku(text, { warning: true, category: 'bossWarning' });
   }
 
@@ -9466,11 +9481,11 @@ const WEAPON_CODEX_TEXT = {
       addDanmaku(pickDanmakuLine('bossKill'), { category: 'bossKill', size: 20 });
       return;
     }
-    if (Math.random() >= 0.1) return;
+    if (gameRandom() >= 0.1) return;
     const pool = enemy.isElite
       ? [...DANMAKU_LINES.kill, ...DANMAKU_LINES.eliteKill]
       : DANMAKU_LINES.kill;
-    const text = pool[Math.floor(Math.random() * pool.length)];
+    const text = pool[Math.floor(gameRandom() * pool.length)];
     addDanmaku(text, { category: enemy.isElite ? 'eliteKill' : 'kill' });
   }
 
@@ -9676,7 +9691,7 @@ const WEAPON_CODEX_TEXT = {
     const player = state.player;
     if (!player || player.hp <= 0) return;
 
-    if (player.hasBrokenEncounter && Math.random() < 0.2) {
+    if (player.hasBrokenEncounter && gameRandom() < 0.2) {
       state.progress.inventory.push('aftertaste');
       state.damageTaken += 1;
       player.hp = Math.max(0, player.hp - 1);
@@ -9693,8 +9708,8 @@ const WEAPON_CODEX_TEXT = {
       player.grotesqueCellReady = false;
       const oldX = player.x;
       const oldY = player.y;
-      player.x = 1 + Math.random() * (WORLD.w - 2);
-      player.y = 1 + Math.random() * (WORLD.h - 2);
+      player.x = 1 + gameRandom() * (WORLD.w - 2);
+      player.y = 1 + gameRandom() * (WORLD.h - 2);
       player.invuln = Math.max(player.invuln, 0.5);
       addEffect({
         kind: 'ring',
@@ -10218,7 +10233,7 @@ const WEAPON_CODEX_TEXT = {
         if (weapon.cartSwitchCooldown <= 0) {
           weapon.cartMode = !weapon.cartMode;
           weapon.cartSwitchCooldown = 2;
-          if (state.cart) state.cart.orbitAngle = Math.random() * Math.PI * 2;
+          if (state.cart) state.cart.orbitAngle = gameRandom() * Math.PI * 2;
         }
         break;
       case 'shadowSpear':
@@ -10572,7 +10587,7 @@ const WEAPON_CODEX_TEXT = {
         isEnemyTargetable(enemy) && Math.hypot(enemy.x - player.x, enemy.y - player.y) <= 10
       ));
       if (candidates.length > 0) {
-        target = candidates[Math.floor(Math.random() * candidates.length)];
+        target = candidates[Math.floor(gameRandom() * candidates.length)];
       }
     }
 
@@ -10626,8 +10641,8 @@ const WEAPON_CODEX_TEXT = {
         kind: 'immortalSlash',
         x: player.x + Math.cos(slashAngle) * slashDistance,
         y: player.y + Math.sin(slashAngle) * slashDistance,
-        angle: slashAngle + (Math.random() < 0.5 ? -1 : 1)
-          * (35 + Math.random() * 10) * (Math.PI / 180),
+        angle: slashAngle + (gameRandom() < 0.5 ? -1 : 1)
+          * (35 + gameRandom() * 10) * (Math.PI / 180),
         length: 0.9,
         life: 0.14,
         maxLife: 0.14,
@@ -10674,7 +10689,7 @@ const WEAPON_CODEX_TEXT = {
       return weight;
     });
 
-    let roll = Math.random() * total;
+    let roll = gameRandom() * total;
     for (let i = 0; i < enemies.length; i += 1) {
       roll -= weights[i];
       if (roll <= 0) return enemies[i];
@@ -10685,7 +10700,7 @@ const WEAPON_CODEX_TEXT = {
   function fireArcane(weapon) {
     const player = state.player;
     const target = pickWeightedEnemy();
-    const angle = Math.random() * Math.PI * 2;
+    const angle = gameRandom() * Math.PI * 2;
     const spike = Boolean(weapon.focusMode);
     const speed = spike ? 6 : 4;
 
@@ -10790,7 +10805,7 @@ const WEAPON_CODEX_TEXT = {
     let distance = Math.hypot(dx, dy);
 
     if (distance < 0.001) {
-      const angle = Math.random() * Math.PI * 2;
+      const angle = gameRandom() * Math.PI * 2;
       dx = Math.cos(angle);
       dy = Math.sin(angle);
       distance = 1;
@@ -11177,7 +11192,7 @@ const WEAPON_CODEX_TEXT = {
         weapon.timer = 0.1;
         return;
       }
-      const target = targets[Math.floor(Math.random() * targets.length)];
+      const target = targets[Math.floor(gameRandom() * targets.length)];
       x = target.x;
       y = target.y;
     } else {
@@ -11364,7 +11379,7 @@ const WEAPON_CODEX_TEXT = {
       damageMin: weapon.level >= 2 ? 25 : 20,
       intervalMin: min,
       intervalMax: max,
-      timer: min + Math.random() * (max - min),
+      timer: min + gameRandom() * (max - min),
       level: weapon.level
     });
     showBuildComplete();
@@ -11376,7 +11391,7 @@ const WEAPON_CODEX_TEXT = {
       rod.hitFlash = Math.max(0, (rod.hitFlash || 0) - dt);
       rod.timer -= dt;
       if (rod.timer > 0) continue;
-      rod.timer = rod.intervalMin + Math.random() * (rod.intervalMax - rod.intervalMin);
+      rod.timer = rod.intervalMin + gameRandom() * (rod.intervalMax - rod.intervalMin);
       for (const enemy of state.enemies) {
         if (enemy.dead) continue;
         const distance = Math.hypot(enemy.x - rod.x, enemy.y - rod.y);
@@ -11501,7 +11516,7 @@ const WEAPON_CODEX_TEXT = {
     while (weapon.knifeTimer <= 0) {
       weapon.knifeTimer += 0.1;
       for (let i = 0; i < 10; i += 1) {
-        const angle = Math.random() * Math.PI * 2;
+        const angle = gameRandom() * Math.PI * 2;
         state.projectiles.push({
           kind: 'knife',
           x: player.x,
@@ -11530,7 +11545,7 @@ const WEAPON_CODEX_TEXT = {
         angle: 0,
         hitIds: new Set(),
         resetTimer: 1,
-        orbitAngle: Math.random() * Math.PI * 2
+        orbitAngle: gameRandom() * Math.PI * 2
       };
     }
     const cart = state.cart;
@@ -11577,7 +11592,7 @@ const WEAPON_CODEX_TEXT = {
           sourceId: 'flameCart'
         };
       }
-      if (weapon.level >= 3 && Math.random() < 0.4) {
+      if (weapon.level >= 3 && gameRandom() < 0.4) {
         applyEnemyStun(enemy, 1);
       }
     }
@@ -11695,8 +11710,8 @@ const WEAPON_CODEX_TEXT = {
         if (weapon.nutrition > 0) {
           const degree = weapon.nutrition;
           state.fruits.push({
-            x: player.x + (Math.random() - 0.5),
-            y: player.y + (Math.random() - 0.5),
+            x: player.x + (gameRandom() - 0.5),
+            y: player.y + (gameRandom() - 0.5),
             degree,
             timer: 1.5,
             dead: false
@@ -11856,7 +11871,7 @@ const WEAPON_CODEX_TEXT = {
       weapon.timer = 0.1;
       return;
     }
-    curseEnemy(candidates[Math.floor(Math.random() * candidates.length)], weapon);
+    curseEnemy(candidates[Math.floor(gameRandom() * candidates.length)], weapon);
     weapon.timer = weapon.level >= 3 ? 1.3 : 1.6;
   }
 
@@ -11928,8 +11943,8 @@ const WEAPON_CODEX_TEXT = {
     const player = state.player;
     const count = weapon.level >= 3 ? 14 : 12;
     for (let i = 0; i < count; i += 1) {
-      const angle = Math.random() * Math.PI * 2;
-      const distance = 0.4 + Math.sqrt(Math.random()) * 2.4;
+      const angle = gameRandom() * Math.PI * 2;
+      const distance = 0.4 + Math.sqrt(gameRandom()) * 2.4;
       const x = player.x + Math.cos(angle) * distance;
       const y = player.y + Math.sin(angle) * distance;
       if (x < 0 || x > WORLD.w || y < 0 || y > WORLD.h) continue;
@@ -11944,8 +11959,8 @@ const WEAPON_CODEX_TEXT = {
         flightTimer: 0,
         landed: false,
         life: 5,
-        damage: weapon.level >= 3 ? 13 + Math.random() * 2 : 11 + Math.random() * 2,
-        color: CANDY_COLORS[Math.floor(Math.random() * CANDY_COLORS.length)],
+        damage: weapon.level >= 3 ? 13 + gameRandom() * 2 : 11 + gameRandom() * 2,
+        color: CANDY_COLORS[Math.floor(gameRandom() * CANDY_COLORS.length)],
         level: weapon.level,
         dead: false
       });
@@ -12028,7 +12043,7 @@ const WEAPON_CODEX_TEXT = {
     if (available.length === 0) return 'physical';
 
     if (!best) {
-      return available[Math.floor(Math.random() * available.length)];
+      return available[Math.floor(gameRandom() * available.length)];
     }
 
     let bestDamage = 0;
@@ -12042,7 +12057,7 @@ const WEAPON_CODEX_TEXT = {
         bestTypes.push(type);
       }
     });
-    return bestTypes[Math.floor(Math.random() * bestTypes.length)] || 'physical';
+    return bestTypes[Math.floor(gameRandom() * bestTypes.length)] || 'physical';
   }
 
   function updateDeathKnifeWeapon(weapon, dt) {
@@ -12124,13 +12139,13 @@ const WEAPON_CODEX_TEXT = {
     if (weapon.timer > 0) return;
     weapon.timer = 0.5;
     const spikes = Array.from({ length: 12 }, () => {
-      const start = 0.12 + Math.random() * 0.42;
+      const start = 0.12 + gameRandom() * 0.42;
       return {
-        angle: Math.random() * Math.PI * 2,
+        angle: gameRandom() * Math.PI * 2,
         start,
-        end: Math.min(0.96, start + 0.2 + Math.random() * 0.24),
-        width: 0.022 + Math.random() * 0.018,
-        color: Math.random() < 0.5 ? '#b47bff' : '#8ee06a'
+        end: Math.min(0.96, start + 0.2 + gameRandom() * 0.24),
+        width: 0.022 + gameRandom() * 0.018,
+        color: gameRandom() < 0.5 ? '#b47bff' : '#8ee06a'
       };
     });
     state.patches.push({
@@ -12280,7 +12295,7 @@ const WEAPON_CODEX_TEXT = {
       }
       target = weapon.level >= 3
         ? highestHpEnemyWithin(player.x, player.y, 8)
-        : candidates[Math.floor(Math.random() * candidates.length)];
+        : candidates[Math.floor(gameRandom() * candidates.length)];
       if (!target) {
         weapon.cheatTimer = 0;
         weapon.cheatTargetId = null;
@@ -12315,7 +12330,7 @@ const WEAPON_CODEX_TEXT = {
     ));
     if (candidates.length === 0) return;
     for (let i = 0; i < 3; i += 1) {
-      const target = candidates[Math.floor(Math.random() * candidates.length)];
+      const target = candidates[Math.floor(gameRandom() * candidates.length)];
       executeCheatStrike(target);
     }
     weapon.activeCooldown = 20;
@@ -12335,7 +12350,7 @@ const WEAPON_CODEX_TEXT = {
     weapon.channelTimer = 0;
     const count = weapon.level >= 3 ? 2 : 1;
     for (let i = 0; i < count; i += 1) {
-      const angle = Math.random() * Math.PI * 2;
+      const angle = gameRandom() * Math.PI * 2;
       spawnPoisonSac(
         player.x + Math.cos(angle) * 0.5,
         player.y + Math.sin(angle) * 0.5,
@@ -12446,7 +12461,7 @@ const WEAPON_CODEX_TEXT = {
     ));
     if (candidates.length === 0) return null;
     if (weapon.level < 2 || weapon.spikeMode === 'random') {
-      return candidates[Math.floor(Math.random() * candidates.length)];
+      return candidates[Math.floor(gameRandom() * candidates.length)];
     }
     let best = candidates[0];
     let bestValue = -Infinity;
@@ -12657,7 +12672,7 @@ const WEAPON_CODEX_TEXT = {
     }
 
     if (allowed.length === 0) return followup ? 4 : 6;
-    return allowed[Math.floor(Math.random() * allowed.length)];
+    return allowed[Math.floor(gameRandom() * allowed.length)];
   }
 
   function updateLauncherBoxWeapon(weapon, dt) {
@@ -12956,7 +12971,7 @@ const WEAPON_CODEX_TEXT = {
       dist2(player.x, player.y, enemy.x, enemy.y) <= 8 * 8
     ));
     if (candidates.length === 0) return null;
-    if (mode === 'random') return candidates[Math.floor(Math.random() * candidates.length)];
+    if (mode === 'random') return candidates[Math.floor(gameRandom() * candidates.length)];
     if (mode === 'highest') {
       return candidates.reduce((best, enemy) => (enemy.hp > best.hp ? enemy : best), candidates[0]);
     }
@@ -13092,7 +13107,7 @@ const WEAPON_CODEX_TEXT = {
       weapon.timer = 0.1;
       return;
     }
-    const target = candidates[Math.floor(Math.random() * candidates.length)];
+    const target = candidates[Math.floor(gameRandom() * candidates.length)];
     throwStickyGrenade(target, weapon, true);
     weapon.timer = weapon.level >= 2 ? 1.4 : 1.6;
   }
@@ -13494,7 +13509,7 @@ const WEAPON_CODEX_TEXT = {
       r: (target.r || 0.4) + 0.42,
       life: 0.3,
       maxLife: 0.3,
-      seed: Math.random() * Math.PI * 2
+      seed: gameRandom() * Math.PI * 2
     });
     damageEnemy(target, damage, fireMode ? 'energy' : 'ice', false, 'iceFireTome');
     if (!target.dead) {
@@ -13687,7 +13702,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function splitStarProjectile(projectile, excludedId = null) {
-    const baseAngle = Math.random() * Math.PI * 2;
+    const baseAngle = gameRandom() * Math.PI * 2;
     for (let i = 0; i < 5; i += 1) {
       const angle = baseAngle + i * (Math.PI * 2 / 5);
       state.projectiles.push({
@@ -13809,7 +13824,7 @@ const WEAPON_CODEX_TEXT = {
             tower.beamTimer = 0.2;
           } else {
             tower.beamTimer = 1.5;
-            const target = targets[Math.floor(Math.random() * targets.length)];
+            const target = targets[Math.floor(gameRandom() * targets.length)];
             const angle = Math.atan2(target.y - tower.y, target.x - tower.x);
             state.projectiles.push({
               kind: 'energyTowerBeam',
@@ -13895,7 +13910,7 @@ const WEAPON_CODEX_TEXT = {
         });
         if (target.dead) {
           const chance = weapon.level >= 3 ? 0.5 : 0.33;
-          if (Math.random() < chance) {
+          if (gameRandom() < chance) {
             const amount = weapon.level >= 3 && player.hp < 15 ? 2 : 1;
             const healed = Math.min(amount, player.maxHp - player.hp);
             if (healed > 0) {
@@ -13995,8 +14010,8 @@ const WEAPON_CODEX_TEXT = {
   function randomScavengerMonkeyPoint() {
     const player = state.player;
     for (let attempt = 0; attempt < 30; attempt += 1) {
-      const x = 2 + Math.random() * (WORLD.w - 4);
-      const y = 2 + Math.random() * (WORLD.h - 4);
+      const x = 2 + gameRandom() * (WORLD.w - 4);
+      const y = 2 + gameRandom() * (WORLD.h - 4);
       if (player && dist2(x, y, player.x, player.y) < 4) continue;
       if (state.monkeys.some((monkey) => dist2(x, y, monkey.x, monkey.y) < 4)) continue;
       if (state.spiderTower && dist2(x, y, state.spiderTower.x, state.spiderTower.y) < 9) continue;
@@ -14004,8 +14019,8 @@ const WEAPON_CODEX_TEXT = {
       return { x, y };
     }
     return {
-      x: 2 + Math.random() * (WORLD.w - 4),
-      y: 2 + Math.random() * (WORLD.h - 4)
+      x: 2 + gameRandom() * (WORLD.w - 4),
+      y: 2 + gameRandom() * (WORLD.h - 4)
     };
   }
 
@@ -14019,16 +14034,16 @@ const WEAPON_CODEX_TEXT = {
       following: false,
       attackTimer: 0.4,
       facingAngle: 0,
-      wanderAngle: Math.random() * Math.PI * 2,
-      wanderRadius: 0.55 + Math.random() * 0.7,
-      wanderTimer: 0.4 + Math.random() * 0.8
+      wanderAngle: gameRandom() * Math.PI * 2,
+      wanderRadius: 0.55 + gameRandom() * 0.7,
+      wanderTimer: 0.4 + gameRandom() * 0.8
     });
   }
 
   function chooseMonkeyWanderTarget(monkey, player) {
     for (let attempt = 0; attempt < 14; attempt += 1) {
-      const angle = Math.random() * Math.PI * 2;
-      const radius = 0.45 + Math.random() * 0.85;
+      const angle = gameRandom() * Math.PI * 2;
+      const radius = 0.45 + gameRandom() * 0.85;
       const x = player.x + Math.cos(angle) * radius;
       const y = player.y + Math.sin(angle) * radius;
       const clear = state.monkeys.every((other) => (
@@ -14039,12 +14054,12 @@ const WEAPON_CODEX_TEXT = {
       if (!clear) continue;
       monkey.wanderAngle = angle;
       monkey.wanderRadius = radius;
-      monkey.wanderTimer = 0.6 + Math.random() * 1.2;
+      monkey.wanderTimer = 0.6 + gameRandom() * 1.2;
       return;
     }
-    monkey.wanderAngle = Math.random() * Math.PI * 2;
-    monkey.wanderRadius = 0.65 + Math.random() * 0.65;
-    monkey.wanderTimer = 0.6 + Math.random() * 1.2;
+    monkey.wanderAngle = gameRandom() * Math.PI * 2;
+    monkey.wanderRadius = 0.65 + gameRandom() * 0.65;
+    monkey.wanderTimer = 0.6 + gameRandom() * 1.2;
   }
 
   function clampMonkeyFollowPosition(monkey, player) {
@@ -14172,7 +14187,7 @@ const WEAPON_CODEX_TEXT = {
 
   function fireScavengerProjectile(monkey, target) {
     const angle = Math.atan2(target.y - monkey.y, target.x - monkey.x);
-    const bomb = Math.random() < 0.25;
+    const bomb = gameRandom() < 0.25;
     if (bomb) {
       state.projectiles.push({
         kind: 'monkeyBomb',
@@ -14319,7 +14334,7 @@ const WEAPON_CODEX_TEXT = {
         return;
       }
       tower.attackTimer += 0.6;
-      const target = candidates[Math.floor(Math.random() * candidates.length)];
+      const target = candidates[Math.floor(gameRandom() * candidates.length)];
       damageEnemy(target, 24 + 8 * tower.newborn, 'poison', false, 'spiderTowerBox');
       state.spiderWebs.push({
         id: nextEntityId++,
@@ -14667,7 +14682,7 @@ const WEAPON_CODEX_TEXT = {
           dead: false
         });
         chimera.attackTimer = weapon.level >= 3 ? 1 : 1.2;
-        const jumpAngle = Math.random() * Math.PI * 2;
+        const jumpAngle = gameRandom() * Math.PI * 2;
         chimera.jump = {
           elapsed: 0,
           duration: 0.2,
@@ -14711,7 +14726,7 @@ const WEAPON_CODEX_TEXT = {
     }
     player.maxHp = Math.max(1, player.maxHp - 5);
     player.hp = Math.min(player.hp, player.maxHp);
-    const angle = Math.random() * Math.PI * 2;
+    const angle = gameRandom() * Math.PI * 2;
     state.chimeras.push({
       id: nextEntityId++,
       x: player.x + Math.cos(angle) * 0.5,
@@ -15017,19 +15032,19 @@ const WEAPON_CODEX_TEXT = {
       isEnemyTargetable(enemy) && dist2(x, y, enemy.x, enemy.y) <= range * range
     ));
     if (candidates.length === 0) return null;
-    return candidates[Math.floor(Math.random() * candidates.length)];
+    return candidates[Math.floor(gameRandom() * candidates.length)];
   }
 
   function randomMushroomClusterPoint() {
     for (let attempt = 0; attempt < 30; attempt += 1) {
-      const x = 2 + Math.random() * (WORLD.w - 4);
-      const y = 2 + Math.random() * (WORLD.h - 4);
+      const x = 2 + gameRandom() * (WORLD.w - 4);
+      const y = 2 + gameRandom() * (WORLD.h - 4);
       const clear = state.mushroomClusters.every((cluster) => (
         dist2(x, y, cluster.x, cluster.y) > 4 * 4
       ));
       if (clear) return { x, y };
     }
-    return { x: 2 + Math.random() * (WORLD.w - 4), y: 2 + Math.random() * (WORLD.h - 4) };
+    return { x: 2 + gameRandom() * (WORLD.w - 4), y: 2 + gameRandom() * (WORLD.h - 4) };
   }
 
   function spawnMushroomCluster() {
@@ -15138,7 +15153,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function randomSafeLetter() {
-    return 'ABCD'[Math.floor(Math.random() * 4)];
+    return 'ABCD'[Math.floor(gameRandom() * 4)];
   }
 
   function openOscillationSafe(weapon) {
@@ -15159,7 +15174,7 @@ const WEAPON_CODEX_TEXT = {
       weapon.passwordTimer -= dt;
       while (weapon.passwordTimer <= 0) {
         weapon.passwordTimer += 1;
-        const index = Math.floor(Math.random() * 4);
+        const index = Math.floor(gameRandom() * 4);
         weapon.passwordSlots[index] = randomSafeLetter();
         if (weapon.passwordSlots.join('') === weapon.passwordTarget.join('')) {
           openOscillationSafe(weapon);
@@ -15180,7 +15195,7 @@ const WEAPON_CODEX_TEXT = {
     const player = state.player;
     const angle = target
       ? Math.atan2(target.y - player.y, target.x - player.x)
-      : Math.random() * Math.PI * 2;
+      : gameRandom() * Math.PI * 2;
     const speed = 8 * (weapon.level >= 1 ? 1.25 : 1);
     state.projectiles.push({
       kind: 'copperCoin',
@@ -15327,7 +15342,7 @@ const WEAPON_CODEX_TEXT = {
     const count = projectile.level >= 1 ? randomInt(7, 9) : randomInt(5, 7);
     const pierce = projectile.level >= 3 ? 3 : 2;
     for (let i = 0; i < count; i += 1) {
-      const angle = Math.random() * Math.PI * 2;
+      const angle = gameRandom() * Math.PI * 2;
       state.projectiles.push({
         kind: 'shardPlateShard',
         x: projectile.x,
@@ -15404,7 +15419,7 @@ const WEAPON_CODEX_TEXT = {
       pierce,
       level: weapon.level,
       hitIds: new Set(),
-      spin: Math.random() * Math.PI * 2,
+      spin: gameRandom() * Math.PI * 2,
       dead: false
     });
   }
@@ -15610,8 +15625,8 @@ const WEAPON_CODEX_TEXT = {
       endStationaryAction();
       return;
     }
-    const angle = Math.random() * Math.PI * 2;
-    const radius = Math.random() * 0.8;
+    const angle = gameRandom() * Math.PI * 2;
+    const radius = gameRandom() * 0.8;
     spawnStickyBall(
       player.x + Math.cos(angle) * radius,
       player.y + Math.sin(angle) * radius,
@@ -15645,7 +15660,7 @@ const WEAPON_CODEX_TEXT = {
       hp: maxHp,
       maxHp,
       level,
-      phase: Math.random() * Math.PI * 2,
+      phase: gameRandom() * Math.PI * 2,
       hitFlash: 0,
       hitCooldowns: new Map(),
       dead: false
@@ -15728,22 +15743,22 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function randomMissingNoColor(minChannel = 40) {
-    const channel = () => Math.floor(minChannel + Math.random() * (256 - minChannel));
+    const channel = () => Math.floor(minChannel + gameRandom() * (256 - minChannel));
     return `rgb(${channel()}, ${channel()}, ${channel()})`;
   }
 
   function regenerateMissingNoStripes(weapon) {
     const minChannel = state.settings.background === 'abyss' ? 127 : 40;
     weapon.stripes = [];
-    const count = 10 + Math.floor(Math.random() * 9);
+    const count = 10 + Math.floor(gameRandom() * 9);
     for (let i = 0; i < count; i += 1) {
-      const vertical = Math.random() < 0.5;
-      const length = 2 + Math.random() * 8;
-      const thickness = 0.6 + Math.random() * 2.2;
+      const vertical = gameRandom() < 0.5;
+      const length = 2 + gameRandom() * 8;
+      const thickness = 0.6 + gameRandom() * 2.2;
       const width = vertical ? thickness : length;
       const height = vertical ? length : thickness;
-      const x = Math.random() * Math.max(0.5, WORLD.w - width);
-      const y = Math.random() * Math.max(0.5, WORLD.h - height);
+      const x = gameRandom() * Math.max(0.5, WORLD.w - width);
+      const y = gameRandom() * Math.max(0.5, WORLD.h - height);
       weapon.stripes.push({
         x,
         y,
@@ -15756,17 +15771,17 @@ const WEAPON_CODEX_TEXT = {
 
   function randomMissingNoSpawnPoint() {
     const margin = 0.6;
-    const side = Math.floor(Math.random() * 4);
+    const side = Math.floor(gameRandom() * 4);
     if (side === 0) {
-      return { x: margin, y: margin + Math.random() * (WORLD.h - margin * 2) };
+      return { x: margin, y: margin + gameRandom() * (WORLD.h - margin * 2) };
     }
     if (side === 1) {
-      return { x: WORLD.w - margin, y: margin + Math.random() * (WORLD.h - margin * 2) };
+      return { x: WORLD.w - margin, y: margin + gameRandom() * (WORLD.h - margin * 2) };
     }
     if (side === 2) {
-      return { x: margin + Math.random() * (WORLD.w - margin * 2), y: margin };
+      return { x: margin + gameRandom() * (WORLD.w - margin * 2), y: margin };
     }
-    return { x: margin + Math.random() * (WORLD.w - margin * 2), y: WORLD.h - margin };
+    return { x: margin + gameRandom() * (WORLD.w - margin * 2), y: WORLD.h - margin };
   }
 
   function spawnMissingNoOrbs(weapon) {
@@ -15780,7 +15795,7 @@ const WEAPON_CODEX_TEXT = {
         x: point.x,
         y: point.y,
         r: 0.2,
-        speed: 4.5 + Math.random() * 4.5,
+        speed: 4.5 + gameRandom() * 4.5,
         life: 17,
         tick: 0,
         hitIds: new Set(),
@@ -15824,7 +15839,7 @@ const WEAPON_CODEX_TEXT = {
           if (orb.hitIds.has(key)) continue;
           if (distanceToSegment(enemy.x, enemy.y, orb.x, orb.y, nextX, nextY) > enemy.r + orb.r + 0.1) continue;
           orb.hitIds.add(key);
-          const element = elements[Math.floor(Math.random() * elements.length)];
+          const element = elements[Math.floor(gameRandom() * elements.length)];
           damageEnemy(enemy, damage, element, true, 'missingNo');
           if (weapon.level >= 3) applyEnemyStun(enemy, 0.6);
         }
@@ -15862,8 +15877,8 @@ const WEAPON_CODEX_TEXT = {
     if (!player) return;
     const oldX = player.x;
     const oldY = player.y;
-    player.x = clamp(1 + Math.random() * (WORLD.w - 2), PLAYER.radius, WORLD.w - PLAYER.radius);
-    player.y = clamp(1 + Math.random() * (WORLD.h - 2), PLAYER.radius, WORLD.h - PLAYER.radius);
+    player.x = clamp(1 + gameRandom() * (WORLD.w - 2), PLAYER.radius, WORLD.w - PLAYER.radius);
+    player.y = clamp(1 + gameRandom() * (WORLD.h - 2), PLAYER.radius, WORLD.h - PLAYER.radius);
     weapon.activeCooldown = 100;
     state.camera.x = player.x;
     state.camera.y = player.y;
@@ -16093,7 +16108,7 @@ const WEAPON_CODEX_TEXT = {
 
     for (let i = 0; i < count; i += 1) {
       const spread = count <= 1 ? 0 : -21 + (42 * i) / (count - 1);
-      const deviation = Math.random() * 2 - 1;
+      const deviation = gameRandom() * 2 - 1;
       const angle = baseAngle + ((spread + deviation) * Math.PI) / 180;
       state.projectiles.push({
         kind: 'outlawPellet',
@@ -16105,7 +16120,7 @@ const WEAPON_CODEX_TEXT = {
         r: 0.08,
         damage,
         pierce,
-        doubleDamage: doubleChance > 0 && Math.random() < doubleChance,
+        doubleDamage: doubleChance > 0 && gameRandom() < doubleChance,
         hitIds: new Set(),
         dead: false
       });
@@ -16140,7 +16155,7 @@ const WEAPON_CODEX_TEXT = {
       level: weapon.level,
       generation: 0,
       ignoreEnemyId: null,
-      spin: Math.random() * Math.PI * 2,
+      spin: gameRandom() * Math.PI * 2,
       dead: false
     });
     weapon.timer = weapon.level >= 1 ? 2.5 : 3;
@@ -16186,7 +16201,7 @@ const WEAPON_CODEX_TEXT = {
     const nextLife = projectile.life - 2;
     const baseAngle = Math.atan2(projectile.vy, projectile.vx);
     for (const side of [-1, 1]) {
-      const spread = (20 + Math.random() * 10) * Math.PI / 180;
+      const spread = (20 + gameRandom() * 10) * Math.PI / 180;
       const angle = baseAngle + side * spread;
       state.projectiles.push({
         kind: 'mudRoller',
@@ -16202,7 +16217,7 @@ const WEAPON_CODEX_TEXT = {
         level: projectile.level,
         generation: (projectile.generation || 0) + 1,
         ignoreEnemyId: triggerEnemy ? triggerEnemy.id : null,
-        spin: Math.random() * Math.PI * 2,
+        spin: gameRandom() * Math.PI * 2,
         dead: false
       });
     }
@@ -16270,7 +16285,7 @@ const WEAPON_CODEX_TEXT = {
 
     const gap = Math.hypot(target.x - player.x, target.y - player.y);
     const angle = gap < 0.001
-      ? Math.random() * Math.PI * 2
+      ? gameRandom() * Math.PI * 2
       : Math.atan2(target.y - player.y, target.x - player.x);
     addBaseballBatSlash(player, range, angle);
 
@@ -16457,7 +16472,7 @@ const WEAPON_CODEX_TEXT = {
     let dy = enemy.y - trap.y;
     let distance = Math.hypot(dx, dy);
     if (distance < 0.001) {
-      const angle = Math.random() * Math.PI * 2;
+      const angle = gameRandom() * Math.PI * 2;
       dx = Math.cos(angle);
       dy = Math.sin(angle);
       distance = 1;
@@ -16666,8 +16681,8 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function randomRingPoint(x, y, minRadius, maxRadius) {
-    const angle = Math.random() * Math.PI * 2;
-    const radius = lerp(minRadius, maxRadius, Math.random());
+    const angle = gameRandom() * Math.PI * 2;
+    const radius = lerp(minRadius, maxRadius, gameRandom());
     return {
       x: clamp(x + Math.cos(angle) * radius, 1, WORLD.w - 1),
       y: clamp(y + Math.sin(angle) * radius, 1, WORLD.h - 1)
@@ -16768,7 +16783,7 @@ const WEAPON_CODEX_TEXT = {
       r: 0.3,
       life: 5,
       maxLife: 5,
-      phase: Math.random() * Math.PI * 2,
+      phase: gameRandom() * Math.PI * 2,
       dead: false
     });
     if (state.pineappleSlices.length > 100) {
@@ -16977,7 +16992,7 @@ const WEAPON_CODEX_TEXT = {
   function useDinnerHostSkill(boss) {
     const player = state.player;
     if (!player) return;
-    const skill = Math.floor(Math.random() * 3);
+    const skill = Math.floor(gameRandom() * 3);
 
     if (skill === 0) {
       for (const enemy of state.enemies) {
@@ -17054,17 +17069,17 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function randomGuestInviteEnemyType() {
-    return ALL_NORMAL_ENEMY_IDS[Math.floor(Math.random() * ALL_NORMAL_ENEMY_IDS.length)];
+    return ALL_NORMAL_ENEMY_IDS[Math.floor(gameRandom() * ALL_NORMAL_ENEMY_IDS.length)];
   }
 
   function randomSpawnPoint() {
     const player = state.player;
     for (let attempt = 0; attempt < 12; attempt += 1) {
-      const angle = Math.random() * Math.PI * 2;
+      const angle = gameRandom() * Math.PI * 2;
       const distance = lerp(
         LEVEL.minSpawnDistance,
         LEVEL.maxSpawnDistance,
-        Math.random()
+        gameRandom()
       );
       const x = player.x + Math.cos(angle) * distance;
       const y = player.y + Math.sin(angle) * distance;
@@ -17073,8 +17088,8 @@ const WEAPON_CODEX_TEXT = {
       }
     }
     return {
-      x: clamp(player.x + (Math.random() < 0.5 ? -12 : 12), 1, WORLD.w - 1),
-      y: clamp(player.y + (Math.random() < 0.5 ? -12 : 12), 1, WORLD.h - 1)
+      x: clamp(player.x + (gameRandom() < 0.5 ? -12 : 12), 1, WORLD.w - 1),
+      y: clamp(player.y + (gameRandom() < 0.5 ? -12 : 12), 1, WORLD.h - 1)
     };
   }
 
@@ -17222,8 +17237,8 @@ const WEAPON_CODEX_TEXT = {
       underground: false,
       vineSlowActive: false,
       vineSelfTimer: 0.5,
-      orbitAngle: Math.random() * Math.PI * 2,
-      orbitDir: Math.random() < 0.5 ? -1 : 1,
+      orbitAngle: gameRandom() * Math.PI * 2,
+      orbitDir: gameRandom() < 0.5 ? -1 : 1,
       orbitRadius: 5.5,
       fawnShotTimer: 3,
       turtleStacks: 0,
@@ -17266,7 +17281,7 @@ const WEAPON_CODEX_TEXT = {
       geneSkillTimer: 6,
       geneSkillIndex: 0,
       geneZone: null,
-      plateForm: typeId === 'absurdPlate' ? (Math.random() < 0.5 ? 'fork' : 'spoon') : null,
+      plateForm: typeId === 'absurdPlate' ? (gameRandom() < 0.5 ? 'fork' : 'spoon') : null,
       plateThrown: false,
       flameTriggered: false,
       brokenBottle: false,
@@ -17362,8 +17377,8 @@ const WEAPON_CODEX_TEXT = {
     const innerHalf = 25 / 2;
     const outerHalf = 45 / 2;
     for (let attempt = 0; attempt < 400 && ruins.length < RUIN_COUNT; attempt += 1) {
-      const x = center - outerHalf + Math.random() * outerHalf * 2;
-      const y = center - outerHalf + Math.random() * outerHalf * 2;
+      const x = center - outerHalf + gameRandom() * outerHalf * 2;
+      const y = center - outerHalf + gameRandom() * outerHalf * 2;
       if (Math.abs(x - center) < innerHalf && Math.abs(y - center) < innerHalf) continue;
       if (ruins.some((ruin) => dist2(x, y, ruin.x, ruin.y) < 36)) continue;
       ruins.push({
@@ -17477,7 +17492,7 @@ const WEAPON_CODEX_TEXT = {
       state.eliteRollTimer -= dt;
       if (state.eliteRollTimer <= 0) {
         state.eliteRollTimer += 60;
-        if (Math.random() < 0.5) spawnExtraElite();
+        if (gameRandom() < 0.5) spawnExtraElite();
       }
     }
 
@@ -17485,7 +17500,7 @@ const WEAPON_CODEX_TEXT = {
       state.packTimer -= dt * getLowEnemySpawnRateMultiplier();
       if (state.packTimer <= 0) {
         state.packTimer = 20;
-        if (Math.random() < 0.25) spawnEnemyPack();
+        if (gameRandom() < 0.25) spawnEnemyPack();
       }
     }
 
@@ -17506,7 +17521,7 @@ const WEAPON_CODEX_TEXT = {
       const types = unlockedEnemyTypes();
       const count = Math.min(3, 1 + Math.floor(state.time / 120));
       for (let i = 0; i < count; i += 1) {
-        const type = types[Math.floor(Math.random() * types.length)];
+        const type = types[Math.floor(gameRandom() * types.length)];
         spawnEnemy(type);
       }
     }
@@ -17529,12 +17544,12 @@ const WEAPON_CODEX_TEXT = {
     const types = unlockedEnemyTypes();
     if (types.length === 0) return;
     const center = randomSpawnPoint();
-    const type = types[Math.floor(Math.random() * types.length)];
+    const type = types[Math.floor(gameRandom() * types.length)];
     const count = randomInt(4, 7);
     for (let i = 0; i < count; i += 1) {
       if (state.enemies.length >= getSpawnCap()) break;
-      const angle = Math.random() * Math.PI * 2;
-      const distance = Math.sqrt(Math.random()) * 3;
+      const angle = gameRandom() * Math.PI * 2;
+      const distance = Math.sqrt(gameRandom()) * 3;
       const x = clamp(center.x + Math.cos(angle) * distance, 1, WORLD.w - 1);
       const y = clamp(center.y + Math.sin(angle) * distance, 1, WORLD.h - 1);
       spawnEnemy(type, x, y);
@@ -17548,7 +17563,7 @@ const WEAPON_CODEX_TEXT = {
       return alive < cap;
     });
     if (eligible.length === 0) return;
-    const type = eligible[Math.floor(Math.random() * eligible.length)];
+    const type = eligible[Math.floor(gameRandom() * eligible.length)];
     spawnEnemy(type, undefined, undefined, true);
   }
 
@@ -18366,7 +18381,7 @@ const WEAPON_CODEX_TEXT = {
             dist2(enemy.x, enemy.y, ally.x, ally.y) <= (enemy.healAllyRange || 3) ** 2
           ));
           if (candidates.length > 0) {
-            const ally = candidates[Math.floor(Math.random() * candidates.length)];
+            const ally = candidates[Math.floor(gameRandom() * candidates.length)];
             ally.hp = Math.min(ally.maxHp, ally.hp + enemy.healAlly);
             if (ally.type === 'dramaPot') ally.healedByOtherDramaPot = true;
             addDamageNumber(ally.x, ally.y - 0.5, `+${formatNumber(enemy.healAlly)}`, '#8ff0a4');
@@ -18384,7 +18399,7 @@ const WEAPON_CODEX_TEXT = {
       if (enemy.type === 'candleDinner') {
         enemy.summonTimer -= dt;
         if (enemy.summonTimer <= 0) {
-          const summonType = enemy.summonTypes[Math.floor(Math.random() * enemy.summonTypes.length)];
+          const summonType = enemy.summonTypes[Math.floor(gameRandom() * enemy.summonTypes.length)];
           const point = randomRingPoint(enemy.x, enemy.y, 0.4, enemy.summonRange);
           const minion = spawnEnemy(summonType, point.x, point.y);
           if (minion) {
@@ -19107,7 +19122,7 @@ const WEAPON_CODEX_TEXT = {
       player.hasMysticCell &&
       !enemy.isElite &&
       enemy.hp > 0 &&
-      Math.random() < 0.05
+      gameRandom() < 0.05
     ) {
       enemy.confusedTimer = 0.5;
     }
@@ -19301,7 +19316,7 @@ const WEAPON_CODEX_TEXT = {
     const type = ENEMY_TYPES[enemy.type];
     if (type && type.splitType && enemy.splitCount > 0) {
       const count = enemy.splitCount;
-      const angleOffset = Math.random() * Math.PI * 2;
+      const angleOffset = gameRandom() * Math.PI * 2;
       for (let i = 0; i < count; i += 1) {
         if (state.enemies.length >= getSpawnCap()) break;
         const angle = angleOffset + (i * Math.PI * 2) / count;
@@ -19391,18 +19406,18 @@ const WEAPON_CODEX_TEXT = {
       state.enemyFragments.splice(0, state.enemyFragments.length - 500);
     }
     for (let i = 0; i < count; i += 1) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 2.2 + Math.random() * 2.2;
-      const life = 0.2 + Math.random() * 0.06;
+      const angle = gameRandom() * Math.PI * 2;
+      const speed = 2.2 + gameRandom() * 2.2;
+      const life = 0.2 + gameRandom() * 0.06;
       state.enemyFragments.push({
         x: enemy.x,
         y: enemy.y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed - 0.4,
-        size: 0.09 + Math.random() * 0.11,
+        size: 0.09 + gameRandom() * 0.11,
         color: enemy.color,
-        angle: Math.random() * Math.PI * 2,
-        spin: (Math.random() - 0.5) * 16,
+        angle: gameRandom() * Math.PI * 2,
+        spin: (gameRandom() - 0.5) * 16,
         shape: i % 3,
         life,
         maxLife: life
@@ -19506,7 +19521,7 @@ const WEAPON_CODEX_TEXT = {
       if (isRelicUnlocked(entry.id)) continue;
       if (entry.condition && !entry.condition(enemy)) continue;
       const chance = Math.min(1, entry.chance * difficultyMultiplier * getEventLootMultiplier());
-      if (Math.random() < chance) {
+      if (gameRandom() < chance) {
         unlockRelic(entry.id);
         break;
       }
@@ -19534,7 +19549,7 @@ const WEAPON_CODEX_TEXT = {
     gainAllWeaponProficiency(proficiency);
     if (player.hasRelicJewelry) {
       for (const weapon of player.weapons) {
-        if (Math.random() < 0.25) addWeaponProficiency(weapon, 1);
+        if (gameRandom() < 0.25) addWeaponProficiency(weapon, 1);
       }
     }
     addPlayerExperience(getEnemyKillExperience(enemy));
@@ -19572,7 +19587,7 @@ const WEAPON_CODEX_TEXT = {
     const player = state.player;
     if (!player || !player.hasOtherShoreReef || player.goldenHp >= 10) return;
     if (dist2(player.x, player.y, x, y) > 36) return;
-    if (Math.random() >= 0.15) return;
+    if (gameRandom() >= 0.15) return;
     player.goldenHp += 1;
     addDamageNumber(player.x, player.y - 0.75, '+1 金', '#ffd86b');
   }
@@ -19889,7 +19904,7 @@ const WEAPON_CODEX_TEXT = {
             const isTracked = enemy.id === projectile.targetId;
             projectile.hitIds.add(enemy.id);
             damageEnemy(enemy, projectile.damage, 'energy', true, 'arcane');
-            if (projectile.stunChance > 0 && Math.random() < projectile.stunChance) {
+            if (projectile.stunChance > 0 && gameRandom() < projectile.stunChance) {
               applyEnemyStun(enemy, 0.6);
             }
 
@@ -20377,7 +20392,7 @@ const WEAPON_CODEX_TEXT = {
 
   function pickDanmakuLine(category) {
     const lines = DANMAKU_LINES[category] || DANMAKU_LINES.damage;
-    return lines[Math.floor(Math.random() * lines.length)];
+    return lines[Math.floor(gameRandom() * lines.length)];
   }
 
   function addDanmaku(text, options = {}) {
@@ -20396,7 +20411,7 @@ const WEAPON_CODEX_TEXT = {
     if (state.danmaku.length >= 64) state.danmaku.shift();
     state.danmaku.push({
       text,
-      x: width + 30 + Math.random() * 90,
+      x: width + 30 + gameRandom() * 90,
       y: top + (lane + 0.5) * (span / laneCount),
       vx: -(width + 320) / 6.8,
       life,
@@ -20558,8 +20573,8 @@ const WEAPON_CODEX_TEXT = {
 
   function randomWorldPoint(padding = 3) {
     return {
-      x: padding + Math.random() * Math.max(1, WORLD.w - padding * 2),
-      y: padding + Math.random() * Math.max(1, WORLD.h - padding * 2)
+      x: padding + gameRandom() * Math.max(1, WORLD.w - padding * 2),
+      y: padding + gameRandom() * Math.max(1, WORLD.h - padding * 2)
     };
   }
 
@@ -20611,7 +20626,7 @@ const WEAPON_CODEX_TEXT = {
       .filter((entry) => entry.weight > 0);
     if (candidates.length === 0) return false;
     const total = candidates.reduce((sum, entry) => sum + entry.weight, 0);
-    let roll = Math.random() * total;
+    let roll = gameRandom() * total;
     let picked = candidates[candidates.length - 1].def;
     for (const entry of candidates) {
       roll -= entry.weight;
@@ -20665,14 +20680,14 @@ const WEAPON_CODEX_TEXT = {
           y: point.y,
           r: 1,
           maxR: 5,
-          vx: Math.cos(Math.random() * Math.PI * 2) * (0.4 + Math.random() * 0.6),
-          vy: Math.sin(Math.random() * Math.PI * 2) * (0.4 + Math.random() * 0.6)
+          vx: Math.cos(gameRandom() * Math.PI * 2) * (0.4 + gameRandom() * 0.6),
+          vy: Math.sin(gameRandom() * Math.PI * 2) * (0.4 + gameRandom() * 0.6)
         });
       }
     } else if (def.id === 'abyssRift') {
       spawnAbyssRift();
     } else if (def.id === 'scavengerSupport') {
-      const baseAngle = Math.random() * Math.PI * 2;
+      const baseAngle = gameRandom() * Math.PI * 2;
       for (let i = 0; i < 2; i += 1) {
         const angle = baseAngle + i * Math.PI;
         spawnScavengerMonkey({
@@ -20682,8 +20697,8 @@ const WEAPON_CODEX_TEXT = {
       }
     } else if (def.id === 'bloodAltar') {
       const point = {
-        x: WORLD.w / 2 + (Math.random() - 0.5) * 30,
-        y: WORLD.h / 2 + (Math.random() - 0.5) * 30
+        x: WORLD.w / 2 + (gameRandom() - 0.5) * 30,
+        y: WORLD.h / 2 + (gameRandom() - 0.5) * 30
       };
       eventState.altar = {
         x: clamp(point.x, 2, WORLD.w - 2),
@@ -20699,8 +20714,8 @@ const WEAPON_CODEX_TEXT = {
     } else if (def.id === 'merchant') {
       spawnMerchant();
     } else if (def.id === 'windyDay') {
-      const angle = Math.random() * Math.PI * 2;
-      const magnitude = 0.6 + Math.random() * 0.5;
+      const angle = gameRandom() * Math.PI * 2;
+      const magnitude = 0.6 + gameRandom() * 0.5;
       eventState.wind = {
         vx: Math.cos(angle) * magnitude,
         vy: Math.sin(angle) * magnitude,
@@ -20799,8 +20814,8 @@ const WEAPON_CODEX_TEXT = {
 
   function spawnMerchant() {
     const player = state.player;
-    const angle = Math.random() * Math.PI * 2;
-    const distance = 5 + Math.random() * 3;
+    const angle = gameRandom() * Math.PI * 2;
+    const distance = 5 + gameRandom() * 3;
     const point = {
       x: clamp((player ? player.x : WORLD.w / 2) + Math.cos(angle) * distance, 3, WORLD.w - 3),
       y: clamp((player ? player.y : WORLD.h / 2) + Math.sin(angle) * distance, 3, WORLD.h - 3)
@@ -20816,12 +20831,12 @@ const WEAPON_CODEX_TEXT = {
       { id: 'fastSpawn', label: '刷怪间隔×0.9', cost: 10, kind: 'fastSpawn' }
     ];
     for (let i = offerPool.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(gameRandom() * (i + 1));
       [offerPool[i], offerPool[j]] = [offerPool[j], offerPool[i]];
     }
     const offers = offerPool.slice(0, 3).map((offer, index) => {
       const blessingId = offer.kind === 'blessing'
-        ? BLESSINGS[Math.floor(Math.random() * BLESSINGS.length)].id
+        ? BLESSINGS[Math.floor(gameRandom() * BLESSINGS.length)].id
         : null;
       return {
         ...offer,
@@ -20908,14 +20923,14 @@ const WEAPON_CODEX_TEXT = {
       const halfWidth = ui.width / (2 * viewScale);
       const halfHeight = ui.height / (2 * viewScale);
       for (let i = 0; i < 4; i += 1) {
-        const side = Math.random() < 0.5 ? -1 : 1;
+        const side = gameRandom() < 0.5 ? -1 : 1;
         const flyer = {
-          kind: Math.random() < 0.8 ? 'slime' : 'wallet',
+          kind: gameRandom() < 0.8 ? 'slime' : 'wallet',
           x: clamp(state.camera.x + side * (halfWidth + 0.6), 1, WORLD.w - 1),
-          y: clamp(state.camera.y + (Math.random() - 0.5) * halfHeight * 2, 1, WORLD.h - 1),
+          y: clamp(state.camera.y + (gameRandom() - 0.5) * halfHeight * 2, 1, WORLD.h - 1),
           vx: side === 1 ? -1 : 1,
           r: 0.35,
-          landTimer: 2 + Math.random() * 18,
+          landTimer: 2 + gameRandom() * 18,
           dead: false
         };
         eventState.flyers.push(flyer);
@@ -21030,12 +21045,12 @@ const WEAPON_CODEX_TEXT = {
     active.data.spawnTimer -= dt * getLowEnemySpawnRateMultiplier();
     while (active.data.spawnTimer <= 0 && active.timeLeft > 0) {
       active.data.spawnTimer += 1.2;
-      const elite = Math.random() < 0.04 && ALL_ELITE_ENEMY_IDS.length > 0;
+      const elite = gameRandom() < 0.04 && ALL_ELITE_ENEMY_IDS.length > 0;
       const pool = elite ? ALL_ELITE_ENEMY_IDS : ALL_NORMAL_ENEMY_IDS;
       for (let i = 0; i < 2; i += 1) {
-        const type = pool[Math.floor(Math.random() * pool.length)];
-        const angle = Math.random() * Math.PI * 2;
-        const distance = Math.random() * 2;
+        const type = pool[Math.floor(gameRandom() * pool.length)];
+        const angle = gameRandom() * Math.PI * 2;
+        const distance = gameRandom() * 2;
         const x = clamp(rift.x + Math.cos(angle) * distance, 1, WORLD.w - 1);
         const y = clamp(rift.y + Math.sin(angle) * distance, 1, WORLD.h - 1);
         spawnEnemy(type, x, y, true);
@@ -21160,9 +21175,9 @@ const WEAPON_CODEX_TEXT = {
       active.data.spawnTimer += 0.5;
       for (let i = 0; i < 2; i += 1) {
         eventState.meteors.push({
-          x: 2 + Math.random() * (WORLD.w - 4),
-          y: 2 + Math.random() * (WORLD.h - 4),
-          r: 1.2 + Math.random() * 1.2,
+          x: 2 + gameRandom() * (WORLD.w - 4),
+          y: 2 + gameRandom() * (WORLD.h - 4),
+          r: 1.2 + gameRandom() * 1.2,
           delay: 2,
           impacted: false,
           dead: false,
@@ -21268,7 +21283,7 @@ const WEAPON_CODEX_TEXT = {
       0,
       1
     );
-    if (Math.random() < probability) startRandomEvent();
+    if (gameRandom() < probability) startRandomEvent();
   }
 
   function update(dt) {
@@ -21369,7 +21384,7 @@ const WEAPON_CODEX_TEXT = {
       state.fpsTime = 0;
     }
 
-    if (state.mode === 'playing') {
+    if (!debugSimPaused && state.mode === 'playing') {
       state.acc += frameDt;
       let steps = 0;
       while (state.acc >= FIXED_DT && steps < 5) {
@@ -21378,7 +21393,7 @@ const WEAPON_CODEX_TEXT = {
         steps += 1;
       }
       if (steps === 5) state.acc = 0;
-    } else if (state.mode === 'menu' && menuDemo) {
+    } else if (!debugSimPaused && state.mode === 'menu' && menuDemo) {
       state.acc += frameDt;
       let steps = 0;
       while (state.acc >= FIXED_DT && steps < 3) {
@@ -28859,7 +28874,14 @@ const WEAPON_CODEX_TEXT = {
 
   if (DEBUG) {
     window.__gameDebug = {
-      state,
+      // 用 getter 而不是保存对象引用：restore() 会整体替换 state，外部读取要始终拿到当前对象
+      get state() {
+        return state;
+      },
+      content: {
+        weaponIds: WEAPONS.map((weapon) => weapon.id),
+        relicIds: RELICS.map((relic) => relic.id)
+      },
       setDifficulty(id) {
         setDifficulty(id);
       },
@@ -28917,6 +28939,35 @@ const WEAPON_CODEX_TEXT = {
           update(FIXED_DT);
         }
         updateHud();
+      },
+      pauseSimulation() {
+        debugSimPaused = true;
+      },
+      resumeSimulation() {
+        debugSimPaused = false;
+        lastFrame = performance.now();
+      },
+      isSimulationPaused() {
+        return debugSimPaused;
+      },
+      seedRandom(seed) {
+        debugRandomState = (Number(seed) >>> 0) || 1;
+        return debugRandomState;
+      },
+      snapshot() {
+        return {
+          state: structuredClone(state),
+          nextEntityId,
+          randomState: debugRandomState,
+          seeded: debugRandomState !== null
+        };
+      },
+      restore(snapshot) {
+        if (!snapshot || !snapshot.state) throw new Error('invalid snapshot');
+        state = structuredClone(snapshot.state);
+        nextEntityId = Number(snapshot.nextEntityId) || 1;
+        debugRandomState = snapshot.seeded ? snapshot.randomState >>> 0 : null;
+        return state.time;
       }
     };
   }
