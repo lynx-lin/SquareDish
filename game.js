@@ -3312,6 +3312,13 @@ const WEAPON_CODEX_TEXT = {
   const CHANGE_HISTORY = [
     {
       date: '2026-12-18',
+      title: '修复移动端主界面与欢迎页重叠',
+      status: '已修复',
+      problem: '移动端欢迎页显示时主界面仍留在背后，且旧的缓存脚本可能同时显示两个主界面面板，导致页面元素互相遮挡、无法点击。',
+      fix: '欢迎页显示期间隐藏主界面，关闭欢迎页后再恢复；主界面设置面板默认隐藏，仅由脚本按当前页面切换；静态资源增加版本参数，避免移动端继续使用旧缓存脚本。'
+    },
+    {
+      date: '2026-12-18',
       title: '移动端页面布局适配',
       status: '已修复',
       problem: '手机竖屏下圣物选择面板宽于视口（94vw 超出遮罩留白），右侧卡片被裁切；横屏与矮屏下主界面、选择面板内容过高，底部操作按钮被挤出可视区；面板未适配刘海与底部安全区，左上角“隐藏菜单”会压住面板，窄宽横屏暂停键与武器卡重叠。',
@@ -4199,6 +4206,7 @@ const WEAPON_CODEX_TEXT = {
       ui.pause
     ];
     if (blockers.some((overlay) => overlay && !overlay.classList.contains('hidden'))) return;
+    setHidden(ui.menu, true);
     setHidden(ui.welcome, false);
     if (ui.welcomeEnter) ui.welcomeEnter.focus({ preventScroll: true });
     syncTutorialTip();
@@ -4207,6 +4215,7 @@ const WEAPON_CODEX_TEXT = {
   function closeWelcome() {
     if (!ui.welcome || ui.welcome.classList.contains('hidden')) return;
     setHidden(ui.welcome, true);
+    if (state.mode === 'menu' && ui.menu) setHidden(ui.menu, false);
     if (document.activeElement === ui.welcomeEnter) ui.welcomeEnter.blur();
     if (!state.progress.welcomeShown) {
       state.progress.welcomeShown = true;
