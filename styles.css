@@ -3009,7 +3009,8 @@ body:not(.touch-device) .settings-touch-section {
 }
 
 .relic-select-panel {
-  width: min(860px, 94vw);
+  width: min(860px, 100%);
+  max-width: 100%;
 }
 
 .relic-select-grid {
@@ -4871,5 +4872,398 @@ body[class*='theme-'] #codex .codex-weapon-card.clear-gold .codex-weapon-title s
   .clear-prismatic .weapon-icon {
     animation: none;
     filter: drop-shadow(0 0 5px #ff9de2);
+  }
+}
+
+/* 窄于桌面（含平板与横屏手机）：主菜单面板居中时为左上角“隐藏菜单”按钮留出顶部空间。 */
+@media (max-width: 1199px) {
+  #menu {
+    padding:
+      calc(52px + env(safe-area-inset-top, 0px))
+      calc(24px + env(safe-area-inset-right, 0px))
+      calc(24px + env(safe-area-inset-bottom, 0px))
+      calc(24px + env(safe-area-inset-left, 0px));
+  }
+
+  #menu .menu-panel {
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
+  }
+}
+
+/* ---------- 移动端布局适配：安全区、窄屏面板与矮屏紧凑布局 ---------- */
+@media (max-width: 640px) {
+  .overlay {
+    padding:
+      calc(12px + env(safe-area-inset-top, 0px))
+      calc(12px + env(safe-area-inset-right, 0px))
+      calc(12px + env(safe-area-inset-bottom, 0px))
+      calc(12px + env(safe-area-inset-left, 0px));
+  }
+
+  #menu {
+    place-items: center;
+    padding:
+      calc(52px + env(safe-area-inset-top, 0px))
+      calc(12px + env(safe-area-inset-right, 0px))
+      calc(12px + env(safe-area-inset-bottom, 0px))
+      calc(12px + env(safe-area-inset-left, 0px));
+  }
+
+  /* 为主界面左上角固定的“隐藏菜单”按钮留出空间，避免压住面板。 */
+  #menu .menu-panel {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    padding: 20px 16px 18px;
+  }
+
+  #welcome .panel,
+  #weapon-select .panel,
+  #relic-select .panel,
+  #level-unlock .panel,
+  #starter-select .panel,
+  #help .panel,
+  #records .panel,
+  #guide .panel,
+  #pause .panel,
+  #result .panel,
+  #blessing-select .panel,
+  #save-delete-confirm .panel {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 20px 16px 18px;
+  }
+
+  #menu .menu-panel.menu-home {
+    padding: 24px 18px 22px;
+  }
+
+  #menu .menu-home .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  #menu .menu-home .game-title {
+    margin-bottom: 8px;
+    font-size: 30px;
+  }
+
+  #menu .menu-home .subtitle {
+    margin-bottom: 18px;
+    font-size: 12px;
+  }
+
+  .home-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .home-actions button {
+    padding: 12px 14px;
+  }
+
+  .home-actions .primary {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+
+  .weapon-select-panel h2 {
+    margin: 2px 0 4px;
+    font-size: 22px;
+  }
+
+  .weapon-select-panel .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+
+  .subtitle.compact {
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+
+  .weapon-select-grid,
+  .relic-select-grid {
+    gap: 8px;
+    margin: 10px 0 8px;
+    max-height: 44vh;
+    max-height: 44dvh;
+  }
+
+  .weapon-choice {
+    gap: 4px;
+    padding: 10px 11px;
+    border-radius: 11px;
+  }
+
+  .weapon-choice-name {
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .weapon-icon-option,
+  .relic-icon-option {
+    width: 26px;
+    height: 26px;
+  }
+
+  .weapon-choice-tag {
+    top: 7px;
+    right: 8px;
+    font-size: 9px;
+  }
+
+  .weapon-level-row {
+    margin-top: 2px;
+    padding-top: 5px;
+    font-size: 10px;
+  }
+
+  .level-pill {
+    min-width: 24px;
+    padding: 3px 5px;
+  }
+
+  .weapon-select-hint {
+    margin: 6px 0 10px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .weapon-select-panel .menu-actions {
+    gap: 6px;
+  }
+
+  .weapon-select-panel .menu-actions button {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  #relic-select .relic-select-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #relic-select .relic-choice {
+    padding: 10px 9px;
+  }
+
+  #relic-select .weapon-choice-name {
+    gap: 6px;
+    padding-right: 32px;
+    font-size: 12px;
+  }
+
+  #relic-select .weapon-choice-tag {
+    top: 6px;
+    right: 7px;
+    font-size: 9px;
+  }
+}
+
+/* 矮屏（手机横屏）：压缩主界面、选择面板与引导，保证操作按钮可见。 */
+@media (max-height: 560px) {
+  #menu .menu-panel.menu-home {
+    padding: 12px 16px;
+  }
+
+  #menu .menu-home .eyebrow,
+  #menu .menu-home .subtitle {
+    display: none;
+  }
+
+  #menu .menu-home .game-title {
+    margin-bottom: 4px;
+    font-size: 25px;
+  }
+
+  #menu .menu-home .home-actions {
+    width: min(280px, 100%);
+    gap: 6px;
+  }
+
+  #menu .menu-home .home-actions button {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  #menu .menu-home .home-actions .primary {
+    padding: 9px 14px;
+    font-size: 14px;
+  }
+
+  #weapon-select .panel,
+  #relic-select .panel,
+  #level-unlock .panel,
+  #starter-select .panel {
+    padding: 12px 16px;
+  }
+
+  .weapon-select-panel .eyebrow {
+    display: none;
+  }
+
+  .weapon-select-panel h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .weapon-select-panel .subtitle.compact {
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+
+  .weapon-select-panel .starter-tutorial {
+    margin: 4px 0 6px;
+    padding: 6px 9px;
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .weapon-select-grid,
+  .relic-select-grid {
+    gap: 6px;
+    margin: 8px 0 6px;
+    max-height: clamp(96px, 30vh, 200px);
+    max-height: clamp(96px, 30dvh, 200px);
+  }
+
+  .weapon-choice {
+    padding: 8px 10px;
+  }
+
+  .weapon-choice-name {
+    font-size: 12px;
+  }
+
+  .weapon-icon-option,
+  .relic-icon-option {
+    width: 24px;
+    height: 24px;
+  }
+
+  .weapon-level-row {
+    margin-top: 2px;
+    padding-top: 4px;
+  }
+
+  .weapon-select-hint {
+    margin: 4px 0 8px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .weapon-select-panel .menu-actions {
+    gap: 6px;
+  }
+
+  .weapon-select-panel .menu-actions button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+/* 极矮屏（如 568×320 横屏）：进一步压缩主界面，六个入口无需滚动即可全部看到。 */
+@media (max-height: 420px) {
+  #menu .menu-panel.menu-home {
+    padding: 8px 14px;
+  }
+
+  #menu .menu-home .game-title {
+    margin-bottom: 2px;
+    font-size: 21px;
+  }
+
+  #menu .menu-home .home-actions {
+    gap: 4px;
+  }
+
+  #menu .menu-home .home-actions button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  #menu .menu-home .home-actions .primary {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+/* 横屏窄宽区间：暂停键避开右侧横向排列的武器卡。 */
+@media (orientation: landscape) and (min-width: 651px) and (max-width: 740px) {
+  #hud.touch-mode .touch-pause {
+    left: 30%;
+  }
+}
+
+/* 欢迎界面在手机上压缩正文与插画高度，保证“进入”按钮无需滚动即可见。 */
+@media (max-width: 640px) {
+  #welcome .welcome-panel {
+    padding: 14px 14px 12px;
+  }
+
+  .welcome-panel h2 {
+    margin: 2px 0 8px;
+    font-size: clamp(22px, 6.4vw, 28px);
+  }
+
+  #welcome .welcome-panel > p {
+    margin: 6px 0 8px !important;
+    font-size: clamp(11px, 3vw, 13px) !important;
+    line-height: 1.6 !important;
+  }
+
+  .welcome-art {
+    max-height: 22vh;
+    max-height: 22dvh;
+    border-radius: 12px;
+  }
+
+  .welcome-actions {
+    margin-top: 8px;
+  }
+
+  .welcome-actions button {
+    padding: 9px 18px;
+  }
+}
+
+@media (max-height: 420px) {
+  #welcome .welcome-panel {
+    padding: 10px 14px;
+  }
+
+  .welcome-panel h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+  }
+
+  #welcome .welcome-panel > p {
+    margin: 4px 0 6px !important;
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+  }
+
+  .welcome-art {
+    max-height: 48px;
+  }
+
+  .welcome-actions {
+    margin-top: 6px;
+  }
+
+  .welcome-actions button {
+    padding: 6px 16px;
+  }
+}
+
+/* 超窄屏：圣物卡片改为单列，完整显示名称与状态标签。 */
+@media (max-width: 340px) {
+  #relic-select .relic-select-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #relic-select .weapon-choice-name {
+    padding-right: 44px;
   }
 }
