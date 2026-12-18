@@ -8577,7 +8577,15 @@ const WEAPON_CODEX_TEXT = {
 
   function setMenuScreen(screen) {
     menuScreen = screen === 'setup' ? 'setup' : 'home';
-    if (ui.menuHome) setHidden(ui.menuHome, menuScreen !== 'home');
+    // 兼容旧版缓存页面：旧 HTML 只有 menu-panel，没有 menu-home。
+    // 此时必须保持 menu-panel 可见，避免新脚本把旧页面主菜单隐藏成空屏。
+    if (!ui.menuHome) {
+      if (ui.menuPanel) setHidden(ui.menuPanel, false);
+      hideChoiceDescTooltip();
+      syncTutorialTip();
+      return;
+    }
+    setHidden(ui.menuHome, menuScreen !== 'home');
     if (ui.menuPanel) setHidden(ui.menuPanel, menuScreen !== 'setup');
     hideChoiceDescTooltip();
     syncTutorialTip();
