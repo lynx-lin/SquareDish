@@ -78,7 +78,21 @@
       <span class="menu-demo-label">AI 实战演示</span>
       <span id="menu-demo-weapons" class="menu-demo-weapons"></span>
     </div>
+    <div id="menu-home" class="panel menu-panel menu-home">
+      <p class="eyebrow">SURVIVOR PROTOTYPE</p>
+      <h1 class="game-title">方形皿·测试版</h1>
+      <p class="subtitle">在它为你精心设计的方形皿中生存下去。</p>
+      <div class="menu-actions vertical home-actions" role="group" aria-label="主界面">
+        <button id="menu-enter-btn" class="primary" type="button">进入游戏</button>
+        <button id="inventory-btn" type="button">背包 / 商店</button>
+        <button id="help-btn" type="button">设置</button>
+        <button id="codex-btn" type="button">图鉴</button>
+        <button id="guide-btn" type="button">游戏说明</button>
+        <button id="records-btn" type="button">游戏记录</button>
+      </div>
+    </div>
     <div id="menu-panel" class="panel menu-panel">
+      <button id="menu-back-btn" class="menu-back-btn" type="button" aria-label="返回主界面">← 主界面</button>
       <p class="eyebrow">SURVIVOR PROTOTYPE</p>
       <h1 class="game-title">方形皿·测试版</h1>
       <p class="subtitle">选择关卡与难度，存活10分钟并击败最终BOSS。</p>
@@ -132,11 +146,6 @@
 
       <div class="menu-actions">
         <button id="start-btn" class="primary" type="button">开始游戏</button>
-        <button id="codex-btn" type="button">图鉴</button>
-        <button id="inventory-btn" type="button">背包 / 商店</button>
-        <button id="help-btn" type="button">设置</button>
-        <button id="guide-btn" type="button">游戏说明</button>
-        <button id="records-btn" type="button">游戏记录</button>
       </div>
     </div>
   </div>
@@ -508,6 +517,11 @@
       <p id="blessing-hotkey-hint" class="subtitle compact"></p>
       <div id="blessing-options" class="blessing-grid"></div>
     </div>
+  </div>
+
+  <div id="choice-desc-tip" class="choice-desc-tip hidden" role="tooltip">
+    <strong id="choice-desc-tip-title"></strong>
+    <span id="choice-desc-tip-text"></span>
   </div>
 
   <div id="debug" class="debug hidden"></div>

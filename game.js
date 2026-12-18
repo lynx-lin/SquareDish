@@ -420,7 +420,7 @@
     'spinachCan', 'focusCrown', 'slimeCandy', 'acidArmor',
     'zenShield', 'frostSuppression', 'acceptanceTest',
     'falseAdvertising', 'bulletScreen', 'bakingGloves', 'peacefulEra',
-    'thinker'
+    'thinker', 'adrenaline', 'springArmor', 'socialInsurance'
   ];
   const COMMUNITY_RELIC_PRICE = 160;
   const COMMUNITY_ITEM_IDS = [
@@ -641,7 +641,7 @@
 
   const WEAPON_CODEX = {
     arcane: { category: '新手', tags: ['追踪', '真伤', '眩晕'], damage: ['能量', '真实'], detail: '向随机方向发射法球，随后自动追踪目标；1级增加伤害和射弹速度；2级可切专注模式获得穿透和弹速；3级命中可短暂眩晕。' },
-    poisonBow: { category: '新手', tags: ['自动', '远程', '中毒'], damage: ['物理', '尖刺', '毒','持续'], detail: '自动射击最近敌人；造成物理尖刺伤害并附加毒系持续伤害和减速。1级强化持续伤害并解锁对单的强毒模式；2级加快射速并每4发射出一次强化箭；3级对已中毒目标追加毒真伤。' },
+    poisonBow: { category: '新手', tags: ['远程', '中毒'], damage: ['物理', '尖刺', '毒','持续'], detail: '自动射击最近敌人；造成物理尖刺伤害并附加毒系持续伤害和减速。1级强化持续伤害并解锁对单的强毒模式；2级加快射速并每4发射出一次强化箭；3级对已中毒目标追加毒真伤。' },
     rabbit: { category: '新手', tags: ['召唤', '冲刺'], damage: ['物理'], detail: '召唤兔子朝最近的敌人冲刺攻击，主动技能小型爆发；1级增加一只锁最高血量敌方的兔子但降低伤害；2级冲刺更远、伤害增加；3级主动技能持续更久。' },
     springTrap: { category: '新手', tags: ['陷阱', '控制', '减速'], damage: ['物理'], detail: '被动移速+20%；静止0.8秒布置弹簧陷阱，踩中的敌人被弹飞并在落地时受伤；1级提升触发次数、放置上限；2级提升击退距离和伤害；3级附加永久减速。' },
     piranha: { category: '新手', tags: ['锁定', '持续', '减速'], damage: ['物理'], detail: '锁定近处最高血量敌人并持续减速；周期性撕咬，咬痕会提高后续伤害；1级提高基础伤害；2级缩短攻击间隔；3级主动技能额外的咬痕，并加强减速效果。' },
@@ -834,7 +834,7 @@ const WEAPON_CODEX_TEXT = {
     ]
   },
   "bareHand": {
-    "passive": "每6秒获得一个白刃，最多持有1个。持有白刃时，当受到敌人的接触伤害，消耗一个白刃，免疫此次伤害并以被免疫伤害的2500%作为物理真实伤害返回攻击者（若该次伤害为0则返回0，不消耗）。",
+    "passive": "每6秒获得一个白刃，最多持有1个。持有白刃时，当受到敌人的接触伤害，消耗一个白刃，免疫此次伤害并以被免疫伤害的2500%作为物理真实伤害返回攻击者（若该次不造成伤害则不消耗）。",
     "auto": "无。",
     "active": "当持有白刃时可释放，消耗一个白刃，并且每0.1秒朝随机方向发射10支穿透为2的小刀，小刀每次造成15点物理伤害，持续0.8秒，持续期间不可再次释放此技能。",
     "levels": [
@@ -976,7 +976,7 @@ const WEAPON_CODEX_TEXT = {
   "poisonSacBook": {
     "passive": "无。",
     "auto": "无。",
-    "active": "静止吟唱2秒，召唤一个毒胞。毒胞会缓慢朝最近的敌人靠近，1.2米内存在敌人时预爆，再等待1秒后爆炸，对范围3.2米的所有敌人造成40到20点毒系爆炸伤害，该伤害随距离线性衰减，并附加胞毒状态。胞毒状态的敌人死亡后变成一个毒胞。",
+    "active": "静止吟唱2秒，召唤一个毒胞。毒胞会缓慢朝最近的敌人靠近，1.2米内存在敌人时预爆，再等待1秒后爆炸，对范围3.2米的所有敌人造成40-20点毒系爆炸伤害，该伤害随距离线性衰减，并附加胞毒状态。胞毒状态的敌人死亡后变成一个毒胞。",
     "levels": [
       "胞毒状态下的敌人每秒受到2点毒系持续伤害。",
       "增加毒胞的移动速度50%，并使得吟唱只需要1.5秒。",
@@ -1230,7 +1230,7 @@ const WEAPON_CODEX_TEXT = {
     "levels": [
       "主动冷却降低至25秒。",
       "傀儡存在时，玩家的奔跑速度+0.3。傀儡存在时间增加至80s。",
-      "爆炸半径改为(3+0.1×距离)，最高伤害改为(70+2×距离)。"
+      "爆炸半径改为(3+0.1×距离)，最高伤害改为(70+3×距离)。"
     ]
   },
   "aromaTornado": {
@@ -1736,6 +1736,24 @@ const WEAPON_CODEX_TEXT = {
       name: '致思想者',
       hp: 4,
       desc: '+4HP；携带武器“念力弓”时，念力弓的能量弦持续时间延长至10秒。'
+    },
+    {
+      id: 'adrenaline',
+      name: '肾上腺素',
+      hp: 4,
+      desc: '+4HP；伤害额外乘区（1+损失生命值百分比/4），满血时为 ×1，最高 ×1.25。'
+    },
+    {
+      id: 'springArmor',
+      name: '弹簧装甲',
+      hp: 4,
+      desc: '+4HP；受到接触伤害时，3 秒内弹飞所有伤害到自己的敌方 2 米，冷却 20 秒。'
+    },
+    {
+      id: 'socialInsurance',
+      name: '社会保险',
+      hp: 4,
+      desc: '+4HP；每分钟记录当前总伤害最低的武器，接下来 1 分钟该武器造成的伤害 ×1.3。'
     }
   ];
 // 未解锁时介绍圣物来源
@@ -1801,6 +1819,9 @@ const WEAPON_CODEX_TEXT = {
     bakingGloves: '社区商店购买（160 社区货币）',
     peacefulEra: '社区商店购买（160 社区货币）',
     thinker: '社区商店购买（160 社区货币）',
+    adrenaline: '社区商店购买（160 社区货币）',
+    springArmor: '社区商店购买（160 社区货币）',
+    socialInsurance: '社区商店购买（160 社区货币）',
     gauzeShield: '制造台合成（需纱盾蓝图与材料）',
     wondrousVineRock: '制造台合成（需邪恶蔓岩蓝图与材料）',
     witheredNucleus: '制造台合成（需枯萎原核蓝图与材料）',
@@ -2988,7 +3009,13 @@ const WEAPON_CODEX_TEXT = {
     height: window.innerHeight,
     dpr: 1,
     menu: $('menu'),
+    menuHome: $('menu-home'),
     menuPanel: $('menu-panel'),
+    menuEnterBtn: $('menu-enter-btn'),
+    menuBackBtn: $('menu-back-btn'),
+    choiceDescTip: $('choice-desc-tip'),
+    choiceDescTipTitle: $('choice-desc-tip-title'),
+    choiceDescTipText: $('choice-desc-tip-text'),
     menuDemoBadge: $('menu-demo-badge'),
     menuDemoToggle: $('menu-demo-toggle'),
     menuDemoToggleIcon: $('menu-demo-toggle-icon'),
@@ -3283,6 +3310,27 @@ const WEAPON_CODEX_TEXT = {
   let menuHintTimer = null;
 //历史修改
   const CHANGE_HISTORY = [
+    {
+      date: '2026-12-18',
+      title: '描述中的伤害数字按类型着色',
+      status: '已更新',
+      problem: '图鉴与选择界面的长描述里，伤害点数与冷却、距离、数量等普通数字颜色相同，关键数值不醒目。',
+      fix: '新增描述伤害数字着色：所有与造成伤害点数有关的数字（“N点…伤害”、范围“24-12”、公式“(22+2×咬痕层数)”、“25物理伤害”、“伤害提高至16”“伤害变为24点”“伤害+10”“自伤2点”等）按类型着色——物理与无类型伤害为白、能量为粉红、冰系为青蓝、毒系为紫色；真实伤害没有专属颜色，元素前缀优先，仅真实或无类型沿用物理色；正负号随数值一并着色（如“伤害-1”“伤害+10”“每秒+3”）；升级文本未写明类型时按同武器自动攻击/主动技能类型与描述关键词（如“喷气”“血肉弹”）推断归属；百分比、倍率、冷却、距离、数量等非点数不着色。应用于武器/圣物/敌方/战利品图鉴、武器与圣物选择卡片及悬停浮层、出战配置已选列表、制造台、背包/商店与祝福说明。'
+    },
+    {
+      date: '2026-12-18',
+      title: '新增主界面并精简选择界面',
+      status: '已更新',
+      problem: '主菜单把所有入口和出战配置堆在同一面板里，视觉重心分散；武器/圣物选择卡片被长描述撑高；游戏记录界面未跟随主题。',
+      fix: '新增主界面，仅在偏左侧纵向排列进入游戏、背包/商店、设置、图鉴、游戏说明、游戏记录；原出战武器/圣物、关卡与难度配置完整移入“进入游戏”后的界面（可返回或按 Esc 返回），两个界面均保留 AI 演示背景。武器/圣物选择卡片与出战配置界面的已选武器/圣物列表默认隐藏描述，仅在鼠标悬停或键盘聚焦时以浮层显示。游戏记录界面套用当前主题的面板、卡片、文字与按钮样式。'
+    },
+    {
+      date: '2026-12-17',
+      title: '新增三个社区圣物',
+      status: '已加入',
+      problem: '社区圣物缺少低血量增伤、受击弹飞和按伤害自动补强的构筑选项。',
+      fix: '新增肾上腺素（受伤越重伤害越高，额外乘区 1+已损失生命值比例/4，最高×1.25）、弹簧装甲（受到接触伤害后3秒内弹飞所有伤害到自己的敌方2米，冷却20秒）和社会保险（每60秒记录当前总伤害最低的武器，接下来60秒该武器伤害×1.2），均+4HP，社区商店售价160。'
+    },
     {
       date: '2026-12-15',
       title: '限制BOSS分身存在时间',
@@ -3904,6 +3952,7 @@ const WEAPON_CODEX_TEXT = {
   let shopTab = 'weapons';
   let menuDemo = null;
   let startingMenuDemo = false;
+  let menuScreen = 'home';
   let joystickPointerId = null;
   const touchWeaponPointers = new Map();
 
@@ -4061,6 +4110,7 @@ const WEAPON_CODEX_TEXT = {
     refreshControlHint();
     refreshStartButton();
     resizeCanvas();
+    setMenuScreen('home');
     startMenuDemo();
     syncTutorialTip();
     maybeShowWelcome();
@@ -5735,7 +5785,9 @@ const WEAPON_CODEX_TEXT = {
       if (!target) return '';
       const stateInfo = getCraftRecipeState(recipe);
       const typeLabel = recipe.type === 'weapon' ? '熔炼武器' : '制造圣物';
-      const description = recipe.type === 'weapon' ? getWeaponDetail(target) : target.desc;
+      const description = recipe.type === 'weapon'
+        ? colorizeDamageText(getWeaponDetail(target), getWeaponDefaultDamageType(target.id), target.id)
+        : colorizeDamageText(target.desc);
       const ingredients = [
         { id: recipe.blueprintId, count: 1, blueprint: true },
         ...recipe.materials
@@ -5827,7 +5879,7 @@ const WEAPON_CODEX_TEXT = {
             <div class="shop-item blueprint-shop-item">
               <strong>${item.name}</strong>
               <button type="button" data-buy-item="${id}" ${disabled ? 'disabled' : ''}>${label}</button>
-              <small>${item.desc}</small>
+              <small>${colorizeDamageText(item.desc)}</small>
               ${owned > 0 ? `<small class="shop-owned-count">背包已有 ${owned} 张</small>` : ''}
             </div>
           `;
@@ -5836,7 +5888,7 @@ const WEAPON_CODEX_TEXT = {
           <div class="shop-item">
             <strong>${item.name}</strong>
             <button type="button" data-buy-item="${id}" ${state.progress.currency < item.price ? 'disabled' : ''}>${item.price} 币</button>
-            <small>${item.desc}</small>
+            <small>${colorizeDamageText(item.desc)}</small>
             ${owned > 0 ? `<small class="shop-owned-count">背包已有 ${owned}</small>` : ''}
           </div>
         `;
@@ -5855,7 +5907,7 @@ const WEAPON_CODEX_TEXT = {
             ${owned
               ? '<span class="owned">已拥有</span>'
               : `<button type="button" data-buy-relic="${id}" ${state.progress.currency < COMMUNITY_RELIC_PRICE ? 'disabled' : ''}>${COMMUNITY_RELIC_PRICE} 币</button>`}
-            <small>${relic.desc}</small>
+            <small>${colorizeDamageText(relic.desc)}</small>
           </div>
         `;
       }).join('');
@@ -5873,7 +5925,7 @@ const WEAPON_CODEX_TEXT = {
             ${owned
               ? '<span class="owned">已拥有</span>'
               : `<button type="button" data-buy-weapon="${id}" ${state.progress.currency < COMMUNITY_WEAPON_PRICE ? 'disabled' : ''}>${COMMUNITY_WEAPON_PRICE} 币</button>`}
-            <small>${getWeaponDetail(weapon)}</small>
+            <small>${colorizeDamageText(getWeaponDetail(weapon), getWeaponDefaultDamageType(weapon.id), weapon.id)}</small>
           </div>
         `;
       }).join('');
@@ -5903,7 +5955,7 @@ const WEAPON_CODEX_TEXT = {
               <div class="shop-item blueprint-item">
                 <strong>${item.name} ×${counts[id]}</strong>
                 <span class="owned">蓝图 · 不可出售</span>
-                <small>${item.desc}</small>
+                <small>${colorizeDamageText(item.desc)}</small>
               </div>
             `;
           }
@@ -5916,7 +5968,7 @@ const WEAPON_CODEX_TEXT = {
                   <button type="button" data-use-item="${id}" ${canUse ? '' : 'disabled'}>使用1</button>
                   <button type="button" data-use-all-item="${id}" ${canUse ? '' : 'disabled'}>全部使用</button>
                 </span>
-                <small>${item.desc}</small>
+                <small>${colorizeDamageText(item.desc)}</small>
               </div>
             `;
           }
@@ -6231,7 +6283,7 @@ const WEAPON_CODEX_TEXT = {
         <div class="codex-meta"><b>获得：</b>${getLootSourceText(id)}</div>
         <div class="codex-meta"><b>出售：</b>${sellText}</div>
         <div class="codex-meta"><b>制造：</b>${getLootCraftText(id)}</div>
-        ${item.usable && item.desc ? `<p class="codex-detail">${item.desc}</p>` : ''}
+        ${item.usable && item.desc ? `<p class="codex-detail">${colorizeDamageText(item.desc)}</p>` : ''}
       </div>
     `;
   }
@@ -6262,12 +6314,292 @@ const WEAPON_CODEX_TEXT = {
       .replace(/\s+/g, ' ')
       .trim();
   }
+
+  // 描述文本中的伤害点数着色：颜色与局内飘字一致，元素类型优先，无类型/仅真实伤害沿用物理色
+  const DMG_TEXT_CLASS = {
+    physical: 'dmg-physical',
+    energy: 'dmg-energy',
+    ice: 'dmg-ice',
+    poison: 'dmg-poison'
+  };
+  const DMG_TEXT_WORD_TYPES = [
+    ['能量', 'energy'],
+    ['冰', 'ice'],
+    ['毒', 'poison'],
+    ['物理', 'physical']
+  ];
+  const DMG_TEXT_TOKEN_RE = /[（(][^（）()\n]{1,26}[)）]|\d+(?:\.\d+)?(?:\s*[-–—~～到至]\s*\d+(?:\.\d+)?)?/g;
+  const DMG_TEXT_DESC_SEQ = '(?:(?:物理|能量|冰系|冰|毒系|毒|火系|火|真实|持续|尖刺|爆炸|随机属性|随机类型|随机|范围|等范围|随距离线性递减的|随距离线性衰减的|随距离递减的|的)\\s*){0,5}(?:伤害|自伤)';
+  const DMG_TEXT_DESC_RE = new RegExp('^' + DMG_TEXT_DESC_SEQ);
+  const DMG_TEXT_STAT_RES = [
+    /伤害(?:数值|值|量|的)*(?:各|分别|额外|又|再|直接)?(?:提高|增加|提升|增强|增长|上升|降低|减少|缩减|增|减)(?:至|到|为)?\s*$/,
+    /(?:最高|最低|最大|最小)(?:每次|单次)?伤害(?:为|是|达到|可达|可达到|约)?\s*$/,
+    /伤害(?:最低|最高|最大|最小|最多|至少)(?:为|是)?\s*$/,
+    /伤害(?:变为|改为|变成|成了?|达到)\s*$/,
+    /伤害(?:为|是|=|＝)\s*$/,
+    /伤害[^，。；、\d]{0,5}[+\-＋－]\s*$/,
+    /伤害(?:从|由)\s*$/,
+    /伤害(?:有|的)?上限(?:为|是)?\s*$/,
+    /自伤\s*$/,
+    /伤害\s*$/,
+    /伤害公式(?:变为|改为|变成|为|是)\s*$/
+  ];
+  const DMG_TEXT_UNIT_AFTER_RE = /^\s*(?:%|％|倍|秒|米|m(?![a-z])|M(?![a-z])|层|个|次|颗|发|枚|支|座|名|种|度|段|码|HP|金币|货币|经验|件|处|面|道|条|只|张|本|把|帧)/;
+
+  function dmgTypeFromText(segment) {
+    for (const [word, type] of DMG_TEXT_WORD_TYPES) {
+      if (segment.includes(word)) return type;
+    }
+    return null;
+  }
+
+  function dmgSentenceAround(text, start, end) {
+    const boundary = /[。；;！？\n]/;
+    let left = start;
+    while (left > 0 && !boundary.test(text[left - 1])) left -= 1;
+    let right = end;
+    while (right < text.length && !boundary.test(text[right])) right += 1;
+    return text.slice(left, right);
+  }
+
+  function dmgTypeFromSentence(sentence) {
+    const found = [];
+    for (const [word, type] of DMG_TEXT_WORD_TYPES) {
+      const idx = sentence.indexOf(word);
+      if (idx >= 0) found.push({ idx, type });
+    }
+    if (found.length === 0) return null;
+    found.sort((a, b) => a.idx - b.idx);
+    return found[0].type;
+  }
+
+  function isFormulaToken(token) {
+    if (!/^[（(]/.test(token)) return false;
+    const inner = token.slice(1, -1);
+    return /\d/.test(inner) && /^[\d\s.A-Za-z\u4e00-\u9fa5×+\-*/]+$/.test(inner);
+  }
+
+  function getWeaponDefaultDamageType(id) {
+    const meta = WEAPON_CODEX[id];
+    if (!meta || !Array.isArray(meta.damage)) return 'physical';
+    const found = [];
+    for (const label of meta.damage) {
+      const type = dmgTypeFromText(String(label));
+      if (type && !found.includes(type)) found.push(type);
+    }
+    return found.length > 0 ? found[0] : 'physical';
+  }
+
+  // 文案未写明伤害类型时（如“自动攻击的伤害提高至19”“血肉弹爆炸伤害提高至36-18”），
+  // 从同武器被动/自动/主动描述中的伤害关键词与“自动攻击/技能”指代推断归属类型
+  const DMG_HINT_STOP_RE = /[的了和与在为对会被将并或不每该其所都有到至从由于就可须要能时后前中里上下个次点些且也都只再又很更最一二三四五六七八九十几多少内外间处地得着过吗呢把让使向朝及等其此本各]/;
+  const DMG_HINT_BLACKLIST = new Set([
+    '伤害', '自伤', '造成', '受到', '敌方', '敌人', '玩家', '目标', '范围', '距离', '半径', '角度',
+    '时间', '冷却', '间隔', '攻击', '自动', '主动', '技能', '效果', '命中', '爆炸', '移动', '速度',
+    '移速', '弹速', '持续', '单位', '状态', '标记', '层数', '数量', '次数', '上限', '下限', '概率',
+    '比例', '基础', '额外', '随机', '所有', '附近', '周围', '最近', '最远', '当前', '期间', '然后',
+    '并且', '以及', '或者', '如果', '存在', '产生', '释放', '发射', '投掷', '使用', '进入', '变为',
+    '改为', '变成', '达到', '提高', '增加', '提升', '增强', '增长', '上升', '降低', '减少', '缩减',
+    '附加', '获得', '消耗', '召唤', '生成', '触发', '每秒', '每次', '每多', '每隔', '最多', '最少',
+    '最高', '最低', '生命', '生命值', '护盾', '回复', '恢复', '模式', '类型', '属性', '颜色', '体型',
+    '体积', '普通', '精英', '首领', '等级', '熟练', '免疫', '转化', '转换', '击退', '眩晕', '减速',
+    '加速', '冰冻', '持续伤害', '爆炸伤害', '尖刺伤害', '真实伤害', '物理伤害', '能量伤害',
+    '冰系伤害', '毒系伤害', '近战伤害', '接触伤害', '远程伤害', '范围伤害', '伤害类型', '伤害数值'
+  ]);
+  const damageHintCache = new Map();
+
+  function collectCjkKeys(sentence) {
+    const keys = new Set();
+    const runs = String(sentence || '').match(/[\u4e00-\u9fa5]+/g) || [];
+    for (const run of runs) {
+      for (let len = 4; len >= 2; len--) {
+        for (let i = 0; i + len <= run.length; i++) {
+          const key = run.slice(i, i + len);
+          if (DMG_HINT_STOP_RE.test(key)) continue;
+          if (DMG_HINT_BLACKLIST.has(key) || /伤害|自伤/.test(key)) continue;
+          keys.add(key);
+        }
+      }
+    }
+    return [...keys].sort((a, b) => b.length - a.length);
+  }
+
+  function sentenceDamageTypes(sentence) {
+    const types = [];
+    const words = [['能量', 'energy'], ['冰系', 'ice'], ['冰', 'ice'], ['毒系', 'poison'], ['毒', 'poison'], ['物理', 'physical']];
+    const text = String(sentence || '');
+    for (let i = 0; i < text.length; i += 1) {
+      for (const [word, type] of words) {
+        if (!text.startsWith(word, i)) continue;
+        const tail = text.slice(i + word.length, i + word.length + 8);
+        if (/伤害|自伤/.test(tail) && !types.includes(type)) types.push(type);
+      }
+    }
+    return types;
+  }
+
+  function getWeaponDamageHints(weaponId) {
+    if (!weaponId) return null;
+    if (damageHintCache.has(weaponId)) return damageHintCache.get(weaponId);
+    const codex = WEAPON_CODEX[weaponId];
+    const text = WEAPON_CODEX_TEXT[weaponId];
+    if (!codex || !text) {
+      damageHintCache.set(weaponId, null);
+      return null;
+    }
+    const map = new Map();
+    const collectTypes = (raw) => {
+      const found = [];
+      for (const sent of String(raw || '').split(/[。；;！？\n]/)) {
+        const types = sentenceDamageTypes(sent);
+        for (const type of types) {
+          if (!found.includes(type)) found.push(type);
+        }
+        if (types.length !== 1) continue;
+        for (const key of collectCjkKeys(sent)) {
+          if (!map.has(key)) map.set(key, types[0]);
+        }
+      }
+      return found;
+    };
+    for (const raw of [codex.detail, text.passive, text.auto, text.active]) collectTypes(raw);
+    const autoTypes = collectTypes(text.auto);
+    const activeTypes = collectTypes(text.active);
+    const hints = {
+      map,
+      auto: autoTypes.length === 1 ? autoTypes[0] : null,
+      active: activeTypes.length === 1 ? activeTypes[0] : null
+    };
+    damageHintCache.set(weaponId, hints);
+    return hints;
+  }
+
+  function inferWeaponDamageType(sentence, weaponId) {
+    const hints = getWeaponDamageHints(weaponId);
+    if (!hints) return null;
+    if (hints.auto && /自动攻击/.test(sentence)) return hints.auto;
+    if (hints.active && /(?:主动技能|主动|技能)/.test(sentence)) return hints.active;
+    for (const key of collectCjkKeys(sentence)) {
+      const type = hints.map.get(key);
+      if (type) return type;
+    }
+    return null;
+  }
+
+  function scanDamageText(text, defaultType, weaponId) {
+    const source = String(text || '');
+    if (!source) return [];
+    const fallbackType = DMG_TEXT_CLASS[defaultType] ? defaultType : 'physical';
+    const spans = [];
+    const tokenRe = new RegExp(DMG_TEXT_TOKEN_RE.source, 'g');
+    let match;
+    while ((match = tokenRe.exec(source))) {
+      const token = match[0];
+      const start = match.index;
+      const end = start + token.length;
+      if (/^[（(]/.test(token) && !isFormulaToken(token)) {
+        tokenRe.lastIndex = start + 1;
+        continue;
+      }
+      const beforeRaw = source.slice(Math.max(0, start - 40), start);
+      if (!/^[（(]/.test(token) && /[×xX*]\s*$/.test(beforeRaw)) continue;
+      const afterRaw = source.slice(end, end + 26);
+      const after = afterRaw.replace(/^\s+/, '');
+      let descSegment = null;
+
+      // 形式一：数字 + 点 + 伤害描述（如“13点能量真实伤害”“(22+2×咬痕层数)点物理伤害”）
+      if (after.startsWith('点')) {
+        const rest = after.slice(1);
+        if (!/^[：:]/.test(rest)) {
+          const window = rest.slice(0, 16);
+          const dmgMatch = /伤害|自伤/.exec(window);
+          if (dmgMatch && !/[：:。；;，,、！？!?]/.test(window.slice(0, dmgMatch.index))) {
+            descSegment = window.slice(0, dmgMatch.index + dmgMatch[0].length);
+          } else if (/^(?:随机类型|随机属性)/.test(rest) && /伤害|自伤/.test(rest.slice(0, 30))) {
+            descSegment = '随机类型';
+          } else {
+            const typedComma = /^(物理|能量|冰系|毒系|冰|毒|火系|火|真实)\s*[，,、]/.exec(rest);
+            if (typedComma && /伤害|自伤/.test(dmgSentenceAround(source, start, end))) {
+              descSegment = typedComma[1];
+            }
+          }
+        }
+      }
+      // 形式二：数字 + 伤害描述（无“点”，如“24物理伤害”“50-25的物理爆炸伤害”）
+      if (!descSegment) {
+        const descMatch = DMG_TEXT_DESC_RE.exec(after);
+        if (descMatch) descSegment = descMatch[0];
+      }
+
+      let isDamage = Boolean(descSegment);
+      let isStatMatch = false;
+      if (!isDamage) {
+        // 形式三：伤害数值短语（如“伤害提高至16”“伤害变为24点”“伤害+10”“自伤2点”）
+        const statHit = DMG_TEXT_STAT_RES.some((re) => re.test(beforeRaw)) && !DMG_TEXT_UNIT_AFTER_RE.test(afterRaw);
+        if (statHit) {
+          isDamage = true;
+          isStatMatch = true;
+        }
+      }
+      const sentence = dmgSentenceAround(source, start, end);
+      if (!isDamage && /伤害(?:从|由)[^。；;]*开始/.test(sentence) && !DMG_TEXT_UNIT_AFTER_RE.test(afterRaw)) {
+        if (/每秒\s*[+＋\-－]\s*$/.test(beforeRaw) || /最多\s*$/.test(beforeRaw)) {
+          isDamage = true;
+          isStatMatch = true;
+        }
+      }
+      if (!isDamage) continue;
+
+      let spanStart = start;
+      let spanEnd = end;
+      if (isStatMatch) {
+        // 符号属于伤害数值的一部分（如“伤害-1”“伤害+10”“每秒+3”），一并着色
+        const signMatch = /([+\-＋－])\s*$/.exec(beforeRaw);
+        if (signMatch) {
+          const signPos = start - (beforeRaw.length - signMatch.index);
+          spanStart = signPos;
+        }
+        const tail = source.slice(end);
+        const slashMore = /^(?:\s*\/\s*\d+(?:\.\d+)?)+/.exec(tail);
+        const plusMore = /^\s*\+\s*\d+(?:\.\d+)?/.exec(tail);
+        if (slashMore) spanEnd = end + slashMore[0].length;
+        else if (plusMore) spanEnd = end + plusMore[0].length;
+      }
+      let type = descSegment ? dmgTypeFromText(descSegment) : null;
+      if (!type) type = dmgTypeFromSentence(sentence);
+      if (!type && isStatMatch) type = inferWeaponDamageType(sentence, weaponId);
+      if (!type) type = fallbackType;
+      if (isStatMatch && /接触伤害/.test(source.slice(Math.max(0, start - 10), start))) {
+        type = 'physical';
+      }
+      spans.push({ start: spanStart, end: spanEnd, type });
+      tokenRe.lastIndex = Math.max(tokenRe.lastIndex, spanEnd);
+    }
+    return spans;
+  }
+
+  function colorizeDamageText(text, defaultType, weaponId) {
+    const source = String(text || '');
+    if (!source) return '';
+    const spans = scanDamageText(source, defaultType, weaponId);
+    if (spans.length === 0) return source;
+    let result = '';
+    let cursor = 0;
+    for (const span of spans) {
+      result += source.slice(cursor, span.start);
+      result += `<span class="dmg-num ${DMG_TEXT_CLASS[span.type]}">${source.slice(span.start, span.end)}</span>`;
+      cursor = span.end;
+    }
+    result += source.slice(cursor);
+    return result;
+  }
 //图鉴设置
   function codexWeaponCard(weapon) {
     const meta = WEAPON_CODEX[weapon.id];
     if (!meta) return '';
     const text = WEAPON_CODEX_TEXT[weapon.id] || { passive: '', auto: '', active: '', levels: ['', '', ''] };
-    const brief = codexText(meta.detail || getWeaponDetail(weapon));
+    const weaponType = getWeaponDefaultDamageType(weapon.id);
+    const brief = colorizeDamageText(codexText(meta.detail || getWeaponDetail(weapon)), weaponType, weapon.id);
     const tags = [meta.category, ...meta.tags].map((tag) => `<span class="codex-tag">${tag}</span>`).join('');
     const active = weapon.noActive || weapon.activeUnlockLevel >= 99
       ? '无主动'
@@ -6278,9 +6610,11 @@ const WEAPON_CODEX_TEXT = {
       activeText = `熟练${unlockMatch[1]}级解锁，具体效果见熟练${unlockMatch[1]}级。`;
     }
     const showActive = activeText && !/^无[。.]?$/.test(activeText);
+    const activeHtml = showActive ? colorizeDamageText(activeText, weaponType, weapon.id) : '';
     const levels = [1, 2, 3].map((level) => {
       const value = codexText(text.levels[level - 1]);
-      return value ? `<div class="codex-detail"><b>熟练${level}级：</b>${value}</div>` : '';
+      const valueHtml = value ? colorizeDamageText(value, weaponType, weapon.id) : '';
+      return valueHtml ? `<div class="codex-detail"><b>熟练${level}级：</b>${valueHtml}</div>` : '';
     }).join('');
     const expanded = expandedCodexWeapons.has(weapon.id);
     const clearClass = getWeaponClearClass(weapon.id);
@@ -6295,9 +6629,9 @@ const WEAPON_CODEX_TEXT = {
         <div class="codex-weapon-details">
           <div class="codex-meta"><b>可造成伤害类型：</b>${meta.damage.join(' / ')}</div>
           <p class="codex-brief"><b>粗略描述：</b>${brief}</p>
-          <div class="codex-detail"><b>被动效果：</b>${codexText(text.passive) || '无。'}</div>
-          <div class="codex-detail"><b>自动攻击：</b>${codexText(text.auto) || '无。'}</div>
-          ${showActive ? `<div class="codex-detail"><b>主动释放：</b>${activeText}</div>` : ''}
+          <div class="codex-detail"><b>被动效果：</b>${colorizeDamageText(codexText(text.passive), weaponType, weapon.id) || '无。'}</div>
+          <div class="codex-detail"><b>自动攻击：</b>${colorizeDamageText(codexText(text.auto), weaponType, weapon.id) || '无。'}</div>
+          ${showActive ? `<div class="codex-detail"><b>主动释放：</b>${activeHtml}</div>` : ''}
           ${levels}
         </div>
       </article>
@@ -6312,7 +6646,7 @@ const WEAPON_CODEX_TEXT = {
         <div class="codex-card-head"><span class="codex-weapon-title">${relicIconMarkup(relic.id, 'codex')}<strong>${relic.name}</strong></span><span class="codex-id">${relic.id} · ${status}</span></div>
         <div class="codex-meta"><b>获取方式：</b>${getRelicCodexSource(relic)}</div>
         <div class="codex-meta"><b>额外生命值：</b>+${relic.hp || 0} HP${regen}</div>
-        <p class="codex-detail"><b>特殊机制：</b>${relic.desc}</p>
+        <p class="codex-detail"><b>特殊机制：</b>${colorizeDamageText(relic.desc)}</p>
       </article>
     `;
   }
@@ -6340,7 +6674,7 @@ const WEAPON_CODEX_TEXT = {
             <span>速度<b>${codexStatValue(normal.speed)} / ${codexStatValue(hard.speed)} / ${codexStatValue(extreme.speed)}</b></span>
             <span>接触<b>${codexStatValue(normal.damage)} / ${codexStatValue(hard.damage)} / ${codexStatValue(extreme.damage)}</b></span>
           </div>
-          <p class="codex-detail"><b>机制：</b>${ENEMY_CODEX_NOTES[typeId] || '暂无说明。'}</p>
+          <p class="codex-detail"><b>机制：</b>${colorizeDamageText(ENEMY_CODEX_NOTES[typeId] || '暂无说明。')}</p>
         </div>
       </article>
     `;
@@ -6691,13 +7025,15 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function renderMenuRelics() {
+    hideChoiceDescTooltip();
     const selected = getSelectedRelics();
     ui.menuRelics.innerHTML = selected.length > 0
       ? selected.map((relic) => (
-          `<li><div class="loadout-weapon-head">${relicIconMarkup(relic.id, 'menu')}<strong>${relic.name}</strong></div><span>${relic.desc}</span></li>`
+          `<li class="loadout-item"><div class="loadout-weapon-head">${relicIconMarkup(relic.id, 'menu')}<strong><span class="loadout-name">${relic.name}</span></strong></div><span class="loadout-desc">${colorizeDamageText(relic.desc)}</span></li>`
         )).join('')
       : '<li class="loadout-empty">未携带圣物</li>';
     hydrateRelicIcons(ui.menuRelics);
+    bindChoiceDescTooltips(ui.menuRelics);
     ui.relicSelectBtn.textContent = `选择圣物（${selected.length} 件）`;
     renderRelicBar();
   }
@@ -6712,6 +7048,51 @@ const WEAPON_CODEX_TEXT = {
     layoutTouchRelicBar();
   }
 
+  function hideChoiceDescTooltip() {
+    if (!ui.choiceDescTip) return;
+    setHidden(ui.choiceDescTip, true);
+    ui.choiceDescTip.style.left = '';
+    ui.choiceDescTip.style.top = '';
+  }
+
+  function showChoiceDescTooltip(card) {
+    if (!ui.choiceDescTip || !card || !card.isConnected) return;
+    const descEl = card.querySelector('.weapon-choice-desc, .loadout-desc');
+    const text = descEl ? descEl.textContent.trim() : '';
+    if (!text) {
+      hideChoiceDescTooltip();
+      return;
+    }
+    const nameEl = card.querySelector('.weapon-choice-name > span, .loadout-name');
+    ui.choiceDescTipTitle.textContent = nameEl ? nameEl.textContent.trim() : '';
+    ui.choiceDescTipText.innerHTML = descEl ? descEl.innerHTML : '';
+    setHidden(ui.choiceDescTip, false);
+    const margin = 10;
+    const gap = 8;
+    const rect = card.getBoundingClientRect();
+    const tipRect = ui.choiceDescTip.getBoundingClientRect();
+    let left = Math.min(rect.left, window.innerWidth - margin - tipRect.width);
+    left = Math.max(margin, left);
+    let top = rect.bottom + gap;
+    if (top + tipRect.height > window.innerHeight - margin) {
+      const above = rect.top - gap - tipRect.height;
+      top = above >= margin ? above : Math.max(margin, window.innerHeight - margin - tipRect.height);
+    }
+    ui.choiceDescTip.style.left = `${Math.round(left)}px`;
+    ui.choiceDescTip.style.top = `${Math.round(top)}px`;
+  }
+
+  function bindChoiceDescTooltips(container) {
+    if (!container) return;
+    container.querySelectorAll('.weapon-choice, .loadout-item').forEach((card) => {
+      if (!card.querySelector('.weapon-choice-desc, .loadout-desc')) return;
+      card.addEventListener('mouseenter', () => showChoiceDescTooltip(card));
+      card.addEventListener('mouseleave', hideChoiceDescTooltip);
+      card.addEventListener('focus', () => showChoiceDescTooltip(card));
+      card.addEventListener('blur', hideChoiceDescTooltip);
+    });
+  }
+
   function openRelicSelect() {
     if (state.mode !== 'menu') return;
     syncTutorialTip();
@@ -6724,6 +7105,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function closeRelicSelect() {
+    hideChoiceDescTooltip();
     setHidden(ui.relicSelect, true);
     if (document.activeElement && typeof document.activeElement.blur === 'function') {
       document.activeElement.blur();
@@ -6736,6 +7118,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function renderRelicSelect() {
+    hideChoiceDescTooltip();
     const unlockedRelics = getUnlockedRelics();
     const unlockedIdsList = unlockedRelics.map((relic) => relic.id);
     const unlockedIds = new Set(unlockedIdsList);
@@ -6747,11 +7130,12 @@ const WEAPON_CODEX_TEXT = {
         <div class="weapon-choice relic-choice${selected ? ' is-selected' : ''}${unlocked ? '' : ' is-locked'}" data-relic-id="${relic.id}" role="button" tabindex="0">
           <span class="weapon-choice-tag">${unlocked ? (selected ? '已选' : '未选') : '未解锁'}</span>
           <span class="weapon-choice-name">${relicIconMarkup(relic.id, 'option')}<span>${relic.name}</span></span>
-          <span class="weapon-choice-desc">${unlocked ? relic.desc : `获取方式：${source}`}</span>
+          <span class="weapon-choice-desc">${unlocked ? colorizeDamageText(relic.desc) : `获取方式：${source}`}</span>
         </div>
       `;
     }).join('');
     hydrateRelicIcons(ui.relicSelectGrid);
+    bindChoiceDescTooltips(ui.relicSelectGrid);
 
     ui.relicSelectGrid.querySelectorAll('.relic-choice').forEach((card) => {
       if (!unlockedIds.has(card.dataset.relicId)) return;
@@ -6769,7 +7153,7 @@ const WEAPON_CODEX_TEXT = {
     ui.relicSelectConfirm.disabled = false;
     ui.relicSelectHint.textContent = unlockedIdsList.length === 0
       ? '当前没有已解锁圣物；可以直接开始游戏，未解锁圣物可通过击杀指定敌人或首次通关获得。'
-      : '最多选择 3 件，也可以不选圣物直接开始；冰晶体与墨鱼丸不能同时装备；未解锁圣物可查看获取方式。';
+      : '最多选择 3 件，也可以不选圣物直接开始；悬停卡片可查看描述与获取方式；冰晶体与墨鱼丸不能同时装备。';
     ui.relicSelectHint.className = 'weapon-select-hint';
   }
 
@@ -6803,14 +7187,16 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function renderMenuLoadout() {
+    hideChoiceDescTooltip();
     const selected = getSelectedWeapons();
     ui.menuWeapons.innerHTML = selected.length > 0
       ? selected.map((weapon) => {
           const clearClass = getWeaponClearClass(weapon.id);
-          return `<li${clearClass ? ` class="${clearClass}"` : ''}><div class="loadout-weapon-head">${weaponIconMarkup(weapon.id, 'menu')}<strong>${weapon.name}<em>Lv${getWeaponLevel(weapon.id)} · 熟练 ${formatNumber(getWeaponProficiency(weapon.id))}</em></strong></div><span>${getWeaponDetail(weapon)}</span></li>`;
+          return `<li class="loadout-item${clearClass ? ` ${clearClass}` : ''}"><div class="loadout-weapon-head">${weaponIconMarkup(weapon.id, 'menu')}<strong><span class="loadout-name">${weapon.name}</span><em>Lv${getWeaponLevel(weapon.id)} · 熟练 ${formatNumber(getWeaponProficiency(weapon.id))}</em></strong></div><span class="loadout-desc">${colorizeDamageText(getWeaponDetail(weapon), getWeaponDefaultDamageType(weapon.id), weapon.id)}</span></li>`;
         }).join('')
       : '<li class="loadout-empty">尚未选择开局武器</li>';
     hydrateWeaponIcons(ui.menuWeapons);
+    bindChoiceDescTooltips(ui.menuWeapons);
     ui.weaponSelectBtn.textContent = state.progress.starterSelected
       ? `选择 3 件（${state.loadout.length}/3）`
       : '请先选择初始武器';
@@ -6901,7 +7287,7 @@ const WEAPON_CODEX_TEXT = {
         <div class="weapon-choice${selected ? ' is-selected' : ''}" data-starter-weapon="${weapon.id}" role="button" tabindex="0">
           <span class="weapon-choice-tag">${selected ? '已选' : '新手'}</span>
           <span class="weapon-choice-name">${weaponIconMarkup(weapon.id, 'option')}<span>${weapon.name}</span></span>
-          <span class="weapon-choice-desc">${getWeaponDetail(weapon)}</span>
+          <span class="weapon-choice-desc">${colorizeDamageText(getWeaponDetail(weapon), getWeaponDefaultDamageType(weapon.id), weapon.id)}</span>
         </div>
       `;
     }).join('');
@@ -7008,7 +7394,7 @@ const WEAPON_CODEX_TEXT = {
         <div class="weapon-choice${selected ? ' is-selected' : ''}" data-unlock-weapon="${weapon.id}" role="button" tabindex="0">
           <span class="weapon-choice-tag">${selected ? '已选' : category}</span>
           <span class="weapon-choice-name">${weaponIconMarkup(weapon.id, 'option')}<span>${weapon.name}</span></span>
-          <span class="weapon-choice-desc">${getWeaponDetail(weapon)}</span>
+          <span class="weapon-choice-desc">${colorizeDamageText(getWeaponDetail(weapon), getWeaponDefaultDamageType(weapon.id), weapon.id)}</span>
         </div>
       `;
     }).join('');
@@ -7211,6 +7597,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function closeWeaponSelect() {
+    hideChoiceDescTooltip();
     setHidden(ui.weaponSelect, true);
     if (document.activeElement && typeof document.activeElement.blur === 'function') {
       document.activeElement.blur();
@@ -7227,6 +7614,7 @@ const WEAPON_CODEX_TEXT = {
   }
 
   function renderWeaponSelect() {
+    hideChoiceDescTooltip();
     ui.weaponSelectGrid.innerHTML = WEAPONS.map((weapon) => {
       const unlocked = isWeaponUnlocked(weapon.id);
       const selected = weaponDraft.includes(weapon.id);
@@ -7253,6 +7641,9 @@ const WEAPON_CODEX_TEXT = {
       }).join('');
       const codexDetail = WEAPON_CODEX[weapon.id] && WEAPON_CODEX[weapon.id].detail;
       const description = unlocked ? (codexDetail || getWeaponDetail(weapon)) : lockedText;
+      const descriptionHtml = unlocked
+        ? colorizeDamageText(description, getWeaponDefaultDamageType(weapon.id), weapon.id)
+        : description;
       const clearClass = getWeaponClearClass(weapon.id);
       const clearTier = getWeaponClearTier(weapon.id);
 
@@ -7260,7 +7651,7 @@ const WEAPON_CODEX_TEXT = {
         <div class="weapon-choice${selected ? ' is-selected' : ''}${unlocked ? '' : ' is-locked'}${clearClass ? ` ${clearClass}` : ''}" data-weapon-id="${weapon.id}"${clearTier ? ` data-clear-tier="${clearTier}"` : ''} role="button" tabindex="0">
           <span class="weapon-choice-tag">${unlocked ? (selected ? '已选' : '未选') : '未解锁'}</span>
           <span class="weapon-choice-name">${weaponIconMarkup(weapon.id, 'option')}<span>${weapon.name}</span></span>
-          <span class="weapon-choice-desc">${description}</span>
+          <span class="weapon-choice-desc">${descriptionHtml}</span>
           <span class="weapon-level-row">
             <span>熟练度 ${formatNumber(proficiency)}/1200</span>
             <span class="weapon-levels">${unlocked ? levelButtons : `<span class="weapon-locked-note">${lockedNote}</span>`}</span>
@@ -7269,6 +7660,7 @@ const WEAPON_CODEX_TEXT = {
       `;
     }).join('');
     hydrateWeaponIcons(ui.weaponSelectGrid);
+    bindChoiceDescTooltips(ui.weaponSelectGrid);
 
     ui.weaponSelectGrid.querySelectorAll('.weapon-choice').forEach((button) => {
       if (button.classList.contains('is-locked')) return;
@@ -7292,7 +7684,7 @@ const WEAPON_CODEX_TEXT = {
     ui.weaponSelectCount.textContent = `已选 ${weaponDraft.length} / 3`;
     ui.weaponSelectCount.className = weaponDraft.length === 3 ? 'subtitle compact' : 'subtitle compact warn';
     ui.weaponSelectConfirm.disabled = weaponDraft.length !== 3;
-    ui.weaponSelectHint.textContent = '点击武器卡选择或取消；熟练度达到 300/700/1200 后才会解锁 1/2/3 级，也可以继续使用低阶。熔炼武器需在制造台合成后才会解锁。';
+    ui.weaponSelectHint.textContent = '点击武器卡选择或取消；悬停卡片可查看机制描述；熟练度达到 300/700/1200 后才会解锁 1/2/3 级，也可以继续使用低阶。';
     ui.weaponSelectHint.className = 'weapon-select-hint';
   }
 
@@ -7394,6 +7786,8 @@ const WEAPON_CODEX_TEXT = {
 
   function bindEvents() {
     $('start-btn').addEventListener('click', startRun);
+    if (ui.menuEnterBtn) ui.menuEnterBtn.addEventListener('click', openMenuSetup);
+    if (ui.menuBackBtn) ui.menuBackBtn.addEventListener('click', openMenuHome);
     ui.tutorialCoachAction.addEventListener('click', () => {
       if (tutorialStepKey) runTutorialAction(tutorialStepKey);
     });
@@ -7401,8 +7795,11 @@ const WEAPON_CODEX_TEXT = {
     ui.tutorialCompleteClose.addEventListener('click', hideTutorialCompleteNotice);
     ui.welcomeEnter.addEventListener('click', closeWelcome);
     window.addEventListener('resize', () => {
+      hideChoiceDescTooltip();
       if (tutorialStepKey) syncTutorialTip();
     });
+    if (ui.weaponSelectGrid) ui.weaponSelectGrid.addEventListener('scroll', hideChoiceDescTooltip, { passive: true });
+    if (ui.relicSelectGrid) ui.relicSelectGrid.addEventListener('scroll', hideChoiceDescTooltip, { passive: true });
     ui.menuDemoToggle.addEventListener('click', toggleMenuDemoView);
     $('weapon-select-btn').addEventListener('click', openWeaponSelect);
     $('starter-select-btn').addEventListener('click', openStarterSelect);
@@ -7780,6 +8177,12 @@ const WEAPON_CODEX_TEXT = {
       return;
     }
 
+    if (state.mode === 'menu' && menuScreen === 'setup' && code === 'Escape') {
+      event.preventDefault();
+      openMenuHome();
+      return;
+    }
+
     if (state.mode === 'blessing') {
       const blessingActions = ['weapon1', 'weapon2', 'weapon3'];
       const blessingIndex = blessingActions.findIndex((action) => code === getBind(action));
@@ -7802,7 +8205,8 @@ const WEAPON_CODEX_TEXT = {
 
     if (state.mode === 'menu' && (code === 'Enter' || code === 'Space') && !buttonFocused && !event.repeat) {
       event.preventDefault();
-      startRun();
+      if (menuScreen === 'home') openMenuSetup();
+      else startRun();
       return;
     }
 
@@ -7934,7 +8338,7 @@ const WEAPON_CODEX_TEXT = {
       return `
         <button type="button" class="blessing-card" data-blessing="${blessing.id}">
           <strong>${blessing.name}</strong>
-          <span>${blessing.desc}</span>
+          <span>${colorizeDamageText(blessing.desc)}</span>
         </button>
       `;
     }).join('');
@@ -8155,6 +8559,26 @@ const WEAPON_CODEX_TEXT = {
     beginRun();
   }
 
+  function setMenuScreen(screen) {
+    menuScreen = screen === 'setup' ? 'setup' : 'home';
+    if (ui.menuHome) setHidden(ui.menuHome, menuScreen !== 'home');
+    if (ui.menuPanel) setHidden(ui.menuPanel, menuScreen !== 'setup');
+    hideChoiceDescTooltip();
+    syncTutorialTip();
+  }
+
+  function openMenuSetup() {
+    if (state.mode !== 'menu') return;
+    hideMenuHint();
+    setMenuScreen('setup');
+  }
+
+  function openMenuHome() {
+    if (state.mode !== 'menu') return;
+    hideMenuHint();
+    setMenuScreen('home');
+  }
+
   function showMenu() {
     if (isCombatTutorialTip(tutorialStepKey)) hideCombatTutorialTip();
     stopMenuDemo();
@@ -8259,6 +8683,7 @@ const WEAPON_CODEX_TEXT = {
     setHidden(ui.starterSelect, true);
     setHidden(ui.welcome, true);
     hideMenuHint();
+    setMenuScreen('home');
     startMenuDemo();
     syncTutorialTip();
     maybeShowWelcome();
@@ -8273,6 +8698,7 @@ const WEAPON_CODEX_TEXT = {
     if (!ui.menu) return;
     ui.menu.classList.toggle('is-collapsed', collapsed);
     if (ui.menuPanel) ui.menuPanel.inert = collapsed;
+    if (ui.menuHome) ui.menuHome.inert = collapsed;
     if (ui.menuDemoToggle) {
       ui.menuDemoToggle.setAttribute('aria-expanded', String(!collapsed));
       ui.menuDemoToggle.title = collapsed ? '展开主菜单' : '隐藏菜单，观看 AI 演示';
@@ -8780,6 +9206,14 @@ const WEAPON_CODEX_TEXT = {
       hasBanquetMask: hasRelic('banquetMask'),
       hasMemorialCoat: hasRelic('memorialCoat'),
       hasEngineeringGuide: hasRelic('engineeringGuide'),
+      hasAdrenaline: hasRelic('adrenaline'),
+      hasSpringArmor: hasRelic('springArmor'),
+      springArmorTimer: 0,
+      springArmorCooldown: 0,
+      hasSocialInsurance: hasRelic('socialInsurance'),
+      socialInsuranceTimer: 60,
+      socialInsuranceWeaponId: null,
+      socialInsuranceBuffTimer: 0,
       isMoving: false,
       contactFlat,
       damageCap,
@@ -9221,6 +9655,8 @@ const WEAPON_CODEX_TEXT = {
     player.soulWoodArmorTimer = Math.max(0, player.soulWoodArmorTimer - dt);
     player.darkSpearBuffTimer = Math.max(0, player.darkSpearBuffTimer - dt);
     player.mutationCellBuffTimer = Math.max(0, player.mutationCellBuffTimer - dt);
+    player.springArmorTimer = Math.max(0, player.springArmorTimer - dt);
+    player.springArmorCooldown = Math.max(0, player.springArmorCooldown - dt);
 
     if (player.hasOddSoup) {
       player.oddSoupTimer -= dt;
@@ -9324,6 +9760,33 @@ const WEAPON_CODEX_TEXT = {
         if (player.stamina < player.staminaMax) {
           player.stamina = player.staminaMax;
           addDamageNumber(player.x, player.y - 0.85, '菠菜罐头 · 体力回满', '#b8f58a');
+        }
+      }
+    }
+
+    if (player.hasSocialInsurance) {
+      player.socialInsuranceBuffTimer = Math.max(0, player.socialInsuranceBuffTimer - dt);
+      player.socialInsuranceTimer -= dt;
+      if (player.socialInsuranceTimer <= 0) {
+        player.socialInsuranceTimer += 60;
+        let lowestWeapon = null;
+        let lowestDamage = Infinity;
+        for (const weapon of player.weapons) {
+          const total = state.damageByWeapon[weapon.id] || 0;
+          if (total < lowestDamage) {
+            lowestDamage = total;
+            lowestWeapon = weapon;
+          }
+        }
+        if (lowestWeapon) {
+          player.socialInsuranceWeaponId = lowestWeapon.id;
+          player.socialInsuranceBuffTimer = 60;
+          addDamageNumber(
+            player.x,
+            player.y - 0.85,
+            `社会保险 · ${lowestWeapon.name} ×1.3`,
+            '#ffe66d'
+          );
         }
       }
     }
@@ -9908,6 +10371,32 @@ const WEAPON_CODEX_TEXT = {
     if (window.GameAudio) GameAudio.sfx('hurt');
     addDamageNumber(player.x, player.y - 0.65, formatNumber(damage), '#ff8398');
     triggerDamageDanmaku();
+
+    if (player.hasSpringArmor && attacker && player.hp > 0) {
+      if (kind === 'contact' && player.springArmorTimer <= 0 && player.springArmorCooldown <= 0) {
+        player.springArmorTimer = 3;
+        player.springArmorCooldown = 20;
+        addDamageNumber(player.x, player.y - 0.95, '弹簧装甲', '#ffd27a');
+        addEffect({
+          kind: 'ring',
+          x: player.x,
+          y: player.y,
+          r: 1,
+          life: 0.25,
+          maxLife: 0.25,
+          color: '#ffd27a'
+        });
+      }
+      if (player.springArmorTimer > 0) {
+        let source = attacker;
+        if (source.wormHeadId) {
+          source = state.enemies.find((enemy) => enemy.id === source.wormHeadId && !enemy.dead) || null;
+        }
+        if (source && !source.dead) {
+          applyEnemyKnockback(source, 2, Math.atan2(source.y - player.y, source.x - player.x));
+        }
+      }
+    }
 
     if (player.gauzeLayers > 0) {
       player.gauzeLayers -= 1;
@@ -16732,9 +17221,9 @@ const WEAPON_CODEX_TEXT = {
     });
   }
 
-  function damagePlayerSideUnit(kind, ref, amount, damageKind = 'explosion') {
+  function damagePlayerSideUnit(kind, ref, amount, damageKind = 'explosion', attacker = null) {
     if (!ref || ref.dead) return false;
-    if (kind === 'player') return damagePlayer(amount, damageKind);
+    if (kind === 'player') return damagePlayer(amount, damageKind, false, false, attacker);
     if (kind === 'porcelainDisc') return true;
     if (kind === 'clone') {
       damageClone(ref, amount);
@@ -17720,7 +18209,7 @@ const WEAPON_CODEX_TEXT = {
           const key = kind === 'player' ? 'player' : `${kind}:${ref.id}`;
           if (enemy.jumpHit.has(key)) return;
           enemy.jumpHit.add(key);
-          damagePlayerSideUnit(kind, ref, enemy.damage, 'contact');
+          damagePlayerSideUnit(kind, ref, enemy.damage, 'contact', enemy);
         });
 
         if (enemy.jumpDashTimer <= 0) enemy.jumpDashTimer = 0;
@@ -18974,6 +19463,20 @@ const WEAPON_CODEX_TEXT = {
     }
     if (damage > 0 && player && player.focusCrownMultiplier > 1) {
       damage *= player.focusCrownMultiplier;
+    }
+    if (damage > 0 && player && player.hasAdrenaline) {
+      const lostHpRatio = clamp((player.maxHp - player.hp) / player.maxHp, 0, 1);
+      if (lostHpRatio > 0) damage *= 1 + lostHpRatio / 4;
+    }
+    if (
+      damage > 0 &&
+      player &&
+      player.hasSocialInsurance &&
+      player.socialInsuranceBuffTimer > 0 &&
+      sourceId &&
+      sourceId === player.socialInsuranceWeaponId
+    ) {
+      damage *= 1.3;
     }
 
     if (effectiveType === 'poison' && enemy.immunePoison) {
@@ -22270,6 +22773,35 @@ const WEAPON_CODEX_TEXT = {
           ? '工程指南 建造加速'
           : '工程指南 未组合';
         chip.className = hasEngineeringGuideBuildBonus() ? 'relic-chip ready' : 'relic-chip';
+      } else if (id === 'adrenaline') {
+        const lostRatio = player.maxHp > 0
+          ? Math.max(0, Math.min(1, (player.maxHp - player.hp) / player.maxHp))
+          : 0;
+        const multiplier = 1 + lostRatio / 4;
+        chip.textContent = `肾上腺素 ×${multiplier.toFixed(2)}`;
+        chip.className = multiplier > 1.0001 ? 'relic-chip ready' : 'relic-chip';
+      } else if (id === 'springArmor') {
+        if (player.springArmorTimer > 0) {
+          chip.textContent = `弹簧装甲 弹飞${player.springArmorTimer.toFixed(1)}s`;
+          chip.className = 'relic-chip ready';
+        } else if (player.springArmorCooldown > 0) {
+          chip.textContent = `弹簧装甲 ${Math.ceil(player.springArmorCooldown)}s`;
+          chip.className = 'relic-chip cooling';
+        } else {
+          chip.textContent = '弹簧装甲 就绪';
+          chip.className = 'relic-chip ready';
+        }
+      } else if (id === 'socialInsurance') {
+        const insured = player.socialInsuranceWeaponId
+          ? player.weapons.find((weapon) => weapon.id === player.socialInsuranceWeaponId)
+          : null;
+        if (insured && player.socialInsuranceBuffTimer > 0) {
+          chip.textContent = `社会保险 ${insured.name}×1.2 ${Math.ceil(player.socialInsuranceBuffTimer)}s`;
+          chip.className = 'relic-chip ready';
+        } else {
+          chip.textContent = `社会保险 ${Math.ceil(Math.max(0, player.socialInsuranceTimer))}s`;
+          chip.className = 'relic-chip cooling';
+        }
       }
     });
   }

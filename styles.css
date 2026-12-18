@@ -751,6 +751,61 @@ button {
   backdrop-filter: blur(14px) saturate(0.9);
 }
 
+#menu .menu-panel.menu-home {
+  width: min(420px, 100%);
+  padding: 34px 30px 32px;
+}
+
+#menu .menu-home .game-title {
+  margin-bottom: 10px;
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+#menu .menu-home .subtitle {
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+
+#menu-panel {
+  position: relative;
+}
+
+.menu-back-btn {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 2;
+  padding: 6px 12px;
+  border: 1px solid rgba(140, 178, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(6, 12, 24, 0.55);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.menu-back-btn:hover {
+  border-color: rgba(123, 213, 255, 0.5);
+  background: rgba(24, 42, 70, 0.75);
+  color: var(--text);
+}
+
+.home-actions {
+  width: min(260px, 100%);
+  gap: 10px;
+}
+
+.home-actions button {
+  width: 100%;
+  padding: 12px 18px;
+  text-align: left;
+}
+
+.home-actions .primary {
+  padding: 15px 20px;
+  font-size: 16px;
+}
+
 .menu-demo-toggle {
   position: fixed;
   top: calc(env(safe-area-inset-top, 0px) + 10px);
@@ -1269,6 +1324,41 @@ button {
   line-height: 1.55;
 }
 
+/* 选择武器/圣物界面默认隐藏描述，悬停或聚焦时由浮层展示。 */
+#weapon-select .weapon-choice-desc,
+#relic-select .weapon-choice-desc {
+  display: none;
+}
+
+#relic-select .relic-choice {
+  min-height: 0;
+}
+
+.choice-desc-tip {
+  position: fixed;
+  z-index: 70;
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 20px));
+  padding: 9px 12px;
+  border: 1px solid rgba(140, 178, 255, 0.28);
+  border-radius: 10px;
+  background: rgba(8, 13, 25, 0.96);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: left;
+  pointer-events: none;
+}
+
+.choice-desc-tip strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .weapon-choice-tag {
   position: absolute;
   top: 10px;
@@ -1424,6 +1514,14 @@ button {
   color: var(--muted);
   font-size: 11px;
   line-height: 1.5;
+}
+
+.loadout-list li.loadout-item {
+  cursor: default;
+}
+
+.loadout-list .loadout-desc {
+  display: none;
 }
 
 .level-block,
@@ -2759,6 +2857,27 @@ body:not(.touch-device) .settings-touch-section {
   color: rgba(235, 244, 255, 0.9);
   font-size: 12px;
   line-height: 1.55;
+}
+
+.dmg-num {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dmg-num.dmg-physical {
+  color: #f2f7ff !important;
+}
+
+.dmg-num.dmg-energy {
+  color: #f2939c !important;
+}
+
+.dmg-num.dmg-ice {
+  color: #9be7ff !important;
+}
+
+.dmg-num.dmg-poison {
+  color: #c794fe !important;
 }
 
 .codex-loot-section {
@@ -4306,6 +4425,80 @@ body[class*='theme-'] #pause .menu-actions button:not(.primary) {
 body[class*='theme-'] #pause .menu-actions button:not(.primary):hover {
   border-color: var(--menu-accent);
   background: var(--menu-accent-soft);
+  color: var(--menu-title-color);
+}
+
+/* 游戏记录界面跟随当前主题。 */
+body[class*='theme-'] #records .panel {
+  border-color: var(--menu-panel-border);
+  border-radius: var(--menu-panel-radius);
+  background: var(--menu-panel-bg);
+  box-shadow: var(--menu-panel-shadow);
+}
+
+body[class*='theme-'] #records .eyebrow,
+body[class*='theme-'] #records h2 {
+  color: var(--menu-title-color);
+  text-shadow: var(--menu-title-shadow);
+}
+
+body[class*='theme-'] #records .subtitle,
+body[class*='theme-'] #records .record-detail,
+body[class*='theme-'] #records .record-empty {
+  color: var(--menu-muted);
+}
+
+body[class*='theme-'] #records .record-card {
+  border-color: var(--menu-section-line);
+  border-radius: var(--menu-section-radius);
+  background: var(--menu-section-bg);
+}
+
+body[class*='theme-'] #records .record-card strong {
+  color: var(--menu-title-color);
+}
+
+body[class*='theme-'] #records .menu-actions .primary {
+  border-color: var(--menu-accent);
+  background: linear-gradient(135deg, var(--menu-accent-2), var(--menu-accent));
+  color: var(--menu-primary-text);
+  box-shadow: 0 10px 26px var(--menu-accent-soft);
+}
+
+body[class*='theme-'] #records .menu-actions button:not(.primary) {
+  border-color: var(--menu-section-line);
+  border-radius: var(--menu-button-radius);
+  background: var(--menu-section-bg);
+  color: var(--menu-muted);
+}
+
+body[class*='theme-'] #records .menu-actions button:not(.primary):hover {
+  border-color: var(--menu-accent);
+  background: var(--menu-accent-soft);
+  color: var(--menu-title-color);
+}
+
+#menu[class*='theme-'] .menu-back-btn {
+  border-color: var(--menu-section-line);
+  border-radius: var(--menu-button-radius);
+  background: var(--menu-section-bg);
+  color: var(--menu-muted);
+}
+
+#menu[class*='theme-'] .menu-back-btn:hover {
+  border-color: var(--menu-accent);
+  background: var(--menu-accent-soft);
+  color: var(--menu-title-color);
+}
+
+body[class*='theme-'] .choice-desc-tip {
+  border-color: var(--menu-panel-border);
+  border-radius: var(--menu-section-radius);
+  background: var(--menu-panel-bg);
+  color: var(--menu-muted);
+}
+
+body[class*='theme-'] .choice-desc-tip strong {
   color: var(--menu-title-color);
 }
 

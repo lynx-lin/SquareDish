@@ -68,7 +68,10 @@
     engineeringGuide: '#d8c08a',
     bakingGloves: '#ff9e6b',
     peacefulEra: '#bfe8ff',
-    thinker: '#c7a6ff'
+    thinker: '#c7a6ff',
+    adrenaline: '#ff7b6b',
+    springArmor: '#ffd166',
+    socialInsurance: '#8fffc4'
   };
   const urlCache = new Map();
 
@@ -789,6 +792,30 @@
         circle(45, 20, 4, '#e8ddff', false, 1.5);
         circle(49, 12, 2, '#e8ddff', false, 1.2);
         dot(39, 24, 1.4, '#e8ddff');
+        break;
+      case 'adrenaline':
+        poly([[20, 42], [38, 24], [44, 30], [26, 48]], accent, false, 2.1);
+        line(38, 24, 51, 11, '#ffe0d6', 1.8);
+        line(20, 42, 13, 49, accent, 2.2);
+        line(8, 47, 18, 57, accent, 2);
+        line(31, 29, 37, 35, '#ffe0d6', 1.1);
+        line(38, 36, 44, 42, '#ff7b6b', 1.6);
+        dot(50, 12, 1.5, '#ff7b6b');
+        break;
+      case 'springArmor':
+        poly([[32, 8], [50, 16], [48, 38], [32, 54], [16, 38], [14, 16]], accent, false, 2.1);
+        line(24, 22, 40, 27, '#ffe0a3', 1.6);
+        line(40, 27, 24, 32, '#ffe0a3', 1.6);
+        line(24, 32, 40, 37, '#ffe0a3', 1.6);
+        line(40, 37, 28, 43, '#ffe0a3', 1.6);
+        break;
+      case 'socialInsurance':
+        poly([[18, 11], [39, 11], [46, 19], [46, 53], [18, 53]], accent, false, 2.1);
+        poly([[39, 11], [39, 19], [46, 19]], '#d8ffe0', false, 1.2);
+        line(24, 25, 36, 25, '#d8ffe0', 1.3);
+        line(24, 32, 32, 32, '#d8ffe0', 1.3);
+        circle(34, 41, 7, '#ffe66d', true, 1.2);
+        poly([[30, 41], [33, 44], [38, 37]], '#4a3a10', false, 1.6);
         break;
       default:
         circle(32, 32, 13, accent, false, 2.5);
